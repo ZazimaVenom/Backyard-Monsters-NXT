@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "assertions": 208,
+  "behavior_negative_controls": 7,
+  "source_bindings": 8,
+  "scope": "Actual Chaos quest reward/progress/navigation and mission claim helpers; explicit Slate/command adapters, no engine rendering/build.",
+  "sha256": {
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp": "74a33f3efcafb1549514feac1dba9ad9b46dc56e71b09ae53c450325bba6c69c",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUDChaosMissions.inl": "1afa20b823194293b9945a2a83aeea8d36c61c04bc9ced5a86b6cbcc2c5bda1c",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUDChaos.inl": "a1bcb8288c7d52c0a0f537733def4188b64c3acf873c6fac4c039390cfb52eba",
+    "Tools/OfflineValidation/check_chaos_mission_ui.py": "5097417b975e6533fc57bbc2b594967cf9c5d10639aa657f20a877c113201fc9",
+    "Tools/OfflineValidation/Adapters/CoreMinimal.h": "94a4610ab44ddc6112f7c1085fad49c53c3759324e56b7b2c4abc1e6c5a37b0c",
+    "Tools/OfflineValidation/Adapters/Policies/CondensedJsonPrintPolicy.h": "33b8b291fdb4c7d3d493529cee9f263605c5b6eb0e53673f310fd8cc09368ad7",
+    "Tools/OfflineValidation/Adapters/Dom/JsonValue.h": "c4efc681ef394ee92b7202dff536792f240fc0ed0d26b903ef25d770e1626e8f",
+    "Tools/OfflineValidation/Adapters/Dom/JsonObject.h": "e36fe0b996c44198824726721bf6f752a2f51a3e69d0cd3b48a1f960e9acfb8c",
+    "Tools/OfflineValidation/Adapters/Serialization/JsonReader.h": "33b8b291fdb4c7d3d493529cee9f263605c5b6eb0e53673f310fd8cc09368ad7",
+    "Tools/OfflineValidation/Adapters/Serialization/JsonSerializer.h": "4078368025bef1f7cc644505e7109f87a575a12832f47ff03170d656d85bae37",
+    "Tools/OfflineValidation/Adapters/Serialization/JsonWriter.h": "33b8b291fdb4c7d3d493529cee9f263605c5b6eb0e53673f310fd8cc09368ad7",
+    "Tools/OfflineValidation/Adapters/Math/RandomStream.h": "8e771daaef1394cd4855ebbd02d947c55fab83337c610717ed548db1ce827209",
+    "Tools/OfflineValidation/Adapters/Math/IntRect.h": "b63c9839d435340d2af3b48d6518c5da09d9533518d5bb700bc6f2c8cd04f821",
+    "Tools/OfflineValidation/Adapters/Interfaces/IPluginManager.h": "d4e5fa810560000e5963a592f558c7085e4da414909f0847ab2e6e4922282bbf",
+    "Tools/OfflineValidation/Adapters/Containers/StringConv.h": "51f1e4129fea54531a722aa41f273525d92f87937354761334a8bdd2e189189c",
+    "Tools/OfflineValidation/Adapters/Misc/AutomationTest.h": "304f0c502674905c0bedf7126987bba52ea03c2f3e9a44cc62ba5bcead9b3a9b",
+    "Tools/OfflineValidation/Adapters/Misc/Paths.h": "23b9542536a3aa95758c3581dcc3b3546b8a8e3e49d9af57d6818ceeec83bc8c",
+    "Tools/OfflineValidation/Adapters/Misc/FileHelper.h": "f4cdb080b1b2c69a6a98d21e7497f5336ba58350d54b1713a21a38a260a001ce",
+    "Tools/OfflineValidation/Adapters/Misc/DateTime.h": "7e9682a72322f946c690e5da9340317078ff7967b406c52bd6931217db13b83d",
+    "Tools/OfflineValidation/Adapters/Misc/Compression.h": "56fe2b0deba1bb981cb2793308be09b40e61a2cd63838928a71c0a721ed86c04",
+    "Tools/OfflineValidation/Adapters/Misc/Guid.h": "b9ec81bf0a6cc75979ac02599830a1bc0be86497a2aefc3e4f39c5af55fb5f90",
+    "Tools/OfflineValidation/Adapters/Templates/Function.h": "77450d1dac6693a597fa3ed0bdfbb12bcd03c63591cdb8f126e8fa5c2020d62b"
+  },
+  "inputs_changed": [],
+  "outputs": [
+    "208 Chaos mission HUD assertions passed\n"
+  ]
+}

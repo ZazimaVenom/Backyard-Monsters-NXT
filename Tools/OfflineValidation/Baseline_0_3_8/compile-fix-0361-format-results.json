@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "assertions": 30,
+  "required_compiler_rejections": 2,
+  "printf_calls_checked": 195,
+  "output": "30 actual format-expression checks passed\n",
+  "sha256": {
+    "Tools/OfflineValidation/check_compile_fix_0361_format.py": "94155127c3ae61dd693173b0db791af5071774e5f6237690dcd3c535e750cf90",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMSimulationEconomy.inl": "1d0b2008392088bd960871635fbc1da1ad75eadf4866e7bca3ca02adb26da3a9",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMSimulationChaosEconomy.inl": "c4c1cebb88345b0d7e57ac1c14c078d242102214bb14cdef78409f05e037d379"
+  },
+  "scope": "Check the reported UE5.8 checked-format contracts using the actual expressions.\n\nThis compiles strict C++20 substitutes, not Unreal or MSVC. Runtime-controlled\nformat pointers cannot construct the literal-array-only checked format argument.\n"
+}

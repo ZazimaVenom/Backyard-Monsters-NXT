@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "buildingType": 118,
+  "name": "Railgun",
+  "description": "An electrical gun that accelerates a conductive projectile along a pair of rails, the Railgun Tower makes up for its limited range with high damage and an infinite line of fire.",
+  "sourceSimulationHz": 72,
+  "sourceDisplayHz": 40,
+  "sourcePixelsPerNativeCell": 20,
+  "placementPixels": 70,
+  "placementCells": 4,
+  "sourceNominalSize": 64,
+  "quantityByTownHall": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "cost": {
+        "twigs": 2000000,
+        "pebbles": 2400000,
+        "putty": 1600000,
+        "goo": 0
+      },
+      "buildSeconds": 43200,
+      "requirements": [
+        [
+          14,
+          1,
+          5
+        ]
+      ],
+      "hp": 17640,
+      "repairSeconds": 2880,
+      "rangePixels": 300,
+      "damage": 400,
+      "rateTicks": 160,
+      "initialCooldownTicks": 160,
+      "shotCooldownTicks": 320,
+      "attackIntervalSeconds": 4.444444444444445
+    },
+    {
+      "level": 2,
+      "cost": {
+        "twigs": 3600000,
+        "pebbles": 4320000,
+        "putty": 2880000,
+        "goo": 0
+      },
+      "buildSeconds": 86400,
+      "requirements": [
+        [
+          14,
+          1,
+          6
+        ]
+      ],
+      "hp": 34400,
+      "repairSeconds": 5760,
+      "rangePixels": 315,
+      "damage": 600,
+      "rateTicks": 160,
+      "initialCooldownTicks": 160,
+      "shotCooldownTicks": 320,
+      "attackIntervalSeconds": 4.444444444444445
+    },
+    {
+      "level": 3,
+      "cost": {
+        "twigs": 6480000,
+        "pebbles": 7776000,
+        "putty": 5184000,
+        "goo": 0
+      },
+      "buildSeconds": 172800,
+      "requirements": [
+        [
+          14,
+          1,
+          7
+        ]
+      ],
+      "hp": 45000,
+      "repairSeconds": 11520,
+      "rangePixels": 330,
+      "damage": 900,
+      "rateTicks": 160,
+      "initialCooldownTicks": 160,
+      "shotCooldownTicks": 320,
+      "attackIntervalSeconds": 4.444444444444445
+    },
+    {
+      "level": 4,
+      "cost": {
+        "twigs": 11664000,
+        "pebbles": 13996800,
+        "putty": 9331200,
+        "goo": 0
+      },
+      "buildSeconds": 345600,
+      "requirements": [
+        [
+          14,
+          1,
+          7
+        ]
+      ],
+      "hp": 58000,
+      "repairSeconds": 23000,
+      "rangePixels": 345,
+      "damage": 1200,
+      "rateTicks": 160,
+      "initialCooldownTicks": 160,
+      "shotCooldownTicks": 320,
+      "attackIntervalSeconds": 4.444444444444445
+    },
+    {
+      "level": 5,
+      "cost": {
+        "twigs": 16995200,
+        "pebbles": 18194240,
+        "putty": 16796160,
+        "goo": 0
+      },
+      "buildSeconds": 518400,
+      "requirements": [
+        [
+          14,
+          1,
+          8
+        ]
+      ],
+      "hp": 75500,
+      "repairSeconds": 46000,
+      "rangePixels": 360,
+      "damage": 1600,
+      "rateTicks": 160,
+      "initialCooldownTicks": 160,
+      "shotCooldownTicks": 320,
+      "attackIntervalSeconds": 4.444444444444445
+    },
+    {
+      "level": 6,
+      "cost": {
+        "twigs": 20220000,
+        "pebbles": 24202000,
+        "putty": 19000000,
+        "goo": 0
+      },
+      "buildSeconds": 691200,
+      "requirements": [
+        [
+          14,
+          1,
+          9
+        ]
+      ],
+      "hp": 90000,
+      "repairSeconds": 69000,
+      "rangePixels": 380,
+      "damage": 2000,
+      "rateTicks": 160,
+      "initialCooldownTicks": 160,
+      "shotCooldownTicks": 320,
+      "attackIntervalSeconds": 4.444444444444445
+    },
+    {
+      "level": 7,
+      "cost": {
+        "twigs": 25000000,
+        "pebbles": 25000000,
+        "putty": 22000000,
+        "goo": 0
+      },
+      "buildSeconds": 864000,
+      "requirements": [
+        [
+          14,
+          1,
+          10
+        ]
+      ],
+      "hp": 100000,
+      "repairSeconds": 103500,
+      "rangePixels": 390,
+      "damage": 2200,
+      "rateTicks": 160,
+      "initialCooldownTicks": 160,
+      "shotCooldownTicks": 320,
+      "attackIntervalSeconds": 4.444444444444445
+    },
+    {
+      "level": 8,
+      "cost": {
+        "twigs": 27000000,
+        "pebbles": 27000000,
+        "putty": 26500000,
+        "goo": 0
+      },
+      "buildSeconds": 1209600,
+      "requirements": [
+        [
+          14,
+          1,
+          10
+        ]
+      ],
+      "hp": 110000,
+      "repairSeconds": 155250,
+      "rangePixels": 400,
+      "damage": 2500,
+      "rateTicks": 160,
+      "initialCooldownTicks": 160,
+      "shotCooldownTicks": 320,
+      "attackIntervalSeconds": 4.444444444444445
+    }
+  ],
+  "combatRules": {
+    "acquisitionTargetMode": 0,
+    "beamTargetMode": -1,
+    "acquisitionISOOffset": [
+      0,
+      35
+    ],
+    "retainedTargetCartesianOffset": [
+      0,
+      0
+    ],
+    "aimCartesianOffset": [
+      35,
+      35
+    ],
+    "muzzleISOOffset": [
+      0,
+      15
+    ],
+    "reacquireTicks": 30,
+    "crowdedThreshold": 150,
+    "crowdedDivisor": 15,
+    "initialCooldownTicks": 160,
+    "shotCooldownTicks": 320,
+    "beamLengthISOPixels": 1600,
+    "beamSegmentISOPixels": 32,
+    "beamSegments": 50,
+    "candidateRadiusCartesianPixels": 1600,
+    "hitRadiusISOPixels": 20,
+    "tangentHits": false,
+    "damageHealthBase": 0.5,
+    "damageHealthScale": 0.5,
+    "damageFormula": "damage * (.5 + .5 * health / maxHealth) * damageModifiers * victimDamageMultiplier",
+    "primaryTargetMustBeVisible": true,
+    "beamGroundInvisibleEligible": true,
+    "flyingVictims": false,
+    "defendersExcluded": true,
+    "beamBlockedByBuildings": false,
+    "damageUsesIntegerTruncation": false,
+    "receivesStrongholdTowerDamageBonus": true,
+    "sourceRetentionQuirk": "BTOWER targetInRange calls Point.add without assigning its returned point; retention measures the original anchor.",
+    "sourceFiniteCircleQuirk": "Discriminant<=0 is excluded. A hit needs at least one circle intersection root on the finite segment; a segment wholly inside a giant circle would not qualify.",
+    "scope": "Original overworld Railgun. Fortification, Tower Overdrive, Jar and Vacuum require separate unported systems; their source branches are evidence, not newly supported gameplay."
+  }
+}

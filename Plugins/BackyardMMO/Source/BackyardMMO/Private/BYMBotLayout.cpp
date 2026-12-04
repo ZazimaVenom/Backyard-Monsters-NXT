@@ -26,7 +26,7 @@ namespace BYMBotLayout
             if (Type >= 1 && Type <= 4) return 1;             // collectors
             if (Type == 15) return 2;                         // housing
             if (Type == 13) return 3;                         // hatchery
-            if (Type == 20 || Type == 21 || Type == 22 || Type == 23 || Type == 25) return 4;
+            if (Type == 20 || Type == 21 || Type == 22 || Type == 23 || Type == 25 || Type == 118) return 4;
             if (Type == 6) return 5;                          // storage
             if (Type == 5) return 7;                          // flinger
             return 6;                                        // progression/shop/map support

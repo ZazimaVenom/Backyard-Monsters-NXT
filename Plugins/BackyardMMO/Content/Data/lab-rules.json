@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "buildingType": 116,
+  "maxPowerLevel": 3,
+  "powers": [
+    {
+      "type": "C3",
+      "order": 1,
+      "name": "Teleportation",
+      "description": "Adds the ability to blink increasing speed.",
+      "upgradeDescription": "Blinks faster and more frequently.",
+      "abilityLabel": "Blink Range",
+      "sourceEffect": [
+        150,
+        300,
+        450
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 48000,
+          "seconds": 86400,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 72000,
+          "seconds": 86400,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 108000,
+          "seconds": 86400,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_boltname",
+        "description": "lab_boltdesc",
+        "upgradeDescription": "lab_boltdesc_u"
+      }
+    },
+    {
+      "type": "C4",
+      "order": 2,
+      "name": "Claws",
+      "description": "Fink uses all of his claws to slaughter multiple buildings and monsters surrounding him.",
+      "upgradeDescription": "Fink can attack more targets simultaneously.",
+      "abilityLabel": "Extra Target(s)",
+      "sourceEffect": [
+        1,
+        2,
+        3
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 96000,
+          "seconds": 108000,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 128000,
+          "seconds": 108000,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 144000,
+          "seconds": 108000,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_finkname",
+        "description": "lab_finkdesc",
+        "upgradeDescription": "lab_finkdesc_u"
+      }
+    },
+    {
+      "type": "C7",
+      "order": 3,
+      "name": "Whirlwind",
+      "description": "Attacks multiple enemies around him.",
+      "upgradeDescription": "Attacks multiple enemies around him.",
+      "abilityLabel": "Whirlwind",
+      "sourceEffect": [
+        1,
+        1.5,
+        2
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 1000000,
+          "seconds": 115200,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 1500000,
+          "seconds": 115200,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 2000000,
+          "seconds": 115200,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_banditoname",
+        "description": "lab_banditodesc",
+        "upgradeDescription": "lab_banditodesc_u"
+      }
+    },
+    {
+      "type": "C8",
+      "order": 4,
+      "name": "Venom",
+      "description": "Fang injects venom into the veins of his enemies, which continues to cause damage well after the bite.",
+      "upgradeDescription": "Increases potency of Fang's venom, causing more damage over time.",
+      "abilityLabel": "Venom Damage",
+      "sourceEffect": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 2000000,
+          "seconds": 129600,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 3000000,
+          "seconds": 129600,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 4500000,
+          "seconds": 129600,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_fangname",
+        "description": "lab_fangdesc",
+        "upgradeDescription": "lab_fangdesc_u"
+      }
+    },
+    {
+      "type": "C5",
+      "order": 5,
+      "name": "Airburst",
+      "description": "Eye-ra launches himself up dealing partial damage to air units and increased splash range and damage to ground targets.",
+      "upgradeDescription": "Increases Eye-ra's damage and ground splash radius.",
+      "abilityLabel": "Airburst Bonus",
+      "sourceEffect": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 3560000,
+          "seconds": 172800,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 4120000,
+          "seconds": 194400,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 5120000,
+          "seconds": 216000,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_eyeraname",
+        "description": "lab_eyeradesc",
+        "upgradeDescription": "lab_eyeradesc_u"
+      }
+    },
+    {
+      "type": "C9",
+      "order": 6,
+      "name": "Invisibility",
+      "description": "Gives the Brain the ability to turn invisible causing towers not to attack it.",
+      "upgradeDescription": "Increases the duration of invisibility.",
+      "abilityLabel": "s Cloak Delay",
+      "sourceEffect": [
+        0,
+        4,
+        8
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 3000000,
+          "seconds": 172800,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 4500000,
+          "seconds": 172800,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 6000000,
+          "seconds": 172800,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_brainname",
+        "description": "lab_braindesc",
+        "upgradeDescription": "lab_braindesc_u"
+      }
+    },
+    {
+      "type": "C11",
+      "order": 7,
+      "name": "Acid Spores",
+      "description": "Adds the ability to unleash acid when the Project X dies.",
+      "upgradeDescription": "Add more damage from acid.",
+      "abilityLabel": "Acid Damage",
+      "sourceEffect": [
+        1,
+        2,
+        3
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 8000000,
+          "seconds": 259200,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 12000000,
+          "seconds": 259200,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 18000000,
+          "seconds": 259200,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_projectxname",
+        "description": "lab_projectxdesc",
+        "upgradeDescription": "lab_projectxdesc_u"
+      }
+    },
+    {
+      "type": "C13",
+      "order": 8,
+      "name": "Splash Damage",
+      "description": "Adds the ability to do extra splash damage when Wormzer pops up.",
+      "upgradeDescription": "Additional damage when popping up.",
+      "abilityLabel": "Splash Damage",
+      "sourceEffect": [
+        1,
+        2,
+        3
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 10000000,
+          "seconds": 345600,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 15000000,
+          "seconds": 345600,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 22500000,
+          "seconds": 345600,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_wormzername",
+        "description": "lab_wormzerdesc",
+        "upgradeDescription": "lab_wormzerdesc_u"
+      }
+    },
+    {
+      "type": "C14",
+      "order": 9,
+      "name": "Ricochet",
+      "description": "Adds the ability for attacks to bounce off of buildings doing damage to multiple targets.",
+      "upgradeDescription": "Increases the number of targets struck.",
+      "abilityLabel": "Fireball Bounces",
+      "sourceEffect": [
+        1,
+        2,
+        3
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 12000000,
+          "seconds": 432000,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 18000000,
+          "seconds": 432000,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 27000000,
+          "seconds": 432000,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_teratornname",
+        "description": "lab_teratorndesc",
+        "upgradeDescription": "lab_teratorndesc_u"
+      }
+    },
+    {
+      "type": "C12",
+      "order": 10,
+      "name": "Rockets",
+      "description": "Gives D.A.V.E. the ability to fire rockets increasing the damage he does.",
+      "upgradeDescription": "Increases the range of DAVES rockets.",
+      "abilityLabel": "Rocket Range",
+      "sourceEffect": [
+        140,
+        180,
+        220
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "putty": 15000000,
+          "seconds": 518400,
+          "requiredMonsterLevel": 2,
+          "requiredLabLevel": 1
+        },
+        {
+          "level": 2,
+          "putty": 22500000,
+          "seconds": 518400,
+          "requiredMonsterLevel": 3,
+          "requiredLabLevel": 2
+        },
+        {
+          "level": 3,
+          "putty": 33750000,
+          "seconds": 518400,
+          "requiredMonsterLevel": 4,
+          "requiredLabLevel": 3
+        }
+      ],
+      "sourceLabelKeys": {
+        "name": "lab_davename",
+        "description": "lab_davedesc",
+        "upgradeDescription": "lab_davedesc_u"
+      }
+    }
+  ],
+  "ui": {
+    "title": "MONSTER LABORATORY",
+    "idle": "No ability is currently being researched.<br>Select an Ability to research from the list to the left.",
+    "currentlyResearching": "<b>Currently Researching: #v1#</b>",
+    "level": "Level #v1#",
+    "ability": "Ability",
+    "requiredLab": "<b>Required:  Monster Lab Level #v1#</b>",
+    "requiredMonster": "<b>Requires:  #v1# Level #v2#</b>",
+    "locked": "Locked until you upgrade your Monster Lab to level #v1#",
+    "instantDescription": "Keep your resources <br>and upgrade instantly",
+    "cancelPrompt": "Are you sure you want to stop researching #v1#'s #v2#?",
+    "cancelResearch": "Stop Researching",
+    "complete": "#v1# Level #v2# unlocked!",
+    "cancel": "Cancel",
+    "speedup": "Speed Up",
+    "start": "Start Unlocking",
+    "useShiny": "Use #v1# Shiny",
+    "maxed": "Fully Trained"
+  },
+  "sourceLabelKeys": {
+    "title": "monsterlab_title",
+    "idle": "lab_selectability",
+    "currentlyResearching": "monsterlab_currentlyresearching",
+    "level": "lab_level",
+    "ability": "lab_ability",
+    "requiredLab": "monsterlab_requiredlevel",
+    "requiredMonster": "monsterlab_requiredlevel2",
+    "locked": "lab_locked",
+    "instantDescription": "lab_upgradeinstant",
+    "cancelPrompt": "lab_confirmcancel",
+    "cancelResearch": "lab_confirmcancel_btn",
+    "complete": "lab_powerup_complete",
+    "cancel": "btn_cancel",
+    "speedup": "btn_speedup",
+    "start": "btn_startunlocking",
+    "useShiny": "btn_useshiny",
+    "maxed": "acad_err_fullytrained"
+  },
+  "researchRules": {
+    "resource": "putty",
+    "singleActiveJob": true,
+    "refundFraction": 1,
+    "requiredMonsterLevel": "targetPowerLevel + 1",
+    "requiredLabLevel": "targetPowerLevel",
+    "completedLockerUnlockRequired": true,
+    "savedAbsoluteDeadline": true,
+    "damagePausesResearch": false,
+    "researchBlocksLabUpgradeAndRecycle": true,
+    "instantItem": "IPU",
+    "instantCostsShinyOnly": true,
+    "instantPriceFormula": "GetTimeCost(fullResearchSeconds, false) + ceil(pow(sqrt(putty / 2), 0.75))",
+    "activeFinishNowItem": "SP4",
+    "activeFinishNowUsesRemainingTime": true,
+    "displayEffectPolicy": "sourceEffect and abilityLabel reproduce the original popup only. Active monster classes define executable combat behavior; the host must never use these UI arrays as a combat implementation."
+  },
+  "sourceBranch": "Supplied active overworld Monster Lab; excludes Inferno Lab and inactive/rebalance creep classes."
+}

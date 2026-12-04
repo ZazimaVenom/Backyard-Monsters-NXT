@@ -1,0 +1,3847 @@
+{
+  "schema": 1,
+  "missions": [
+    {
+      "id": "U1",
+      "iconTexture": "missionicon/cat_construction.png",
+      "imageTexture": "popups/nextlevel.v2.png",
+      "requestedIcon": "missionicon/cat_construction.png",
+      "requestedImage": "popups/nextlevel.v2.png",
+      "iconFallback": false,
+      "imageFallback": false
+    },
+    {
+      "id": "T1",
+      "iconTexture": "missionicon/icon_sniper.png",
+      "imageTexture": "buildingthumbs/21.png",
+      "requestedIcon": "missionicon/icon_sniper.png",
+      "requestedImage": "popups/building-sniper.png",
+      "iconFallback": false,
+      "imageFallback": true
+    },
+    {
+      "id": "CR3",
+      "iconTexture": "missionicon/icon_housing.png",
+      "imageTexture": "popups/building-housing.png",
+      "requestedIcon": "missionicon/icon_housing.png",
+      "requestedImage": "popups/building-housing.png",
+      "iconFallback": false,
+      "imageFallback": false
+    },
+    {
+      "id": "C18",
+      "iconTexture": "missionicon/icon_flinger.png",
+      "imageTexture": "popups/building-flinger.png",
+      "requestedIcon": "missionicon/icon_flinger.png",
+      "requestedImage": "popups/building-flinger.png",
+      "iconFallback": false,
+      "imageFallback": false
+    },
+    {
+      "id": "C17",
+      "iconTexture": "missionicon/icon_maproom.png",
+      "imageTexture": "popups/building-map.png",
+      "requestedIcon": "missionicon/icon_maproom.png",
+      "requestedImage": "popups/building-map.png",
+      "iconFallback": false,
+      "imageFallback": false
+    },
+    {
+      "id": "WM1",
+      "iconTexture": "monsters/tribe_legionnaire_50.jpg",
+      "imageTexture": "popups/tribe_legionnaire.v2.png",
+      "requestedIcon": "missionicon/icon_tribe_legonnaire.png",
+      "requestedImage": "popups/tribe_legionnaire.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "CR2",
+      "iconTexture": "buildingthumbs/13.1.png",
+      "imageTexture": "popups/building-hatchery.png",
+      "requestedIcon": "missionicon/icon_hatchery.png",
+      "requestedImage": "popups/building-hatchery.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "C3",
+      "iconTexture": "popups/nextlevel2.v2.png",
+      "imageTexture": "popups/nextlevel2.v2.png",
+      "requestedIcon": "missionicon/icon_nextlevel.png",
+      "requestedImage": "popups/nextlevel2.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "M1",
+      "iconTexture": "popups/mushroomsoup.png",
+      "imageTexture": "popups/mushroomsoup.png",
+      "requestedIcon": "missionicon/icon_mushroomsoup.png",
+      "requestedImage": "popups/mushroomsoup.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "T2",
+      "iconTexture": "buildingthumbs/20.png",
+      "imageTexture": "popups/building-cannon.png",
+      "requestedIcon": "missionicon/icon_cannon.png",
+      "requestedImage": "popups/building-cannon.v2.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "S1",
+      "iconTexture": "buildingthumbs/6.png",
+      "imageTexture": "popups/building-storage.v2.png",
+      "requestedIcon": "missionicon/icon_storage.png",
+      "requestedImage": "popups/building-storage.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "C13",
+      "iconTexture": "buildingthumbs/14.2.png",
+      "imageTexture": "popups/building-townhall.png",
+      "requestedIcon": "missionicon/icon_TH-L2.png",
+      "requestedImage": "popups/building-townhall.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "WM2",
+      "iconTexture": "monsters/tribe_kozu_50.jpg",
+      "imageTexture": "popups/tribe_kozu.v2.png",
+      "requestedIcon": "missionicon/icon_tribe_kozu.png",
+      "requestedImage": "popups/tribe_kozu.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "CR1",
+      "iconTexture": "buildingthumbs/8.1.png",
+      "imageTexture": "popups/building-monsterlocker.v2.png",
+      "requestedIcon": "missionicon/icon_monsterlocker.png",
+      "requestedImage": "popups/building-monsterlocker.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC2",
+      "iconTexture": "monsters/C2-portrait.jpg",
+      "imageTexture": "popups/monster2.v2.png",
+      "requestedIcon": "missionicon/icon_C2.png",
+      "requestedImage": "popups/monster2.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC3",
+      "iconTexture": "monsters/C3-portrait.jpg",
+      "imageTexture": "popups/monster3.v2.png",
+      "requestedIcon": "missionicon/icon_C3.png",
+      "requestedImage": "popups/monster3.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC4",
+      "iconTexture": "monsters/C4-portrait.jpg",
+      "imageTexture": "popups/monster4.v2.png",
+      "requestedIcon": "missionicon/icon_C4.png",
+      "requestedImage": "popups/monster4.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "C9",
+      "iconTexture": "buildingthumbs/1.3.png",
+      "imageTexture": "buildingthumbs/1.3.png",
+      "requestedIcon": "missionicon/icon_B1-L3.png",
+      "requestedImage": "popups/building-twig-L3.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "C10",
+      "iconTexture": "buildingthumbs/2.3.png",
+      "imageTexture": "buildingthumbs/2.3.png",
+      "requestedIcon": "missionicon/icon_B2-L3.png",
+      "requestedImage": "popups/building-pebbles-L3.v2.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "C11",
+      "iconTexture": "buildingthumbs/3.3.png",
+      "imageTexture": "buildingthumbs/3.3.png",
+      "requestedIcon": "missionicon/icon_B3-L3.png",
+      "requestedImage": "popups/building-putty-L3.v2.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "C12",
+      "iconTexture": "buildingthumbs/4.3.png",
+      "imageTexture": "buildingthumbs/4.3.png",
+      "requestedIcon": "missionicon/icon_B4-L3.png",
+      "requestedImage": "popups/building-goo-L3.v2.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "S2",
+      "iconTexture": "buildingthumbs/6.png",
+      "imageTexture": "popups/building-storage.v2.png",
+      "requestedIcon": "missionicon/icon_storage.png",
+      "requestedImage": "popups/building-storage.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "BK1",
+      "iconTexture": "popups/gatherer.v2.png",
+      "imageTexture": "popups/gatherer.v2.png",
+      "requestedIcon": "missionicon/icon_gatherer.png",
+      "requestedImage": "popups/gatherer.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "C4",
+      "iconTexture": "buildingthumbs/1.3.png",
+      "imageTexture": "buildingthumbs/1.3.png",
+      "requestedIcon": "missionicon/icon_B1-L3.png",
+      "requestedImage": "popups/building-twig-L3.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "C5",
+      "iconTexture": "buildingthumbs/2.3.png",
+      "imageTexture": "buildingthumbs/2.3.png",
+      "requestedIcon": "missionicon/icon_B2-L3.png",
+      "requestedImage": "popups/building-pebbles-L3.v2.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "C6",
+      "iconTexture": "buildingthumbs/3.3.png",
+      "imageTexture": "buildingthumbs/3.3.png",
+      "requestedIcon": "missionicon/icon_B3-L3.png",
+      "requestedImage": "popups/building-putty-L3.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "C7",
+      "iconTexture": "buildingthumbs/4.3.png",
+      "imageTexture": "buildingthumbs/4.3.png",
+      "requestedIcon": "missionicon/icon_B4-L3.png",
+      "requestedImage": "popups/building-goo-L3.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "WM3",
+      "iconTexture": "monsters/tribe_abunakki_50.jpg",
+      "imageTexture": "popups/tribe_abunakki.v2.png",
+      "requestedIcon": "missionicon/icon_tribe_abunakki.png",
+      "requestedImage": "popups/tribe_abunakki.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "S3",
+      "iconTexture": "buildingthumbs/6.png",
+      "imageTexture": "popups/building-storage.v2.png",
+      "requestedIcon": "missionicon/icon_storage.png",
+      "requestedImage": "popups/building-storage.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "C14",
+      "iconTexture": "buildingthumbs/14.3.png",
+      "imageTexture": "popups/building-townhall-L3.v2.png",
+      "requestedIcon": "missionicon/icon_TH-L3.png",
+      "requestedImage": "popups/building-townhall-L3.v4.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "C51",
+      "iconTexture": "buildingthumbs/51.1.png",
+      "imageTexture": "popups/building-catapult.png",
+      "requestedIcon": "missionicon/icon_catapult.png",
+      "requestedImage": "popups/building-catapult.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "S4",
+      "iconTexture": "buildingthumbs/6.png",
+      "imageTexture": "popups/building-storage.v2.png",
+      "requestedIcon": "missionicon/icon_storage.png",
+      "requestedImage": "popups/building-storage.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "S5",
+      "iconTexture": "buildingthumbs/6.png",
+      "imageTexture": "popups/building-storage.v2.png",
+      "requestedIcon": "missionicon/icon_storage.png",
+      "requestedImage": "popups/building-storage.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC5",
+      "iconTexture": "monsters/C5-portrait.jpg",
+      "imageTexture": "popups/monster5.v2.png",
+      "requestedIcon": "missionicon/icon_C5.png",
+      "requestedImage": "popups/monster5.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC6",
+      "iconTexture": "monsters/C6-portrait.jpg",
+      "imageTexture": "popups/monster6.v2.png",
+      "requestedIcon": "missionicon/icon_C6.png",
+      "requestedImage": "popups/monster6.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC7",
+      "iconTexture": "monsters/C7-portrait.jpg",
+      "imageTexture": "popups/monster7.v2.png",
+      "requestedIcon": "missionicon/icon_C7.png",
+      "requestedImage": "popups/monster7.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC8",
+      "iconTexture": "monsters/C8-portrait.jpg",
+      "imageTexture": "popups/monster8.v2.png",
+      "requestedIcon": "missionicon/icon_C8.png",
+      "requestedImage": "popups/monster8.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "BK2",
+      "iconTexture": "popups/trenchcoat.v2.png",
+      "imageTexture": "popups/trenchcoat.v2.png",
+      "requestedIcon": "missionicon/icon_trenchcoat.png",
+      "requestedImage": "popups/trenchcoat.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "BL1",
+      "iconTexture": "missionicon/icon_monsterjuice.png",
+      "imageTexture": "popups/monsterjuice.v2.png",
+      "requestedIcon": "missionicon/icon_monsterjuice.png",
+      "requestedImage": "popups/monsterjuice.v2.png",
+      "iconFallback": false,
+      "imageFallback": false
+    },
+    {
+      "id": "C15",
+      "iconTexture": "buildingthumbs/14.4.png",
+      "imageTexture": "popups/building-townhall-L4.v2.png",
+      "requestedIcon": "missionicon/icon_TH-L4.png",
+      "requestedImage": "popups/building-townhall-L4.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "T3",
+      "iconTexture": "buildingthumbs/25.png",
+      "imageTexture": "buildingthumbs/25.png",
+      "requestedIcon": "missionicon/icon_tesla.png",
+      "requestedImage": "popups/building-tesla.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "UC9",
+      "iconTexture": "monsters/C9-portrait.jpg",
+      "imageTexture": "popups/monster9.v2.png",
+      "requestedIcon": "missionicon/icon_C9.png",
+      "requestedImage": "popups/monster9.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC10",
+      "iconTexture": "monsters/C10-portrait.jpg",
+      "imageTexture": "popups/monster10.v2.png",
+      "requestedIcon": "missionicon/icon_C10.png",
+      "requestedImage": "popups/monster10.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC11",
+      "iconTexture": "monsters/C11-portrait.jpg",
+      "imageTexture": "popups/monster11.v2.png",
+      "requestedIcon": "missionicon/icon_C11.png",
+      "requestedImage": "popups/monster11.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "WM4",
+      "iconTexture": "monsters/tribe_dreadnaut_50.jpg",
+      "imageTexture": "popups/tribe_dreadnaut.v2.png",
+      "requestedIcon": "missionicon/icon_tribe_deadnaut.png",
+      "requestedImage": "popups/tribe_dreadnaut.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "C16",
+      "iconTexture": "buildingthumbs/14.5.png",
+      "imageTexture": "popups/building-townhall-L5.v2.png",
+      "requestedIcon": "missionicon/icon_TH-L5.png",
+      "requestedImage": "popups/building-townhall-L5.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC13",
+      "iconTexture": "monsters/C13-portrait.jpg",
+      "imageTexture": "popups/monster13.v2.png",
+      "requestedIcon": "missionicon/icon_C13.png",
+      "requestedImage": "popups/monster13.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "UC12",
+      "iconTexture": "monsters/C12-portrait.jpg",
+      "imageTexture": "popups/monster12.v2.png",
+      "requestedIcon": "missionicon/icon_C12.png",
+      "requestedImage": "popups/monster12.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "BK3",
+      "iconTexture": "popups/wallstreet.v2.png",
+      "imageTexture": "popups/wallstreet.v2.png",
+      "requestedIcon": "missionicon/icon_wallstreet.png",
+      "requestedImage": "popups/wallstreet.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "BK4",
+      "iconTexture": "missionicon/icon_mogul.png",
+      "imageTexture": "popups/mogul.v2.png",
+      "requestedIcon": "missionicon/icon_mogul.png",
+      "requestedImage": "popups/mogul.v2.png",
+      "iconFallback": false,
+      "imageFallback": false
+    },
+    {
+      "id": "BL2",
+      "iconTexture": "popups/smoothie.v2.png",
+      "imageTexture": "popups/smoothie.v2.png",
+      "requestedIcon": "missionicon/icon_smoothie.png",
+      "requestedImage": "popups/smoothie.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "BL3",
+      "iconTexture": "popups/monstershake.v2.png",
+      "imageTexture": "popups/monstershake.v2.png",
+      "requestedIcon": "missionicon/icon_monstershake.png",
+      "requestedImage": "popups/monstershake.v2.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "BL4",
+      "iconTexture": "popups/margarita.png",
+      "imageTexture": "popups/margarita.png",
+      "requestedIcon": "missionicon/icon_magarita.png",
+      "requestedImage": "popups/margarita.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "M4",
+      "iconTexture": "popups/goldmushroom.png",
+      "imageTexture": "popups/goldmushroom.png",
+      "requestedIcon": "missionicon/icon_mushroombooty.png",
+      "requestedImage": "popups/mushroombooty.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "M2",
+      "iconTexture": "popups/mushroomsoup.png",
+      "imageTexture": "popups/mushroomsoup.png",
+      "requestedIcon": "missionicon/icon_mushroompizza.png",
+      "requestedImage": "popups/mushroompizza.png",
+      "iconFallback": true,
+      "imageFallback": true
+    },
+    {
+      "id": "M5",
+      "iconTexture": "popups/mushroombling.png",
+      "imageTexture": "popups/mushroombling.png",
+      "requestedIcon": "missionicon/icon_mushroombling.png",
+      "requestedImage": "popups/mushroombling.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "M6",
+      "iconTexture": "popups/slotmachine.png",
+      "imageTexture": "popups/slotmachine.png",
+      "requestedIcon": "missionicon/icon_slotmachine.png",
+      "requestedImage": "popups/slotmachine.png",
+      "iconFallback": true,
+      "imageFallback": false
+    },
+    {
+      "id": "M3",
+      "iconTexture": "popups/burger.png",
+      "imageTexture": "popups/burger.png",
+      "requestedIcon": "missionicon/icon_burger.png",
+      "requestedImage": "popups/burger.png",
+      "iconFallback": true,
+      "imageFallback": false
+    }
+  ],
+  "ui": {
+    "detailFrame": {
+      "texture": "source_client/shapes/1.png",
+      "shape": 1,
+      "bounds": [
+        -0.5,
+        760.5,
+        -0.5,
+        520.5
+      ],
+      "pixelWidth": 762,
+      "pixelHeight": 522
+    },
+    "check": {
+      "texture": "source_client/shapes/134.png",
+      "shape": 134,
+      "bounds": [
+        0.0,
+        20.0,
+        0.0,
+        16.0
+      ],
+      "pixelWidth": 21,
+      "pixelHeight": 17
+    },
+    "rowOn": {
+      "texture": "source_client/shapes/1911.png",
+      "shape": 1911,
+      "bounds": [
+        0.0,
+        350.0,
+        0.0,
+        32.0
+      ],
+      "pixelWidth": 351,
+      "pixelHeight": 33
+    },
+    "canvas": {
+      "texture": "source_client/shapes/1912.png",
+      "shape": 1912,
+      "bounds": [
+        0.0,
+        350.0,
+        0.0,
+        240.0
+      ],
+      "pixelWidth": 351,
+      "pixelHeight": 241
+    },
+    "canvasGlare": {
+      "texture": "source_client/shapes/1914.png",
+      "shape": 1914,
+      "bounds": [
+        0.0,
+        350.0,
+        0.0,
+        239.95
+      ],
+      "pixelWidth": 351,
+      "pixelHeight": 240
+    },
+    "canvasOutline": {
+      "texture": "source_client/shapes/1916.png",
+      "shape": 1916,
+      "bounds": [
+        -0.5,
+        350.5,
+        -0.5,
+        240.5
+      ],
+      "pixelWidth": 352,
+      "pixelHeight": 242
+    },
+    "border": {
+      "texture": "source_client/shapes/1919.png",
+      "shape": 1919,
+      "bounds": [
+        0.0,
+        380.0,
+        0.0,
+        276.0
+      ],
+      "pixelWidth": 381,
+      "pixelHeight": 277
+    },
+    "header": {
+      "texture": "source_client/shapes/1926.png",
+      "shape": 1926,
+      "bounds": [
+        0.0,
+        380.0,
+        0.0,
+        30.0
+      ],
+      "pixelWidth": 381,
+      "pixelHeight": 31
+    },
+    "arrowUp": {
+      "texture": "source_client/shapes/1930.png",
+      "shape": 1930,
+      "bounds": [
+        -10.0,
+        10.0,
+        -10.0,
+        7.0
+      ],
+      "pixelWidth": 21,
+      "pixelHeight": 18
+    },
+    "arrowDisabled": {
+      "texture": "source_client/shapes/1931.png",
+      "shape": 1931,
+      "bounds": [
+        -10.0,
+        10.0,
+        -10.0,
+        7.0
+      ],
+      "pixelWidth": 21,
+      "pixelHeight": 18
+    },
+    "toggleEnabled": {
+      "texture": "source_client/shapes/1935.png",
+      "shape": 1935,
+      "bounds": [
+        -1.2,
+        17.55,
+        -0.95,
+        17.8
+      ],
+      "pixelWidth": 19,
+      "pixelHeight": 19
+    },
+    "toggleClosed": {
+      "texture": "source_client/shapes/1936.png",
+      "shape": 1936,
+      "bounds": [
+        -1.2,
+        17.55,
+        -0.95,
+        17.8
+      ],
+      "pixelWidth": 19,
+      "pixelHeight": 19
+    },
+    "toggleWaiting": {
+      "texture": "source_client/shapes/1937.png",
+      "shape": 1937,
+      "bounds": [
+        -1.2,
+        17.55,
+        -0.95,
+        17.8
+      ],
+      "pixelWidth": 19,
+      "pixelHeight": 19
+    },
+    "toggleDown": {
+      "texture": "source_client/shapes/1938.png",
+      "shape": 1938,
+      "bounds": [
+        -1.2,
+        17.55,
+        -0.95,
+        17.8
+      ],
+      "pixelWidth": 19,
+      "pixelHeight": 19
+    },
+    "footer": {
+      "texture": "source_client/shapes/1945.png",
+      "shape": 1945,
+      "bounds": [
+        0.0,
+        380.0,
+        0.0,
+        42.0
+      ],
+      "pixelWidth": 381,
+      "pixelHeight": 43
+    },
+    "rowOff": {
+      "texture": "source_client/shapes/2567.png",
+      "shape": 2567,
+      "bounds": [
+        0.0,
+        350.0,
+        0.0,
+        32.0
+      ],
+      "pixelWidth": 351,
+      "pixelHeight": 33
+    },
+    "rowCollect": {
+      "texture": "source_client/shapes/2568.png",
+      "shape": 2568,
+      "bounds": [
+        0.0,
+        350.0,
+        0.0,
+        32.0
+      ],
+      "pixelWidth": 351,
+      "pixelHeight": 33
+    },
+    "rowPriority": {
+      "texture": "source_client/shapes/2569.png",
+      "shape": 2569,
+      "bounds": [
+        0.0,
+        350.0,
+        0.0,
+        32.0
+      ],
+      "pixelWidth": 351,
+      "pixelHeight": 33
+    },
+    "readyIconCover": {
+      "texture": "source_client/shapes/2574.png",
+      "shape": 2574,
+      "bounds": [
+        0.0,
+        40.0,
+        0.15,
+        32.15
+      ],
+      "pixelWidth": 41,
+      "pixelHeight": 33
+    },
+    "disabledOverlay": {
+      "texture": "source_client/shapes/2575.png",
+      "shape": 2575,
+      "bounds": [
+        0.0,
+        350.0,
+        0.15,
+        32.15
+      ],
+      "pixelWidth": 351,
+      "pixelHeight": 33
+    },
+    "rowOutline": {
+      "texture": "source_client/shapes/2576.png",
+      "shape": 2576,
+      "bounds": [
+        -1.0,
+        351.0,
+        -1.0,
+        33.0
+      ],
+      "pixelWidth": 353,
+      "pixelHeight": 35
+    },
+    "rewardTwigs": {
+      "texture": "source_client/shapes/2026.png",
+      "shape": 2026,
+      "bounds": [
+        -3.0,
+        55.5,
+        -10.0,
+        32.5
+      ],
+      "pixelWidth": 59,
+      "pixelHeight": 43
+    },
+    "rewardPebbles": {
+      "texture": "source_client/shapes/2029.png",
+      "shape": 2029,
+      "bounds": [
+        -3.0,
+        55.5,
+        -12.0,
+        32.5
+      ],
+      "pixelWidth": 59,
+      "pixelHeight": 45
+    },
+    "rewardPutty": {
+      "texture": "source_client/shapes/2030.png",
+      "shape": 2030,
+      "bounds": [
+        -3.0,
+        55.5,
+        -10.0,
+        32.5
+      ],
+      "pixelWidth": 59,
+      "pixelHeight": 43
+    },
+    "rewardGoo": {
+      "texture": "source_client/shapes/2031.png",
+      "shape": 2031,
+      "bounds": [
+        -0.5,
+        55.5,
+        -12.0,
+        32.5
+      ],
+      "pixelWidth": 57,
+      "pixelHeight": 45
+    },
+    "rewardShiny": {
+      "texture": "source_client/shapes/2032.png",
+      "shape": 2032,
+      "bounds": [
+        -0.5,
+        55.5,
+        -0.5,
+        32.5
+      ],
+      "pixelWidth": 57,
+      "pixelHeight": 34
+    }
+  },
+  "layout": {
+    "width": 380,
+    "height": 208,
+    "rowWidthProperty": 340,
+    "rowArtWidth": 350,
+    "rowHeight": 32,
+    "rowPadding": 2,
+    "defaultSlots": 4,
+    "slotsWithoutPriority": 5,
+    "pendingRows": 10,
+    "priorityRows": 1,
+    "screenAnchor": "right bottom - 30 pixels",
+    "headerHeight": 30,
+    "rowNamePosition": [
+      42,
+      2
+    ],
+    "rowDescriptionPosition": [
+      42,
+      15.5
+    ],
+    "sourceDetailFrameSize": [
+      340,
+      410
+    ],
+    "toggleSeconds": 0.5
+  },
+  "sourceTrace": {
+    "shapes": {
+      "1": {
+        "bounds": [
+          -0.5,
+          760.5,
+          -0.5,
+          520.5
+        ]
+      },
+      "134": {
+        "bounds": [
+          0.0,
+          20.0,
+          0.0,
+          16.0
+        ]
+      },
+      "2026": {
+        "bounds": [
+          -3.0,
+          55.5,
+          -10.0,
+          32.5
+        ]
+      },
+      "2029": {
+        "bounds": [
+          -3.0,
+          55.5,
+          -12.0,
+          32.5
+        ]
+      },
+      "2030": {
+        "bounds": [
+          -3.0,
+          55.5,
+          -10.0,
+          32.5
+        ]
+      },
+      "2031": {
+        "bounds": [
+          -0.5,
+          55.5,
+          -12.0,
+          32.5
+        ]
+      },
+      "2032": {
+        "bounds": [
+          -0.5,
+          55.5,
+          -0.5,
+          32.5
+        ]
+      },
+      "1935": {
+        "bounds": [
+          -1.2,
+          17.55,
+          -0.95,
+          17.8
+        ]
+      },
+      "1936": {
+        "bounds": [
+          -1.2,
+          17.55,
+          -0.95,
+          17.8
+        ]
+      },
+      "1937": {
+        "bounds": [
+          -1.2,
+          17.55,
+          -0.95,
+          17.8
+        ]
+      },
+      "1938": {
+        "bounds": [
+          -1.2,
+          17.55,
+          -0.95,
+          17.8
+        ]
+      },
+      "1911": {
+        "bounds": [
+          0.0,
+          350.0,
+          0.0,
+          32.0
+        ]
+      },
+      "1912": {
+        "bounds": [
+          0.0,
+          350.0,
+          0.0,
+          240.0
+        ]
+      },
+      "1914": {
+        "bounds": [
+          0.0,
+          350.0,
+          0.0,
+          239.95
+        ]
+      },
+      "1916": {
+        "bounds": [
+          -0.5,
+          350.5,
+          -0.5,
+          240.5
+        ]
+      },
+      "1919": {
+        "bounds": [
+          0.0,
+          380.0,
+          0.0,
+          276.0
+        ]
+      },
+      "1926": {
+        "bounds": [
+          0.0,
+          380.0,
+          0.0,
+          30.0
+        ]
+      },
+      "1930": {
+        "bounds": [
+          -10.0,
+          10.0,
+          -10.0,
+          7.0
+        ]
+      },
+      "1931": {
+        "bounds": [
+          -10.0,
+          10.0,
+          -10.0,
+          7.0
+        ]
+      },
+      "1945": {
+        "bounds": [
+          0.0,
+          380.0,
+          0.0,
+          42.0
+        ]
+      },
+      "2567": {
+        "bounds": [
+          0.0,
+          350.0,
+          0.0,
+          32.0
+        ]
+      },
+      "2568": {
+        "bounds": [
+          0.0,
+          350.0,
+          0.0,
+          32.0
+        ]
+      },
+      "2569": {
+        "bounds": [
+          0.0,
+          350.0,
+          0.0,
+          32.0
+        ]
+      },
+      "2574": {
+        "bounds": [
+          0.0,
+          40.0,
+          0.15,
+          32.15
+        ]
+      },
+      "2575": {
+        "bounds": [
+          0.0,
+          350.0,
+          0.15,
+          32.15
+        ]
+      },
+      "2576": {
+        "bounds": [
+          -1.0,
+          351.0,
+          -1.0,
+          33.0
+        ]
+      }
+    },
+    "sprites": {
+      "2": {
+        "frames": [
+          {
+            "1": {
+              "id": 1,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "135": {
+        "frames": [
+          {
+            "1": {
+              "id": 134,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "2039": {
+        "frames": [
+          {
+            "2": {
+              "id": 2026,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "3": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "name": "tValue"
+            },
+            "4": {
+              "id": 2028,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                15.5,
+                1.0
+              ],
+              "name": "tTitle"
+            }
+          },
+          {
+            "2": {
+              "id": 2029,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "3": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "name": "tValue"
+            },
+            "4": {
+              "id": 2028,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                15.5,
+                1.0
+              ],
+              "name": "tTitle"
+            }
+          },
+          {
+            "2": {
+              "id": 2030,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "3": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "name": "tValue"
+            },
+            "4": {
+              "id": 2028,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                15.5,
+                1.0
+              ],
+              "name": "tTitle"
+            }
+          },
+          {
+            "2": {
+              "id": 2031,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "3": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "name": "tValue"
+            },
+            "4": {
+              "id": 2028,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                15.5,
+                1.0
+              ],
+              "name": "tTitle"
+            }
+          },
+          {
+            "1": {
+              "id": 2032,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "ratio": 4,
+              "name": "tValue"
+            },
+            "3": {
+              "id": 2033,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                2.75,
+                1.0
+              ],
+              "ratio": 4,
+              "name": "tTitle"
+            }
+          },
+          {
+            "1": {
+              "id": 2034,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "ratio": 4,
+              "name": "tValue"
+            },
+            "3": {
+              "id": 2033,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                2.75,
+                1.0
+              ],
+              "ratio": 4,
+              "name": "tTitle"
+            }
+          },
+          {
+            "2": {
+              "id": 2035,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "3": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "ratio": 6,
+              "name": "tValue"
+            },
+            "4": {
+              "id": 2028,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                15.5,
+                1.0
+              ],
+              "ratio": 6,
+              "name": "tTitle"
+            }
+          },
+          {
+            "2": {
+              "id": 2036,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "3": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "ratio": 6,
+              "name": "tValue"
+            },
+            "4": {
+              "id": 2028,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                15.5,
+                1.0
+              ],
+              "ratio": 6,
+              "name": "tTitle"
+            }
+          },
+          {
+            "2": {
+              "id": 2037,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "3": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "ratio": 6,
+              "name": "tValue"
+            },
+            "4": {
+              "id": 2028,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                15.5,
+                1.0
+              ],
+              "ratio": 6,
+              "name": "tTitle"
+            }
+          },
+          {
+            "2": {
+              "id": 2038,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "3": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "ratio": 6,
+              "name": "tValue"
+            },
+            "4": {
+              "id": 2028,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                15.5,
+                1.0
+              ],
+              "ratio": 6,
+              "name": "tTitle"
+            }
+          },
+          {
+            "1": {
+              "id": 2032,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "ratio": 10,
+              "name": "tValue"
+            },
+            "3": {
+              "id": 2033,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                2.75,
+                1.0
+              ],
+              "ratio": 10,
+              "name": "tTitle"
+            }
+          },
+          {
+            "1": {
+              "id": 2034,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 2027,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                3.25,
+                17.0
+              ],
+              "ratio": 10,
+              "name": "tValue"
+            },
+            "3": {
+              "id": 2033,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                2.75,
+                1.0
+              ],
+              "ratio": 10,
+              "name": "tTitle"
+            }
+          }
+        ],
+        "labels": {
+          "1": "twig",
+          "2": "pebble",
+          "3": "putty",
+          "4": "goo",
+          "5": "shiny",
+          "6": "time",
+          "7": "bone",
+          "8": "coal",
+          "9": "sulfur",
+          "10": "magma",
+          "11": "shiny2",
+          "12": "time2"
+        }
+      },
+      "2850": {
+        "frames": [
+          {
+            "1": {
+              "id": 2,
+              "matrix": [
+                0.4473724365234375,
+                0.0,
+                0.0,
+                0.7884521484375,
+                -170.0,
+                -205.0
+              ],
+              "name": "mcFrame"
+            },
+            "3": {
+              "id": 2848,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -146.0,
+                -184.0
+              ],
+              "name": "tDescription"
+            },
+            "4": {
+              "id": 2024,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -146.0,
+                29.0
+              ],
+              "name": "tHint"
+            },
+            "5": {
+              "id": 13,
+              "matrix": [
+                1.5384521484375,
+                0.0,
+                0.0,
+                1.0,
+                44.0,
+                150.0
+              ],
+              "name": "bCollect"
+            },
+            "8": {
+              "id": 2849,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -148.0,
+                79.0
+              ],
+              "name": "tReward"
+            },
+            "9": {
+              "id": 2039,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -146.0,
+                96.0
+              ],
+              "name": "R1"
+            },
+            "14": {
+              "id": 2039,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -86.5,
+                96.0
+              ],
+              "name": "R2"
+            },
+            "19": {
+              "id": 2039,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -27.5,
+                96.0
+              ],
+              "name": "R3"
+            },
+            "24": {
+              "id": 2039,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                31.0,
+                96.0
+              ],
+              "name": "R4"
+            },
+            "29": {
+              "id": 2039,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                89.95,
+                96.0
+              ],
+              "name": "R5"
+            },
+            "34": {
+              "id": 2040,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -16.75,
+                147.0
+              ],
+              "name": "mcArrow"
+            },
+            "36": {
+              "id": 60,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -74.0,
+                -137.0
+              ],
+              "name": "mcImage"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1941": {
+        "frames": [
+          {
+            "2": {
+              "id": 1935,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 1936,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 1937,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 1938,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 1939,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 1940,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 1937,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 1938,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {
+          "1": "on1",
+          "2": "close1",
+          "3": "wait1",
+          "4": "down1",
+          "5": "on2",
+          "6": "close2",
+          "7": "wait2",
+          "8": "down2"
+        }
+      },
+      "1913": {
+        "frames": [
+          {
+            "1": {
+              "id": 1911,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                7.5,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 1912,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1915": {
+        "frames": [
+          {
+            "1": {
+              "id": 1914,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1917": {
+        "frames": [
+          {
+            "1": {
+              "id": 1913,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "canvas"
+            },
+            "3": {
+              "id": 1915,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "glare"
+            },
+            "5": {
+              "id": 1916,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1922": {
+        "frames": [
+          {
+            "1": {
+              "id": 1919,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 1921,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1929": {
+        "frames": [
+          {
+            "1": {
+              "id": 1926,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 1928,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1934": {
+        "frames": [
+          {
+            "1": {
+              "id": 1930,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 1931,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 1932,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 1933,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {
+          "1": "on1",
+          "2": "off1",
+          "3": "on2",
+          "4": "off2"
+        }
+      },
+      "1943": {
+        "frames": [
+          {
+            "1": {
+              "id": 1917,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                16.0,
+                30.0
+              ],
+              "name": "mcScreen"
+            },
+            "7": {
+              "id": 1922,
+              "matrix": [
+                0.999969482421875,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                4.0
+              ],
+              "name": "border"
+            },
+            "9": {
+              "id": 1924,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                16.0,
+                30.0
+              ],
+              "name": "mcMask"
+            },
+            "11": {
+              "id": 1929,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "header"
+            },
+            "13": {
+              "id": 1934,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                340.0,
+                16.0
+              ],
+              "name": "arrowUp"
+            },
+            "15": {
+              "id": 1934,
+              "matrix": [
+                -1.0,
+                0.0,
+                0.0,
+                -1.0,
+                322.0,
+                13.0
+              ],
+              "name": "arrowDown"
+            },
+            "17": {
+              "id": 1941,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                355.85,
+                6.0
+              ],
+              "name": "mcToggle"
+            },
+            "20": {
+              "id": 1942,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                78.0,
+                7.0
+              ],
+              "name": "tTitle"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1947": {
+        "frames": [
+          {
+            "1": {
+              "id": 1945,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 1946,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1948": {
+        "frames": [
+          {
+            "1": {
+              "id": 1910,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "clipDepth": 25
+            },
+            "2": {
+              "id": 1943,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "frame"
+            },
+            "23": {
+              "id": 1947,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                130.0
+              ],
+              "name": "footer"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "2571": {
+        "frames": [
+          {
+            "1": {
+              "id": 1911,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 2567,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 2568,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 2569,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 97,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 2570,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 2568,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 2569,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {
+          "1": "on1",
+          "2": "off1",
+          "3": "collect1",
+          "4": "shiny1",
+          "5": "on2",
+          "6": "off2",
+          "7": "collect2",
+          "8": "shiny2"
+        }
+      },
+      "2577": {
+        "frames": [
+          {
+            "1": {
+              "id": 2571,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "bg"
+            },
+            "3": {
+              "id": 2572,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                2.0
+              ],
+              "name": "tName"
+            },
+            "4": {
+              "id": 2573,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                15.5
+              ],
+              "name": "tDesc"
+            },
+            "5": {
+              "id": 1188,
+              "matrix": [
+                0.379150390625,
+                0.0,
+                0.0,
+                0.375,
+                19.9,
+                16.0
+              ],
+              "name": "mcLoading"
+            },
+            "7": {
+              "id": 60,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcImage"
+            }
+          },
+          {
+            "1": {
+              "id": 2571,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "bg"
+            },
+            "3": {
+              "id": 2572,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                2.0
+              ],
+              "name": "tName"
+            },
+            "4": {
+              "id": 2573,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                15.5
+              ],
+              "name": "tDesc"
+            },
+            "5": {
+              "id": 1188,
+              "matrix": [
+                0.379150390625,
+                0.0,
+                0.0,
+                0.375,
+                19.9,
+                16.0
+              ],
+              "name": "mcLoading"
+            },
+            "7": {
+              "id": 60,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcImage"
+            },
+            "9": {
+              "id": 2574,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "10": {
+              "id": 135,
+              "matrix": [
+                1.4996185302734375,
+                0.0,
+                0.0,
+                1.4999847412109375,
+                4.9,
+                4.0
+              ],
+              "ratio": 1,
+              "name": "mcCheck"
+            }
+          },
+          {
+            "1": {
+              "id": 2571,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "bg"
+            },
+            "3": {
+              "id": 2572,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                2.0
+              ],
+              "name": "tName"
+            },
+            "4": {
+              "id": 2573,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                15.5
+              ],
+              "name": "tDesc"
+            },
+            "5": {
+              "id": 1188,
+              "matrix": [
+                0.379150390625,
+                0.0,
+                0.0,
+                0.375,
+                19.9,
+                16.0
+              ],
+              "name": "mcLoading"
+            },
+            "7": {
+              "id": 60,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcImage"
+            },
+            "9": {
+              "id": 2575,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "10": {
+              "id": 135,
+              "matrix": [
+                1.4996185302734375,
+                0.0,
+                0.0,
+                1.4999847412109375,
+                4.9,
+                4.0
+              ],
+              "ratio": 1,
+              "name": "mcCheck",
+              "colorTransform": [
+                [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ],
+                [
+                  81,
+                  81,
+                  81,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 2571,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "bg"
+            },
+            "3": {
+              "id": 2572,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                2.0
+              ],
+              "name": "tName"
+            },
+            "4": {
+              "id": 2573,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                15.5
+              ],
+              "name": "tDesc"
+            },
+            "5": {
+              "id": 1188,
+              "matrix": [
+                0.379150390625,
+                0.0,
+                0.0,
+                0.375,
+                19.9,
+                16.0
+              ],
+              "name": "mcLoading"
+            },
+            "7": {
+              "id": 60,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcImage"
+            },
+            "9": {
+              "id": 2575,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 2571,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "bg"
+            },
+            "3": {
+              "id": 2572,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                2.0
+              ],
+              "name": "tName"
+            },
+            "4": {
+              "id": 2573,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                42.0,
+                15.5
+              ],
+              "name": "tDesc"
+            },
+            "5": {
+              "id": 1188,
+              "matrix": [
+                0.379150390625,
+                0.0,
+                0.0,
+                0.375,
+                19.9,
+                16.0
+              ],
+              "name": "mcLoading"
+            },
+            "7": {
+              "id": 60,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcImage"
+            },
+            "9": {
+              "id": 2576,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      }
+    },
+    "text": {
+      "2848": {
+        "bounds": [
+          -2.0,
+          290.0,
+          -2.0,
+          63.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Quest Name Quest Name Quest Name Quest Name Quest Name</font></p>"
+      },
+      "2024": {
+        "bounds": [
+          -2.0,
+          291.0,
+          -2.0,
+          54.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>Hint: </b><font face=\"Verdana\">Hint Quest Hint Quest Hint Quest Hint Quest Hint Quest Hint Quest Hint Quest Hint Quest Hint</font></font></p>"
+      },
+      "2849": {
+        "bounds": [
+          -2.0,
+          291.0,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": false,
+          "Multiline": false,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;Reward:</b></font></p>"
+      },
+      "2027": {
+        "bounds": [
+          -2.0,
+          50.0,
+          -2.0,
+          13.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 9.0,
+        "colorRGBA": [
+          51,
+          51,
+          51,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Verdana\" size=\"9\" color=\"#333333\" letterSpacing=\"0.000000\" kerning=\"0\"><b>000,000</b></font></p>"
+      },
+      "2028": {
+        "bounds": [
+          -2.0,
+          39.25,
+          -2.0,
+          12.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 8.0,
+        "colorRGBA": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Verdana\" size=\"8\" color=\"#ffffff\" letterSpacing=\"0.000000\" kerning=\"1\"><b>Pebbles</b></font></p>"
+      },
+      "2033": {
+        "bounds": [
+          -2.0,
+          51.0,
+          -2.0,
+          12.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 8.0,
+        "colorRGBA": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Verdana\" size=\"8\" color=\"#ffffff\" letterSpacing=\"0.000000\" kerning=\"1\"><b>Title</b></font></p>"
+      },
+      "1942": {
+        "bounds": [
+          -2.0,
+          222.9,
+          -2.0,
+          23.85
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": false,
+          "Multiline": false,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 31,
+        "fontPixels": 16.0,
+        "colorRGBA": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Groboldov\" size=\"16\" color=\"#ffffff\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;QUESTS</b></font></p>"
+      },
+      "2572": {
+        "bounds": [
+          -2.0,
+          308.0,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          51,
+          51,
+          51,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#333333\" letterSpacing=\"0.000000\" kerning=\"1\"><b>MISSION 1: </b></font></p>"
+      },
+      "2573": {
+        "bounds": [
+          -2.0,
+          308.0,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          51,
+          51,
+          51,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#333333\" letterSpacing=\"0.000000\" kerning=\"1\">Mission Description this can hold 40 chars</font></p>"
+      }
+    }
+  },
+  "sourceFiles": {
+    "client/scripts/_assets/assets.swf": {
+      "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+      "bytes": 2242443
+    },
+    "client/scripts/UI_MISSIONMENU_CLIP.as": {
+      "sha256": "8088786f1c5fd09a21a361b953125d117069cec64aef35efb730dae9a9b338e6",
+      "bytes": 362
+    },
+    "client/scripts/UI_MISSIONS_ITEM_CLIP.as": {
+      "sha256": "974eeb126f1821ba86bec521bc7a685a70f0c5ca3679880a890149ea0fb404c7",
+      "bytes": 601
+    },
+    "client/scripts/MISSIONS_INFO_CLIP.as": {
+      "sha256": "d47ead0a20dbb1607a49beb92d367d25660c8d0d89973daa81111f05cdf5ea6b",
+      "bytes": 913
+    },
+    "client/scripts/com/monsters/missions/UI_MISSIONMENU.as": {
+      "sha256": "ba8c4ee210ddbacb800c1cda77d558ef35941d84fd0b8ceb2aa47455dae9959f",
+      "bytes": 25159
+    },
+    "client/scripts/com/monsters/missions/MISSIONS_ITEM.as": {
+      "sha256": "e9d95dd55912613f757e71754989c9ac3c7276e035d287187ab4da0994ec3375",
+      "bytes": 5076
+    },
+    "client/scripts/com/monsters/missions/MISSIONS_INFO.as": {
+      "sha256": "99d9b002cb7429f4b7d6b28fd49a68f33c2463f6592ce8c8e8102513854f1f70",
+      "bytes": 7670
+    },
+    "client/scripts/com/monsters/ui/UI_BOTTOM.as": {
+      "sha256": "8683d63e94f2d26371149ecb51670ed28ea245e8d96b849e5a51e43851140b8d",
+      "bytes": 7548
+    }
+  },
+  "inputs": {
+    "missionicon/cat_construction.png": {
+      "sha256": "0d541eb0ece0d11167032122e392c1a42189d77c0b0ccccf95914a487761d843",
+      "width": 40,
+      "height": 32,
+      "source": "server/public/assets/missionicon/cat_construction.png"
+    },
+    "popups/nextlevel.v2.png": {
+      "sha256": "f61ace96cd5bf677ce721c7a6ea172d6e96ab85843a48189a1a406fa23c78b7d",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/nextlevel.v2.png"
+    },
+    "missionicon/icon_sniper.png": {
+      "sha256": "6dee33fd912e419a3b199c8fa653bfe8236c4e87a985494d707100560e296908",
+      "width": 40,
+      "height": 32,
+      "source": "server/public/assets/missionicon/icon_sniper.png"
+    },
+    "buildingthumbs/21.png": {
+      "sha256": "979b7cb8184ca03f6343b2517e76373768cad7851c0faca84fdbecbfcdae8371",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/21.png"
+    },
+    "missionicon/icon_housing.png": {
+      "sha256": "c926c6c4e0d8896d14c84602a9efee6f085ecd745a53d1ac4a6a2a511f1e92d2",
+      "width": 40,
+      "height": 32,
+      "source": "server/public/assets/missionicon/icon_housing.png"
+    },
+    "popups/building-housing.png": {
+      "sha256": "be3467708a7b37c0386bc39dd950d57fb9b9f548ad563a1f4e5141d3b356d944",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-housing.png"
+    },
+    "missionicon/icon_flinger.png": {
+      "sha256": "9b23fed680493dcde4317ca2df142f270bc273da55dc700f66f7bcb091104224",
+      "width": 40,
+      "height": 32,
+      "source": "server/public/assets/missionicon/icon_flinger.png"
+    },
+    "popups/building-flinger.png": {
+      "sha256": "ed45751e226a8bdc6b28a3ee1cc65bc6298a299d9126940963803d1921fefac4",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-flinger.png"
+    },
+    "missionicon/icon_maproom.png": {
+      "sha256": "4f193d382b67a2a4db40e72156872c233b3c177435de617b0e0d33a070be7cd3",
+      "width": 40,
+      "height": 32,
+      "source": "server/public/assets/missionicon/icon_maproom.png"
+    },
+    "popups/building-map.png": {
+      "sha256": "95260db7b4b3831716d5d7547e80977f3717a6885d8f2ad19fdb253bebb4d210",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-map.png"
+    },
+    "monsters/tribe_legionnaire_50.jpg": {
+      "sha256": "7af22125fc1324b20f0a989f0094e72191ad507824808c0306752a5d4df81834",
+      "width": 50,
+      "height": 50,
+      "source": "server/public/assets/monsters/tribe_legionnaire_50.jpg"
+    },
+    "popups/tribe_legionnaire.v2.png": {
+      "sha256": "196ba228caa16ac6f79e20c3526774f499b3dd61cf0830c5a5d724ad90954e92",
+      "width": 148,
+      "height": 150,
+      "source": "server/public/assets/popups/tribe_legionnaire.v2.png"
+    },
+    "buildingthumbs/13.1.png": {
+      "sha256": "ff6060b9d79feae0ae86ac0e2ae353c72978f403f7d03a81981d29e42a06fe8d",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/13.1.png"
+    },
+    "popups/building-hatchery.png": {
+      "sha256": "eb64914025dea6b2e0f251361776b0686fec69b6daed1ba36bb0f9d9c1e52d9b",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-hatchery.png"
+    },
+    "popups/nextlevel2.v2.png": {
+      "sha256": "5ee91a98eaf52c45ccf72890dab7681d0674f7234ef356f3df6f6ecc281dacef",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/nextlevel2.v2.png"
+    },
+    "popups/mushroomsoup.png": {
+      "sha256": "82da0a2ca82e60f9ed8ef5dec5d274ad23ac23a6af2c1d799a6bb1fdc0b8f138",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/mushroomsoup.png"
+    },
+    "buildingthumbs/20.png": {
+      "sha256": "54387ff4e659b9745c66d08470f5ea3836a728ea837cd43a6307c6f7f89a39a4",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/20.png"
+    },
+    "popups/building-cannon.png": {
+      "sha256": "3cc35953a4adb3287d232704de185c1d1667ab466f58978921a5603e0f96533a",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-cannon.png"
+    },
+    "buildingthumbs/6.png": {
+      "sha256": "37a5ffc6a7bd62d8c2ac7e685d3f142fb55ed1213f03ee0f1807fe69df5b78f6",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/6.png"
+    },
+    "popups/building-storage.v2.png": {
+      "sha256": "5e29cf1f03f4b8cdac7d59c05243ce893d540bc04fd16c40140a7e28ec394e41",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-storage.v2.png"
+    },
+    "buildingthumbs/14.2.png": {
+      "sha256": "d9c4a45e10f2d18020e987814cbd86f126c0af7ac9a04e96df21702955cc349d",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/14.2.png"
+    },
+    "popups/building-townhall.png": {
+      "sha256": "ce54bca065bfb9b0bb317298b057d665ccfe059643d1201bc263d82ade7e7b6f",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-townhall.png"
+    },
+    "monsters/tribe_kozu_50.jpg": {
+      "sha256": "aecae49b64be980deb696fefe031fee68333d68c778473d6cd9c3169acdab598",
+      "width": 50,
+      "height": 50,
+      "source": "server/public/assets/monsters/tribe_kozu_50.jpg"
+    },
+    "popups/tribe_kozu.v2.png": {
+      "sha256": "6e0b32335d4c9c4a9a86ad546e424c7bc8df1ed18992e01de64ede50e8803d9f",
+      "width": 150,
+      "height": 142,
+      "source": "server/public/assets/popups/tribe_kozu.v2.png"
+    },
+    "buildingthumbs/8.1.png": {
+      "sha256": "6c62361928de692362adfd4ed6ab48a8e18c120026ec86f79fa4b272403bb3ce",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/8.1.png"
+    },
+    "popups/building-monsterlocker.v2.png": {
+      "sha256": "86072b351cd3b5023e2649a9f78460bffa5b977885aa3631a2375af3a2c2cbb6",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-monsterlocker.v2.png"
+    },
+    "monsters/C2-portrait.jpg": {
+      "sha256": "f8c726d4243f8796501fbf58d9852da5f57b6d667808f34ed618b203afde85e2",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C2-portrait.jpg"
+    },
+    "popups/monster2.v2.png": {
+      "sha256": "13ac819b83591f5b2490ded430f2c03c7e9791b38af0a6f40f962e1ed48f24b1",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster2.v2.png"
+    },
+    "monsters/C3-portrait.jpg": {
+      "sha256": "44f7f9ce8973e4144bcada15bd9c60a04501512352a6cbb9569c55db0add6825",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C3-portrait.jpg"
+    },
+    "popups/monster3.v2.png": {
+      "sha256": "360ce8041a62f0bf8ff811bfe2a133112c3b047047aa94e80556c6c6d0d1a4b0",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster3.v2.png"
+    },
+    "monsters/C4-portrait.jpg": {
+      "sha256": "ad77382ff50583eada10607de1511d5e36b1ce08a0f917744a323dd43f01efc4",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C4-portrait.jpg"
+    },
+    "popups/monster4.v2.png": {
+      "sha256": "5c72afcbe4f4d09398890611204ab9ef633377434239ee9ab3c74430f2f9b443",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster4.v2.png"
+    },
+    "buildingthumbs/1.3.png": {
+      "sha256": "04a692d654fe8e3bcdde65d5808dcd0a7a411f90e511e6eca799d9c1cde0c576",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/1.3.png"
+    },
+    "buildingthumbs/2.3.png": {
+      "sha256": "c26bdfcffcc783a9db8fea1dc9af98cc90780d5a46b515b1eb49d0e202119435",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/2.3.png"
+    },
+    "buildingthumbs/3.3.png": {
+      "sha256": "a61d70d71dbe94483aec9709263c74859ac979c3285aaa9c608179f337658e75",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/3.3.png"
+    },
+    "buildingthumbs/4.3.png": {
+      "sha256": "29c00bf907a62108c5dc4c3bf81c7918b4ed566a407c464a19011e45f60dc387",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/4.3.png"
+    },
+    "popups/gatherer.v2.png": {
+      "sha256": "7e5b5e01630e431c9346dfa7bc6dbc42f6c639c398cca448cf05d984620a88ce",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/gatherer.v2.png"
+    },
+    "monsters/tribe_abunakki_50.jpg": {
+      "sha256": "dd979fb447e9781a345cf6b47c035aec18f70e8bb2628127a1ce7f5b2ee7237d",
+      "width": 50,
+      "height": 50,
+      "source": "server/public/assets/monsters/tribe_abunakki_50.jpg"
+    },
+    "popups/tribe_abunakki.v2.png": {
+      "sha256": "97a01d8014c4664534b4f096d167827e376dbff8dcdefed00a366db65e63b8d0",
+      "width": 125,
+      "height": 150,
+      "source": "server/public/assets/popups/tribe_abunakki.v2.png"
+    },
+    "buildingthumbs/14.3.png": {
+      "sha256": "130994befcde8f3ebe01990a8d29f7fb88c5ea3916c6c0dedaf9162685d701d9",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/14.3.png"
+    },
+    "popups/building-townhall-L3.v2.png": {
+      "sha256": "9322d28d85999a7a47d9d845c9a6e52837d06079a84b6a1835cd0ff2cf63d9a1",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-townhall-L3.v2.png"
+    },
+    "buildingthumbs/51.1.png": {
+      "sha256": "d8e78f115f65e773f0255bd53d595c2dc686e0d8156753855be85489204df0f0",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/51.1.png"
+    },
+    "popups/building-catapult.png": {
+      "sha256": "f2187a458748f9a8cebbe524f2a80076d2ac84311c1cc7d4e5bd2ac75a823fe7",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-catapult.png"
+    },
+    "monsters/C5-portrait.jpg": {
+      "sha256": "145bdd86af49f92b62784a6cd73b6d48853e78ad98524d792b868859a053dd86",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C5-portrait.jpg"
+    },
+    "popups/monster5.v2.png": {
+      "sha256": "614d5823476cdece270aa5bcb0ef509b272abb95b6f664e71a0fdb0c458d1295",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster5.v2.png"
+    },
+    "monsters/C6-portrait.jpg": {
+      "sha256": "967e53be1072633bb054358e27462b91aa4379f11a13b86d9f1fb0605db6e8b5",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C6-portrait.jpg"
+    },
+    "popups/monster6.v2.png": {
+      "sha256": "212828da54a3647b01dd0f1777d5c31b1b62d689d8ff360839853ea6af2cbd28",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster6.v2.png"
+    },
+    "monsters/C7-portrait.jpg": {
+      "sha256": "4004f095f913b91372f28dbc93c4244e8edcd95762048952b1ef60dd0ea934e8",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C7-portrait.jpg"
+    },
+    "popups/monster7.v2.png": {
+      "sha256": "572461aadf16f5f944a776368e30df186a37b257ef9be0c1cc856c439cb9a0f2",
+      "width": 150,
+      "height": 147,
+      "source": "server/public/assets/popups/monster7.v2.png"
+    },
+    "monsters/C8-portrait.jpg": {
+      "sha256": "7f0df4a12d33a43109a28189951652c809ef8da055045a1f41bc0045e995b141",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C8-portrait.jpg"
+    },
+    "popups/monster8.v2.png": {
+      "sha256": "dfefb30107b8104ea425a0367cc9623006d3f2e7f50b166c50c0e1c86c3aca21",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster8.v2.png"
+    },
+    "popups/trenchcoat.v2.png": {
+      "sha256": "c38b74bf4a0ce7896e1678bc6ecadda111f4ca83225d5e739f4560797aa643ee",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/trenchcoat.v2.png"
+    },
+    "missionicon/icon_monsterjuice.png": {
+      "sha256": "fb13c1ad6e65f4718be9be3b39733f6a4783e39a4f570c33da82d804fb7cf496",
+      "width": 40,
+      "height": 32,
+      "source": "server/public/assets/missionicon/icon_monsterjuice.png"
+    },
+    "popups/monsterjuice.v2.png": {
+      "sha256": "6d865e79c039f06542d851dfeeb40b71eca6096ed9c1145721d46e8f6d8b6b34",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monsterjuice.v2.png"
+    },
+    "buildingthumbs/14.4.png": {
+      "sha256": "78fcb114342505b809ebee9d1c3a4f226db12e608be4b9168ff6d72970395d79",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/14.4.png"
+    },
+    "popups/building-townhall-L4.v2.png": {
+      "sha256": "3a886c0e462c6dde04523246110d4d7022d1dd3d38f4a042793a197b1f07244e",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-townhall-L4.v2.png"
+    },
+    "buildingthumbs/25.png": {
+      "sha256": "387d8457e3917f592ce164ba9e92a06a3441f246338a62889fa9afdb840ce717",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/25.png"
+    },
+    "monsters/C9-portrait.jpg": {
+      "sha256": "87e3bdb4f51e85aa6f3882fb2a161746c4d475916acb8544011418d2a860533d",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C9-portrait.jpg"
+    },
+    "popups/monster9.v2.png": {
+      "sha256": "5ab00498cf1c05dff23a009fe34ebc7701a0b0f4106421cb5a61130c9bcb32e9",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster9.v2.png"
+    },
+    "monsters/C10-portrait.jpg": {
+      "sha256": "a6e4a75ebe23197ceffe8e46fc4f02bd493d90d3d65dfdb3af36da83ced78085",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C10-portrait.jpg"
+    },
+    "popups/monster10.v2.png": {
+      "sha256": "df350ac4a076d619a07884e429d1a55afc1a25c65119d887fe507b61529b515f",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster10.v2.png"
+    },
+    "monsters/C11-portrait.jpg": {
+      "sha256": "0ca7d749826cd87bccc02a4896fd6817c565a96388ca693a22c516d037e3b9c4",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C11-portrait.jpg"
+    },
+    "popups/monster11.v2.png": {
+      "sha256": "068faaacd013a5b3b9bf26689022d1da484ba03116c2dd230c08d0a025af4d68",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster11.v2.png"
+    },
+    "monsters/tribe_dreadnaut_50.jpg": {
+      "sha256": "46c67151cbd32fa7104ecca791acc267662a9cd6dcbe292fac7e7a964679ce37",
+      "width": 50,
+      "height": 50,
+      "source": "server/public/assets/monsters/tribe_dreadnaut_50.jpg"
+    },
+    "popups/tribe_dreadnaut.v2.png": {
+      "sha256": "0ec4d0b020729e29dfdf2325ca741669fe5e336022279ccc928e85326516d06f",
+      "width": 135,
+      "height": 150,
+      "source": "server/public/assets/popups/tribe_dreadnaut.v2.png"
+    },
+    "buildingthumbs/14.5.png": {
+      "sha256": "a4fbcb4f72b70c643c7a8df94ce53da980aa2e827ec609f1a5104970790dacf2",
+      "width": 40,
+      "height": 40,
+      "source": "server/public/assets/buildingthumbs/14.5.png"
+    },
+    "popups/building-townhall-L5.v2.png": {
+      "sha256": "8af0f16e8750e5cb43265a504cb9701021a02774b835c927ad6054dc3f48e789",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/building-townhall-L5.v2.png"
+    },
+    "monsters/C13-portrait.jpg": {
+      "sha256": "71fbea05a944dcadd6b35833860fb3bcc151aa66dd7921c83574e39af364cf6f",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C13-portrait.jpg"
+    },
+    "popups/monster13.v2.png": {
+      "sha256": "8ec5ea0ec1dd13d30782073608d15f81bc4ccd73529bf6ae725327bc614633e4",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster13.v2.png"
+    },
+    "monsters/C12-portrait.jpg": {
+      "sha256": "e06937397982fc701ce7e343f19a56d3090a8e05c87666daf46e2484353482ab",
+      "width": 180,
+      "height": 120,
+      "source": "server/public/assets/monsters/C12-portrait.jpg"
+    },
+    "popups/monster12.v2.png": {
+      "sha256": "23472249c26745b7d7540c7440eee3dff201f8da21a13ae551915fa863bedba0",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monster12.v2.png"
+    },
+    "popups/wallstreet.v2.png": {
+      "sha256": "2632d85f4cfaac85705dacba62ddcebdb4f6e8f3d289de98fc6334a7d7f4add2",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/wallstreet.v2.png"
+    },
+    "missionicon/icon_mogul.png": {
+      "sha256": "96342efa4e85bede5746209f2aeba3e0e57a8c6f3ceb7ee60c5be04b90bdc22e",
+      "width": 40,
+      "height": 32,
+      "source": "server/public/assets/missionicon/icon_mogul.png"
+    },
+    "popups/mogul.v2.png": {
+      "sha256": "274c7903169c5b08df8c1fe48e3a42a5d8d745c3ba6157aae0532fcb088c16e4",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/mogul.v2.png"
+    },
+    "popups/smoothie.v2.png": {
+      "sha256": "db7b9579000257bcaf4e4b0c6ad3ae4c389d79475fcf40ece84016950c95950e",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/smoothie.v2.png"
+    },
+    "popups/monstershake.v2.png": {
+      "sha256": "c823c5749a8de3acb85cb55637a11ec7696b4a40c27ce54ebca9e3f0401627c0",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/monstershake.v2.png"
+    },
+    "popups/margarita.png": {
+      "sha256": "955c77893858dd55499cf2896945b9fe75fb13acda9a52988df627097834c951",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/margarita.png"
+    },
+    "popups/goldmushroom.png": {
+      "sha256": "84267674872095ea6f14bdcec4f3665468604049746f2c53bec3e0ca38b68236",
+      "width": 140,
+      "height": 140,
+      "source": "server/public/assets/popups/goldmushroom.png"
+    },
+    "popups/mushroombling.png": {
+      "sha256": "c685071d27a5fde4457c4e019777711e1638a5ad5f24bb7800c0f5eb37ea4b1b",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/mushroombling.png"
+    },
+    "popups/slotmachine.png": {
+      "sha256": "5905163c619143974dc68ea82052877f51d48b82abf972a91196eeda6956b5da",
+      "width": 150,
+      "height": 150,
+      "source": "server/public/assets/popups/slotmachine.png"
+    },
+    "popups/burger.png": {
+      "sha256": "9f846a6a7dea6de1544911cd8df353523d74dc7530a6e1329fc326ff01199356",
+      "width": 150,
+      "height": 131,
+      "source": "server/public/assets/popups/burger.png"
+    },
+    "source_client/shapes/1.png": {
+      "sha256": "9cdb3ee3d897afcc79aaf9547571cfb79e7791bdb31d10bb47ab6fc6812dcdeb",
+      "width": 762,
+      "height": 522,
+      "source": "client/shapes/1.png"
+    },
+    "source_client/shapes/134.png": {
+      "sha256": "d80b4cdf272d4429b449e3e8f12162edbbfea1fb1ac18cd579ea3dfceab7d642",
+      "width": 21,
+      "height": 17,
+      "source": "client/shapes/134.png"
+    },
+    "source_client/shapes/1911.png": {
+      "sha256": "4189ce5bf509155f3e09bce8de7cedd9c1b910e9d26a8c94ed7e341671b8a6f3",
+      "width": 351,
+      "height": 33,
+      "source": "client/shapes/1911.png"
+    },
+    "source_client/shapes/1912.png": {
+      "sha256": "ea3358764f03e6e7980b9ec524f3e9e546af10e8e8dce8467e75e4dbae1ca005",
+      "width": 351,
+      "height": 241,
+      "source": "client/shapes/1912.png"
+    },
+    "source_client/shapes/1914.png": {
+      "sha256": "a82a7cbafc621398b2757faf254cc27116d3423c0344138fb6da0c1a7ce9b751",
+      "width": 351,
+      "height": 240,
+      "source": "client/shapes/1914.png"
+    },
+    "source_client/shapes/1916.png": {
+      "sha256": "e0b75a6f3b6b1828e6b156fcaf65dd5692ed259e8598ab3e77043fa8e86e18f7",
+      "width": 352,
+      "height": 242,
+      "source": "client/shapes/1916.png"
+    },
+    "source_client/shapes/1919.png": {
+      "sha256": "c6d88650333898147be8d28df8b25976b277749ac0cc5f0d36a25c6be09b5e00",
+      "width": 381,
+      "height": 277,
+      "source": "client/shapes/1919.png"
+    },
+    "source_client/shapes/1926.png": {
+      "sha256": "335fa4c46483c1734bf28f0e79c1059f7abc31b0f089d9f39af1ab5609de31b3",
+      "width": 381,
+      "height": 31,
+      "source": "client/shapes/1926.png"
+    },
+    "source_client/shapes/1930.png": {
+      "sha256": "57a49a9ed05b57b29f09405dcd42401292e3a1cde0c82f4eef39e03a8a01d4ae",
+      "width": 21,
+      "height": 18,
+      "source": "client/shapes/1930.png"
+    },
+    "source_client/shapes/1931.png": {
+      "sha256": "b86fee6525b9507e8558ed66134096b8a4133668b8d64e6c8ae75625d43c9113",
+      "width": 21,
+      "height": 18,
+      "source": "client/shapes/1931.png"
+    },
+    "source_client/shapes/1935.png": {
+      "sha256": "5cfd108b52ed47a4c897ae9a3f7a6426357e57486b927eb91d8eb65b85748672",
+      "width": 19,
+      "height": 19,
+      "source": "client/shapes/1935.png"
+    },
+    "source_client/shapes/1936.png": {
+      "sha256": "d7a6e2e5472e95adcdb8b1d577cedc80785f207ea445b1b688cadfc52d62becd",
+      "width": 19,
+      "height": 19,
+      "source": "client/shapes/1936.png"
+    },
+    "source_client/shapes/1937.png": {
+      "sha256": "a0168a91aa2dd850de4f156f40adca18983f11960cbe1a6ccc6e0c0d5c53e603",
+      "width": 19,
+      "height": 19,
+      "source": "client/shapes/1937.png"
+    },
+    "source_client/shapes/1938.png": {
+      "sha256": "a932c8a14637bcc0987e34233c28202fcdbf0ea4f18f5232ce2dfb11df224170",
+      "width": 19,
+      "height": 19,
+      "source": "client/shapes/1938.png"
+    },
+    "source_client/shapes/1945.png": {
+      "sha256": "c985bb1fb74b632bb583d30524c4e77af9c16e5e06775139551998a9f06dc0a9",
+      "width": 381,
+      "height": 43,
+      "source": "client/shapes/1945.png"
+    },
+    "source_client/shapes/2567.png": {
+      "sha256": "f5d8a2155ebf35e65eaeb938592cffd6b07739e2eeb3654284bb7b36fc402e18",
+      "width": 351,
+      "height": 33,
+      "source": "client/shapes/2567.png"
+    },
+    "source_client/shapes/2568.png": {
+      "sha256": "b56f36dc467db420d3559d589e03d3ad5f58cde348541662f71c531a77092227",
+      "width": 351,
+      "height": 33,
+      "source": "client/shapes/2568.png"
+    },
+    "source_client/shapes/2569.png": {
+      "sha256": "33c2d656a0da10daf58f17f27699c9cbcd95fc99d205ee0e847a7863a9146dbf",
+      "width": 351,
+      "height": 33,
+      "source": "client/shapes/2569.png"
+    },
+    "source_client/shapes/2574.png": {
+      "sha256": "ec874fa1165068af16afaf0c344e6bba49cf0323e0380738313ab71e1d350725",
+      "width": 41,
+      "height": 33,
+      "source": "client/shapes/2574.png"
+    },
+    "source_client/shapes/2575.png": {
+      "sha256": "05b20864ac89d956cc1ee2b376418d5d3c046b50406d12fe7cbcaeaa9b3676ff",
+      "width": 351,
+      "height": 33,
+      "source": "client/shapes/2575.png"
+    },
+    "source_client/shapes/2576.png": {
+      "sha256": "d0d99646a671a94c227cbd3dc58a437183f00cbbbdb2c6a7b1e5869e3138f7e3",
+      "width": 353,
+      "height": 35,
+      "source": "client/shapes/2576.png"
+    },
+    "source_client/shapes/2026.png": {
+      "sha256": "9563a2c275052fb4365dcda463fe72334da8b440b39113d723d244b07d9bc2bf",
+      "width": 59,
+      "height": 43,
+      "source": "client/shapes/2026.png"
+    },
+    "source_client/shapes/2029.png": {
+      "sha256": "aaf8f5fde35acc9f06f23b20ab291fe792f73867892c3d6d302e2db2add1fb80",
+      "width": 59,
+      "height": 45,
+      "source": "client/shapes/2029.png"
+    },
+    "source_client/shapes/2030.png": {
+      "sha256": "3d08c57a0ce3566af539178e93a5a59186ffcaabba5d391301c1136d2471319c",
+      "width": 59,
+      "height": 43,
+      "source": "client/shapes/2030.png"
+    },
+    "source_client/shapes/2031.png": {
+      "sha256": "bf2065a4b09f58429a5855a1da5efc39c3f7d1265db400d6537740d3eb8c3756",
+      "width": 57,
+      "height": 45,
+      "source": "client/shapes/2031.png"
+    },
+    "source_client/shapes/2032.png": {
+      "sha256": "1aeed7ba8bba3eeb89ca1d97b8b9a1934d964db4cee216fab5241411d16b02de",
+      "width": 57,
+      "height": 34,
+      "source": "client/shapes/2032.png"
+    }
+  },
+  "policy": "Every image references existing byte-identical original artwork. Missing exact quest bitmaps have explicitly marked alternatives; no missing original is fabricated. Native UI supplies live text and interactions.",
+  "fallbackCount": {
+    "icons": 51,
+    "illustrations": 14
+  },
+  "engineRenderingVerified": false
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the supplied source's worker, mushroom and Shiny shop rules.
+"""Extract the supplied source's worker, mushroom and Shiny shop rules/art.
 
 This reads literal data and selected source expressions; it never executes AS/TS.
 The source runtime's store price overrides the obsolete YARD_PROPS r5 field.
@@ -14,12 +14,16 @@ from pathlib import Path
 import re
 import shutil
 
+from prepare_store_products import PRODUCT_SOURCES, build_store_products
+
 
 SOURCES = (
     'client/scripts/QUEUE.as', 'client/scripts/WORKERS.as',
     'client/scripts/WORKER.as', 'client/scripts/MUSHROOMS.as',
     'client/scripts/BMUSHROOM.as', 'client/scripts/BFOUNDATION.as',
     'client/scripts/BUILDING7.as', 'client/scripts/BASE.as',
+    'client/scripts/BUILDING8.as', 'client/scripts/BUILDING26.as',
+    'client/scripts/ACADEMY.as', 'client/scripts/CREATURELOCKER.as',
     'client/scripts/GLOBAL.as', 'client/scripts/STORE.as', 'client/scripts/MAP.as',
     'client/scripts/YARD_PROPS.as', 'client/scripts/BUILDINGBUTTON.as',
     'client/scripts/BUILDINGSPOPUP.as', 'client/scripts/BDECORATION.as',
@@ -29,7 +33,7 @@ SOURCES = (
     'server/src/game-data/getDefaultBaseData.ts',
     'server/src/config/GameConfig.ts',
     'server/public/gamestage/assets/english.json',
-)
+) + PRODUCT_SOURCES
 
 
 def text(source: Path, relative: str) -> str:
@@ -143,6 +147,12 @@ def build_rules(source: Path, assets: Path, buildings: list, raw_yard: list | No
         'sourcePriority': ['repair', 'construction', 'upgrade', 'fortification', 'locker unlock', 'academy research', 'monster lab ability'],
         'completedWorkBypassesWorkerArrival': True,
         'inventoryException': 'Owned SP2/SP3 inventory may be consumed for any remaining time above 300 seconds; normal Shiny purchases require the full reduction duration',
+        'researchJobs': {'lockerBuildingType': 8, 'academyBuildingType': 26,
+                         'researchDeadlineSecondsRounding': 'floor',
+                         'lockerFinishDeadlineOffsetSeconds': 0, 'academyFinishDeadlineOffsetSeconds': 1,
+                         'continuesDuringBuildingDamageOrWork': True, 'speedupGrantsXp': False,
+                         'purchasedTimeReductionUsesSamePriceCurve': True,
+                         'inventoryCouponsImplemented': False},
         'sourceRepairReduction': 'ceil(maxHealth / repairTimeRemaining) * reductionSeconds; SP1/SP4 finish repair',
         'boundaryChoice': 'Use CalcCost free threshold <=300; the streamlined popup has an inconsistent <300 selector at exactly 300',
     }
@@ -150,7 +160,10 @@ def build_rules(source: Path, assets: Path, buildings: list, raw_yard: list | No
                               '_loc12_ < 60 * 60 * 2 && !_storeInventory.SP3',
                               '_loc16_ = 60 * 60;', '_loc16_ = 60 * 60 * 2;',
                               '_loc3_ = Math.ceil(param1 * 20 / 60 / 60)',
-                              '_loc4_ = int(Math.sqrt(param1 * 0.8))'):
+                              '_loc4_ = int(Math.sqrt(param1 * 0.8))',
+                              'var _loc12_:int = 0;',
+                              'CREATURELOCKER._lockerData[CREATURELOCKER._unlocking].e = GLOBAL.Timestamp();',
+                              'GLOBAL.player.m_upgrades[ACADEMY._monsterID].time.Set(GLOBAL.Timestamp() + 1);'):
         if source_expression not in original_store:
             raise ValueError(f'Speedup source expression changed: {source_expression}')
     dimensions = []
@@ -230,6 +243,7 @@ def build_rules(source: Path, assets: Path, buildings: list, raw_yard: list | No
                             'storagePlacementChargesShiny': False},
         'provenance': 'Original/Store/provenance.json',
     }
+    rules.update(build_store_products(source, assets))
     return rules
 
 
@@ -242,7 +256,8 @@ def prepare_store_rules(source: Path, assets: Path, data: Path, buildings: list,
         original = source / relative
         target = retained / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(original, target)
+        if original.resolve() != target.resolve():
+            shutil.copy2(original, target)
         contents = original.read_bytes()
         provenance['sources'][relative] = {'file': relative, 'bytes': len(contents),
                                           'sha256': hashlib.sha256(contents).hexdigest()}
@@ -261,7 +276,8 @@ def main() -> None:
     data = plugin / 'Content/Data'
     catalog = json.loads((data / 'catalog.json').read_text())
     rules = prepare_store_rules(args.source, plugin / 'SourceAssets', data, catalog['buildings'])
-    print(f"Prepared {len(rules['decorations'])} original priced decorations, worker/mushroom/expansion rules")
+    print(f"Prepared {len(rules['decorations'])} original priced decorations, "
+          f"{len(rules['products'])} original Store products, worker/mushroom/expansion rules")
 
 
 if __name__ == '__main__':

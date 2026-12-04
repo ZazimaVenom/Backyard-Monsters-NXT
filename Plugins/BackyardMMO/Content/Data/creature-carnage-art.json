@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "code": "creatureCarnage",
+  "title": {
+    "texture": "events/creatureCarnage/creatureCarnage_logo.v3.png",
+    "pixelWidth": 141,
+    "pixelHeight": 33,
+    "sha256": "262940817e994effcd0dde73ebdef1cb198f6eaaa81f9163529070bdec20cd3c",
+    "bytes": 4714,
+    "source": "server/public/assets/events/creatureCarnage/creatureCarnage_logo.v3.png"
+  },
+  "illustration": {
+    "texture": "events/creatureCarnage/creatureCarnage_event.v3.png",
+    "pixelWidth": 96,
+    "pixelHeight": 80,
+    "sha256": "f6a5be8cccdfe01e6d1d39bbc3fb21ad4d2fc44f22582009a48f2aef513e60d7",
+    "bytes": 16918,
+    "source": "server/public/assets/events/creatureCarnage/creatureCarnage_event.v3.png"
+  },
+  "reward": {
+    "texture": "popups/front_page/fp_event1reward.v2.jpg",
+    "pixelWidth": 620,
+    "pixelHeight": 340,
+    "sha256": "2c45823d1c90125306729274e0d21567898c1ad35dc129d3a7d03531617b59bc",
+    "bytes": 84804,
+    "source": "server/public/assets/popups/front_page/fp_event1reward.v2.jpg"
+  },
+  "rewardPortrait": {
+    "texture": "popups/monster16.v2.png",
+    "pixelWidth": 150,
+    "pixelHeight": 125,
+    "sha256": "1c339a8607e9308628ec947eca766726f0b89ce1943751ca5ec0f0779c936d3d",
+    "bytes": 36565,
+    "source": "server/public/assets/popups/monster16.v2.png"
+  },
+  "start": {
+    "texture": "popups/front_page/fp_event1start.v2.jpg",
+    "pixelWidth": 620,
+    "pixelHeight": 340,
+    "sha256": "3675061c6538254a0829231138d7cdce224c51e4ce0bfca0ccdec2e97ef0346c",
+    "bytes": 86441,
+    "source": "server/public/assets/popups/front_page/fp_event1start.v2.jpg"
+  },
+  "end": {
+    "texture": "popups/front_page/fp_event1end.v2.jpg",
+    "pixelWidth": 620,
+    "pixelHeight": 340,
+    "sha256": "2c45823d1c90125306729274e0d21567898c1ad35dc129d3a7d03531617b59bc",
+    "bytes": 84804,
+    "source": "server/public/assets/popups/front_page/fp_event1end.v2.jpg"
+  },
+  "promo1": {
+    "texture": "popups/front_page/fp_event1pop1.v2.jpg",
+    "pixelWidth": 620,
+    "pixelHeight": 340,
+    "sha256": "7fe8118c34b0d3dd8ba1bf8fc17660105c648f79eff2a1e2563fcae61009a70c",
+    "bytes": 89298,
+    "source": "server/public/assets/popups/front_page/fp_event1pop1.v2.jpg"
+  },
+  "promo2": {
+    "texture": "popups/front_page/fp_event1pop2.v2.jpg",
+    "pixelWidth": 620,
+    "pixelHeight": 340,
+    "sha256": "2c45823d1c90125306729274e0d21567898c1ad35dc129d3a7d03531617b59bc",
+    "bytes": 84804,
+    "source": "server/public/assets/popups/front_page/fp_event1pop2.v2.jpg"
+  },
+  "promo3": {
+    "texture": "popups/front_page/fp_event1pop3.v2.jpg",
+    "pixelWidth": 620,
+    "pixelHeight": 340,
+    "sha256": "2c45823d1c90125306729274e0d21567898c1ad35dc129d3a7d03531617b59bc",
+    "bytes": 84804,
+    "source": "server/public/assets/popups/front_page/fp_event1pop3.v2.jpg"
+  },
+  "sourceImageCount": 9,
+  "derivedImages": [],
+  "originalPixelsModified": false,
+  "engineRenderingVerified": false,
+  "nativeShell": {
+    "frame": "Existing original bone-frame composition from BYMHUD::BoneFrame",
+    "buttonTextures": [
+      "ui/stone1.png",
+      "ui/stone2.png",
+      "ui/stone3.png"
+    ]
+  },
+  "policy": "Original authored event logo, illustrations, reward card and portrait, copied unchanged by the existing import pipeline. Native controls reuse the existing original frame/buttons."
+}

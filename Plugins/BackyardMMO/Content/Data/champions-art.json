@@ -1,0 +1,3002 @@
+{
+  "schema": 1,
+  "source": "SPRITES.as:GetSprite; ChampionBase.getNextSprite; CHAMPIONCAGE._guardians",
+  "champions": [
+    {
+      "id": "G1",
+      "levels": [
+        {
+          "level": 1,
+          "texture": "monsters/ape_1.png",
+          "sprite": {
+            "texture": "monsters/ape_1.png",
+            "frameWidth": 96,
+            "frameHeight": 69,
+            "textureWidth": 1536,
+            "textureHeight": 1035,
+            "columns": 16,
+            "rows": 15,
+            "frames": 240,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 48,
+            "pivotY": 38,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G1_L1-250.png",
+          "evolutionTexture": "monsters/G1_L1-150.png",
+          "nextEvolutionTexture": "monsters/G1_L2-150G.png",
+          "stockTexture": "monsters/G1_L1-small.png"
+        },
+        {
+          "level": 2,
+          "texture": "monsters/ape_2.png",
+          "sprite": {
+            "texture": "monsters/ape_2.png",
+            "frameWidth": 89,
+            "frameHeight": 73,
+            "textureWidth": 1424,
+            "textureHeight": 1095,
+            "columns": 16,
+            "rows": 15,
+            "frames": 240,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 38,
+            "pivotY": 36,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G1_L2-250.png",
+          "evolutionTexture": "monsters/G1_L2-150.png",
+          "nextEvolutionTexture": "monsters/G1_L3-150G.png",
+          "stockTexture": "monsters/G1_L2-small.png"
+        },
+        {
+          "level": 3,
+          "texture": "monsters/ape_3.png",
+          "sprite": {
+            "texture": "monsters/ape_3.png",
+            "frameWidth": 103,
+            "frameHeight": 88,
+            "textureWidth": 1648,
+            "textureHeight": 1320,
+            "columns": 16,
+            "rows": 15,
+            "frames": 240,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 42,
+            "pivotY": 52,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G1_L3-250.png",
+          "evolutionTexture": "monsters/G1_L3-150.png",
+          "nextEvolutionTexture": "monsters/G1_L4-150G.png",
+          "stockTexture": "monsters/G1_L3-small.png"
+        },
+        {
+          "level": 4,
+          "texture": "monsters/ape_4.png",
+          "sprite": {
+            "texture": "monsters/ape_4.png",
+            "frameWidth": 148,
+            "frameHeight": 127,
+            "textureWidth": 2368,
+            "textureHeight": 2032,
+            "columns": 16,
+            "rows": 16,
+            "frames": 256,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 52,
+            "pivotY": 82,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G1_L4-250.png",
+          "evolutionTexture": "monsters/G1_L4-150.png",
+          "nextEvolutionTexture": "monsters/G1_L5-150G.png",
+          "stockTexture": "monsters/G1_L4-small.png"
+        },
+        {
+          "level": 5,
+          "texture": "monsters/ape_5.png",
+          "sprite": {
+            "texture": "monsters/ape_5.png",
+            "frameWidth": 160,
+            "frameHeight": 137,
+            "textureWidth": 2560,
+            "textureHeight": 2192,
+            "columns": 16,
+            "rows": 16,
+            "frames": 256,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 54,
+            "pivotY": 98,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G1_L5-250.png",
+          "evolutionTexture": "monsters/G1_L5-150.png",
+          "nextEvolutionTexture": "monsters/G1_L6-150G.png",
+          "stockTexture": "monsters/G1_L5-small.png"
+        },
+        {
+          "level": 6,
+          "texture": "monsters/ape_6.png",
+          "sprite": {
+            "texture": "monsters/ape_6.png",
+            "frameWidth": 140,
+            "frameHeight": 120,
+            "textureWidth": 2240,
+            "textureHeight": 1920,
+            "columns": 16,
+            "rows": 16,
+            "frames": 256,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 46,
+            "pivotY": 80,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G1_L6-250.png",
+          "evolutionTexture": "monsters/G1_L6-150.png",
+          "stockTexture": "monsters/G1_L6-small.png"
+        }
+      ],
+      "spriteLevelSource": "level",
+      "selectionTexture": "popups/guardian_select_gorgo.png"
+    },
+    {
+      "id": "G2",
+      "levels": [
+        {
+          "level": 1,
+          "texture": "monsters/dragon_1.png",
+          "sprite": {
+            "texture": "monsters/dragon_1.png",
+            "frameWidth": 64,
+            "frameHeight": 41,
+            "textureWidth": 1024,
+            "textureHeight": 615,
+            "columns": 16,
+            "rows": 15,
+            "frames": 240,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 32,
+            "pivotY": 28,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G2_L1-250.png",
+          "evolutionTexture": "monsters/G2_L1-150.png",
+          "nextEvolutionTexture": "monsters/G2_L2-150G.png",
+          "stockTexture": "monsters/G2_L1-small.png"
+        },
+        {
+          "level": 2,
+          "texture": "monsters/dragon_2.png",
+          "sprite": {
+            "texture": "monsters/dragon_2.png",
+            "frameWidth": 87,
+            "frameHeight": 58,
+            "textureWidth": 1392,
+            "textureHeight": 870,
+            "columns": 16,
+            "rows": 15,
+            "frames": 240,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 38,
+            "pivotY": 36,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G2_L2-250.png",
+          "evolutionTexture": "monsters/G2_L2-150.png",
+          "nextEvolutionTexture": "monsters/G2_L3-150G.png",
+          "stockTexture": "monsters/G2_L2-small.png"
+        },
+        {
+          "level": 3,
+          "texture": "monsters/dragon_3.png",
+          "sprite": {
+            "texture": "monsters/dragon_3.png",
+            "frameWidth": 114,
+            "frameHeight": 85,
+            "textureWidth": 1824,
+            "textureHeight": 1275,
+            "columns": 16,
+            "rows": 15,
+            "frames": 240,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 52,
+            "pivotY": 50,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G2_L3-250.png",
+          "evolutionTexture": "monsters/G2_L3-150.png",
+          "nextEvolutionTexture": "monsters/G2_L4-150G.png",
+          "stockTexture": "monsters/G2_L3-small.png"
+        },
+        {
+          "level": 4,
+          "texture": "monsters/dragon_4.png",
+          "sprite": {
+            "texture": "monsters/dragon_4.png",
+            "frameWidth": 131,
+            "frameHeight": 93,
+            "textureWidth": 2096,
+            "textureHeight": 1488,
+            "columns": 16,
+            "rows": 16,
+            "frames": 256,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 56,
+            "pivotY": 52,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G2_L4-250.png",
+          "evolutionTexture": "monsters/G2_L4-150.png",
+          "nextEvolutionTexture": "monsters/G2_L5-150G.png",
+          "stockTexture": "monsters/G2_L4-small.png"
+        },
+        {
+          "level": 5,
+          "texture": "monsters/dragon_5.png",
+          "sprite": {
+            "texture": "monsters/dragon_5.png",
+            "frameWidth": 156,
+            "frameHeight": 117,
+            "textureWidth": 2496,
+            "textureHeight": 1872,
+            "columns": 16,
+            "rows": 16,
+            "frames": 256,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 64,
+            "pivotY": 68,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G2_L5-250.png",
+          "evolutionTexture": "monsters/G2_L5-150.png",
+          "nextEvolutionTexture": "monsters/G2_L6-150G.png",
+          "stockTexture": "monsters/G2_L5-small.png"
+        },
+        {
+          "level": 6,
+          "texture": "monsters/dragon_6.png",
+          "sprite": {
+            "texture": "monsters/dragon_6.png",
+            "frameWidth": 171,
+            "frameHeight": 125,
+            "textureWidth": 2736,
+            "textureHeight": 2000,
+            "columns": 16,
+            "rows": 16,
+            "frames": 256,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 70,
+            "pivotY": 76,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G2_L6-250.png",
+          "evolutionTexture": "monsters/G2_L6-150.png",
+          "stockTexture": "monsters/G2_L6-small.png"
+        }
+      ],
+      "spriteLevelSource": "level",
+      "selectionTexture": "popups/guardian_select_drull.png"
+    },
+    {
+      "id": "G3",
+      "levels": [
+        {
+          "level": 1,
+          "texture": "monsters/fly_1.png",
+          "sprite": {
+            "texture": "monsters/fly_1.png",
+            "frameWidth": 53,
+            "frameHeight": 40,
+            "textureWidth": 848,
+            "textureHeight": 320,
+            "columns": 16,
+            "rows": 8,
+            "frames": 128,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 20,
+            "pivotY": 21,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G3_L1-250.png",
+          "evolutionTexture": "monsters/G3_L1-150.png",
+          "nextEvolutionTexture": "monsters/G3_L2-150G.png",
+          "stockTexture": "monsters/G3_L1-small.png"
+        },
+        {
+          "level": 2,
+          "texture": "monsters/fly_2.png",
+          "sprite": {
+            "texture": "monsters/fly_2.png",
+            "frameWidth": 63,
+            "frameHeight": 46,
+            "textureWidth": 1008,
+            "textureHeight": 414,
+            "columns": 16,
+            "rows": 9,
+            "frames": 144,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 38,
+            "pivotY": 36,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G3_L2-250.png",
+          "evolutionTexture": "monsters/G3_L2-150.png",
+          "nextEvolutionTexture": "monsters/G3_L3-150G.png",
+          "stockTexture": "monsters/G3_L2-small.png"
+        },
+        {
+          "level": 3,
+          "texture": "monsters/fly_3.png",
+          "sprite": {
+            "texture": "monsters/fly_3.png",
+            "frameWidth": 98,
+            "frameHeight": 81,
+            "textureWidth": 1568,
+            "textureHeight": 567,
+            "columns": 16,
+            "rows": 7,
+            "frames": 112,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 52,
+            "pivotY": 50,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G3_L3-250.png",
+          "evolutionTexture": "monsters/G3_L3-150.png",
+          "nextEvolutionTexture": "monsters/G3_L4-150G.png",
+          "stockTexture": "monsters/G3_L3-small.png"
+        },
+        {
+          "level": 4,
+          "texture": "monsters/fly_4.png",
+          "sprite": {
+            "texture": "monsters/fly_4.png",
+            "frameWidth": 120,
+            "frameHeight": 92,
+            "textureWidth": 1920,
+            "textureHeight": 644,
+            "columns": 16,
+            "rows": 7,
+            "frames": 112,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 56,
+            "pivotY": 52,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G3_L4-250.png",
+          "evolutionTexture": "monsters/G3_L4-150.png",
+          "nextEvolutionTexture": "monsters/G3_L5-150G.png",
+          "stockTexture": "monsters/G3_L4-small.png"
+        },
+        {
+          "level": 5,
+          "texture": "monsters/fly_5.png",
+          "sprite": {
+            "texture": "monsters/fly_5.png",
+            "frameWidth": 133,
+            "frameHeight": 105,
+            "textureWidth": 2128,
+            "textureHeight": 735,
+            "columns": 16,
+            "rows": 7,
+            "frames": 112,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 60,
+            "pivotY": 68,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G3_L5-250.png",
+          "evolutionTexture": "monsters/G3_L5-150.png",
+          "nextEvolutionTexture": "monsters/G3_L6-150G.png",
+          "stockTexture": "monsters/G3_L5-small.png"
+        },
+        {
+          "level": 6,
+          "texture": "monsters/fly_6.png",
+          "sprite": {
+            "texture": "monsters/fly_6.png",
+            "frameWidth": 124,
+            "frameHeight": 105,
+            "textureWidth": 1984,
+            "textureHeight": 735,
+            "columns": 16,
+            "rows": 7,
+            "frames": 112,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 58,
+            "pivotY": 98,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G3_L6-250.png",
+          "evolutionTexture": "monsters/G3_L6-150.png",
+          "stockTexture": "monsters/G3_L6-small.png"
+        }
+      ],
+      "spriteLevelSource": "level",
+      "selectionTexture": "popups/guardian_select_fomor.png"
+    },
+    {
+      "id": "G4",
+      "levels": [
+        {
+          "level": 1,
+          "texture": "monsters/korath_1.png",
+          "sprite": {
+            "texture": "monsters/korath_1.png",
+            "frameWidth": 72,
+            "frameHeight": 49,
+            "textureWidth": 1152,
+            "textureHeight": 833,
+            "columns": 16,
+            "rows": 17,
+            "frames": 272,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 36,
+            "pivotY": 35,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G4_L1-250.png",
+          "evolutionTexture": "monsters/G4_L1-150.png",
+          "nextEvolutionTexture": "monsters/G4_L2-150G.png",
+          "stockTexture": "monsters/G4_L1-small.png"
+        },
+        {
+          "level": 2,
+          "texture": "monsters/korath_2.png",
+          "sprite": {
+            "texture": "monsters/korath_2.png",
+            "frameWidth": 119,
+            "frameHeight": 81,
+            "textureWidth": 1904,
+            "textureHeight": 1377,
+            "columns": 16,
+            "rows": 17,
+            "frames": 272,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 61,
+            "pivotY": 49,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G4_L2-250.png",
+          "evolutionTexture": "monsters/G4_L2-150.png",
+          "nextEvolutionTexture": "monsters/G4_L3-150G.png",
+          "stockTexture": "monsters/G4_L2-small.png"
+        },
+        {
+          "level": 3,
+          "texture": "monsters/korath_3.png",
+          "sprite": {
+            "texture": "monsters/korath_3.png",
+            "frameWidth": 128,
+            "frameHeight": 102,
+            "textureWidth": 2048,
+            "textureHeight": 1836,
+            "columns": 16,
+            "rows": 18,
+            "frames": 288,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 52,
+            "pivotY": 70,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  17
+                ],
+                "fps": 9,
+                "loop": true,
+                "sourceRows": [
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18
+                ],
+                "sourceQuirk": "Source Korath level 3 requests row 18 from an 18-row atlas; hold the last valid row 17 without reading adjacent or missing pixels."
+              }
+            }
+          },
+          "portraitTexture": "monsters/G4_L3-250.png",
+          "evolutionTexture": "monsters/G4_L3-150.png",
+          "nextEvolutionTexture": "monsters/G4_L4-150G.png",
+          "stockTexture": "monsters/G4_L3-small.png"
+        },
+        {
+          "level": 4,
+          "texture": "monsters/korath_4.png",
+          "sprite": {
+            "texture": "monsters/korath_4.png",
+            "frameWidth": 153,
+            "frameHeight": 123,
+            "textureWidth": 2448,
+            "textureHeight": 2460,
+            "columns": 16,
+            "rows": 20,
+            "frames": 320,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 62,
+            "pivotY": 95,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          },
+          "portraitTexture": "monsters/G4_L4-250.png",
+          "evolutionTexture": "monsters/G4_L4-150.png",
+          "nextEvolutionTexture": "monsters/G4_L5-150G.png",
+          "stockTexture": "monsters/G4_L4-small.png"
+        },
+        {
+          "level": 5,
+          "texture": "monsters/korath_5.png",
+          "sprite": {
+            "texture": "monsters/korath_5.png",
+            "frameWidth": 199,
+            "frameHeight": 162,
+            "textureWidth": 3184,
+            "textureHeight": 4860,
+            "columns": 16,
+            "rows": 30,
+            "frames": 480,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 81,
+            "pivotY": 126,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "stomp": {
+                "rows": [
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29
+                ],
+                "fps": 9,
+                "loop": false
+              }
+            }
+          },
+          "portraitTexture": "monsters/G4_L5-250.png",
+          "evolutionTexture": "monsters/G4_L5-150.png",
+          "nextEvolutionTexture": "monsters/G4_L6-150G.png",
+          "stockTexture": "monsters/G4_L5-small.png"
+        },
+        {
+          "level": 6,
+          "texture": "monsters/korath_6.png",
+          "sprite": {
+            "texture": "monsters/korath_6.png",
+            "frameWidth": 202,
+            "frameHeight": 167,
+            "textureWidth": 3232,
+            "textureHeight": 5010,
+            "columns": 16,
+            "rows": 30,
+            "frames": 480,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 70,
+            "pivotY": 130,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0
+                ],
+                "fps": 0,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "stomp": {
+                "rows": [
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29
+                ],
+                "fps": 9,
+                "loop": false
+              }
+            }
+          },
+          "portraitTexture": "monsters/G4_L6-250.png",
+          "evolutionTexture": "monsters/G4_L6-150.png",
+          "nextEvolutionTexture": "monsters/G4_L7-150G.png",
+          "stockTexture": "monsters/G4_L6-small.png"
+        }
+      ],
+      "spriteLevelSource": "level",
+      "selectionTexture": "popups/guardian_select_korath.v2.png"
+    },
+    {
+      "id": "G5",
+      "levels": [
+        {
+          "level": 1,
+          "texture": "monsters/krallen_1_rev_65.png",
+          "sprite": {
+            "texture": "monsters/krallen_1_rev_65.png",
+            "frameWidth": 130,
+            "frameHeight": 80,
+            "textureWidth": 2080,
+            "textureHeight": 1280,
+            "columns": 16,
+            "rows": 16,
+            "frames": 256,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 64,
+            "pivotY": 50,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          }
+        },
+        {
+          "level": 2,
+          "texture": "monsters/krallen_2_rev_65.png",
+          "sprite": {
+            "texture": "monsters/krallen_2_rev_65.png",
+            "frameWidth": 131,
+            "frameHeight": 90,
+            "textureWidth": 2096,
+            "textureHeight": 1440,
+            "columns": 16,
+            "rows": 16,
+            "frames": 256,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 61,
+            "pivotY": 60,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          }
+        },
+        {
+          "level": 3,
+          "texture": "monsters/krallen_3_rev_65.png",
+          "sprite": {
+            "texture": "monsters/krallen_3_rev_65.png",
+            "frameWidth": 142,
+            "frameHeight": 100,
+            "textureWidth": 2272,
+            "textureHeight": 1600,
+            "columns": 16,
+            "rows": 16,
+            "frames": 256,
+            "directions": 16,
+            "layout": "facing_columns_state_rows",
+            "sourceFacingOffsetDegrees": -45,
+            "pivotX": 52,
+            "pivotY": 72,
+            "fps": 9,
+            "sourceSimulationHz": 72,
+            "sourceFrameDivisor": 8,
+            "animations": {
+              "idle": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "walk": {
+                "rows": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "fps": 9,
+                "loop": true
+              },
+              "attack": {
+                "rows": [
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ],
+                "fps": 9,
+                "loop": true
+              }
+            }
+          }
+        }
+      ],
+      "spriteLevelSource": "powerLevel",
+      "selectionTexture": "popups/guardian_select_korath.v2.png"
+    }
+  ],
+  "inputs": [
+    {
+      "texture": "monsters/ape_1.png",
+      "source": "server/public/assets/monsters/ape_1.png",
+      "sha256": "a577ce4ca0d3bfa5b92c9764ac858904159bf5c7d76688c95ac8de27535569cb",
+      "bytes": 632407,
+      "width": 1536,
+      "height": 1035
+    },
+    {
+      "texture": "monsters/G1_L1-250.png",
+      "source": "server/public/assets/monsters/G1_L1-250.png",
+      "sha256": "f88d1524dc53c8eaa38ff3cdc3bc1c7f41fea136a320902e0ff3d99a0e073981",
+      "bytes": 38581,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G1_L1-150.png",
+      "source": "server/public/assets/monsters/G1_L1-150.png",
+      "sha256": "8b6a99a130817a4aa1f05a06ca2ca9bad002d95b7ae38a2011c212d3ac71eada",
+      "bytes": 14529,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G1_L2-150G.png",
+      "source": "server/public/assets/monsters/G1_L2-150G.png",
+      "sha256": "398b233ddc64df34b89573d383d36a4c56b4f9413265bbd6fd4445e2ae355673",
+      "bytes": 12449,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G1_L1-small.png",
+      "source": "server/public/assets/monsters/G1_L1-small.png",
+      "sha256": "37ffbc426bfa5c633970dda87ae6785baf6cc2a87907dd627b2c9dec618f8f32",
+      "bytes": 5093,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/ape_2.png",
+      "source": "server/public/assets/monsters/ape_2.png",
+      "sha256": "aad7764b8e5594defa5a3454ff6c2abd208f561510657cd7e105e43ddc98fad2",
+      "bytes": 680884,
+      "width": 1424,
+      "height": 1095
+    },
+    {
+      "texture": "monsters/G1_L2-250.png",
+      "source": "server/public/assets/monsters/G1_L2-250.png",
+      "sha256": "1ab709feaec12e5cf7372e0b97c8966db79dfa1e758a21cb0ad1725c85533060",
+      "bytes": 49446,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G1_L2-150.png",
+      "source": "server/public/assets/monsters/G1_L2-150.png",
+      "sha256": "a4173e6bae65ac22f7f951fbd3376bfedd294e15cc6c84ae3029eeb91b9f546e",
+      "bytes": 21812,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G1_L3-150G.png",
+      "source": "server/public/assets/monsters/G1_L3-150G.png",
+      "sha256": "b32f085c0939a00f8d35d5b3c7f3c84c88e72f21d6b719f1f3cbdf5d8efde953",
+      "bytes": 15215,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G1_L2-small.png",
+      "source": "server/public/assets/monsters/G1_L2-small.png",
+      "sha256": "ea5b539734d631c89020405a21f06c595ee841e7ca18e9e8c0822b84a80b6d47",
+      "bytes": 4916,
+      "width": 50,
+      "height": 47
+    },
+    {
+      "texture": "monsters/ape_3.png",
+      "source": "server/public/assets/monsters/ape_3.png",
+      "sha256": "d4fc2fcd54d832145978c91a6ba6bca8f9419c05b11e83a5bb1fbed002839745",
+      "bytes": 1021544,
+      "width": 1648,
+      "height": 1320
+    },
+    {
+      "texture": "monsters/G1_L3-250.png",
+      "source": "server/public/assets/monsters/G1_L3-250.png",
+      "sha256": "6a8088406792fac319bf9eb0f49b94934eef5f045b542b037cb402dba36b80c0",
+      "bytes": 63653,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G1_L3-150.png",
+      "source": "server/public/assets/monsters/G1_L3-150.png",
+      "sha256": "045584ca8cdcb3e80c5eb95c68ae86f19824d79da1ab6f34c0388c69a8aed656",
+      "bytes": 28350,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G1_L4-150G.png",
+      "source": "server/public/assets/monsters/G1_L4-150G.png",
+      "sha256": "196ae142353a4b71b316453e2b427f92297c9d5d02e0281424742b0f03de35ee",
+      "bytes": 17447,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G1_L3-small.png",
+      "source": "server/public/assets/monsters/G1_L3-small.png",
+      "sha256": "f2751945925880a6b6c6168d8a799dfbadf91f2d67b4518d31bde4b80ac66e55",
+      "bytes": 4653,
+      "width": 50,
+      "height": 44
+    },
+    {
+      "texture": "monsters/ape_4.png",
+      "source": "server/public/assets/monsters/ape_4.png",
+      "sha256": "9f813cce70587c7f7f6d736f715db4cea6f67d1cb6b927887ae8f41dd56da82e",
+      "bytes": 1307690,
+      "width": 2368,
+      "height": 2032
+    },
+    {
+      "texture": "monsters/G1_L4-250.png",
+      "source": "server/public/assets/monsters/G1_L4-250.png",
+      "sha256": "1cf4ca08da50df9c5c333e3aff40fa9c86e8e4d6a14a46131119db9fbfa0f91c",
+      "bytes": 75889,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G1_L4-150.png",
+      "source": "server/public/assets/monsters/G1_L4-150.png",
+      "sha256": "5ccf665c505c7ccdb26b5a2bd96cc05cbc8daad8bc4ad40630a510341002782b",
+      "bytes": 33137,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G1_L5-150G.png",
+      "source": "server/public/assets/monsters/G1_L5-150G.png",
+      "sha256": "69826940243c54cbbaad9ffb06cdb4e4b8a6ba31dbaab869887cf0890e42928b",
+      "bytes": 17217,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G1_L4-small.png",
+      "source": "server/public/assets/monsters/G1_L4-small.png",
+      "sha256": "70752f5a86ae1376f45018959291050a7363b1e2fd625456e1a074b8fc7ca124",
+      "bytes": 5349,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/ape_5.png",
+      "source": "server/public/assets/monsters/ape_5.png",
+      "sha256": "7a393d571cb4357a865ee0dfc6c5d14b133c998d28ffe218383d2fc6f109c2fb",
+      "bytes": 1727207,
+      "width": 2560,
+      "height": 2192
+    },
+    {
+      "texture": "monsters/G1_L5-250.png",
+      "source": "server/public/assets/monsters/G1_L5-250.png",
+      "sha256": "6f3c41361e1b1dc9b77a23aac2f6655d4c41cadb538924bcac02eb5f7f548863",
+      "bytes": 99004,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G1_L5-150.png",
+      "source": "server/public/assets/monsters/G1_L5-150.png",
+      "sha256": "c5024d4de93b5e5bcea5c944f20ea8b26ae73db4ed568a4645f10441fd9e7746",
+      "bytes": 37014,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G1_L6-150G.png",
+      "source": "server/public/assets/monsters/G1_L6-150G.png",
+      "sha256": "0c59c534d5b8df3faae7d17865f047fd1a404520b4758b4321829c170995d7e1",
+      "bytes": 18966,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G1_L5-small.png",
+      "source": "server/public/assets/monsters/G1_L5-small.png",
+      "sha256": "2583f17a3447d2ec6b4e360d95bdcbf4328778bdb6d0fda3a43c0abcf4ab915f",
+      "bytes": 6169,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/ape_6.png",
+      "source": "server/public/assets/monsters/ape_6.png",
+      "sha256": "54085cf2eee9d7156d82fa2ed6c7ea5dcbf512243e4b27e43b80ec872b211b62",
+      "bytes": 1483079,
+      "width": 2240,
+      "height": 1920
+    },
+    {
+      "texture": "monsters/G1_L6-250.png",
+      "source": "server/public/assets/monsters/G1_L6-250.png",
+      "sha256": "876978b1b101c9b1dfaf0eb5ce03e8c195277a275052434c40408809fe7dfc75",
+      "bytes": 98741,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G1_L6-150.png",
+      "source": "server/public/assets/monsters/G1_L6-150.png",
+      "sha256": "c1b73f829318a863b8d12a16b6e0b3a0c7fda0413bfbef0f3e89c1cf4bfd6299",
+      "bytes": 41775,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G1_L6-small.png",
+      "source": "server/public/assets/monsters/G1_L6-small.png",
+      "sha256": "664a88b160d38b42acf09b0304fad5a33d55df5cb3ff19877fb1119747cac253",
+      "bytes": 6313,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "popups/guardian_select_gorgo.png",
+      "source": "server/public/assets/popups/guardian_select_gorgo.png",
+      "sha256": "39ca8923a32c17581ac4bab5e2f70f155820272e81818cb1b8409aa0f846fc3f",
+      "bytes": 26330,
+      "width": 175,
+      "height": 135
+    },
+    {
+      "texture": "monsters/dragon_1.png",
+      "source": "server/public/assets/monsters/dragon_1.png",
+      "sha256": "378e1025a7f8af69c3d602f097ae6d9b2e530afb763be370db02694fc0c77719",
+      "bytes": 380409,
+      "width": 1024,
+      "height": 615
+    },
+    {
+      "texture": "monsters/G2_L1-250.png",
+      "source": "server/public/assets/monsters/G2_L1-250.png",
+      "sha256": "4295196f38d41af98b1bc71441e67efd4d1bb6a36c556c252a8cbcc7ddebff80",
+      "bytes": 28390,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G2_L1-150.png",
+      "source": "server/public/assets/monsters/G2_L1-150.png",
+      "sha256": "6c3a4f0ad56a34507b8531f2b3f900eba1e18a30bc5b384cd0822b94df1f4fba",
+      "bytes": 12224,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G2_L2-150G.png",
+      "source": "server/public/assets/monsters/G2_L2-150G.png",
+      "sha256": "3633d25de2bf449d6c593d13dce7e03b301d3e1d12d60a893a49dcd6686ecfc4",
+      "bytes": 14469,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G2_L1-small.png",
+      "source": "server/public/assets/monsters/G2_L1-small.png",
+      "sha256": "bacb94e2d81e681046e8b2fceffbcfa89311218f77bf740ca31b910b24fbae35",
+      "bytes": 3925,
+      "width": 50,
+      "height": 40
+    },
+    {
+      "texture": "monsters/dragon_2.png",
+      "source": "server/public/assets/monsters/dragon_2.png",
+      "sha256": "6a74a31cb05bb8e3f46c90e894ea07104674d64ae820d9ded6f00b8b08601154",
+      "bytes": 573619,
+      "width": 1392,
+      "height": 870
+    },
+    {
+      "texture": "monsters/G2_L2-250.png",
+      "source": "server/public/assets/monsters/G2_L2-250.png",
+      "sha256": "ec4a9e8a87e1d0440742e993cbcc10d91b0fb5ddfd2f345d8dce49e86df4ef9e",
+      "bytes": 46470,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G2_L2-150.png",
+      "source": "server/public/assets/monsters/G2_L2-150.png",
+      "sha256": "bdca439835045abe797c5c651ee5340ce40ffcef8c6b06d78d33b31d06bd4ac4",
+      "bytes": 19991,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G2_L3-150G.png",
+      "source": "server/public/assets/monsters/G2_L3-150G.png",
+      "sha256": "2f210fd188f153e7d60fdd919c998b4b697e4ee8f5bec68e4486f928f63fa47c",
+      "bytes": 17491,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G2_L2-small.png",
+      "source": "server/public/assets/monsters/G2_L2-small.png",
+      "sha256": "bca766487c82970cc5d90a907d4db57973109821c249cf0236e78a8e0a45a24e",
+      "bytes": 4178,
+      "width": 50,
+      "height": 40
+    },
+    {
+      "texture": "monsters/dragon_3.png",
+      "source": "server/public/assets/monsters/dragon_3.png",
+      "sha256": "5206b6ae39a05c85cbeb0e99a89050d6527cd1dc22bcd05c350df37c1268b50d",
+      "bytes": 940141,
+      "width": 1824,
+      "height": 1275
+    },
+    {
+      "texture": "monsters/G2_L3-250.png",
+      "source": "server/public/assets/monsters/G2_L3-250.png",
+      "sha256": "bbb1b70a345bd86eb291c1a971188c17a0b720818a8ba9993304f4eeb3cba3f7",
+      "bytes": 70139,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G2_L3-150.png",
+      "source": "server/public/assets/monsters/G2_L3-150.png",
+      "sha256": "2c73281f50e6565f8c8daa54781e81be16461fa746a63525f2d783c959fe63dd",
+      "bytes": 30439,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G2_L4-150G.png",
+      "source": "server/public/assets/monsters/G2_L4-150G.png",
+      "sha256": "f0cfbd5be857f3264af433cc8f5bb254759ff92778453aa462591cee09552c3e",
+      "bytes": 20050,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G2_L3-small.png",
+      "source": "server/public/assets/monsters/G2_L3-small.png",
+      "sha256": "e95812dd3217378ec28323a5a1abb8dcd50dde0a2dc2d816882dbc01b7683f8c",
+      "bytes": 5334,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/dragon_4.png",
+      "source": "server/public/assets/monsters/dragon_4.png",
+      "sha256": "7ed8932cd1bcaccdfde5c9624c4c1bda813ff446f088a774dd3a707d44531d9f",
+      "bytes": 1323432,
+      "width": 2096,
+      "height": 1488
+    },
+    {
+      "texture": "monsters/G2_L4-250.png",
+      "source": "server/public/assets/monsters/G2_L4-250.png",
+      "sha256": "8cb681ae9a78b79f9773878092088738dfc3bfbd1313f1aa66f17617dfa93487",
+      "bytes": 78820,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G2_L4-150.png",
+      "source": "server/public/assets/monsters/G2_L4-150.png",
+      "sha256": "211fe2ea5cd5aef94ea2231089283163b7cec2697ad736b6a2bca558b3ba246a",
+      "bytes": 34108,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G2_L5-150G.png",
+      "source": "server/public/assets/monsters/G2_L5-150G.png",
+      "sha256": "91bdd8756b408d7625f8769f99a1e3b53cbe4662e5ae5b8e05556afe69b14f91",
+      "bytes": 21990,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G2_L4-small.png",
+      "source": "server/public/assets/monsters/G2_L4-small.png",
+      "sha256": "6029b33351847cedd465232b76d52c94b7e780b79b49ba83696e271af89171ac",
+      "bytes": 5564,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/dragon_5.png",
+      "source": "server/public/assets/monsters/dragon_5.png",
+      "sha256": "992a967b95e5e7b6955c268cd0b133fc5a7e1406da40aeff099c144835c2027a",
+      "bytes": 1767264,
+      "width": 2496,
+      "height": 1872
+    },
+    {
+      "texture": "monsters/G2_L5-250.png",
+      "source": "server/public/assets/monsters/G2_L5-250.png",
+      "sha256": "eb727865d2eb289f0926f4de812be2ff81ee2e4ffc6befa14f4acc271e7ef8d9",
+      "bytes": 110293,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G2_L5-150.png",
+      "source": "server/public/assets/monsters/G2_L5-150.png",
+      "sha256": "d32db14fae1d95c504a27a4db0f7071d5a0340edf54c4f507fef168f6952fe16",
+      "bytes": 40528,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G2_L6-150G.png",
+      "source": "server/public/assets/monsters/G2_L6-150G.png",
+      "sha256": "b1fe04a0396ec8a519224d04a5a8f90ffb971c755f9d248d7b036916cefa44b3",
+      "bytes": 17364,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G2_L5-small.png",
+      "source": "server/public/assets/monsters/G2_L5-small.png",
+      "sha256": "36054cecbb3d64c6597201aa1f3906066bff4a844f737cfc6c37e3adf76d7140",
+      "bytes": 6662,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/dragon_6.png",
+      "source": "server/public/assets/monsters/dragon_6.png",
+      "sha256": "a4b33f22ecd9cbb6c966f5a23f91e12bc18db96ba9d9db1dbf91f17b618b2b5d",
+      "bytes": 1998563,
+      "width": 2736,
+      "height": 2000
+    },
+    {
+      "texture": "monsters/G2_L6-250.png",
+      "source": "server/public/assets/monsters/G2_L6-250.png",
+      "sha256": "def2ac6855f966073ae7ef041b3ab9bb51c971daa58a0fb3d7633c5827d67c96",
+      "bytes": 94753,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G2_L6-150.png",
+      "source": "server/public/assets/monsters/G2_L6-150.png",
+      "sha256": "fadf80541750037467639200a4bfbe8cc8109bee91abd3c93de1d4b11164190d",
+      "bytes": 48404,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G2_L6-small.png",
+      "source": "server/public/assets/monsters/G2_L6-small.png",
+      "sha256": "1572a45b30a57de2f9505bf77fd1843cdac793554878c0a61fd6d196c043b59d",
+      "bytes": 6446,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "popups/guardian_select_drull.png",
+      "source": "server/public/assets/popups/guardian_select_drull.png",
+      "sha256": "bb9ad0ef2b4bad76e1a2db2f3a5f2becd7e8eb657c9314e450146a108ae48350",
+      "bytes": 30599,
+      "width": 165,
+      "height": 140
+    },
+    {
+      "texture": "monsters/fly_1.png",
+      "source": "server/public/assets/monsters/fly_1.png",
+      "sha256": "51a440bcc3eae30fb07a5be861dc98c02ec7900cd03b43241eedf4612927ee2b",
+      "bytes": 177951,
+      "width": 848,
+      "height": 320
+    },
+    {
+      "texture": "monsters/G3_L1-250.png",
+      "source": "server/public/assets/monsters/G3_L1-250.png",
+      "sha256": "b45266e08562241f01bc75c041ce963b3108b61576ff655a34612655e52cdcb8",
+      "bytes": 13140,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G3_L1-150.png",
+      "source": "server/public/assets/monsters/G3_L1-150.png",
+      "sha256": "1f0890a90e9a77e3cb0da71a303166f02df301ddfe8f858c43e83d65d62f8373",
+      "bytes": 5684,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G3_L2-150G.png",
+      "source": "server/public/assets/monsters/G3_L2-150G.png",
+      "sha256": "b8ea6292da21915746e166d9ca4e8f827ef9a0780ecfe42ba5ae339a784783c3",
+      "bytes": 6166,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G3_L1-small.png",
+      "source": "server/public/assets/monsters/G3_L1-small.png",
+      "sha256": "563c22d1e6d23d034ff22558dad2f7c1a1a33826b0174fb4410aeed2c3fc0808",
+      "bytes": 2408,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/fly_2.png",
+      "source": "server/public/assets/monsters/fly_2.png",
+      "sha256": "a0d4df5bb78592f771803e203fd7665d8b90e075a3399591b0a1c4c3949b35ed",
+      "bytes": 272792,
+      "width": 1008,
+      "height": 414
+    },
+    {
+      "texture": "monsters/G3_L2-250.png",
+      "source": "server/public/assets/monsters/G3_L2-250.png",
+      "sha256": "c3cdbf0f94e7e8cc08f811556e0308b599f6ef590d637168ac9d762cee5731fe",
+      "bytes": 19946,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G3_L2-150.png",
+      "source": "server/public/assets/monsters/G3_L2-150.png",
+      "sha256": "6aca93ae6eafa8573eccd1899c9b04a5b6fa7c54018028b9d47f105bbc863c9b",
+      "bytes": 8868,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G3_L3-150G.png",
+      "source": "server/public/assets/monsters/G3_L3-150G.png",
+      "sha256": "01ccca472dd794f71803d6980e6363584786a0431c54cceeb0450dd192af747b",
+      "bytes": 10494,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G3_L2-small.png",
+      "source": "server/public/assets/monsters/G3_L2-small.png",
+      "sha256": "590e1947fa14741a4fa8c5249b5edad65d42ddd00ebd6d3104a67d335994a879",
+      "bytes": 3511,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/fly_3.png",
+      "source": "server/public/assets/monsters/fly_3.png",
+      "sha256": "643128b7b72b96bfbd99563be76e6ff50e36fbebe4173eb70838354e07b3ae3c",
+      "bytes": 389351,
+      "width": 1568,
+      "height": 567
+    },
+    {
+      "texture": "monsters/G3_L3-250.png",
+      "source": "server/public/assets/monsters/G3_L3-250.png",
+      "sha256": "6e095a59d353a8b902aaffe34332116935a3a11222213e7d9ce8b41c986c32b0",
+      "bytes": 34110,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G3_L3-150.png",
+      "source": "server/public/assets/monsters/G3_L3-150.png",
+      "sha256": "9404daa8a790a6d4e7b4e3eeb689c5e8b1d1cc086363e44cdd5380d19e4d0b07",
+      "bytes": 15179,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G3_L4-150G.png",
+      "source": "server/public/assets/monsters/G3_L4-150G.png",
+      "sha256": "5cc4d6390ed86cb382701568772b30404a8c6397a3efc439ae74b509892c46a0",
+      "bytes": 13891,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G3_L3-small.png",
+      "source": "server/public/assets/monsters/G3_L3-small.png",
+      "sha256": "066c613667d3e61fbc9a7bf20389e5d7df80555a8a3da64e168dc0dea59f5001",
+      "bytes": 3929,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/fly_4.png",
+      "source": "server/public/assets/monsters/fly_4.png",
+      "sha256": "8002818c91e3a49f734c3948cd9e3154e83248099e92ab00efaee09c54afd3e8",
+      "bytes": 602294,
+      "width": 1920,
+      "height": 644
+    },
+    {
+      "texture": "monsters/G3_L4-250.png",
+      "source": "server/public/assets/monsters/G3_L4-250.png",
+      "sha256": "8ddcc826bfbb26b1ee5cac8cd064a810bd026bf0486c74cad39b9bae0f0473e5",
+      "bytes": 64610,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G3_L4-150.png",
+      "source": "server/public/assets/monsters/G3_L4-150.png",
+      "sha256": "4b500b50af5dbb439fc25e5db7d8d47c885a5342ec571e10ed13fe97ff068713",
+      "bytes": 20975,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G3_L5-150G.png",
+      "source": "server/public/assets/monsters/G3_L5-150G.png",
+      "sha256": "3264b6747c61e7970b33b4c0253148af63798ab703628a5371d4816df48fffde",
+      "bytes": 19995,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G3_L4-small.png",
+      "source": "server/public/assets/monsters/G3_L4-small.png",
+      "sha256": "8f3f01d1579f7ec92f7cd3c72824b7fdccee063970c8fe654a83f5a13a0f5fa8",
+      "bytes": 4938,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/fly_5.png",
+      "source": "server/public/assets/monsters/fly_5.png",
+      "sha256": "fd118d36a24d6ea92edf87d59d9673885284b4944561fe652edd7332eb3e4a4b",
+      "bytes": 666153,
+      "width": 2128,
+      "height": 735
+    },
+    {
+      "texture": "monsters/G3_L5-250.png",
+      "source": "server/public/assets/monsters/G3_L5-250.png",
+      "sha256": "6f4262287ddaacf42cd9077d7034d69aab61f3c72dd1aafb9d4fdcb058248883",
+      "bytes": 65089,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G3_L5-150.png",
+      "source": "server/public/assets/monsters/G3_L5-150.png",
+      "sha256": "9c71011842e145a8ca8a585ed92b51674897f95a926cfe00c28e530197dda67f",
+      "bytes": 29076,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G3_L6-150G.png",
+      "source": "server/public/assets/monsters/G3_L6-150G.png",
+      "sha256": "e84e8e18a0f1e95043dcc4e702bb048eca1a83d907eecc072aad95c2171ec9dc",
+      "bytes": 25422,
+      "width": 151,
+      "height": 151
+    },
+    {
+      "texture": "monsters/G3_L5-small.png",
+      "source": "server/public/assets/monsters/G3_L5-small.png",
+      "sha256": "55c2d504d228affbcbacd2f48e885c291e2c16d355d0d7b29767b9052f9bf178",
+      "bytes": 5267,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/fly_6.png",
+      "source": "server/public/assets/monsters/fly_6.png",
+      "sha256": "038ef24cdfcd1199cdc0f485f9ba80216bb46c73fea0d6e6cbf4020bebadd624",
+      "bytes": 1484962,
+      "width": 1984,
+      "height": 735
+    },
+    {
+      "texture": "monsters/G3_L6-250.png",
+      "source": "server/public/assets/monsters/G3_L6-250.png",
+      "sha256": "78dbf4d3483710fc645a30de01817d3fabbfbdc0e1ac881e388f151177a91375",
+      "bytes": 87636,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G3_L6-150.png",
+      "source": "server/public/assets/monsters/G3_L6-150.png",
+      "sha256": "eab4a105a5a91481148b163bb42bfa0c2d0a15a2d1b859e5820481ad4c3e5624",
+      "bytes": 38487,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G3_L6-small.png",
+      "source": "server/public/assets/monsters/G3_L6-small.png",
+      "sha256": "a473efe3e48c2ce064bef8b97cb3fc6aa42ab231953f0af2943ef90e17d1e6f5",
+      "bytes": 6010,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "popups/guardian_select_fomor.png",
+      "source": "server/public/assets/popups/guardian_select_fomor.png",
+      "sha256": "a6a3e78e2e85d1cb55d13ba09584f49bba9723bb8d7842053bc77059f7e4a6d3",
+      "bytes": 27431,
+      "width": 175,
+      "height": 135
+    },
+    {
+      "texture": "monsters/korath_1.png",
+      "source": "server/public/assets/monsters/korath_1.png",
+      "sha256": "12a4f2f0d6330ebb533afa15c1c188220bbe765ad117ebae5984d03817a03fc6",
+      "bytes": 783391,
+      "width": 1152,
+      "height": 833
+    },
+    {
+      "texture": "monsters/G4_L1-250.png",
+      "source": "server/public/assets/monsters/G4_L1-250.png",
+      "sha256": "2974b559bb27742c882144f01db23025d1ca9c01bc8d77865d2673cc8c63522e",
+      "bytes": 23224,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G4_L1-150.png",
+      "source": "server/public/assets/monsters/G4_L1-150.png",
+      "sha256": "b61a659c0ae7904f814e252398c45ce278ff6f84307b9443def63ce8ef00d3a0",
+      "bytes": 10436,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L2-150G.png",
+      "source": "server/public/assets/monsters/G4_L2-150G.png",
+      "sha256": "3569fa63a4106dc54bd77c711816ffcbcec9d1f57af5daba4374edcdf6fec9c9",
+      "bytes": 21561,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L1-small.png",
+      "source": "server/public/assets/monsters/G4_L1-small.png",
+      "sha256": "57ae2f4e1972e2d4cc4914ef2aa0c3df556a034eb626b5d0ac02cf6468872215",
+      "bytes": 3263,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/korath_2.png",
+      "source": "server/public/assets/monsters/korath_2.png",
+      "sha256": "c85dd25b29fa1174f592d1ba52d833751284453de2a628406f239ca99cbcd1df",
+      "bytes": 1490636,
+      "width": 1904,
+      "height": 1377
+    },
+    {
+      "texture": "monsters/G4_L2-250.png",
+      "source": "server/public/assets/monsters/G4_L2-250.png",
+      "sha256": "6c19dd00b3711d08db3a971e045a6ae88c184d78f951bee856ecd4e8e6734a2b",
+      "bytes": 50256,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G4_L2-150.png",
+      "source": "server/public/assets/monsters/G4_L2-150.png",
+      "sha256": "3569fa63a4106dc54bd77c711816ffcbcec9d1f57af5daba4374edcdf6fec9c9",
+      "bytes": 21561,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L3-150G.png",
+      "source": "server/public/assets/monsters/G4_L3-150G.png",
+      "sha256": "dd6d81e5ec790d825c67132e37c5667b4c793d31381fd270b4bc8b063806b433",
+      "bytes": 25920,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L2-small.png",
+      "source": "server/public/assets/monsters/G4_L2-small.png",
+      "sha256": "f82da98b87c90e819a37c4a61ba821d6e568e89fd62c0383d35d3f724eb56849",
+      "bytes": 4715,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/korath_3.png",
+      "source": "server/public/assets/monsters/korath_3.png",
+      "sha256": "f39b51a5615ba1ee4daece82e907086ba636a6d066942130402a3fa1ce9536cd",
+      "bytes": 1800967,
+      "width": 2048,
+      "height": 1836
+    },
+    {
+      "texture": "monsters/G4_L3-250.png",
+      "source": "server/public/assets/monsters/G4_L3-250.png",
+      "sha256": "23b63170b17f9a83074d82da4c583b9b528ef690608487190bf1620c201854e2",
+      "bytes": 59972,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G4_L3-150.png",
+      "source": "server/public/assets/monsters/G4_L3-150.png",
+      "sha256": "dd6d81e5ec790d825c67132e37c5667b4c793d31381fd270b4bc8b063806b433",
+      "bytes": 25920,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L4-150G.png",
+      "source": "server/public/assets/monsters/G4_L4-150G.png",
+      "sha256": "a43eb5f45807be0b7015c1a5ad856a327fd63b2155e3bcb3896a5c6c814c6a25",
+      "bytes": 27515,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L3-small.png",
+      "source": "server/public/assets/monsters/G4_L3-small.png",
+      "sha256": "51202f533d5d2135ebf5c1db8f056c70d4b47776c6a135de372350d53f05e9f3",
+      "bytes": 5497,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/korath_4.png",
+      "source": "server/public/assets/monsters/korath_4.png",
+      "sha256": "8de1d120f6e9a49efe2f28157843c5a21c981c4cbee34a93b2c8ce351d9c4820",
+      "bytes": 2519938,
+      "width": 2448,
+      "height": 2460
+    },
+    {
+      "texture": "monsters/G4_L4-250.png",
+      "source": "server/public/assets/monsters/G4_L4-250.png",
+      "sha256": "870711c651f79989c2d4cfd14de1295f77648023016143971531a1cbda1fbe85",
+      "bytes": 64016,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G4_L4-150.png",
+      "source": "server/public/assets/monsters/G4_L4-150.png",
+      "sha256": "a43eb5f45807be0b7015c1a5ad856a327fd63b2155e3bcb3896a5c6c814c6a25",
+      "bytes": 27515,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L5-150G.png",
+      "source": "server/public/assets/monsters/G4_L5-150G.png",
+      "sha256": "d445f0ddfdaee202ed91a351bbe067f1ab97b853975f8db7bf95b999e3ec5647",
+      "bytes": 33251,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L4-small.png",
+      "source": "server/public/assets/monsters/G4_L4-small.png",
+      "sha256": "ce0ff48f7767709dc78025acc243bccb5a5be30178e59d0723c805869a2f39fd",
+      "bytes": 5790,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/korath_5.png",
+      "source": "server/public/assets/monsters/korath_5.png",
+      "sha256": "6718b1f06fdb133dec992bf2f44950cacbeff080c08bc5e3dbed2a17ae1668f2",
+      "bytes": 6417396,
+      "width": 3184,
+      "height": 4860
+    },
+    {
+      "texture": "monsters/G4_L5-250.png",
+      "source": "server/public/assets/monsters/G4_L5-250.png",
+      "sha256": "b82ae430e8efcb6d98a73d5327c6b569ed39afbf12054d21c86b4a64fff7a7ae",
+      "bytes": 76311,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G4_L5-150.png",
+      "source": "server/public/assets/monsters/G4_L5-150.png",
+      "sha256": "d445f0ddfdaee202ed91a351bbe067f1ab97b853975f8db7bf95b999e3ec5647",
+      "bytes": 33251,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L6-150G.png",
+      "source": "server/public/assets/monsters/G4_L6-150G.png",
+      "sha256": "3581b499f70cef047eb6b1b8db07c79661874736053516983cf5b1537d979a71",
+      "bytes": 35964,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L5-small.png",
+      "source": "server/public/assets/monsters/G4_L5-small.png",
+      "sha256": "fac2aafb45d51b67ebd53741981e0b186f607c642281d79f5e6ab1f198c74e63",
+      "bytes": 5055,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "monsters/korath_6.png",
+      "source": "server/public/assets/monsters/korath_6.png",
+      "sha256": "0eec151dadbd2897dbab22e98586d15b3f60f7978a72a01e571b5f8287fafa85",
+      "bytes": 5878080,
+      "width": 3232,
+      "height": 5010
+    },
+    {
+      "texture": "monsters/G4_L6-250.png",
+      "source": "server/public/assets/monsters/G4_L6-250.png",
+      "sha256": "7715c69c6f8620792b2ed36509c0a7233d6c72b6d949440d868571b40bee7b1d",
+      "bytes": 78819,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "texture": "monsters/G4_L6-150.png",
+      "source": "server/public/assets/monsters/G4_L6-150.png",
+      "sha256": "3581b499f70cef047eb6b1b8db07c79661874736053516983cf5b1537d979a71",
+      "bytes": 35964,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L7-150G.png",
+      "source": "server/public/assets/monsters/G4_L7-150G.png",
+      "sha256": "3581b499f70cef047eb6b1b8db07c79661874736053516983cf5b1537d979a71",
+      "bytes": 35964,
+      "width": 150,
+      "height": 150
+    },
+    {
+      "texture": "monsters/G4_L6-small.png",
+      "source": "server/public/assets/monsters/G4_L6-small.png",
+      "sha256": "bbd13c7ac6aa8c1708a8251994f36f5da787d4aeee2bc3468e93f271323e7e5e",
+      "bytes": 5265,
+      "width": 50,
+      "height": 50
+    },
+    {
+      "texture": "popups/guardian_select_korath.v2.png",
+      "source": "server/public/assets/popups/guardian_select_korath.v2.png",
+      "sha256": "192ed6f2c9dfddba883f71257684d25b55c33ba135acc463741c6de742430236",
+      "bytes": 27065,
+      "width": 175,
+      "height": 135
+    },
+    {
+      "texture": "monsters/krallen_1_rev_65.png",
+      "source": "server/public/assets/monsters/krallen_1_rev_65.png",
+      "sha256": "e8b29bc83d8c47f2593396f5e83b9dd18aeab0ab840a6f2e5655a37904b3f079",
+      "bytes": 2123175,
+      "width": 2080,
+      "height": 1280
+    },
+    {
+      "texture": "monsters/krallen_2_rev_65.png",
+      "source": "server/public/assets/monsters/krallen_2_rev_65.png",
+      "sha256": "ae1fc3df921b757eea3b45b9cb6ea3cd790d487b10ef220849fe6f4ae0b4e90e",
+      "bytes": 3001284,
+      "width": 2096,
+      "height": 1440
+    },
+    {
+      "texture": "monsters/krallen_3_rev_65.png",
+      "source": "server/public/assets/monsters/krallen_3_rev_65.png",
+      "sha256": "4f0d4f1090b29ed10a0048aaa5edda4e42951f5f80d06dddf5bacba688e22df9",
+      "bytes": 3640235,
+      "width": 2272,
+      "height": 1600
+    },
+    {
+      "texture": "buildings/monstercage/shadow.1.jpg",
+      "source": "server/public/assets/buildings/monstercage/shadow.1.jpg",
+      "sha256": "1cce0a0359ee2e9a71c4901d12009b0199aa2312d9c17b90d48db813219eced8",
+      "bytes": 3733,
+      "width": 287,
+      "height": 143
+    },
+    {
+      "texture": "buildings/monstercage/top.1.v2.png",
+      "source": "server/public/assets/buildings/monstercage/top.1.v2.png",
+      "sha256": "8e7ac513e3785407a8ce8d2b181f2e56a8ba78db9bf4eeba9df5455392762461",
+      "bytes": 25163,
+      "width": 258,
+      "height": 163
+    },
+    {
+      "texture": "source_client/shapes/2549.png",
+      "source": "client/shapes/2549.png",
+      "sha256": "59236edf3f11ad8b871aece308b58403df498efcd82dfd44e94d0ab1a066bf12",
+      "bytes": 253,
+      "width": 10,
+      "height": 10
+    }
+  ],
+  "derived": [
+    {
+      "texture": "derived/buildings/champions/114_L1_open.png",
+      "pixelWidth": 287,
+      "pixelHeight": 166,
+      "pivotX": 132,
+      "pivotY": 13,
+      "sha256": "b16434cac49d925952a3e06fcdbb7ec5f57e5fb8bc7172a6bfd87b194e2cb7bc",
+      "bytes": 30166,
+      "sourceLayers": [
+        {
+          "texture": "buildings/monstercage/shadow.1.jpg",
+          "offset": [
+            -132,
+            10
+          ]
+        },
+        {
+          "texture": "buildings/monstercage/top.1.v2.png",
+          "offset": [
+            -129,
+            -13
+          ]
+        }
+      ],
+      "method": "Original unscaled RGBA topopen and original multiply shadow converted to black alpha."
+    }
+  ],
+  "lifecycle": {
+    "schema": 1,
+    "sourceSimulationHz": 72,
+    "economicCommit": "immediate_host_action",
+    "journeysAreCosmetic": true,
+    "speedPixelsPerSecondPerSourceSpeed": {
+      "food": 18.0,
+      "championTravel": 27.0,
+      "championPen": 9.0
+    },
+    "food": {
+      "target": "current_champion_position",
+      "ignoreWalls": true,
+      "preferExistingResident": true,
+      "missingResidentsSpawnAtHousing": true,
+      "housingSpawnIsoRect": [
+        -60,
+        65,
+        135,
+        50
+      ],
+      "sacrifice": {
+        "scale": 0.8,
+        "distance": 100,
+        "gooDivisor": 400,
+        "height": 36,
+        "landingSound": "splat5"
+      },
+      "paidFeedingCreatesFoodWalkers": false
+    },
+    "freeze": {
+      "targetBuilding": 119,
+      "targetIsoRect": [
+        0,
+        0,
+        80,
+        80
+      ],
+      "ignoreWalls": true,
+      "removeAtArrival": true,
+      "directSound": null
+    },
+    "thaw": {
+      "spawnIsoOffset": [
+        0,
+        80
+      ],
+      "targetBuilding": 114,
+      "sourceCageReturnDoorIsoOffset": [
+        50,
+        60
+      ],
+      "ignoreWalls": true,
+      "sourceThawWaypointQuirk": "changeModeCage takes its doorway from the previous house (Chamber) before assigning the Cage; tickBCage then targets PointInCage.",
+      "flyingLandingSeconds": 1.2,
+      "flyingLandingEase": "Sine.easeOut",
+      "directSound": null
+    },
+    "release": {
+      "targetBuilding": 9,
+      "targetIsoRect": [
+        0,
+        0,
+        80,
+        80
+      ],
+      "ignoreWalls": true,
+      "resourcePayout": 0,
+      "flyingTakeoffSeconds": 2.0,
+      "flyingTakeoffEase": "Sine.easeIn",
+      "flyingAltitudePixels": 108,
+      "flyingLandingSeconds": 0.9,
+      "flyingLandingEase": "Sine.easeOut",
+      "cycleSound": "juice",
+      "gibletScale": 2,
+      "gibletDistance": 1000,
+      "gibletCapBeforeBuildingLevelMultiplier": 70,
+      "gibletLandingSound": "splat5"
+    },
+    "audio": {
+      "raiseDirect": null,
+      "evolutionDirect": null,
+      "feedingDirect": null,
+      "freezeDirect": null,
+      "thawDirect": null,
+      "namingPopup": "levelup",
+      "injuredAttackingRetreat": [
+        "monsterland1",
+        "monsterland2",
+        "monsterland3"
+      ],
+      "attackHit": "hit4",
+      "attackHitVolumeRange": [
+        0.1,
+        0.2
+      ]
+    },
+    "sources": {
+      "food": "CHAMPIONCAGE.FeedGuardian; MonsterBase.changeModeFeed; CreepBase.tickBDeathRun",
+      "freeze": "CHAMPIONCHAMBER.FreezeGuardian; ChampionBase.changeModeFreeze/tickBFreeze",
+      "thaw": "CHAMPIONCHAMBER.ThawGuardian; ChampionBase.changeModeCage/tickBCage",
+      "release": "ChampionBase.changeModeJuice/tickBJuice; BUILDING9.BlendGuardian/TickFast/AnimFrame",
+      "giblets": "GIBLETS.Create; GIBLET.init/Arrived"
+    }
+  },
+  "effects": {
+    "fomorProjectile": {
+      "texture": "source_client/shapes/2549.png",
+      "frameWidth": 10,
+      "frameHeight": 10,
+      "textureWidth": 10,
+      "textureHeight": 10,
+      "pivotX": 4.5,
+      "pivotY": 4.5,
+      "sourceScale": 1,
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "fps": 0,
+      "loop": false,
+      "source": "client/scripts/_assets/assets.swf:FIREBALL_CLIP frame 3",
+      "sourceFrame": 3,
+      "sourceShape": 2549,
+      "speedPixelsPerTick": 4,
+      "maximumSpeedProperty": 8,
+      "sourceSimulationHz": 72,
+      "animationMode": "translated_source_pose",
+      "glow": null
+    },
+    "fomorEnrage": {
+      "source": "Enrage.as:Enrage",
+      "appliesTo": "recipient sprite",
+      "rgb": 16724735,
+      "alpha": 0.6,
+      "blurX": 8,
+      "blurY": 8,
+      "strength": 4,
+      "quality": 3
+    }
+  },
+  "projectileSymbol": {
+    "symbol": "FIREBALL_CLIP",
+    "spriteId": 2550,
+    "frame": 3,
+    "shapeId": 2549,
+    "boundsPixels": [
+      -4.5,
+      4.5,
+      -4.5,
+      4.5
+    ],
+    "matrix": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "shapeSha256": "821ee76af284b081f843e3b499d695defc0a82553f51f61307d3a9f5d6dabec4"
+  },
+  "sharedSourceFiles": [
+    {
+      "source": "client/scripts/_assets/assets.swf",
+      "retained": "Original/Store/client/scripts/_assets/assets.swf",
+      "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+      "bytes": 2242443
+    }
+  ],
+  "originalPixelsModified": false,
+  "customDepthOnRenderedComponents": true,
+  "textureImport": {
+    "compression": "TC_Default",
+    "sRGB": true,
+    "normalMapDetection": false
+  }
+}

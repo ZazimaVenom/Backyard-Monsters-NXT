@@ -41,6 +41,26 @@
       "bytes": 271598,
       "sha256": "12b017340b09f671e29aa7140ab9b32a2cda894f63f3fb568c1da6352d03bd2f"
     },
+    "client/scripts/BUILDING8.as": {
+      "file": "client/scripts/BUILDING8.as",
+      "bytes": 5583,
+      "sha256": "30864f41cd336c83ee0c158d62f0ca5373954780f8bfbf244d8b940321c88e2c"
+    },
+    "client/scripts/BUILDING26.as": {
+      "file": "client/scripts/BUILDING26.as",
+      "bytes": 4954,
+      "sha256": "915301ed452c704186a112d3f201a3c25e3c467fc4dede082ecfb7bb71211cc5"
+    },
+    "client/scripts/ACADEMY.as": {
+      "file": "client/scripts/ACADEMY.as",
+      "bytes": 10814,
+      "sha256": "e383c7bed73fb76d9c9c8e4b593f5bd7c9208f843b1fe591cad3c7ad6dd73984"
+    },
+    "client/scripts/CREATURELOCKER.as": {
+      "file": "client/scripts/CREATURELOCKER.as",
+      "bytes": 62824,
+      "sha256": "06bf63980fd38d931d4630ded77b5e5d136772b3d6495c17ab21a70928975371"
+    },
     "client/scripts/GLOBAL.as": {
       "file": "client/scripts/GLOBAL.as",
       "bytes": 89645,
@@ -105,6 +125,376 @@
       "file": "server/public/gamestage/assets/english.json",
       "bytes": 338078,
       "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6"
+    },
+    "client/scripts/BUILDING13.as": {
+      "file": "client/scripts/BUILDING13.as",
+      "bytes": 23023,
+      "sha256": "3740086ebfe3211345fe20e8c2b9b07d4149971c3e94eb9d026b1de129177631"
+    },
+    "client/scripts/STOREPOPUP.as": {
+      "file": "client/scripts/STOREPOPUP.as",
+      "bytes": 492,
+      "sha256": "1d85f8bf62314630b5847d253ee114844a1bcf8b84c84fd40c59949c2c02a7b6"
+    },
+    "client/scripts/STOREITEM.as": {
+      "file": "client/scripts/STOREITEM.as",
+      "bytes": 523,
+      "sha256": "ed26d6f2aa2e81e59b9fc10d42f0bb972cbffb9909b62acb4b405c82c861d0cb"
+    },
+    "client/scripts/store_icon_CLIP.as": {
+      "file": "client/scripts/store_icon_CLIP.as",
+      "bytes": 271,
+      "sha256": "f4d48e54b597970892ab39c7f7b79c4644b4ed090e914f6bd9e977f877f19cbc"
+    },
+    "client/scripts/BRESOURCE.as": {
+      "file": "client/scripts/BRESOURCE.as",
+      "bytes": 22917,
+      "sha256": "a22dd023743b779a24a630f11b112a1a5b942b52a775d166d99819c746b6d489"
+    },
+    "client/scripts/_assets/assets.swf": {
+      "file": "client/scripts/_assets/assets.swf",
+      "bytes": 2242443,
+      "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820"
+    },
+    "client/shapes/381.png": {
+      "file": "client/shapes/381.png",
+      "bytes": 7893,
+      "sha256": "96f37815c353f811dacc2a94251941743559afb37ffe252d3e94c69b0b8492e5"
+    },
+    "client/shapes/383.png": {
+      "file": "client/shapes/383.png",
+      "bytes": 10409,
+      "sha256": "c51bcc742f5454c12b6cd4056d5dbe29a2d62efb115e81f69f14abc310137d1f"
+    },
+    "client/shapes/385.png": {
+      "file": "client/shapes/385.png",
+      "bytes": 13205,
+      "sha256": "1c66a1a74468ba709183a719575bf6e42bb3b56785dbd89a03b06d69251a95b8"
+    },
+    "client/shapes/387.png": {
+      "file": "client/shapes/387.png",
+      "bytes": 4415,
+      "sha256": "0b67d312bed2973997108bbd67a177c4d970aaf67858b856218a64f22eb4cd8b"
+    },
+    "client/shapes/389.png": {
+      "file": "client/shapes/389.png",
+      "bytes": 4811,
+      "sha256": "3b21c68a94cb48f0bd365b39a79778ab34b5b1a8efd4dc9df4ef8128e35d37c4"
+    },
+    "client/shapes/391.png": {
+      "file": "client/shapes/391.png",
+      "bytes": 6227,
+      "sha256": "6d596710b2c7fe69ac946352cf12166e6fe0c93f0aafd02078ec0cd2aaeb7a76"
+    },
+    "client/shapes/393.png": {
+      "file": "client/shapes/393.png",
+      "bytes": 7924,
+      "sha256": "d4eabfc1d4c8d7ca62cf1642c716d7c0700eda651f6d0d5a038f99d16bffec91"
+    },
+    "client/shapes/395.png": {
+      "file": "client/shapes/395.png",
+      "bytes": 9380,
+      "sha256": "19ace78a0f866146b61972cccb6f7b090bfdaab46fc87a53c05fdb0905118498"
+    },
+    "client/shapes/397.png": {
+      "file": "client/shapes/397.png",
+      "bytes": 11862,
+      "sha256": "1fe0738fa09b7b1d0ad35f3169ea83bcfa5f87d0842797c612ff1ba6d94f5df6"
+    },
+    "client/shapes/399.png": {
+      "file": "client/shapes/399.png",
+      "bytes": 8115,
+      "sha256": "85ebd79f84c3a09f85461e750dcab27e8520de4e8a1f6d1567b113ebfa96ab86"
+    },
+    "client/shapes/401.png": {
+      "file": "client/shapes/401.png",
+      "bytes": 10130,
+      "sha256": "7a12718766517922b3a39bec5bcdeac65664601951a71a242aed42d9f038b410"
+    },
+    "client/shapes/403.png": {
+      "file": "client/shapes/403.png",
+      "bytes": 13068,
+      "sha256": "c3c8f23df83c383265b15acae6ac06e705fa29b9c69bad16b9fd2216454b5cfb"
+    },
+    "client/shapes/405.png": {
+      "file": "client/shapes/405.png",
+      "bytes": 15700,
+      "sha256": "9ada71a663ca3d17805ebfa85367a9602eb3694eefc71168c99d7d142e33b17d"
+    },
+    "client/shapes/407.png": {
+      "file": "client/shapes/407.png",
+      "bytes": 15818,
+      "sha256": "f79655e215dfa948ca4f73f9376642c6c257cad909caa434afcb39baec7658fc"
+    },
+    "client/shapes/409.png": {
+      "file": "client/shapes/409.png",
+      "bytes": 15717,
+      "sha256": "f2cdc947b363f2f42d1219f98cdeea046675a251e6903853b033db66a14e9399"
+    },
+    "client/shapes/366.png": {
+      "file": "client/shapes/366.png",
+      "bytes": 8572,
+      "sha256": "ebaebb221c66c20b9708cb9d9e1517a0a6ead5bf937ab30f027a6af427af0dd8"
+    },
+    "client/scripts/SPRITES.as": {
+      "file": "client/scripts/SPRITES.as",
+      "bytes": 20218,
+      "sha256": "b9f309a94ffddbab922d499e911cdfd872aa70bdb4a6021f87c5ee9af42c1339"
+    },
+    "client/scripts/UI_WORKERS.as": {
+      "file": "client/scripts/UI_WORKERS.as",
+      "bytes": 8090,
+      "sha256": "733ff2806643dec7f1f037151d7b30e8b4a141ab4416c4060e43988658189672"
+    },
+    "client/scripts/icon_worker.as": {
+      "file": "client/scripts/icon_worker.as",
+      "bytes": 376,
+      "sha256": "4c7ab85a0cccfe178f0c8ccda924136ad6c49a8fc694ddb5a7ac910aa5a7b2ab"
+    },
+    "client/scripts/SWC_ALL_fla/workerIcon_433.as": {
+      "file": "client/scripts/SWC_ALL_fla/workerIcon_433.as",
+      "bytes": 313,
+      "sha256": "60fe0195981c5d48dc19a672b994da08404bc7b4436094063cbcc4dd629be652"
+    },
+    "client/shapes/130.png": {
+      "file": "client/shapes/130.png",
+      "bytes": 1143,
+      "sha256": "cb8e50e76af70e8c3b7c0e14b7378a6a7479e72ce8155115b6032e28f7a88f76"
+    },
+    "client/shapes/132.png": {
+      "file": "client/shapes/132.png",
+      "bytes": 1284,
+      "sha256": "9e115a283aa3a85a0ad33e81089e51fd8e442dc0a7989feb745b950d8c08de12"
+    },
+    "client/scripts/BUILDINGINFO.as": {
+      "file": "client/scripts/BUILDINGINFO.as",
+      "bytes": 31624,
+      "sha256": "c73f3b4806d9ab445fff2186a1f378d76b9ae417a050bf201431a8edd62b1d9b"
+    },
+    "client/scripts/com/monsters/monsters/MonsterBase.as": {
+      "file": "client/scripts/com/monsters/monsters/MonsterBase.as",
+      "bytes": 52480,
+      "sha256": "f8bd10187026024407b1ebd020102a9b9ac9f75612bedc427dbbc568359047e5"
+    },
+    "server/src/controllers/base/save/handlers/purchaseHandler.ts": {
+      "file": "server/src/controllers/base/save/handlers/purchaseHandler.ts",
+      "bytes": 2068,
+      "sha256": "a4d9f1e0e8e396779f61369b57a22f704f4067466e0a72438c9700a8587ef351"
+    },
+    "server/src/services/base/updateMonsters.ts": {
+      "file": "server/src/services/base/updateMonsters.ts",
+      "bytes": 1361,
+      "sha256": "c6d64a9fa48e43f86a0e6296517efc36306526cb4d19103ceeaac363f36b14da"
+    },
+    "server/public/assets/monsters/worker.png": {
+      "file": "server/public/assets/monsters/worker.png",
+      "bytes": 26637,
+      "sha256": "8357c61c2da3272555ce219c49aab91f1943cbe7bf560403c25d6f56468efbb4"
+    },
+    "client/scripts/BUILDING20.as": {
+      "file": "client/scripts/BUILDING20.as",
+      "bytes": 1848,
+      "sha256": "2f1907ae806a19cb9f4e6622b2743ca6bd92ebbec354306b763dbf8a7fa12448"
+    },
+    "client/scripts/BUILDING21.as": {
+      "file": "client/scripts/BUILDING21.as",
+      "bytes": 2420,
+      "sha256": "f45f0e5544e64f17ec29d44596a43744ddeac03d1358bf699b5cc691a51f5aa8"
+    },
+    "client/scripts/BUILDING23.as": {
+      "file": "client/scripts/BUILDING23.as",
+      "bytes": 4023,
+      "sha256": "17f8102f84a8c09dc173cf42a0b0d3109ba7db6b0871481ed0a8719609933b16"
+    },
+    "client/scripts/BUILDING25.as": {
+      "file": "client/scripts/BUILDING25.as",
+      "bytes": 9600,
+      "sha256": "9fe7f6916f13624431fec43595db0467c46dd4e06e5c415d929ff352b9921e3a"
+    },
+    "client/scripts/BUILDING115.as": {
+      "file": "client/scripts/BUILDING115.as",
+      "bytes": 8603,
+      "sha256": "627a2f5b87f775cc02fd1fdf04aa5ed2ef60d7eebcbd8d293dffb7b6c258ca56"
+    },
+    "client/scripts/BUILDING118.as": {
+      "file": "client/scripts/BUILDING118.as",
+      "bytes": 11822,
+      "sha256": "9d53331f659fb62631be112ed105ba6c669995b123e030216fd1d910576f9a7d"
+    },
+    "client/scripts/INFERNOQUAKETOWER.as": {
+      "file": "client/scripts/INFERNOQUAKETOWER.as",
+      "bytes": 12894,
+      "sha256": "c0bead7b234019f14d0c0e6fe6bea7e5265ea90a140fca16a4afb9f9dfd3ffc4"
+    },
+    "client/scripts/INFERNO_CANNON_TOWER.as": {
+      "file": "client/scripts/INFERNO_CANNON_TOWER.as",
+      "bytes": 1596,
+      "sha256": "67bd1b741128ece9889b40f4ccf229973969144b23eed50f47c1ed503ae6cf0a"
+    },
+    "client/scripts/INFERNO_MAGMA_TOWER.as": {
+      "file": "client/scripts/INFERNO_MAGMA_TOWER.as",
+      "bytes": 5327,
+      "sha256": "e708a458e266bc9107afe6ccc5d11f56d7977273b6e6aa6354135bc939a1a27a"
+    },
+    "client/scripts/SpurtzCannon.as": {
+      "file": "client/scripts/SpurtzCannon.as",
+      "bytes": 10607,
+      "sha256": "6129875e78c04978aaa097e90d0908d9c2d6f333b94ebb17dd951d4c8a3dd4ca"
+    },
+    "client/scripts/com/monsters/monsters/components/modifiers/MonsterDust.as": {
+      "file": "client/scripts/com/monsters/monsters/components/modifiers/MonsterDust.as",
+      "bytes": 661,
+      "sha256": "0e3aa6eb387331960e0f8c4e4fe475cdb1f7d8c6201916c460069ecbdb2a5e57"
+    },
+    "client/scripts/com/monsters/monsters/components/modifiers/BeastMode.as": {
+      "file": "client/scripts/com/monsters/monsters/components/modifiers/BeastMode.as",
+      "bytes": 432,
+      "sha256": "cc9f71b643699fed305bd64666080034ccca7392ffec4c792bf6378799857cbd"
+    },
+    "client/scripts/com/monsters/monsters/components/modifiers/HyperSpeed.as": {
+      "file": "client/scripts/com/monsters/monsters/components/modifiers/HyperSpeed.as",
+      "bytes": 556,
+      "sha256": "380adfa897f2b5b3aa09ce3f8dd778c22c755a05c9eab86376bb3137abda897c"
+    },
+    "client/scripts/com/monsters/monsters/components/modifiers/ArmorPropertyModifier.as": {
+      "file": "client/scripts/com/monsters/monsters/components/modifiers/ArmorPropertyModifier.as",
+      "bytes": 986,
+      "sha256": "2db8cfbde4c77ca27d8a207870c940f8fb2945c5795fb9ee03b10f67fdd1c303"
+    },
+    "client/scripts/com/monsters/monsters/components/modifiers/MultiplicationPropertyModifier.as": {
+      "file": "client/scripts/com/monsters/monsters/components/modifiers/MultiplicationPropertyModifier.as",
+      "bytes": 498,
+      "sha256": "f7a0696a246af37f73441bdd3056d23bc96e094bd649af0af6427b26f250aa7b"
+    },
+    "client/scripts/com/monsters/monsters/components/modifiers/DivisionModifier.as": {
+      "file": "client/scripts/com/monsters/monsters/components/modifiers/DivisionModifier.as",
+      "bytes": 467,
+      "sha256": "de4b4b3e3bf635082036bd33f6ff8a9658243545c198e20538d7c9d047c1b3f4"
+    },
+    "client/shapes/411.png": {
+      "file": "client/shapes/411.png",
+      "bytes": 12202,
+      "sha256": "1e274df8f2eabadd43edc2f6a21de8670fa522ea2d8a6616b8ea9f6bde553979"
+    },
+    "client/shapes/413.png": {
+      "file": "client/shapes/413.png",
+      "bytes": 13779,
+      "sha256": "671de4026f63c1c7d31f474357030c2a66a0099679bb646e2c096c14cb9b8e6c"
+    },
+    "client/shapes/415.png": {
+      "file": "client/shapes/415.png",
+      "bytes": 14329,
+      "sha256": "b23eab039ce400c4faf44fdab2dbd5ec266170486d11622385706d8a02a67089"
+    },
+    "client/shapes/427.png": {
+      "file": "client/shapes/427.png",
+      "bytes": 15911,
+      "sha256": "27c9ab020f5684157549d0cb4430240f279689c40b1161506cd7652c074a83a6"
+    },
+    "client/shapes/435.png": {
+      "file": "client/shapes/435.png",
+      "bytes": 15255,
+      "sha256": "0164d725d4c9d3d7e8b0cd45d789a5bed3cfb68c90c09251fb182f5abb3d14f6"
+    },
+    "client/shapes/433.png": {
+      "file": "client/shapes/433.png",
+      "bytes": 15715,
+      "sha256": "5527d2c5e50e6f426abcbb3210742cc5c26d95cbde9ce891661efba9dfdfeaa7"
+    },
+    "client/shapes/425.png": {
+      "file": "client/shapes/425.png",
+      "bytes": 15898,
+      "sha256": "0285d90dc90d0d8b163cdd3e84730898264624c98962ad98aed64b3236ea4ff0"
+    },
+    "client/shapes/437.png": {
+      "file": "client/shapes/437.png",
+      "bytes": 5878,
+      "sha256": "e35def262c03f2ac99aa1036ded7302202768febc42251a1cba0919565b78d93"
+    },
+    "client/shapes/439.png": {
+      "file": "client/shapes/439.png",
+      "bytes": 7684,
+      "sha256": "0906ca105a2d8595f5a8364826e08fcdfae960038210f3dac43b332f082f13a5"
+    },
+    "client/shapes/441.png": {
+      "file": "client/shapes/441.png",
+      "bytes": 9528,
+      "sha256": "ebd076037e1848bda276af0c21aae14003e6a3d145bb99413822df9fc8b8a0d5"
+    },
+    "client/shapes/443.png": {
+      "file": "client/shapes/443.png",
+      "bytes": 3462,
+      "sha256": "04e7a2a6fae468b2db7aaba24a7120ad2d6ecbf69f5110ba3a97e4d0d25f7517"
+    },
+    "client/shapes/445.png": {
+      "file": "client/shapes/445.png",
+      "bytes": 4727,
+      "sha256": "af54055b938d2912dedd84d9eff6effe67cd4a8b4a6a66362d241e6d88981b17"
+    },
+    "client/shapes/447.png": {
+      "file": "client/shapes/447.png",
+      "bytes": 5307,
+      "sha256": "b9cba657c657140eba4e825e7cceb26bd4a0af0998a611326898349afa5f1f57"
+    },
+    "client/shapes/449.png": {
+      "file": "client/shapes/449.png",
+      "bytes": 5389,
+      "sha256": "64f8e68788dbd290a11d573cba1afcfe41f8b3a01e2a44ea56d6549d58cfd319"
+    },
+    "client/shapes/451.png": {
+      "file": "client/shapes/451.png",
+      "bytes": 8425,
+      "sha256": "ebc3410b47427fc583500980f316ca7fd7564afe2e906f8fd11c3b52a1138a1f"
+    },
+    "client/shapes/453.png": {
+      "file": "client/shapes/453.png",
+      "bytes": 9718,
+      "sha256": "a964b7a6e6088a5f52104a269578a5109b4a7430c6fb80ffa6736dcfe17c0c4b"
+    },
+    "client/shapes/455.png": {
+      "file": "client/shapes/455.png",
+      "bytes": 6463,
+      "sha256": "f824d9518c852092590b79d1d1fadd5eb0e73eb9339eb127d025d58097df4956"
+    },
+    "client/shapes/457.png": {
+      "file": "client/shapes/457.png",
+      "bytes": 10407,
+      "sha256": "334c205e736bb2089e5e5b44763492cfc87a366780882e3764a4824872e65a93"
+    },
+    "client/shapes/459.png": {
+      "file": "client/shapes/459.png",
+      "bytes": 13525,
+      "sha256": "1341c730a704f6ebfda76d9f608657927e432f848c643dd8641ca095a484eeb4"
+    },
+    "client/shapes/461.png": {
+      "file": "client/shapes/461.png",
+      "bytes": 15206,
+      "sha256": "ee352ed2080c380b4a88421a345231812682aae8768175e56e12b852c45bbebd"
+    },
+    "client/shapes/463.png": {
+      "file": "client/shapes/463.png",
+      "bytes": 15321,
+      "sha256": "c73f8b2b7fa7ebedeb89b18b4883dd442025dde820ae1a5c96c9c3cdd13d4c37"
+    },
+    "client/shapes/465.png": {
+      "file": "client/shapes/465.png",
+      "bytes": 15456,
+      "sha256": "14d65091ce20045f9877a3c438f365d0a57a979317ce4c8e05e086d6a093a14a"
+    },
+    "client/shapes/471.png": {
+      "file": "client/shapes/471.png",
+      "bytes": 16175,
+      "sha256": "9b0ba9976dd5ac1d5e4760368426b0570c61c4c66e5083521539a81254c7824d"
+    },
+    "client/shapes/379.png": {
+      "file": "client/shapes/379.png",
+      "bytes": 13546,
+      "sha256": "cf547f5b739969a997cf593d47f4593a389785a0640fe5a9607799afa6c627bb"
+    },
+    "client/shapes/364.png": {
+      "file": "client/shapes/364.png",
+      "bytes": 13583,
+      "sha256": "8661f0a6fa7bc1d80111b161c8ab0f89fc7ef169209e43e0f7b1b5e879f30363"
     }
   }
 }

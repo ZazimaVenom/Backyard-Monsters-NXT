@@ -1,5 +1,7 @@
 # Backyard Monsters Refitted: source audit and parity ledger
 
+**Current continuation, 2 December 2026 (Sydney):** v0.2.4 implements the default old Yard Planner, source building 10, following `PLANNER`, `PLANNERPOPUP`, `plannerBuilding` and `BUILDINGINFO`. Source glyphs and zoom levels are retained. Immediate host-validated moves save through existing world positions. NXT's existing 20-pixel placement grid, larger collision footprints and stricter move restrictions remain explicit compatibility adaptations. See `YARD_PLANNER.md` and `PLANNER_ART.md`; the historic audit below is not a current feature-completeness claim.
+
 Audit date: 26 November 2026. Input: the supplied two-part `backyard-monsters-refitted` RAR. Paths below are relative to its extracted root. This audit describes original source, not completed Unreal functionality.
 
 Earlier update, 27 November 2026: source preview 0.1.2 implements the normal Locker/Academy progression flow and per-level training/combat stats. `MONSTER_PROGRESSION.md` records the implementation and remaining differences. Source preview 0.1.3 additionally implements the resident/combat presentation changes recorded in `COMBAT_AND_YARD.md`. The initial-contract gap table below remains a historical baseline; it is not the latest implementation status.

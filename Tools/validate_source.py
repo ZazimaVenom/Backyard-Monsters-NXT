@@ -170,7 +170,44 @@ def validate(project: Path, skip_hashes: bool = False) -> dict:
                     check(isinstance(value, (int, float)) and math.isfinite(value), f'{context}: invalid source pivot {axis}.')
             for req in level.get('requirements', []):
                 check(isinstance(req, list) and len(req) == 3 and all(isinstance(v, (int, float)) for v in req), f'Building {bid}: malformed prerequisite tuple.')
-    if unavailable: warnings.append('Source records without usable building art remain unavailable: ' + ', '.join(map(str, unavailable)))
+    if unavailable:
+        warnings.append('Surface catalog records without usable building art: ' + ', '.join(map(str, unavailable))
+            + '. This warning applies only to catalog.buildings; separate Inferno definitions are checked independently.')
+    inferno_buildings = catalog.get('infernoBuildings', [])
+    check(isinstance(inferno_buildings, list) and len(inferno_buildings) == 135,
+          'Separate Inferno source catalog should retain all135 records, including disabled records.')
+    inferno_by_id = {b.get('id'): b for b in inferno_buildings if isinstance(b, dict)}
+    check(len(inferno_by_id) == len(inferno_buildings), 'Duplicate Inferno building IDs.')
+    # These original Inferno structures have no usable surface counterparts.
+    # Validate their realm-specific art explicitly instead of implying that
+    # missing overworld placeholders make Compound/Blast Tower unavailable.
+    for identity, count in ((128, 6), (130, 7)):
+        building = inferno_by_id.get(identity, {})
+        context = f'Inferno building {identity}'
+        check(building.get('resourceDomain') == 'inferno', f'{context}: must use the independent Inferno definition.')
+        reference(building.get('texture', ''), context)
+        levels = building.get('levels', [])
+        check([level.get('level') for level in levels] == list(range(1, count + 1)),
+              f'{context}: original level sequence is incomplete.')
+        for level in levels:
+            level_context = f'{context} level {level.get("level")}'
+            reference(level.get('texture', ''), level_context)
+            for state in ('composite', 'damagedComposite', 'destroyedComposite'):
+                composite = level.get(state, {})
+                reference(composite.get('texture', ''), level_context + ' ' + state)
+                image = by_source.get(composite.get('texture'), {})
+                check(composite.get('pixelWidth') == image.get('width')
+                      and composite.get('pixelHeight') == image.get('height'),
+                      f'{level_context} {state}: dimensions differ from the original prepared image.')
+            if identity == 130:
+                variants = level.get('infernoTowerLayers', {})
+                check(set(variants) == {'normal', 'damaged'}, f'{level_context}: original turret states are incomplete.')
+                for state, variant in variants.items():
+                    reference(variant.get('base', {}).get('texture', ''), level_context + ' ' + state + ' static base')
+                    strips = variant.get('layers', [])
+                    check(bool(strips), f'{level_context} {state}: original aiming strip is missing.')
+                    for strip in strips:
+                        authored_atlas(strip, level_context + ' ' + state + ' turret')
     for m in monsters:
         mid = m.get('id')
         reference(m.get('texture', ''), f'Monster {mid}', optional=True)
@@ -283,6 +320,166 @@ def validate(project: Path, skip_hashes: bool = False) -> dict:
                 check((animation.get('frameWidth'), animation.get('frameHeight'), animation.get('pivotX'), animation.get('pivotY'))
                       == (138, 100, 66, 15) and not animation.get('damaged'),
                       f'{context}: Bunker original layer bounds/pivot or damaged fallback changed.')
+            if animation.get('mode') == 'juicer':
+                check(building.get('id') == 9 and animation.get('frames') == 51
+                      and animation.get('sourcePlaybackFrames') == 52
+                      and animation.get('sourceFrameCycle') == list(range(51)) + [50],
+                      f'{context}: Juicer must clamp the missing source endpoint to cell50.')
+                check(animation.get('fps') == 20 and animation.get('sourceDisplayHz') == 40
+                      and animation.get('sourceTickDivisor') == 2 and animation.get('loop') is False,
+                      f'{context}: Juicer must use original arrival-driven playback, not an idle loop.')
+                check((animation.get('frameWidth'), animation.get('frameHeight'), animation.get('pivotX'), animation.get('pivotY'))
+                      == (99, 84, 44, 17) and not animation.get('damaged'),
+                      f'{context}: Juicer original composite geometry or damaged fallback changed.')
+    # The Lab's unequal source strips advance independently; flattening them
+    # into a 32-frame loop would restart the five-frame layers prematurely.
+    lab_building = next((b for b in buildings if b.get('id') == 116), {})
+    check(len(lab_building.get('levels', [])) == 3, 'Monster Lab must retain its three source building levels.')
+    for level in lab_building.get('levels', []):
+        context = f'Monster Lab level {level.get("level")} layered animation'
+        layered = level.get('layeredAnimation', {})
+        base = layered.get('base', {})
+        reference(base.get('texture', ''), context + ' base')
+        image = by_source.get(base.get('texture'), {})
+        check(base.get('pixelWidth') == image.get('width') and base.get('pixelHeight') == image.get('height'),
+              context + ': base dimensions must match authored pixels.')
+        layers = layered.get('layers', [])
+        check([layer.get('key') for layer in layers] == ['anim', 'anim2', 'anim3'],
+              context + ': original independent layer order changed.')
+        check([layer.get('frames') for layer in layers] == [32, 5, 5],
+              context + ': original independent frame periods changed.')
+        for layer in layers:
+            authored_atlas(layer, context + ' ' + str(layer.get('key')))
+            cycle = layer.get('sourceFrameCycle', [])
+            check(isinstance(cycle, list) and bool(cycle)
+                  and all(isinstance(frame, int) and 0 <= frame < layer.get('frames', 0) for frame in cycle),
+                  context + ': source cycle escapes authored strip.')
+            check(layer.get('mode') == 'activity' and layer.get('activityGate') == 'labResearch',
+                  context + ': animation must be gated by authoritative research activity.')
+            check(layer.get('sourceDisplayHz') == 40 and layer.get('fastTickDivisor') == 3
+                  and layer.get('slowTickDivisor') == 10 and layer.get('pausedFrameBehavior') == 'hold',
+                  context + ': source research cadence or pause behavior changed.')
+    lab_rules = read_json(data / 'lab-rules.json')
+    lab_art = read_json(data / 'lab-art.json')
+    lab_order = ['C3', 'C4', 'C7', 'C8', 'C5', 'C9', 'C11', 'C13', 'C14', 'C12']
+    check(lab_rules.get('schema') == 1 and lab_rules.get('buildingType') == 116 and lab_rules.get('maxPowerLevel') == 3,
+          'Monster Lab rule schema or original identity changed.')
+    check([p.get('type') for p in lab_rules.get('powers', [])] == lab_order,
+          'Monster Lab must retain all ten powers in source order.')
+    for index, power in enumerate(lab_rules.get('powers', []), 1):
+        check(power.get('order') == index and all(isinstance(power.get(k), str) and bool(power[k])
+              for k in ('name', 'description', 'upgradeDescription', 'abilityLabel')),
+              'Monster Lab power presentation metadata is incomplete.')
+        levels = power.get('levels', [])
+        check(len(levels) == 3, 'Monster Lab power must have three research ranks.')
+        for rank, research in enumerate(levels, 1):
+            check(research.get('level') == rank and research.get('requiredLabLevel') == rank
+                  and research.get('requiredMonsterLevel') == rank + 1,
+                  'Monster Lab source training or Lab-level gate changed.')
+            for key in ('putty', 'seconds'):
+                value = research.get(key)
+                check(isinstance(value, int) and not isinstance(value, bool) and 0 < value < 1000000000,
+                      'Monster Lab research cost/time must be a positive bounded source integer.')
+    check(lab_art.get('schema') == 1 and lab_art.get('buildingType') == 116
+          and [p.get('type') for p in lab_art.get('powers', [])] == lab_order,
+          'Monster Lab artwork must follow its source power order.')
+    for power in lab_art.get('powers', []):
+        for key in ('portrait', 'status', 'icon'):
+            reference(power.get(key, ''), 'Monster Lab ' + str(power.get('type')) + ' ' + key)
+    for relative, meta in lab_art.get('inputs', {}).items():
+        reference(relative, 'Monster Lab original artwork')
+        check(by_source.get(relative, {}).get('sha256') == meta.get('sha256'),
+              'Monster Lab artwork differs from its retained source pixels: ' + relative)
+    lab_sources = lab_art.get('sourceFiles', {})
+    check(bool(lab_sources), 'Monster Lab source provenance is missing.')
+    for relative, meta in lab_sources.items():
+        retained = PurePosixPath(meta.get('file', ''))
+        shared_swf = (relative == 'client/scripts/_assets/assets.swf'
+                      and str(retained) == 'Original/Store/client/scripts/_assets/assets.swf')
+        safe = not retained.is_absolute() and '..' not in retained.parts and (str(retained).startswith('Original/Lab/') or shared_swf)
+        if not check(safe, 'Unsafe Monster Lab retained source path: ' + relative): continue
+        path = data.joinpath(*retained.parts)
+        if not check(path.is_file(), 'Monster Lab retained source is missing: ' + relative): continue
+        raw = path.read_bytes()
+        check(len(raw) == meta.get('bytes') and hashlib.sha256(raw).hexdigest() == meta.get('sha256'),
+              'Monster Lab retained source changed: ' + relative)
+    catapult_building = next((b for b in buildings if b.get('id') == 51), {})
+    check(catapult_building.get('size') == 90 and catapult_building.get('sourceNominalSize') == 190
+          and len(catapult_building.get('levels', [])) == 4,
+          'Catapult must preserve its 90px foundation, 190px nominal targeting size and four source levels.')
+    catapult_rules = read_json(data / 'catapult-rules.json')
+    catapult_art = read_json(data / 'catapult-art.json')
+    catapult_ids = ['tw0', 'tw1', 'tw2', 'pb0', 'pb1', 'pb2', 'pb3', 'pu0', 'pu1', 'pu2', 'pu3']
+    check(catapult_rules.get('schema') == 1 and catapult_rules.get('buildingType') == 51,
+          'Catapult rule schema or original building identity changed.')
+    bombs = catapult_rules.get('bombs', [])
+    check([b.get('id') for b in bombs] == catapult_ids, 'Catapult must retain all eleven original ammunition choices.')
+    expected_bombs = [
+        (1, 10000, 1, 200, 200, 2200), (1, 100000, 1, 200, 200, 7000), (1, 5000000, 1, 200, 200, 50000),
+        (2, 10000, 2, 200, 200, 2400), (2, 100000, 2, 200, 300, 9000),
+        (2, 2000000, 2, 200, 350, 30000), (2, 10000000, 2, 200, 400, 75000),
+        (3, 10000, 3, 25, 150, 0), (3, 100000, 3, 37, 150, 0),
+        (3, 5000000, 3, 43, 300, 0), (3, 10000000, 3, 50, 500, 0),
+    ]
+    for bomb, expected in zip(bombs, expected_bombs):
+        check(tuple(bomb.get(k) for k in ('resource', 'cost', 'catapultLevel', 'particles', 'radius', 'damage')) == expected,
+              'Catapult source ammunition rules changed: ' + str(bomb.get('id')))
+        reference(bomb.get('image', ''), 'Catapult ammunition ' + str(bomb.get('id')))
+        check(bool(bomb.get('name')), 'Catapult original ammunition label missing.')
+    for bomb, expected in zip(bombs[7:], [(1.2,10,.2), (1.4,15,.4), (1.8,30,.7), (2,40,.9)]):
+        check(tuple(bomb.get(k) for k in ('speed', 'speedlength', 'damageMult')) == expected,
+              'Putty must retain active source movement/interval, duration and incoming damage reduction.')
+    check(catapult_art.get('schema') == 1 and catapult_art.get('buildingType') == 51
+          and [b.get('id') for b in catapult_art.get('bombs', [])] == catapult_ids,
+          'Catapult artwork must retain all eleven original ammunition choices.')
+    for relative, meta in catapult_art.get('inputs', {}).items():
+        reference(relative, 'Catapult original artwork')
+        check(by_source.get(relative, {}).get('sha256') == meta.get('sha256'),
+              'Catapult artwork differs from its retained source pixels: ' + relative)
+    for effect_id, effect in catapult_art.get('effects', {}).items():
+        reference(effect.get('texture', ''), 'Catapult effect ' + effect_id)
+        check(effect.get('columns', 0) * effect.get('frameWidth', 0) == effect.get('pixelWidth')
+              and effect.get('rows', 0) * effect.get('frameHeight', 0) == effect.get('pixelHeight')
+              and effect.get('rowStride') == effect.get('frameHeight'),
+              'Catapult effect must address actual source atlas cells: ' + effect_id)
+    for family, sound in catapult_art.get('sounds', {}).items():
+        for key, digest_key in [('original', 'sha256Original'), ('playback', 'sha256Playback')]:
+            relative = sound.get(key, '')
+            check(relative in by_source and by_source[relative].get('sha256') == sound.get(digest_key),
+                  'Catapult original/conversion audio changed or missing: ' + family + ' ' + key)
+    check(catapult_rules.get('combatRules', {}).get('immuneBuildingTypes') == [114, 139],
+          'Champion Cage and source-untargetable Resource Outpost must not receive Catapult damage.')
+    catapult_sources = catapult_art.get('sourceFiles', {})
+    check(len(catapult_sources) >= 15, 'Catapult source provenance is incomplete.')
+    for relative, meta in catapult_sources.items():
+        retained = PurePosixPath(meta.get('file', ''))
+        shared = str(retained) in {'Original/Store/client/scripts/_assets/assets.swf',
+                                  'Original/Missions/server/public/gamestage/assets/english.json',
+                                  'Original/MapRoom3/client/scripts/YARD_PROPS.as',
+                                  'Original/MapRoom3/client/scripts/BFOUNDATION.as',
+                                  'Original/MapRoom3/client/scripts/ResourceOutpost.as'}
+        safe = not retained.is_absolute() and '..' not in retained.parts and (str(retained).startswith('Original/Catapult/') or shared)
+        if not check(safe, 'Unsafe Catapult retained source path: ' + relative): continue
+        path = data.joinpath(*retained.parts)
+        if not check(path.is_file(), 'Missing Catapult original reference: ' + relative): continue
+        raw = path.read_bytes()
+        check(len(raw) == meta.get('bytes') and hashlib.sha256(raw).hexdigest() == meta.get('sha256'),
+              'Catapult retained source changed: ' + relative)
+    lab_combat_sources = read_json(data / 'Original/LabCombat/provenance.json')
+    combat_references = lab_combat_sources.get('files', [])
+    check(lab_combat_sources.get('schema') == 1 and len(combat_references) == 41,
+          'Monster Lab must retain the active class/component/dispatch audit references.')
+    check(len({entry.get('path') for entry in combat_references}) == len(combat_references),
+          'Monster Lab combat source references must have unique upstream identities.')
+    for meta in combat_references:
+        relative = PurePosixPath(meta.get('retainedPath', ''))
+        if not check(bool(str(relative)) and not relative.is_absolute() and '..' not in relative.parts,
+                     'Unsafe retained Lab combat source path.'): continue
+        path = data / 'Original' / relative
+        if not check(path.is_file(), 'Missing retained Lab combat source: ' + str(relative)): continue
+        raw = path.read_bytes()
+        check(len(raw) == meta.get('bytes') and hashlib.sha256(raw).hexdigest() == meta.get('sha256'),
+              'Retained Lab combat source differs from its supplied original: ' + str(relative))
     for effect_id, effect in catalog.get('effects', {}).items():
         authored_atlas(effect, f'Effect {effect_id}')
     worker_sprite = sprite_catalog.get('worker', {})
@@ -504,7 +701,7 @@ def validate(project: Path, skip_hashes: bool = False) -> dict:
             'passed':not errors, 'checks':checks, 'manifest_assets':len(by_source), 'importable_assets':importable_count,
             'atlas_descriptors_checked':atlas_descriptors_checked, 'atlas_images_checked':len(atlas_image_sizes),
             'experience_thresholds':len(thresholds) if isinstance(thresholds, list) else 0,
-            'asset_bytes_hashed':hashed_bytes, 'building_records':len(buildings), 'monster_records':len(monsters),
+            'asset_bytes_hashed':hashed_bytes, 'building_records':len(buildings), 'inferno_building_records':len(inferno_buildings), 'monster_records':len(monsters),
             'errors':errors, 'warnings':warnings}
 
 
@@ -519,7 +716,7 @@ def main() -> int:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(('PASS' if result['passed'] else 'FAIL') + ': offline source/asset validation only')
-    print(f"{result['checks']} checks; {result['manifest_assets']} assets; {result['building_records']} building records; {result['monster_records']} monster records")
+    print(f"{result['checks']} checks; {result['manifest_assets']} assets; {result['building_records']} surface building records; {result['inferno_building_records']} Inferno building records; {result['monster_records']} monster records")
     for message in result['errors']: print('ERROR:', message)
     for message in result['warnings']: print('WARNING:', message)
     print('Unreal compilation and runtime tests: NOT RUN')

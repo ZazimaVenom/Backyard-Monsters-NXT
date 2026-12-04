@@ -1,0 +1,461 @@
+{
+  "schema": 1,
+  "resourceDomain": "inferno",
+  "missions": [
+    {
+      "id": "IT1",
+      "iconTexture": "popups/building-sharpshooter.png",
+      "imageTexture": "popups/building-sharpshooter.png",
+      "requestedIcon": "missionicon/icon-sharpshooter.png",
+      "requestedImage": "popups/building-sharpshooter.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "ICR3",
+      "iconTexture": "popups/building-compound.png",
+      "imageTexture": "popups/building-compound.png",
+      "requestedIcon": "missionicon/icon-compound.png",
+      "requestedImage": "popups/building-compound.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "ICR2",
+      "iconTexture": "popups/building-incubator.png",
+      "imageTexture": "popups/building-incubator.png",
+      "requestedIcon": "missionicon/icon-incubator.png",
+      "requestedImage": "popups/building-incubator.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC3",
+      "iconTexture": "popups/nextlevel2.v2.png",
+      "imageTexture": "popups/nextlevel2.v2.png",
+      "requestedIcon": "missionicon/icon_nextlevel.png",
+      "requestedImage": "popups/nextlevel2.v2.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IT2",
+      "iconTexture": "popups/building-blast_tower.png",
+      "imageTexture": "popups/building-blast_tower.png",
+      "requestedIcon": "missionicon/icon-blast_tower.png",
+      "requestedImage": "popups/building-blast_tower.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC13",
+      "iconTexture": "derived/inferno/buildings/14_art2_normal.png",
+      "imageTexture": "derived/inferno/buildings/14_art2_normal.png",
+      "requestedIcon": "missionicon/icon-under_hall1.png",
+      "requestedImage": "popups/building-under_hall1.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Existing source-pixel building composite; see inferno-art.json"
+    },
+    {
+      "id": "ICR1",
+      "iconTexture": "popups/building-strongbox.png",
+      "imageTexture": "popups/building-strongbox.png",
+      "requestedIcon": "missionicon/icon-strongbox.png",
+      "requestedImage": "popups/building-strongbox.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IUC2",
+      "iconTexture": "derived/inferno/missions/IC2.png",
+      "imageTexture": "derived/inferno/missions/IC2.png",
+      "requestedIcon": "missionicon/icon_IC2.png",
+      "requestedImage": "popups/inferno_monster2.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Unscaled first frame from monsters/zagnoid.png"
+    },
+    {
+      "id": "IUC3",
+      "iconTexture": "derived/inferno/missions/IC3.png",
+      "imageTexture": "derived/inferno/missions/IC3.png",
+      "requestedIcon": "missionicon/icon_IC3.png",
+      "requestedImage": "popups/inferno_monster3.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Unscaled first frame from monsters/malphus.png"
+    },
+    {
+      "id": "IC9",
+      "iconTexture": "popups/building-bone-cruncher.png",
+      "imageTexture": "popups/building-bone-cruncher.png",
+      "requestedIcon": "missionicon/icon-bone_cruncher.png",
+      "requestedImage": "popups/building-bone-cruncher.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC10",
+      "iconTexture": "popups/building-coal-extractor.png",
+      "imageTexture": "popups/building-coal-extractor.png",
+      "requestedIcon": "missionicon/icon-coal_extractor.png",
+      "requestedImage": "popups/building-coal-extractor.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC11",
+      "iconTexture": "popups/building-sulfur-swirler.png",
+      "imageTexture": "popups/building-sulfur-swirler.png",
+      "requestedIcon": "missionicon/icon-sulfur_swirler.png",
+      "requestedImage": "popups/building-sulfur-swirler.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC12",
+      "iconTexture": "popups/building-magma-pump.png",
+      "imageTexture": "popups/building-magma-pump.png",
+      "requestedIcon": "missionicon/icon-magma_pump.png",
+      "requestedImage": "popups/building-magma-pump.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IBK1",
+      "iconTexture": "popups/gatherer.png",
+      "imageTexture": "popups/gatherer.png",
+      "requestedIcon": "missionicon/icon_wallstreet.png",
+      "requestedImage": "popups/gatherer.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC4",
+      "iconTexture": "popups/building-bone-cruncher.png",
+      "imageTexture": "popups/building-bone-cruncher.png",
+      "requestedIcon": "missionicon/icon-bone_cruncher.png",
+      "requestedImage": "popups/building-bone-cruncher.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC5",
+      "iconTexture": "popups/building-coal-extractor.png",
+      "imageTexture": "popups/building-coal-extractor.png",
+      "requestedIcon": "missionicon/icon-coal_extractor.png",
+      "requestedImage": "popups/building-coal-extractor.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC6",
+      "iconTexture": "popups/building-sulfur-swirler.png",
+      "imageTexture": "popups/building-sulfur-swirler.png",
+      "requestedIcon": "missionicon/icon-sulfur_swirler.png",
+      "requestedImage": "popups/building-sulfur-swirler.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC7",
+      "iconTexture": "popups/building-magma-pump.png",
+      "imageTexture": "popups/building-magma-pump.png",
+      "requestedIcon": "missionicon/icon-magma_pump.png",
+      "requestedImage": "popups/building-magma-pump.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC14",
+      "iconTexture": "derived/inferno/buildings/14_art3_normal.png",
+      "imageTexture": "derived/inferno/buildings/14_art3_normal.png",
+      "requestedIcon": "missionicon/icon-under_hall2.png",
+      "requestedImage": "popups/building-under_hall2.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Existing source-pixel building composite; see inferno-art.json"
+    },
+    {
+      "id": "IC17",
+      "iconTexture": "derived/inferno/buildings/26_art1_normal.png",
+      "imageTexture": "derived/inferno/buildings/26_art1_normal.png",
+      "requestedIcon": "missionicon/icon_iacademy.png",
+      "requestedImage": "popups/building_inferno_academy.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Existing source-pixel building composite; see inferno-art.json"
+    },
+    {
+      "id": "IUC5",
+      "iconTexture": "derived/inferno/missions/IC4.png",
+      "imageTexture": "derived/inferno/missions/IC4.png",
+      "requestedIcon": "missionicon/icon_IC4.png",
+      "requestedImage": "popups/inferno_monster4.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Unscaled first frame from monsters/valgos.png"
+    },
+    {
+      "id": "IUC6",
+      "iconTexture": "derived/inferno/missions/IC6.png",
+      "imageTexture": "derived/inferno/missions/IC6.png",
+      "requestedIcon": "missionicon/icon_IC6.png",
+      "requestedImage": "popups/inferno_monster6.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Unscaled first frame from monsters/grokus.v2.png"
+    },
+    {
+      "id": "IT3",
+      "iconTexture": "derived/inferno/buildings/132_art1_normal.png",
+      "imageTexture": "derived/inferno/buildings/132_art1_normal.png",
+      "requestedIcon": "missionicon/icon-magma_tower.png",
+      "requestedImage": "popups/building-magma_tower.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Existing source-pixel building composite; see inferno-art.json"
+    },
+    {
+      "id": "IQT1",
+      "iconTexture": "derived/inferno/buildings/129_art1_normal.png",
+      "imageTexture": "derived/inferno/buildings/129_art1_normal.png",
+      "requestedIcon": "missionicon/icon-quake_tower.png",
+      "requestedImage": "popups/building-quake_tower.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Existing source-pixel building composite; see inferno-art.json"
+    },
+    {
+      "id": "IBK2",
+      "iconTexture": "popups/trenchcoat.png",
+      "imageTexture": "popups/trenchcoat.png",
+      "requestedIcon": "missionicon/icon_wallstreet.png",
+      "requestedImage": "popups/trenchcoat.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IC15",
+      "iconTexture": "derived/inferno/buildings/14_art3_normal.png",
+      "imageTexture": "derived/inferno/buildings/14_art3_normal.png",
+      "requestedIcon": "missionicon/icon-under_hall3.png",
+      "requestedImage": "popups/building-under_hall3.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Existing source-pixel building composite; see inferno-art.json"
+    },
+    {
+      "id": "IUT3",
+      "iconTexture": "derived/inferno/buildings/132_art1_normal.png",
+      "imageTexture": "derived/inferno/buildings/132_art1_normal.png",
+      "requestedIcon": "missionicon/icon-magma_tower.png",
+      "requestedImage": "popups/building-magma_tower.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Existing source-pixel building composite; see inferno-art.json"
+    },
+    {
+      "id": "IQT3",
+      "iconTexture": "derived/inferno/buildings/129_art1_normal.png",
+      "imageTexture": "derived/inferno/buildings/129_art1_normal.png",
+      "requestedIcon": "missionicon/icon-quake_tower.png",
+      "requestedImage": "popups/building-quake_tower.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Existing source-pixel building composite; see inferno-art.json"
+    },
+    {
+      "id": "IC16",
+      "iconTexture": "derived/inferno/buildings/14_art3_normal.png",
+      "imageTexture": "derived/inferno/buildings/14_art3_normal.png",
+      "requestedIcon": "missionicon/icon-under_hall3.png",
+      "requestedImage": "popups/building-under_hall3.png",
+      "iconFallback": true,
+      "imageFallback": true,
+      "fallbackEvidence": "Existing source-pixel building composite; see inferno-art.json"
+    },
+    {
+      "id": "IBK3",
+      "iconTexture": "popups/wallstreet.png",
+      "imageTexture": "popups/wallstreet.png",
+      "requestedIcon": "missionicon/icon_wallstreet.png",
+      "requestedImage": "popups/wallstreet.png",
+      "iconFallback": true,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    },
+    {
+      "id": "IBK4",
+      "iconTexture": "missionicon/icon_mogul.png",
+      "imageTexture": "popups/mogul.png",
+      "requestedIcon": "missionicon/icon_mogul.png",
+      "requestedImage": "popups/mogul.png",
+      "iconFallback": false,
+      "imageFallback": false,
+      "fallbackEvidence": ""
+    }
+  ],
+  "inputs": {
+    "popups/building-sharpshooter.png": {
+      "sha256": "b7747c8134b0a05e9615669398c21732230eb812bf0bfd43379f13a9c2a6db07",
+      "width": 150,
+      "height": 150
+    },
+    "popups/building-compound.png": {
+      "sha256": "0cdea967f3a0b0758321c6d3be8f3a61ca7085ee920cf7def4bc2ba7e4fbe56d",
+      "width": 150,
+      "height": 150
+    },
+    "popups/building-incubator.png": {
+      "sha256": "ac1ab28bd5d86b27b0f21797a9ac9195e697d960729899814604045635dca1e6",
+      "width": 150,
+      "height": 150
+    },
+    "popups/nextlevel2.v2.png": {
+      "sha256": "5ee91a98eaf52c45ccf72890dab7681d0674f7234ef356f3df6f6ecc281dacef",
+      "width": 150,
+      "height": 150
+    },
+    "popups/building-blast_tower.png": {
+      "sha256": "26ab7ba31f964c1c2e48de2bf7069ac495b6db31b5fae0c4b93f9467be1ac19a",
+      "width": 150,
+      "height": 150
+    },
+    "derived/inferno/buildings/14_art2_normal.png": {
+      "sha256": "c85370afb3b87e18998dcb681e73b995532a4d25dcff24d38e1144de52b20ca5",
+      "width": 175,
+      "height": 213
+    },
+    "popups/building-strongbox.png": {
+      "sha256": "1c4aded18ad13e104962e45d205b5b0996f3af55ad3826658c7ca8fbbec6ef4b",
+      "width": 150,
+      "height": 150
+    },
+    "monsters/zagnoid.png": {
+      "sha256": "fb49998f4c851c84cc3836832dcdc6e6b3fe451da3d7ac21497b00550143de11",
+      "width": 1933,
+      "height": 46
+    },
+    "derived/inferno/missions/IC2.png": {
+      "sha256": "8b20c88753088f6e17d925c7fcdfe4f099b5c078758f7a0d79294cea12556744",
+      "width": 64,
+      "height": 46
+    },
+    "monsters/malphus.png": {
+      "sha256": "88272c4177d43091d7c3b30dec2c1917cf4c57f5d9606ea15c97a97d5bfded4f",
+      "width": 1530,
+      "height": 315
+    },
+    "derived/inferno/missions/IC3.png": {
+      "sha256": "99de2189e8ab40218595458c7b70c1ef25dfb26040fa987f1af4d51454f35129",
+      "width": 51,
+      "height": 35
+    },
+    "popups/building-bone-cruncher.png": {
+      "sha256": "21d1c292c487b75e351067f4f5ae74561eb18d2ea98183f072470c3934a28675",
+      "width": 150,
+      "height": 150
+    },
+    "popups/building-coal-extractor.png": {
+      "sha256": "77c80c3220da8adc9440160e9e14fa0f3188c441baeb14c83dc7ebc14148ba65",
+      "width": 150,
+      "height": 150
+    },
+    "popups/building-sulfur-swirler.png": {
+      "sha256": "9fb213f1d2fc1cc719046d88d59fb6c46218dadd6b3c3191c4433033983e840d",
+      "width": 150,
+      "height": 150
+    },
+    "popups/building-magma-pump.png": {
+      "sha256": "49b20e0b76e0f040551380adb3463b395dccb4ff611a3f044494aeb2bc2da4ea",
+      "width": 150,
+      "height": 150
+    },
+    "popups/gatherer.png": {
+      "sha256": "017271266d1ee19b006f61cd71be7b700bd1bfe57a993e8a24f65273ba918453",
+      "width": 150,
+      "height": 150
+    },
+    "derived/inferno/buildings/14_art3_normal.png": {
+      "sha256": "87ce4cf700c76dc0bd138383749d418dc641d0738906358d5ac3c0776f46b554",
+      "width": 214,
+      "height": 205
+    },
+    "derived/inferno/buildings/26_art1_normal.png": {
+      "sha256": "fc848a6680c7994ecdc1f1e2eb47a0a971ddd748f88146706672e194de2b7808",
+      "width": 175,
+      "height": 164
+    },
+    "monsters/valgos.png": {
+      "sha256": "bd6f7dd429ccccb8ff409d794f8c4673cd87cd8477121343d0322d8651bb2c19",
+      "width": 1650,
+      "height": 32
+    },
+    "derived/inferno/missions/IC4.png": {
+      "sha256": "664c9fd748126968aca987bd58319de05f1ce5ab52aaed5e051e58fa41cd62ad",
+      "width": 55,
+      "height": 32
+    },
+    "monsters/grokus.v2.png": {
+      "sha256": "3e37837d4381177622dbc659aa261db018ed7021e0cdae9bf0c6e759f9c2a855",
+      "width": 1718,
+      "height": 39
+    },
+    "derived/inferno/missions/IC6.png": {
+      "sha256": "4a3f4a68269b6de3a22fbbdf735384687dc0c765acba311ab4460672b6faa914",
+      "width": 57,
+      "height": 39
+    },
+    "derived/inferno/buildings/132_art1_normal.png": {
+      "sha256": "a3dbff22c164a1e3dc84d6eb1e6125c465f06686915eb0c3d1a0e1fcffb4e65e",
+      "width": 107,
+      "height": 108
+    },
+    "derived/inferno/buildings/129_art1_normal.png": {
+      "sha256": "b29a7962834e28a8cc844467dd20961215e165e0f3a82559722e04ac8a59cc0a",
+      "width": 154,
+      "height": 158
+    },
+    "popups/trenchcoat.png": {
+      "sha256": "7b90f88f3e3d840a56a599b6f0df39678e21bcc4f6eaf8f28761cd78f61a674e",
+      "width": 150,
+      "height": 150
+    },
+    "popups/wallstreet.png": {
+      "sha256": "e5c00bdb21033d68b537e4dd2731269f6d5bb7668b033beaaa6f4d4136741f9a",
+      "width": 150,
+      "height": 150
+    },
+    "popups/mogul.png": {
+      "sha256": "dbd771466965f456ceb7e7f6bb79930f65c93dcb453d219f7891cf5e381b4550",
+      "width": 150,
+      "height": 150
+    },
+    "missionicon/icon_mogul.png": {
+      "sha256": "96342efa4e85bede5746209f2aeba3e0e57a8c6f3ceb7ee60c5be04b90bdc22e",
+      "width": 40,
+      "height": 32
+    }
+  },
+  "originalPixelsModified": false,
+  "engineRenderingVerified": false,
+  "policy": "Existing original quest artwork is used when supplied. Missing named art uses explicit original building composites or unscaled monster sprite frames; no generated replacement art."
+}

@@ -1,0 +1,17 @@
+FString ExecuteChaosDeploy(FYard& Actor,const FObject& Params);
+FObject ChaosLaunchJSON(const FBattle& Battle) const;
+bool ChaosBuildingImmune(const FBattle& Battle,const FString& Building) const;
+bool ChaosJarShot(FBattle& Battle,FBuilding& Building,const FString& Target,const FVector2D& TargetPoint);
+bool ChaosVacuumTower(FBattle& Battle,FYard& Yard,FBuilding& Building,double Step);
+bool ChaosLureBunker(FBattle& Battle,FYard& Yard,FBuilding& Building,double Step);
+bool ChaosLureDefender(FBattle& Battle,FYard& Yard,FBunkerDefender& Unit,double Step);
+void TickChaos(FBattle& Battle,FYard& Yard,double Step);
+void EndChaos(FBattle& Battle,FYard& Yard,bool bExplode);
+bool ChaosKeepsBattle(const FBattle& Battle) const;
+void WriteChaosCombat(const FBattle& Battle,const FObject& Out,bool bSave) const;
+bool ReadChaosCombat(FBattle& Battle,const FObject& In,FString& Error) const;
+void ChaosExplosion(FBattle& Battle,FYard& Yard);
+FVector2D ChaosHosePosition(const FBattle& Battle,const FYard& Yard) const;
+FYard* ChaosLootOwner(FBattle& Battle);
+void BotChaosDeploy(FYard& Actor,FBattle& Battle);
+bool ChaosAerialTower(FBattle& Battle,FYard& Yard,FBuilding& Building,double Step);

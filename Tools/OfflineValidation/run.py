@@ -21,7 +21,7 @@ ADAPTERS = Path(__file__).resolve().parent / "Adapters"
 EXCLUDED = {"BYMAccountSaveGameTests.cpp", "BYMPasswordTests.cpp"}
 PRODUCTION = [
     "BYMSimulation.cpp", "BYMExperience.cpp", "BYMEconomy.cpp", "BYMNetworkSnapshot.cpp", "BYMNetworkStream.cpp",
-    "BYMCombatRules.cpp", "BYMBuildingLifecycle.cpp", "BYMBunkerRules.cpp",
+    "BYMCombatRules.cpp", "BYMBuildingLifecycle.cpp", "BYMBunkerRules.cpp", "BYMInfernoMonsterRules.cpp",
     "BYMYardResidents.cpp", "BYMBuildingAnimation.cpp", "BYMSpriteAtlas.cpp", "BYMWorkerMovement.cpp", "BYMBotLayout.cpp", "BYMMapRoomRules.cpp",
 ]
 
@@ -29,7 +29,7 @@ PRODUCTION = [
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cxx", default=os.environ.get("CXX", "g++"), help="C++17 compiler executable")
-    parser.add_argument("--filter", default="", help="Only execute tests whose names contain this substring")
+    parser.add_argument("--filter", default="", help="Only execute tests whose names contain a substring; separate alternatives with |")
     parser.add_argument("--record", action="store_true", help="Write this run's output and exact input hashes beside the runner")
     args = parser.parse_args()
     tests = sorted(p for p in (RUNTIME / "Private" / "Tests").glob("*.cpp") if p.name not in EXCLUDED)
@@ -55,7 +55,7 @@ def main() -> int:
                     break
     inputs.update(path for path in ADAPTERS.rglob("*") if path.is_file())
     inputs.update(ROOT / "Plugins" / "BackyardMMO" / "Content" / "Data" / name
-                  for name in ("catalog.json", "experience.json", "store-rules.json", "maproom-rules.json", "maproom-world.json"))
+                  for name in ("catalog.json", "missions-rules.json", "inferno-missions-rules.json", "chaos-missions-rules.json", "creature-carnage-rules.json", "experience.json", "store-rules.json", "maproom-rules.json", "maproom-world.json", "lab-rules.json", "catapult-rules.json", "traps-rules.json", "railgun-rules.json", "champions-rules.json", "champions-art.json", "chaos-rules.json", "inferno-rules.json", "inferno-map-rules.json"))
     inputs.add(Path(__file__).resolve())
     inputs.update(compile_contract_inputs())
     def hashes() -> dict[str, str]:
@@ -86,7 +86,16 @@ int main(int argc,char** argv) {
     int Executed=0, FailedTests=0;
     const std::string Filter=argc>1?argv[1]:"";
     for(const auto& Test:OfflineTests()) {
-        if(std::string(Test.Name).find(Filter)==std::string::npos) continue;
+        bool Selected=Filter.empty();
+        std::size_t Start=0;
+        while(!Selected && Start<=Filter.size()) {
+            const std::size_t End=Filter.find('|',Start);
+            const std::string Part=Filter.substr(Start,End==std::string::npos?std::string::npos:End-Start);
+            Selected=!Part.empty()&&std::string(Test.Name).find(Part)!=std::string::npos;
+            if(End==std::string::npos) break;
+            Start=End+1;
+        }
+        if(!Selected) continue;
         ++Executed; const int Before=Failures;
         try {
             const bool Ok=Test.Run();

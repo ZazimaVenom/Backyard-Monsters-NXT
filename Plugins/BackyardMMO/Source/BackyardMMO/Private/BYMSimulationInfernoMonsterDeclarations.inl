@@ -1,0 +1,14 @@
+bool UnitGroundTarget(const FTroop& T) const;
+bool UnitAirTarget(const FTroop& T) const;
+double UnitAltitude(const FTroop& T) const;
+bool ClearTroopSegment(const FYard& Y, const FTroop& T, const FVector2D& Start, const FVector2D& End, const FString& Ignore = FString()) const;
+bool CanTroopAttack(const FYard& Y, const FBuilding& Building, const FTroop& T, double Range) const;
+double InfernoMoveMultiplier(const FTroop& T) const;
+void InfernoJumpAtWaypoint(FTroop& T, const FYard& Y, const FVector2D& Destination);
+void TickInfernoMonsters(FBattle& Battle, FYard& Yard, double Step);
+void InfernoAfterAttack(FBattle& Battle, FYard& Yard, FTroop& Source, bool bDefending, const FString& Target, bool bBuilding, double Applied);
+double InfernoLootMultiplier(const FTroop& Source) const;
+void WriteInfernoMonster(const FTroop& T, const FObject& Out, bool bSave, double Clock) const;
+bool ReadInfernoMonsters(FBattle& B, const FObject& In, FString& Error) const;
+FVector2D InfernoApproachPoint(FTroop& T, const FYard& Yard, const FBuilding& Building);
+bool IsInfernoBurrowWaypoint(const FYard& Yard, const FBuilding& Building, const FVector2D& Point) const;

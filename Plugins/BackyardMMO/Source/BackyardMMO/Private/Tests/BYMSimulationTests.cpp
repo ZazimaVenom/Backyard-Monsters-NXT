@@ -371,8 +371,38 @@ bool FBYMConstructionProgressionTest::RunTest(const FString& Parameters)
     Snapshot = Decode(Simulation.Snapshot(Player, FString())); Options = Child(Snapshot, TEXT("buildOptions"));
     TestEqual(TEXT("TH2 unlocks a second producer"), Number(Child(Options, TEXT("1")), TEXT("limit")), 2.0);
     TestTrue(TEXT("Affordable, unlocked construction can be selected"), Flag(Child(Options, TEXT("1")), TEXT("canBuild")));
-    const int32 Before = Array(Child(Snapshot, TEXT("yard")), TEXT("buildings")).Num();
-    if (!TestTrue(TEXT("Valid ground click starts the second producer"), Accepted(Simulation.Execute(Player, TEXT("build"), TEXT("{\"type\":1,\"x\":1,\"y\":30}"))))) return false;
+    const FObject BuildYard = Child(Snapshot, TEXT("yard")), Economy = Child(BuildYard, TEXT("economy"));
+    const int32 Before = Array(BuildYard, TEXT("buildings")).Num();
+    const int32 Size = static_cast<int32>(Number(Building(BuildYard, 1), TEXT("size")));
+    const int32 MinX = static_cast<int32>(Number(BuildYard, TEXT("minX"))), MinY = static_cast<int32>(Number(BuildYard, TEXT("minY")));
+    const int32 MaxX = static_cast<int32>(Number(BuildYard, TEXT("maxX"))), MaxY = static_cast<int32>(Number(BuildYard, TEXT("maxY")));
+    int32 BuildX = -1, BuildY = -1;
+    // Starter mushrooms use a yard-specific seed, so a hard-coded collar
+    // coordinate can become occupied when another test creates a yard first.
+    // Choose one visibly empty footprint without removing real obstacles or
+    // changing the host's placement validation, then issue exactly one build.
+    for (int32 Y = MinY + 1; Y + Size < MaxY && BuildX < 0; ++Y)
+        for (int32 X = MinX + 1; X + Size < MaxX && BuildX < 0; ++X)
+        {
+            bool Blocked = false;
+            for (const TSharedPtr<FJsonValue>& Value : Array(BuildYard, TEXT("buildings")))
+            {
+                const FObject B = Value->AsObject(); const double BX = Number(B, TEXT("x")), BY = Number(B, TEXT("y")), BS = Number(B, TEXT("size"));
+                if (X < BX + BS && X + Size > BX && Y < BY + BS && Y + Size > BY) { Blocked = true; break; }
+            }
+            if (Blocked) continue;
+            for (const TSharedPtr<FJsonValue>& Value : Array(Economy, TEXT("mushrooms")))
+            {
+                const FObject M = Value->AsObject(); const double MX = Number(M, TEXT("x")), MY = Number(M, TEXT("y"));
+                // Original mushroom collision is 30 pixels / 20 per cell.
+                if (X < MX + 1.5 && X + Size > MX && Y < MY + 1.5 && Y + Size > MY) { Blocked = true; break; }
+            }
+            if (!Blocked) { BuildX = X; BuildY = Y; }
+        }
+    if (!TestTrue(TEXT("Live yard contains an empty producer footprint"), Size > 0 && BuildX >= 0)) return false;
+    const FString BuildReply = Simulation.Execute(Player, TEXT("build"), FString::Printf(TEXT("{\"type\":1,\"x\":%d,\"y\":%d}"), BuildX, BuildY));
+    if (!Accepted(BuildReply)) AddError(TEXT("Unexpected build rejection for the selected free footprint: ") + String(Decode(BuildReply), TEXT("error")));
+    if (!TestTrue(TEXT("Valid ground click starts the second producer"), Accepted(BuildReply))) return false;
     TestEqual(TEXT("Construction creates one authoritative building"), Array(Yard(Simulation, Player), TEXT("buildings")).Num(), Before + 1);
     Options = Child(Decode(Simulation.Snapshot(Player, FString())), TEXT("buildOptions"));
     TestEqual(TEXT("Unfinished construction reserves its quantity"), Number(Child(Options, TEXT("1")), TEXT("owned")), 2.0);

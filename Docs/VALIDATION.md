@@ -1,6 +1,531 @@
 # Validation record
 
-## Current graphics-default update — 0.2.1.1
+## Current Creature Carnage, Vorg and Chaos mission validation — 0.3.9
+
+This release continues from the user-tested 0.3.8 full source. Its implemented scope and original/NXT distinctions are described in [RELEASE_0_3_9.md](RELEASE_0_3_9.md). It remains a source preview, not complete original-game parity.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **426 production C++ test bodies; 289,434 assertions; zero failures** | Unfiltered simulation/runtime bodies compiled and executed through explicit Unreal substitutes. Includes the existing gameplay suite and the new Carnage, adversarial event, Vorg and Chaos quest cases. |
+| Host-local calendar | **1,365 assertions across five timezones** | Actual production C++ calendar: local start/end boundaries, DST, leap dates, year changes, disabled and invalid settings. Includes Australia/Sydney. |
+| Native UI helpers | **267 Carnage assertions with 9 required negative controls; 208 Chaos mission assertions with 7 controls** | Actual command/quote/selection helpers, host-time countdown, artwork bindings and camera/Exit routing. Native Slate geometry and painting are not executed. |
+| Coordinated release checks | **All 41 checks passed** | Full runtime plus 40 source/data, UI/controller, presentation, network, compile-contract, module/packaging-contract, camera and preparation checks. Current receipt input hashes match the delivered files. |
+| Source/data/art | **293 Python tests; 70,310 source checks; 6,703 source assets** | Every baseline file retained. All 6,703 existing SourceAssets are byte-identical to the verified 0.3.8 archive. |
+| Compressed transport | **3,542 exact snapshot comparisons across 28 cases** | Six actual codec/stream test bodies and 238 assertions; real event and Chaos quest actions, reload, expiry and metadata controls. Application codec bytes only. |
+| Included native automation | **469 tests in source** | Additional engine-only account/SaveGame and editor fixtures are included but not executed here. |
+| UE5.8 Windows build, UHT/UBT, cooking, native rendering and live multiplayer | **Not run** | This environment has no Unreal Engine or Windows build toolchain. Portable checks do not certify native builds, visual parity, socket traffic, GPU performance or 100-player capacity. |
+
+The event regression wins all ten stages by executing actual deployed-monster Town Hall strikes, then checks the permanent Vorg reward, restart and next-week nonduplication. Independent adversarial bodies reject foreign/private yards, mistyped and forged requests, stale generations, saved forgery and clock rollback. Repairs invalidate old invasion quotes without replenishing already-taken loot. Event expiry ends an active battle and prevents late generic deployment. Actual host clock initialization is injectable only in development automation, before loading; no client command can supply event time.
+
+Vorg checks cover the active original healing class, ten-tick cadence, research scaling, mixed healers, flight, anti-heal effects, projectile reload, dead recipients, earned training, Bunker exclusion and withdrawal without duplication. The nine Chaos rewards test original prerequisites, current research level, empty Factory capacity, independent research, replay protection, persistence, ordinary-rival claims and both paid completion routes. Validation found and fixed an immediate quest-readiness refresh after paid research completion. A separate discovery adapter was updated for the newly added local event-art cache, and all affected discovery checks were rerun. The first full run exposed a pre-existing XP fixture that assumed a randomly populated mushroom plot was clear. Scratch diagnostics reproduced the actual footprint rejection; only the test now searches for a valid plot through real host build commands. Production collision rules are unchanged. A Railgun gate fixture also manually downgraded an already eligible Town Hall 5 save to level 4 while retaining its earned Vorg eligibility. Its synthetic negative branch now uses a separate save without that impossible history; the real paid progression path retains its entitlement. Production save validation was not weakened. The complete suite was rerun after both fixture corrections.
+
+The network fixture retains every prior case and adds six for Chaos missions and event states. Same-snapshot controls measure **2,535 additional compressed application bytes over 60 seconds for Chaos quests**, **1,916 for idle event metadata**, and **14,968 for active event combat including reconnect and expiry**. These figures exclude RPC headers, acknowledgements, retransmissions and socket overhead; they are not live bandwidth predictions.
+
+Champion, Chaos and Catapult event-loot dispatch was reviewed and corrected, but dedicated Carnage golden tests for those three damage paths were not added. Shared combat tests remain part of the complete run. Native artwork layout, imported materials, rendered Vorg healing effects and packaged host/client play still require target-engine testing. Existing world-loader future-timestamp safeguards remain in place; arbitrary large host clock rollbacks are not a supported save migration.
+
+The pre-update validation receipts remain unchanged in `Tools/OfflineValidation/Baseline_0_3_8/`. Current executed results, input hashes and asset/file preservation are recorded in `VALIDATION_0_3_9_CHECKS.json` and `DELIVERY_INTEGRITY.json`. Back up `Saved`, open the `.uproject` normally, and rebuild host and clients together. Accounts remain native host-only `.sav`; separate world/bot saves, autosaves, beginner rivals, compressed transport and the 60 FPS preset remain included.
+
+## Retained recycling and Inferno mission validation — 0.3.8
+
+This release continues from the user-tested 0.3.7 source. It adds completed-building recycling and 31 reachable original Inferno missions. Original conditions/refunds/rewards and explicit native adaptations are documented in [BUILDING_RECYCLING.md](BUILDING_RECYCLING.md), [INFERNO_MISSIONS.md](INFERNO_MISSIONS.md) and [V038_NATIVE_UI.md](V038_NATIVE_UI.md).
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **405 production C++ test bodies; 288,958 assertions; zero failures** | Actual simulation and native runtime bodies through explicit Unreal substitutes, with no test filter. Includes 12 recycling and 7 Inferno mission test bodies. |
+| New native UI helpers | **158 assertions; 8 required behavioral negative controls; 13 original-art mappings** | Real quote/command/realm-selection helper bodies, bounded collector consent, pinned action bindings, original quest frame and reward art. Slate paint and native geometry remain unexecuted. |
+| Retained mission discovery | **597 assertions; 11 exact codec comparisons** | Existing surface discovery, consent, claims and local-only presentation remain intact. |
+| Coordinated release checks | **All 38 checks passed** | Complete host run plus 37 source/data, UI/controller, presentation, network, compile-contract, module/packaging contract and camera checks. Receipt input hashes are verified against the delivered files. |
+| Source/data/art | **276 Python tests; 70,230 source checks; 6,703 source assets** | Every one of the 6,699 baseline source assets remains byte-identical; four additive portraits derive from original IC sprite pixels. All baseline files remain included. |
+| Compressed transport | **2,816 exact snapshot comparisons across 22 cases** | Existing 18 cases plus actual surface/Inferno quest and recycling actions with identical-snapshot controls. Application codec measurements, not socket bandwidth. |
+| Native UE5.8/Windows build, cooking, rendering and live multiplayer | **Not run** | No Unreal Engine or Windows build toolchain is available here. Portable checks do not certify UHT/UBT, native Slate, actual socket traffic, GPU performance or 100-player capacity. |
+
+The gameplay checks cover cumulative half-cost refunds, strict typed/stale/foreign quote rejection, full/over-cap wallets, pre-removal Silo capacity, Locker cancellation ordering, queue and garrison losses, Housing/Compound fit, held hatch output, Juicer reservations and save cleanup, research/Chaos/champion/battle restrictions, preserved experience/mission progress, realm-specific quest wallets and XP, real Strongbox unlocks, partial creature rewards, source oddities and malformed persistence.
+
+A collector regression executes real production between opening and confirming recycling. Its explicit maximum-loss consent remains usable during production, rejects a forged ceiling, and neither auto-collects nor refunds stored output. All other financial/contents fields remain exact. The initial focused pass exposed an invalid test Map Room HP value; the fixture was corrected to source maximum HP 5,000 without relaxing production validation. All new test bodies subsequently passed together and in the complete run.
+
+In the new network scenario, two quest claims and two recycling actions use real host commands; ownership/domain errors and immediate/reloaded replays are rejected. Private quotes and quest progress stay out of rival views; static quest descriptions and artwork load locally. Over 60 seconds/31 snapshots, same-snapshot controls measure **1,238 additional compressed application bytes for surface metadata** and **4,299 for Inferno metadata**. Actual totals are 22,789 and 18,455 bytes respectively. Controls remove only the new fields from identical snapshots; they are not complete previous-version comparisons. RPC headers, acknowledgements, retransmissions and socket traffic are excluded.
+
+The optional Windows test action now selects both shipped test families (`BackyardMMO` and `BackyardMonstersNXT`); the previous filter omitted 19 of the 446 declared tests. Its existing report-completeness guard remains. Selection was checked against the source inventory; PowerShell/Unreal execution remains unrun. The filter union follows [Epic's automation filter syntax](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/AutomationTestToolset/UAutomationTestToolset/RunTestsByFilter?application_version=5.8).
+
+Prior 0.3.7 receipts are preserved unchanged under `Tools/OfflineValidation/Baseline_0_3_7/`. Current receipts and exact asset/file preservation are listed in `DELIVERY_INTEGRITY.json`; historical receipts are not represented as current runs. Account `.sav` storage, separate world/bot saves, configured autosaves, beginner rivals, default online cap, compressed networking and the 60 FPS preset remain in place.
+
+## Retained Inferno map, monster and rival validation — 0.3.7
+
+This release continues from the user-tested 0.3.6.1 baseline. It adds the original post-Descent neighbour map, personal Moloch camps, Inferno PvP, active IC monster behaviors, paid mixed rival armies and original-art presentation. The source audits distinguish original rules from NXT's native adaptations; full game parity is not claimed.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **386 production C++ test bodies; 288,680 assertions; zero failures** | Actual production simulation and native runtime test bodies through explicit Unreal substitutes. No filter: prior gameplay and new systems run together. |
+| Inferno native UI helpers | **815 assertions; 9 required negative controls** | Map refresh/focus, page and target identity, source geometry, shield consent, army context, accurate results and return routing. Actual helper bodies; native Slate rendering is not executed. |
+| Inferno Board presentation | **5,455 assertions; 2 compiled negative controls** | Actual methods for burrow/jump/flight/death phases and bounded effects with explicit texture/material/audio substitutes. Existing champion, trap and Chaos presentation checks also pass. |
+| Complete coordinated checks | **All 37 checks pass** | Full host run plus 36 source, UI/controller, presentation, transport, compile-contract, packaging-contract, camera and preparation checks. Current receipt hashes are checked against the delivered files. |
+| Source, data and artwork | **269 Python tests; 70,156 source checks; 6,699 source assets** | All 6,674 baseline media files remain byte-identical; 25 additive original-pixel derivatives are included. |
+| Compressed transport | **2,692 exact snapshot comparisons across 18 cases** | All prior cases retained plus actual Inferno map/closed-map cases. Application codec measurements only, not socket bandwidth or capacity. |
+| Reported compile-error regressions | **12 shared-fixture translation units compile with the engine namespace; required old-code failures reproduced** | The retained shared-pointer callback and checked-format-string probes also pass. These probes are deliberately narrow and do not substitute for UHT/UBT. |
+| Included native automation | **425 tests in source** | Account/SaveGame tests and engine/editor fixtures remain unexecuted here. |
+| UE5.8 Windows build, cook, rendering/audio and live multiplayer | **Not run** | No Unreal toolchain is installed in this preparation environment. Portable validation cannot certify target-engine builds, native Slate geometry, packaged asset import, physical save failures, socket traffic or large-population performance. |
+
+The new host cases cover personal ownership and band selection, retained camp damage, strict one-hour regeneration and stale generations, neighbour refresh/history/retaliation, genuine observed last-seen timestamps, independent shields and primary RP, fatal-strike loot without a second payout, source low-level bonuses, full-storage debits without phantom XP, and malformed save rejection. Cross-realm admission is tested with unshielded positive controls and both battle orders. Camp cache tests cover immediate bot unloading, damaged human-preview reconstruction and active bot battles coexisting with retained human previews.
+
+IC combat cases exercise real Sabnox projectile flight/impact/reload, source mode capture for King Wormzer, Valgos burrow phases and malformed waypoints, Malphus living-wall jumps, Balthazar flight/target flags and Compound triple bites, real Compound Magma dispatch, collector exhaustion and reload. MR3 training uses the primary account's source multiplier while preserving captured queue prices, clocks and refunds. Rival cases exercise paid unlock/research, real ready-plus-queued composition, source caps, empty wallets, permanent beginner exclusion, mixed deployment, Flinger capacity, later-raid rotation and restart.
+
+The Inferno transport fixture uses two real simulated owners, materializes a private rival camp, then records five requested map replies at fifteen-second intervals and 31 ordinary yard snapshots. It verifies seven owner-private camps, public neighbour metadata, exact compressed reconstruction and unchanged normal snapshots at the same clock. The five compressed full map responses total **3,276 application bytes** for this fixture. The identical-snapshot control finds **zero incremental map-list bytes** while the map is closed. This is not a live bandwidth prediction, client scheduler test, maximum-neighbour benchmark or Inferno combat throughput measurement.
+
+Accounts remain native host-only `BackyardMonstersNXT_Accounts.sav`; the established separate host world/bot save mechanism is extended in place. Automatic 60 FPS settings, compressed/delta transport, hourly saves, beginner policy, original assets, host administration and normal `.uproject` opening remain included. No external account service or new game runtime dependency is added.
+
+Open the project normally and rebuild host and clients from the same source. Target-engine acceptance still needs fresh/existing saves, primary and Inferno army routing, active-research/projectile restarts, normal/high-DPI menus, rendered original-art effects and packaged host/client play. The supplied editor fixtures cover these layout paths but were not executed here. See `RELEASE_0_3_7.md`, `INFERNO_MAP_SOURCE_AUDIT.md`, `INFERNO_MONSTER_SOURCE_AUDIT.md`, `INFERNO_FRONTIER_ART.md` and `INFERNO_BOTS.md` for exact scope and limits.
+
+## Retained compile correction — 0.3.6.1
+
+The supplied UE5.8.4 log passed UHT but failed C++ compilation. This correction addresses all three independent causes identified in its 49 error diagnostics. The earlier portable suite did not model those Unreal contracts closely enough; the three new checks now require the original code to fail compilation.
+
+| Current check | Executed result | Scope |
+| --- | --- | --- |
+| Namespace collision | 6 actual test translation units compile; 1 required original-code rejection | Global `Chaos` namespace, actual shared fixture and portable dependency adapters. |
+| Slate brush callback | 22 assertions; 1 required original-code rejection | Strict shared-reference/shared-pointer distinction, callback pointer type, animation and ownership lifetime. |
+| Checked format strings | 30 assertions; 2 required original-code rejections | Actual expressions, literal-only C++20 format contract, all 24 resource product codes and 6 completion messages; 183 Printf calls audited. |
+| Focused host regression | 17 production test bodies; 710 assertions; zero failures | Chaos economy, shared Inferno Shiny/shop and Store consumables. Actual simulation with explicit Unreal substitutes. |
+| Chaos/Inferno native UI helpers | 708 assertions; 4 negative controls | Extracted command, quote, selection and confirmation helpers. |
+| Store discovery | 2,083 assertions; 33 snapshot comparisons; 6 negative controls | Actual host/controller/HUD purchase flow, save/reload and existing product behavior. |
+| Module dependencies and editor/game packaging contracts | Pass | 3 modules, 181 source files, 61 references; texture readiness compiled under both editor and game flags. Not UBT or a cook. |
+| Source/data/assets | 69,809 checks; 6,674 source assets | Source/data validation. All assets are retained unchanged from 0.3.6. |
+| UE5.8.4 Windows build, cook, rendering and live multiplayer | Not run | No local Unreal toolchain is available. Portable checks are not a substitute for the target build. |
+
+The current manifest records the explicit 17-test filter. The full 358-test/288,123-assertion run below belongs to **0.3.6**, not a rerun on 0.3.6.1. Its original receipts are preserved in `Tools/OfflineValidation/Baseline_0_3_6/`. Other retained reports are historical unless listed as current in `Docs/DELIVERY_INTEGRITY.json`. No prior report has been rehashed to imply a new execution.
+
+See `COMPILE_FIX_0_3_6_1.md` for the exact changes. Existing nonfatal font-deprecation warnings are outside this correction.
+
+## Retained baseline validation — 0.3.6 (before the compile correction)
+
+This release extends the user-tested 0.3.5 source with the original Inferno prerequisite path and resource economy, Chaos Factory/Lab and three weapons, and four tribe quests. It does not claim full parity with every part of the original game.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **358 production C++ test bodies; 288,123 assertions; zero failures** | Actual runtime simulation/test bodies compiled with explicit substitutes for Unreal services. Includes old gameplay and new Chaos economy/combat, Inferno progression/ownership/shops/housing/towers, tribe rewards, source clocks and persistence. |
+| Chaos/Inferno native UI helpers | **708 assertions** | Actual extracted HUD/controller helper bodies, quotes, ownership, confirmation and deployment rules. Native Slate rendering is not executed. |
+| Chaos/Inferno Board presentation | **47 assertions** | Actual Board methods with substitute texture/material/audio services; atlas bounds, realm selection, effects, replay clocks and cleanup. Includes required behavior-negative controls. |
+| Full release checks | **All 32 checks pass** | Complete host run plus 31 focused gameplay, UI, source, presentation, network, packaging/module contracts, camera and preparation checks. Recorded input hashes match the original 0.3.6 baseline source. |
+| Source/data/assets | **248 Python tests; 69,809 source checks; 6,674 source assets** | Original-derived rules, artwork, exact source values and reproducible additive composites. All 6,567 prior media assets remain byte-identical. |
+| Retained compressed transport | **2,656 exact snapshots across 16 scenarios** | Existing network fixtures rerun against the expanded runtime. Application-codec measurements only; this is not a new Chaos/Inferno live bandwidth or server-capacity benchmark. |
+| Included native automation | **396 tests in source** | Engine-only account/password tests and editor fixtures remain unexecuted here. |
+| UE5.8 Windows compilation, cooking, rendering/audio and live multiplayer | **Not run** | Unreal Engine is unavailable. These portable checks cannot certify UHT/UBT, Slate geometry, rendered Flash parity, physical save failures, actual sockets, GPU load or 100-client capacity. |
+
+Important integration checks cover exactly-once paid stock and Shiny operations, original Inferno resource costs, cancellation refunds, job pauses/repair resumes, independent Factory/Lab queues, all thirty weapon research levels, saved active weapon/projectile clocks, Aerial bursts, Quake windup, original starter geometry, cross-account rejection, main-account identity, and Town Hall-specific tribe rewards. Regression fixtures also exercise Inferno overdrive expiry and shared-wallet repairs. Negative controls check that selected deliberate behavior breaks are detected; they are not replacements for engine execution.
+
+The retained Map Room and Railgun bot fixtures place the bot inside the original twelve-hour Cavern intermission so their scheduled decision exercises map admission or paid defense construction. They retain their cost, placement, worker completion, army-consumption and restart assertions; dedicated Inferno tests separately execute the new emergence path.
+
+Normal accounts retain native `.sav` storage. The pre-existing separate world/bot save mechanism remains in place, extended with authoritative Inferno and Chaos state. This release does not add OpenSSL, a new account service, or a launcher/setup requirement. Existing automatic 60 FPS settings, compressed/delta transport, hourly autosaves, host admin grants, and the permanent beginner bot policy remain included.
+
+The original five emergence stages and thirteen Moloch Descent camps lead to an owned Inferno yard. The other twenty-one supplied Inferno camp templates remain source data; a complete later Inferno world map is not implemented in this release. The four tribe quests use the existing NXT map's authentic tribe camps and original Town Hall objectives/rewards. Later tribe truce/incoming-raid systems are outside this update. See `RELEASE_0_3_6.md` and the source audits for presentation fallbacks and deliberate NXT adaptations.
+
+Open the `.uproject` normally and rebuild host and clients together. Target-engine acceptance still needs fresh and existing host saves, restart during active research/combat, client ownership/privacy, packaged account login, short/high-DPI menus, real original-art animation/audio, and deployment in both realms. No portable check is presented as having performed those engine tests.
+
+## Retained Store warfare and research speedups validation — 0.3.5
+
+This update continues from the user-tested 0.3.4 champion presentation/admin-grant build. Eight original Store products, Locker/Academy speedups, authoritative effects and expiry, shield consent, source-art presentation and paid rival participation are integrated. Full original-game parity is not claimed.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **324 production C++ test bodies; 280,009 assertions; zero failures** | Actual simulation/runtime bodies compiled with explicit Unreal API substitutes. Includes new Store, combat, per-job speedups, beginner migration, legacy protected bot resumption and retained gameplay. |
+| Store discovery and purchases | **2,083 assertions; 33 exact codec comparisons; 6 compiled mutations** | Actual host → controller enrichment → native HUD helpers, all 28 offers, eight timed purchases, original order/art, stale/replayed quotes, private expiry, live local countdowns, worker hats and independent Locker/two-Academy jobs. |
+| Protection controller | **1,117 assertions; 13 compiled mutations** | Actual queue, confirmation, snapshot-transition prefix and RPC dispatcher with explicit service substitutes. All five hostile routes, stale shield/account/yard/battle identity, cancellation, completed battles and unchanged authority checks. |
+| Champion/Store Board presentation | **16,195 assertions; 20 wiring checks; 12 compiled mutations** | Actual Board methods, retained champion journeys/atlases, OR-combined Store colours, exact sampled frames, attacker/defender separation, expiry, shared 64-quad budget and Hyper Speed pen movement. Mesh/material/texture services are substitutes. |
+| Full release checks | **All 30 checks pass** | Full host run plus 29 focused gameplay, UI/controller, source, presentation, network, packaging/module contracts, camera and preparation checks. Receipt hashes are checked against the packaged inputs. |
+| Source/data/assets | **216 Python tests; 68,462 source checks; 6,567 original source assets** | All 6,567 previous media assets retained byte-for-byte. New source references/rules use original art already present in the project. |
+| Existing compressed transport | **2,656 exact snapshots across 16 scenarios** | All 13 earlier cases retained. New owner/purchase, boosted battle and identical-snapshot metadata control cover expiry/reload and measured combat effects. Application payloads only. |
+| Included native automation | **361 tests in source** | Engine-only account/password tests and editor fixtures remain unexecuted here. |
+| Native UE5.8 Windows compilation, rendering/audio, cooking and live multiplayer | **Not run** | Unreal Engine is unavailable. Portable tests cannot certify UHT/UBT, rendered Slate geometry, visual/audio parity, physical filesystem failure behaviour, actual socket traffic, GPU load or server capacity. |
+
+The Store network case executes 9 real paid purchases and rejects their replays, with 664 privacy/static-data checks, 3 reload checks and 5 final expiry checks. Paired actual hosts verify movement × 1.5, incoming damage × 0.7 and outgoing damage × 1.25. The native rule tests separately cover armour composition, Lab/champion effects, Zafreeti healing, cooldown continuity, captured territory and launched damage retained across expiry/reload.
+
+Identical 60-second battle snapshots encode 120,089 bytes with the new boost view and 119,436 bytes without it: **653 additional compressed application bytes**. The actual purchased 84,600-second Monster Dust deadline expires during the case; the network-only test clock advances alongside the host clock, without shortening purchased durations or relaxing production load validation. This excludes Unreal RPC/packet overhead, retransmission and other traffic.
+
+Normal accounts remain native `.sav`. Boosts and per-job identities extend the established host world/yard data; separate bot/world persistence, hourly autosaves, logout retention, host administration/grants, beginner policy, compressed transport and automatic 60 FPS defaults remain included. Timed effects are server-owned; sprite samples and countdown displays do not perform purchases or decide damage.
+
+The full-suite Catapult test was updated to explicitly confirm shield loss under the new rule. It first verifies that an unconsented launch leaves resources, shield and ammunition unchanged, then verifies exactly one charge and launch after consent. Production consent checks were not bypassed to satisfy the old test. A retained captured-damage fixture now exercises the legal host × Monster Dust maximum of 125, retains that launch damage after expiry/reload and rejects 125.000001; its previous pre-boost boundary was no longer invalid.
+
+See `RELEASE_0_3_5.md`, `STORE_WARFARE_SOURCE_AUDIT.md` and `MONSTER_SPEEDUPS_SOURCE_AUDIT.md` for exact source behaviour, intentional fixes and remaining limits. The included native editor fixtures cover Store/protection layout, Locker/Academy access, worker hats and bounded glow, but require target-engine execution. Open the `.uproject` normally and rebuild host and clients together before checking fresh/existing saves, high-DPI/short-screen controls, active boost restarts and both invasion routes in a packaged session.
+
+## Retained champion presentation and admin grants validation — 0.3.4
+
+This update continues from the user-tested 0.3.3 Cage and Chamber build. It adds source-based feeding, freeze/thaw and Juicer release journeys, plus the requested host-only account grant commands in the same complete source package. It does not claim complete original-game parity.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **298 production C++ test bodies; 279,548 assertions; zero failures** | Actual simulation/runtime bodies with explicit Unreal API substitutes. Includes champion receipts and administrative grant validation, commit/rollback and persistence cases. |
+| Champion Board presentation | **16,056 assertions; 18 wiring checks; 7 required behavioral negatives** | Actual Board methods and path helpers, source atlases, resident transfer, food sacrifice, freeze/thaw/release, flight, duplicate/history suppression, coalesced actions, ownership changes and bounded cleanup. Mesh/material/texture services are substituted. |
+| Host administration backend | **1,923 assertions** | Actual parser/policy and selected actual subsystem command methods, with explicit account/role/save/controller substitutes. Includes grant dispatch, exact account lookup, denied remote callers, strict amounts and save failure. |
+| Full release checks | **All 29 checks pass** | Full host run plus 28 focused gameplay, UI/controller, source, presentation, network, module/packaging contract, camera and preparation checks. Receipt hashes are checked again against the packaged inputs. |
+| Source/data/assets | **205 Python tests; 68,389 source checks; 6,567 source assets** | All 6,567 previous media assets are unchanged. Three additional original source references document the existing food and giblet behavior; they are not new executable Flash dependencies. |
+| Compressed transport | **2,023 exact snapshot comparisons across 13 scenarios** | Retains all 11 earlier scenarios. The new actual-host lifecycle and identical-snapshot control verify privacy, quiet reload/expiry, immutability and duplicate suppression. |
+| Included native automation | **332 tests in source** | Engine-only account/password and editor fixtures remain unexecuted here. |
+| Native UE5.8 Windows build, rendering/audio, cooking and live multiplayer | **Not run** | Unreal Engine is unavailable. Portable tests cannot certify UHT/UBT, rendered visual parity, physical filesystem failure behavior, actual socket traffic, GPU performance or server capacity. |
+
+The controlled sixty-second lifecycle scenario contains 4 successful host actions and 31 snapshots at the existing two-second peaceful cadence. With notifications it encodes 20,495 bytes; the same snapshots stripped only of those notifications encode 19,764 bytes. The additional 731 application bytes describe the four actions, not per-frame trajectories. This excludes Unreal RPC/packet overhead, retransmissions and other traffic.
+
+The host retains at most 16 recent private presentation receipts for 120 seconds; they are not persisted or exposed in a rival view. Local animation is bounded and never performs an economic transaction. Successful grants use the existing synchronous world save route; failed commits restore the affected fields in memory. Accounts remain native `.sav`, and existing separate world/bot persistence, graphics defaults and transport code are preserved.
+
+Source route, flight and effect adaptations are documented in `CHAMPION_LIFECYCLE_PRESENTATION.md`; admin syntax and limits are in `HOST_ADMIN.md`. The new native editor lifecycle fixture still requires execution in Unreal. Rebuild host and clients together by opening the `.uproject` normally, then verify the described transitions and grants in a packaged host/client session.
+
+## Retained normal champions validation — 0.3.3
+
+This update continues from the user-tested World Server administration build. It implements the normal MR3 lifecycle for Gorgo, Drull and Fomor; Korath and Krallen retain their original event locks. Source and presentation limitations are explicit in `CHAMPIONS_SOURCE_AUDIT.md` and `CHAMPIONS_PRESENTATION.md`.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **290 production C++ test bodies; 279,160 assertions; zero failures** | Actual simulation/runtime bodies with explicit Unreal API substitutes. |
+| Champion lifecycle and combat | **21 new runtime test bodies** | Raising, strict feed deadlines, paid quotes, evolution/bonuses, injury/healing, rename, Juicer release, freeze/thaw, optional old-save migration, paid construction and beginner conversion; source melee/projectiles/aura/flight, defense, individual retreat, harvesting and reload. Included in the complete host run above. |
+| Champion controller | **278 assertions; 10 required behavioral negatives** | Actual selection/reconciliation/grid dispatch, complete server dispatcher for all ten champion operations, authenticated-owner routing and modal camera methods. Engine/input/backend/RPC services are substitutes. |
+| Champion native UI helpers | **143 helper assertions plus 53 real host/UI assertions; 20 bindings** | Actual HUD quote capture, consent, stale rejection, source choices, naming, frozen roster, full host lifecycle and individual retreat while the invasion continues. Four wiring and two behavioral negatives. Native Slate geometry is not executed. |
+| Champion Board presentation | **15,605 assertions; 13 wiring checks; 7 wiring and 3 behavioral negatives** | Original atlas frames/facing/pivots, texture readiness, independent cage residents, Fomor ground/air, projectiles, stable 64-quad aura limit and cleanup. Mesh/material/texture services are substitutes. A strict shared-reference compiler contract rejects the incorrect native fixture expression. |
+| Construction discovery | **Actual host → controller enrichment → native menu selection passes** | Cage/Chamber are discoverable under the source **Defensive** group, including while locked at Town Hall 1. The expanded Defensive pages retain Railgun; general Buildings page 2 retains its original three cards and fixed layout. |
+| Full release checks | **All 29 checks pass** | Full host run plus 28 focused gameplay, UI/controller, presentation, source, network, module/packaging contract, camera and preparation checks. Every current receipt's hashes match the packaged inputs. |
+| Source/data/assets | **203 Python tests; 68,365 source checks; 6,567 assets** | All 6,566 prior source assets preserved byte-for-byte; one additive original-layer open-Cage composite. All 27 original champion atlases retained; 39 source references retained. |
+| Compressed state transport | **1,961 exact snapshots across eleven scenarios** | Includes 301 actual Fomor invasion snapshots with real aura, projectiles, injury and a midflight reload. This measures codec payloads, not socket throughput. |
+| Included native automation | **323 tests in source** | Editor and engine-only account persistence/password cases remain unexecuted. |
+| Native UE5.8 Windows build, UI rendering, cooking/packaging and live multiplayer | **Not run** | Unreal Engine is unavailable. Portable C++/source checks cannot certify UHT, UBT, Slate geometry, rendered/audio parity, GPU performance or 100-client/1,000-bot capacity. |
+
+Commands are gated in the real controller dispatcher and use the authenticated session's owner ID. The UI copies authoritative quotes; the host rechecks unique champion identity, revision, feeding deadline, price and current battle. Artifact checks keep static definitions/art local and private frozen rival information out of public snapshots. Native accounts remain in their existing `.sav`, while champion state extends the established host world/yard data without a storage-format migration. Existing autosaves, logout retention, beginner rivals, compressed transport and the 60 FPS defaults are retained.
+
+The source audit distinguishes Gorgo/Drull direct-hit harvesting from Fomor's projectile-target exception. Harvesting debits the current collector or owner bank once; saved totals report prior credits without repaying them at settlement. NXT's existing storage cap and normal victory-loot fraction remain explicit adaptations. Frozen timers pause; offline starvation applies one observed expiry loss and establishes a new 23-hour deadline, rather than reproducing the Flash session catch-up bug.
+
+The new native editor fixtures are `BackyardMMO.UI.ChampionOriginalLifecycleAndConsent` and `BackyardMMO.Presentation.ChampionOriginalAtlasesAndLifecycle`. Open the `.uproject` normally on the target engine, rebuild host and clients together, and check fresh/existing saves, Defensive construction cards, every Cage/Chamber action, short/high-DPI screens, six-level art, Fomor's level-3 flight, individual retreat, simultaneous attacker/defender views and active-battle restart. These target-engine checks have not been run here.
+
+## Retained World Server administration validation — 0.3.2
+
+Validated against the final source on 3 December 2026. The user confirmed the Railgun build working before this update. The new World Server console is available through Menu → Server Admin only to the authenticated local host. It includes the live human player count/cap, separate rival count, online roster, bounded activity and moderation/hosting commands.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **269 production C++ test bodies; 278,611 assertions; zero failures** | Actual simulation and runtime test bodies compiled with explicit Unreal substitutes. |
+| Admin backend and policy | **1,652 assertions; 8 behavioral negative controls** | Actual command helper and subsystem methods, role/world/session checks, exact target lookup, native-save commit decisions/rollback, authentication races, player counter/roster, moderation order, bounded private events and UTF-16 control-character policy. Native engine serialization and disk I/O are substitutes. |
+| Admin controller and modal input | **150 assertions; 9 wiring contracts; 8 behavioral negative controls** | Actual controller/camera methods: remote denial before backend calls, command bounds, shutdown success/failure, revoke-before-kick and camera/placement suppression/restoration. |
+| Admin native UI logic | **86 assertions; 20 wiring checks; 4 wiring and 2 behavioral negative controls** | Actual HUD availability/polling/counter/filter/history/dispatch helpers with explicit Slate/controller/time substitutes. Pause keeps counters live; normal updates retain input; clear is view-only. |
+| Activity observer | **6 new simulation cases; 1,076 focused assertions** | Accepted actions versus queries/rejections, paid construction/hatching completion, autonomous invasion end, bot-on-human events, five-second bot aggregation, 512-entry bound, sanitization and absence from saves/public snapshots. Included in the complete host run above. |
+| Full release checks | **All 26 final checks pass** | Existing quests, building lifecycle/UI, Planner, store, Lab, Catapult, traps, Railgun, beginner rivals, menu/Exit, camera, network, source preparation and all three new admin checks. |
+| Source/data/assets | **193 Python tests; 68,267 source checks; 6,566 source assets** | Original data/art retained. Delivery integrity separately compares every prior asset byte-for-byte and verifies all prior files remain included. |
+| Existing compressed transport | **1,660 exact snapshot comparisons across ten scenarios** | Existing actual codec/simulation fixtures pass. No admin stream is added; the feed uses direct local calls. These are offline application-payload checks, not socket throughput or server capacity. |
+| Included Unreal automation | **300 tests, including 29 editor tests** | Native account metadata serialization and admin layout/input fixtures are included but not executed in Unreal. |
+| UE5.8 Windows build/render/cook/package, old native GVAS migration and live multiplayer | **Not run** | Unreal Engine is unavailable. Portable checks do not certify UHT/UBT, actual saved bytes, native Slate geometry, socket teardown or live online capacity. |
+
+Backend tests require current authoritative first local player identity, matching world/GameInstance and both session mappings. A remote server-side controller that passes the older IsHost predicate still fails these checks. Both admin snapshot and command entry points use the same backend boundary, and neither is an RPC. Negative controls deliberately remove privilege checks, rollback, asynchronous ban revalidation, revocation ordering, save-failure handling, credential filtering and log bounds; the corresponding tests must then fail.
+
+Ban metadata is validated in native account records. New saves use schema 2; schema 1 is accepted and missing reflected fields have unbanned defaults. The native serialization fixture covers current metadata round-trip and schema-1 defaults, but a genuine old GVAS file has not been deserialized under the new engine class here. The portable backend uses explicit serialization/durability substitutes, so rollback and save-order evidence must not be confused with native disk validation. Existing world/bot persistence and ordinary logout retention are unchanged.
+
+The activity path is a transient observer with no fields in Serialize, gameplay Snapshot, Map Room or ladder payloads. Pure bot activity aggregates into fixed categories; human-involved battles remain individual. UI polling is local at one-second intervals only while visible. The 1,000-entry host history, latest-200 view and 512-entry intermediate queue are bounded. Password metadata and raw request payloads are not part of the admin snapshot.
+
+The added native Slate fixture covers five viewport sizes and three DPI scales, host/remote menu visibility, fixed controls and live counters while paused; it remains unrun in Unreal. All current receipt input hashes are checked before packaging. The labelled 0.2.7.1 receipt remains historical.
+
+### Target-engine acceptance
+
+Open `BackyardMonstersNXT.uproject` normally and rebuild host and clients. On a copy of an existing host save, confirm schema-1 accounts still log in and the host alone sees Menu → Server Admin. Join a separate remote client; verify the human counter rises from one to two, bots remain separate, and disconnect reduces the count. Verify command draft/focus, camera input isolation, feed filters, pause with live counters, scrolling and footer/Exit access at short and high-DPI viewports.
+
+Use disposable test accounts for kick, timed/permanent ban, restart persistence, expiry and unban. Check new remote sign-ins are blocked by lock, current sessions remain online, unlock restores entry, and a restart clears the session lock. Verify announcements appear in the existing game status area. Test save failure on a copied host before testing shutdown confirm: a failure must leave the host running. These native engine actions have not been executed here.
+
+## Retained Railgun validation — 0.3.1
+
+Validated against frozen final inputs on 3 December 2026. The user confirmed 0.3.0 working before this update. Railgun 118 now has original paid construction/upgrades, source targeting and piercing combat, saved host firing state, original directional artwork, native discovery and paid ordinary-rival use.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **263 production C++ test bodies; 277,535 assertions; zero failures** | Actual simulation and native runtime test bodies compiled with explicit Unreal API substitutes. |
+| Railgun discovery and paid lifecycle | **282 behavioral assertions; 27 exact host/codec comparisons** | Production HUD/controller helpers, locked and unaffordable cards, quotas, paid placement, all eight upgrades, busy/replayed/foreign requests, genuine upgrade saves and damage/repair information. |
+| Railgun presentation | **605 behavioral assertions; 8 wiring checks; 7 wiring and 1 behavioural negative controls** | Actual Board sprite/UV/material-binding and beam methods with explicit engine substitutes. Original base/turret layers, atlas boundaries, health variants, orb order, source fade, silent stale/reload effects, missing-texture retry and bounded cleanup. |
+| Full release checks | **All 23 final checks pass** | Retained construction, quests, Planner, store, Lab, Catapult, traps, beginner rankings, menu/Exit, camera, controller, packaging/dependencies, new Railgun paths and preparation. |
+| Source/data/art preparation | **193 Python tests; 68,235 source checks; 6,566 assets** | Exact rules/provenance, original SWF projectile mapping and reproducible layer composites. All 6,564 prior SourceAssets remain byte-identical; only two derived original-layer bases are added. |
+| Compressed state transport | **1,660 exact gameplay snapshot comparisons across ten scenarios** | Actual simulation and codec paths with adapters. Railgun case includes 10 real shots, 8,000 damage and a mid-cooldown reload. Payload measurements are not socket throughput. |
+| Included native Unreal automation | **293 tests, including 28 editor tests** | All test source is included. Editor tests and engine-only account persistence/password tests were not executed here. |
+| UE5.8 Windows compilation, native rendering/UI, cook/package and live multiplayer | **Not run** | Unreal Engine is unavailable. Portable checks cannot certify UHT, UBT, actual Slate layout, rendered/audio output or live network capacity. |
+
+The Railgun tests exercise source level costs/prerequisites, purchase/cancel/replay/quantity validation, actual paid bot construction/upgrades and beginner exclusion. Combat checks separate acquisition, retained-target, aim and muzzle origins; Cartesian candidate range and isometric segment intersections; strict tangency; initial/reacquisition/steady timing; health-scaled fractional piercing damage; invisible collateral, flying/Blink exclusions, Stronghold bonuses and paid Putty armour. Crowded-battle checks exercise the 150/151 threshold and exclude released Bunker defenders from the attacking-creep count.
+
+The shipped templates contain 37 Railguns across 14 authored sites. Tests use a real original source site for legacy generic-cooldown migration, precise saved phase, source damage/capture, ownership transfer, repair and restart. Migration preserves positive remaining cooldown and performs source reacquisition; loading never replays prior shot events or damage. The source templates remain unchanged. The real source-site lifecycle test also exposed and now guards a previous inactive-site repair stall: viewing an inactive site settles saved elapsed repairs, while active raids stay on their simulation clock.
+
+The new presentation checker compiles actual `PutSprite` and material-binding behaviour under explicit substitutes. It detects the reported readiness edge where a newly available base image could remain unbound; removing the scoped fix causes the required behavioural negative test to fail. Native rendering remains an engine acceptance step. The included editor fixture uses a restored construction-time setting and host ready times; only the portable all-level/restart fixture supplies an explicit advancing wall-clock substitute. Production time validation is unchanged.
+
+Source differences and unported Jar/Vacuum/global-Tower-Overdrive/fortification dependencies are explicit in `RAILGUN_SOURCE_AUDIT.md`. The trap/other combat systems are retained. Native account `.sav`, existing separate bot/world persistence, default 15% beginner cohort, compressed update cadence and automatic 60 FPS remain included. Every current receipt's dependency hashes were checked before packaging; the labelled 0.2.7.1 receipt remains historical.
+
+### Target-engine acceptance
+
+Open `BackyardMonstersNXT.uproject` normally and rebuild both host and clients from 0.3.1. Verify **Buildings → Defensive → Railgun** remains visible while locked; at Town Hall 5, construct it through the normal worker/cost rules. Check healthy, damaged and destroyed art, original turret aiming, selection over the roof, all upgrade details, scroll/footer layout at short/high-DPI viewports, and Menu → Exit Game.
+
+With a separate attacker client, check initial aiming delay, retained targets, piercing across multiple ground attackers and buildings, no flying damage, source beam/sound fade and cleanup. Save/restart during a cooldown and verify no extra shot. On a copy of an older world, test an authored Map Room Railgun battle and capture/repair/restart. Observe normal rivals buying/upgrading it while beginner rivals remain restricted. These native engine steps have not been executed here.
+
+## Retained defensive traps validation — 0.3.0
+
+Validated against frozen final inputs on 3 December 2026. The user confirmed 0.2.9 working before this update. This release adds the original Booby Trap and Heavy Trap with authoritative paid construction, combat, concealment, recycling, repeated placement and ordinary-rival use. Existing gameplay and original assets are retained.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **249 production C++ test bodies; 277,180 assertions; zero failures** | Actual simulation and native runtime test bodies compiled with explicit Unreal API substitutes. |
+| Trap discovery, purchase and recycling | **225 behavioral assertions; 45 exact real host/codec snapshots** | Production HUD/controller helper bodies; locked gates, repeated paid placement, worker waits, exhausted funds/quotas, Escape/Home and late acknowledgments, ownership, capped/stale/replayed recycling quotes. |
+| Trap presentation | **638 behavioral assertions** | Production Board methods, spent/scorch artwork, sound/giblet deduplication, silent restored history, texture readiness, bounded cleanup, nonblocking resident movement and negative controls; engine services are substitutes. |
+| Retained gameplay and UI checks | **All 21 final checks pass** | Construction, quests, Planner, store, Monster Lab, Catapult, beginner discovery, menu/Exit Game, camera, network/controller, packaging/dependency guards and preparation. |
+| Source and preparation | **175 Python tests; 68,136 source/asset checks** | Original source-derived data and media validation. Delivery integrity separately verifies all 6,564 prior source assets byte-for-byte. |
+| Compressed state transport | **1,359 exact gameplay snapshot comparisons** | Nine application codec/stream scenarios, including an actual single-use trap detonation and a concealed surviving Heavy Trap. These are payload measurements, not socket traffic. |
+| Included native Unreal automation | **278 tests, including 27 editor tests** | Native test source is included. Editor tests and engine-only persistence/password tests were not executed here. |
+| UE5.8 Windows compilation, native UI/rendering, packaging and live multiplayer | **Not run** | Unreal Engine is unavailable in this environment. Portable checks cannot certify UHT, UBT, native Slate geometry, rendered sprites or live networking. |
+
+New host regressions exercise exact source costs/prerequisites/quantities, one-cell footprints, original poll/next-tick timing, selective trigger species, radial ground/air damage, burrow/cloak/Blink targeting, paid Putty armour, actual ordinary-bot trap purchase/replacement, and beginner-bot exclusion. Save tests cover pending phases, consumed buildings, blast age, restored one-shots, legacy spent traps, malformed state and private target references. Recycling tests cover half refunds, storage limits, battle locks, stale/duplicate requests and retained full unfinished-construction cancellation.
+
+Map persistence tests use the genuine resources_30 template with one explicitly synthetic trap. The shipped 26 original templates contain no traps and remain unchanged. The tests exercise real legal deployment, detonation, removal tombstones, live-battle reload, capture/repair/restart, malformed records and nonleaking map bounds. NXT's explicit trap exclusion from the map damage denominator is documented in `TRAPS_SOURCE_AUDIT.md`.
+
+Every current report's recorded input hashes were verified again before packaging. The historical 0.2.7.1 focused receipt remains labelled historical. Native account `.sav`, separate bot/world persistence, the 15% beginner-rival feature, compressed update cadence and automatic 60 FPS default remain included.
+
+### Target-engine acceptance
+
+Open `BackyardMonstersNXT.uproject` normally and rebuild host and clients from 0.3.0. Check **Buildings → Defensive** at Town Hall 1, 2 and 4: both cards remain visible and show the correct locked requirements. Place several traps with limited workers, funds and quantity; check Escape/Home during an outstanding request. Inspect the completed-trap recycling confirmation with empty/full storage and cancel/confirm it.
+
+Using two clients, confirm an enemy cannot see an armed trap or worker clues before detonation. Trigger Booby Traps with ground monsters and Heavy Traps with Crabatron, Project X or D.A.V.E.; verify original spent art/scorch/audio and single-use removal. Save/restart before and after a trigger to check correct phase and silent restored effects. Observe ordinary rivals rebuilding with resources while beginner rivals remain unchanged. Check short/high-DPI layouts and Menu → Exit Game. These native engine acceptance steps remain unexecuted here.
+
+## Retained beginner rivals validation — 0.2.9
+
+Validated against frozen final inputs on 3 December 2026. The user confirmed 0.2.8 working before this update. This release reserves permanent beginner rivals and adds the native Rankings filter; existing gameplay and all source assets are retained.
+
+| Check | Executed result | Scope |
+| --- | --- | --- |
+| Complete host regression | **233 production C++ test bodies; 276,870 assertions; zero failures** | Actual simulation and native runtime test bodies compiled with explicit Unreal API substitutes. |
+| Beginner discovery and Scout | **669 assertions; 14 exact codec comparisons** | Real host ladder, production controller/HUD helper bodies, bounded pages, global rank, stale-filter responses, authenticated query/Scout and ordinary invasion/retreat. |
+| Retained gameplay and UI checks | **All current reports pass** | Construction cards, quests, Planner, store, Monster Lab, Catapult, menu/Exit Game, camera, network/controller and packaging/dependency guards. |
+| Source and preparation | **158 Python tests; 68,065 source/asset checks** | Full original data and asset validation. Delivery integrity separately verifies all 6,564 prior source assets byte-for-byte. |
+| Compressed state transport | **1,058 exact real gameplay snapshot comparisons** | Application codec/stream checks, including retained Catapult salvos; not a socket-throughput measurement. |
+| Included native Unreal automation | **261 tests, including 26 editor tests** | Native test source is included. The editor tests and engine-only persistence/password tests were not executed here. |
+| UE5.8 Windows compilation, native UI/rendering, packaging and live multiplayer | **Not run** | Unreal Engine is unavailable in this environment. Portable checks cannot certify UHT, UBT, native Slate geometry or live networking. |
+
+New host tests exercise zero/small/default population quotas, stable selection across resizing/reload, ordinary-bot isolation, one-time progressed-save migration, preserved history and protection, active home/territory battle deferral, ownership isolation, command restrictions, actual paid autonomous Pokey combat, collection/loot XP suppression and persistent damage/queues. A dedicated destroyed-Housing regression proves restart or cohort off/on cannot freely heal the yard, replace surviving Pokeys, discard paid training or refund its Goo. Existing tests that deliberately exercise normal advanced-bot behavior explicitly use a zero-percent fixture and restore the host settings afterward.
+
+Every current report's recorded input hashes were checked again before packaging. The historical 0.2.7.1 focused compile receipt remains labelled historical; it is not substituted for this release's checks. Native account `.sav`, separate bot/world persistence, original assets, compressed update cadence and the automatic 60 FPS default remain unchanged.
+
+### Target-engine acceptance
+
+Open `BackyardMonstersNXT.uproject` normally and rebuild both host and clients from 0.2.9. With 1,000 configured bots and 15%, verify Rankings → Beginner rivals lists 150 total entries across three pages, shows level 2/Town Hall 1/Pokeys, and Scout opens the chosen yard. Check the normal and short/high-DPI layouts, switching filters rapidly, empty lists at zero bots, and Menu → Exit Game.
+
+On a copy of a progressed save, confirm only the selected bots normalize, ongoing invasions settle first, and human/ordinary-bot progression remains intact. Raid a beginner, save/restart and confirm its damage, shield, paid Pokey training and RP survive. Leave it running to observe ordinary collection, repairs and paid Pokey raids without progression. These Unreal acceptance steps remain unexecuted here.
+
+## Retained Catapult validation — 0.2.8
+
+Validated on 3 December 2026 against frozen source inputs. The user confirmed 0.2.7.1 working before this update. This release adds the original Catapult, its native selection/targeting, paid rival participation and C51 construction quest. All previous assets remain included.
+
+| Check | Result | Practical scope |
+| --- | --- | --- |
+| Complete host regression | **224 native C++ test bodies; 267,777 assertions; zero failures** | Actual production C++ and native test bodies compiled with explicit Unreal API adapters. Includes all retained gameplay and 20 Catapult/presentation bodies with 52,117 assertions. |
+| Catapult discovery and commands | **466 assertions; 12 exact codec comparisons; 10 wiring checks** | Real host state, actual controller/HUD action bodies, missing/hostile local metadata, late acknowledgements, retired arm identities, ESC/Home during arming and fractional coordinates. |
+| Catapult Board presentation | **2,997 assertions; 6 wiring checks; 3 required negative controls** | Actual Board methods with explicit mesh/material/audio/camera substitutes. Covers the 450-plane bound, crop safety, sound deduplication, terminal snapshot clocks, targeting and cleanup. The three shared-helper native bodies additionally pass 42,301 assertions within the complete suite. |
+| Retained construction, quests, Planner, store and Lab | **68, 519, 332, 1036, 1160 assertions** | Current production discovery/command paths, source art enrichment, page-two fixed card sizes, mission rewards, planning and prior purchase/research behavior. |
+| Retained Lab Board regression | **1,081 assertions; 9 source checks** | Includes the actual inherited `AActor::Layers` collision regression from 0.2.7.1. |
+| Source preparation and assets | **158 Python tests; 68,025 source/asset checks** | 6,564 assets, 140 building records and 28 monster records. Original Catapult images/audio and source references are hash-verified. Full archive comparison confirms every prior source asset is unchanged. |
+| Transport and controller | **238 codec/stream and 71 controller assertions; 1,058 exact gameplay snapshot comparisons** | Includes three overlapping paid Catapult salvos and real Putty status. No per-particle transforms or private target lists are transmitted. |
+| Menu, packaging, module and camera guards | **44 menu assertions; 24 texture-guard assertions; 3 modules/128 source files/58 InputCore references; 13,366 camera cases** | Selected actual source with explicit substitutes and static dependency checks. Retains the worker assertion-overload negative control. |
+| Included native automation | **251 tests; not executed in Unreal** | Includes 25 editor tests. Native Catapult tests instantiate real controller/widget flows and normal, short, portrait and high-DPI layouts. |
+| UE5.8 Windows compile, native rendering, packaging and live multiplayer | **Not run here** | Unreal Engine is unavailable. Portable checks cannot certify UHT/UBT, native Slate layout, rendering, sound playback or socket behavior. |
+
+The new host tests cover all four building levels, source costs and level gates; once-per-family payment; delay and replay rejection; source admission versus damage geometry; class rounding and immunity; Putty ownership, armor, movement and interval effects; moving versus surfaced Wormzer visibility; paid bots; C51 reward/replay; malformed saves; launch-target snapshots; and bomb-only victory/retreat. A paid Silo upgrade completing between launch and impact is exercised through real commands and save/reload: target identities stay captured while each impact reads the current attained level. Both uninterrupted and resumed runs end at the same 166,000 HP.
+
+Every current report's dependency hashes were checked again before packaging. Source/UI fixes found during review include the Home cancellation command-slot race, stale same-item arm identities, retreated-monster previews, completed-battle visual clocks, source-untargetable outposts and Silo upgrade persistence. The existing host account `.sav` and separate bot/world save routes are unchanged.
+
+### Target-engine acceptance still required
+
+Open the normal `.uproject` and rebuild the host and clients. Inspect Buildings → Buildings → page 2: Academy, Catapult and Monster Lab should retain normal card/image proportions. Check Catapult's Town Hall 3/Flinger 1 lock, construction and all four levels. In a real invasion inspect all eleven original cards at normal, short and high-DPI sizes, the one-second arm delay, fractional cursor, red/green contrast, ESC and Home cancellation, costs, impacts and original sounds. Confirm the host rejection text remains visible when a target or wallet changes.
+
+Save/restart a disposable battle during impacts and during active Putty; verify no duplicate charge or damage. Confirm no lingering visuals after retreat or yard change, no frozen final bursts, and no rival-private ammunition details. Recheck Menu → Exit Game and packaged remote-client play. The Flash pink Putty GlowFilter remains an explicitly documented visual limitation. These engine acceptance checks have not been run here.
+
+## Retained compile correction — 0.2.7.1
+
+The supplied UE 5.8.4 Windows log identifies one C4458 error: local `Layers` hides `AActor::Layers`. Renaming that variable to `LabAnimationLayers` is the only behavior-bearing source-file edit; the six substitutions do not change behavior. The compiled version label also changes.
+
+Current checks pass: **1,081 actual Board assertions**, all **nine existing wiring/negative-control checks**, corrected-source compilation with inherited `AActor::Layers`, required rejection of the old name, **24 packaged/editor texture-guard assertions**, module dependencies, and **67,796 source/asset checks**. All 6,564 assets and game data remain byte-identical to 0.2.7. Current focused receipts have matching hashes.
+
+The complete 0.2.7 simulation/network/Python results below are retained; they were not rerun for this local rename/version label. Native Windows rebuilding, final linking, rendering and multiplayer playtesting remain **not run here**. See `COMPILE_FIX_0_2_7_1.md` and `Tools/OfflineValidation/compile-fix-0.2.7.1-results.json`.
+
+## Retained Monster Lab validation — 0.2.7
+
+The user confirmed 0.2.6 working in their engine. This update implements building 116, all thirty original Lab research ranks, ten active-class combat powers, native research UI and source-based presentation. These reports were executed against frozen 0.2.7 inputs. The compile-only patch above distinguishes subsequent source/version changes from that retained baseline.
+
+| Check | Result | Practical scope |
+| --- | --- | --- |
+| Complete host regression | **204 native C++ test bodies; 215,660 assertions; zero failures** | Actual production simulation and test bodies compiled with explicit Unreal API adapters. Includes retained gameplay and the new Lab research, combat and presentation checks. |
+| Lab discovery and command flow | **1,160 assertions; 48 exact codec comparisons** | Actual host state, verbatim controller enrichment and HUD consent/payload methods; timed research, all instant ranks, cancellation/refund loss, paid/free Finish Now, stale/replayed commands, missing/hostile local metadata, privacy and reload. Source wiring guards include negative controls. |
+| Board presentation control flow | **1,081 assertions; 9 source checks** | Actual Lab reconciliation and cleanup methods with explicit mesh/material substitutes; live-flight deduplication, visual limits, status cleanup and layered placement. Not native Board execution or rendering. |
+| Original data and artwork preparation | **148 Python tests passed** | Existing source-preparation tests plus original Lab costs/ranks, SWF artwork traces, independent animation strips, original pixel composition/padding and preparation repeatability. |
+| Source and asset integrity | **67,796 checks passed** | 6,564 assets, 140 building records and 28 monster records. The complete archive separately verifies all 6,562 prior asset bytes remain unchanged. Two additional assets are derived from original pixels. |
+| Retained construction, store, missions and Planner | **58, 1036, 499 and 331 assertions** | Includes real Lab116 page-two discovery, retained sparse-grid guards, old purchase/repair behavior, quest claims and Planner commands. |
+| Transport and controller | **238 codec/stream and 71 controller assertions; 757 exact real snapshot comparisons** | Retained scenarios plus a powered invasion using all ten Lab species and a mixed defending garrison. Actual snapshot codec; no native sockets or engine RPC traffic. |
+| Menu exit and leave routing | **44 assertions; 11 source checks** | Actual local exit/menu action code with explicit role/save/quit substitutes. No native process exit or save I/O is claimed. |
+| Packaging and module guards | **24 texture-guard assertions; 3 modules/119 source files/58 InputCore references** | Targeted source compilation and direct dependency checks, including negative controls. Not an Unreal Windows build or cook. |
+| Included native Unreal automation | **230 tests; not executed in Unreal** | 206 runtime and 24 editor tests. Native Lab tests cover real host/controller widget construction, confirmations, original art, page-two discovery and resize/DPI geometry. |
+| UE5.8 Windows compile, native rendering, packaged host/client execution | **Not run here** | Unreal Engine is unavailable. The portable adapter runner cannot establish UHT/UBT compatibility, rendered Slate/Board behavior or native multiplayer execution. |
+
+The Lab source audit records active-class behavior where source UI effect arrays disagree. Lab components use the existing 72 Hz source simulation clock; separate original display clocks retain their own cadence. The implementation corrects the original Eye-Ra stale-coordinate splash calculation and documents native presentation limits. These source decisions are distinct from executed test results.
+
+Idle recurring encoded application payload is **2,550 bytes over 60 seconds**, plus an initial **13,291 bytes**. The all-ten-power invasion scenario records **401,288 recurring bytes over 60 seconds**, with a largest encoded frame of **10,654 bytes**. These are offline application payload measurements, excluding native RPC/packet headers, acknowledgements and other traffic; they are not live connection throughput or a 100-player capacity result. Existing network settings and 60 FPS defaults are unchanged.
+
+### Target-engine acceptance still required
+
+Open the normal `.uproject`, rebuild host and clients, and verify Monster Lab on Buildings → Buildings → page 2. Check locked requirements at TH1, construction at TH5 with Locker 3/Academy 2, and all three building levels. Open the native Lab at normal, short and high-DPI sizes; list/details may scroll while confirmation actions remain usable. Check the original artwork and independent research layers without ghosted first frames or atlas bleeding.
+
+Exercise a timed Putty research job, cancellation with restricted storage, Shiny instant research and paid/free Finish Now. Restart during a job and during a disposable powered invasion. Check all ten powers against buildings and defending creatures, research ownership, poison after the attacker dies, cloak/death transitions, delayed missiles/bounces, Bunker destruction and once-only damage. Confirm a remote client receives no rival research details. Recheck Menu→Exit Game and the existing quests/Planner/store flows. These engine acceptance steps have not been run here.
+
+## Retained menu, production and repair validation — 0.2.6
+
+The user confirmed the preceding 0.2.5 build working. This update restores menu session controls and adds original Production Overdrive, instant yard repair and a free batch repair-start action. All reports below use frozen final source inputs.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Complete host regression | **176 native bodies; 192,996 assertions; zero failures** | Actual production C++ and unchanged native test bodies with explicit Unreal adapters. Includes seven POD bodies/16,113 assertions and seven instant-repair bodies/79 assertions. |
+| Exit and leave routing | **44 assertions; 11 source checks** | Actual controller ExitGame and native menu action methods with substituted local-role, host-save and quit services. Covers save refusal, host/client separation, disabled shutdown saving and pending-command independence. No native process exit or filesystem save was executed. |
+| Store discovery and commands | **1,036 assertions; 17 exact codec comparisons; 9 wiring checks** | Actual host construction, controller metadata enrichment, source ordering, confirmation methods, POD purchase/expiry/save, repairAll/FIX through a destroyed Store, cost/identity/replay, no repair XP, missing/hostile metadata and retained resource/Hatchery offers. |
+| Retained construction, Quests and Planner | **48, 498 and 330 assertions** | Actual discovery/command paths, sparse-page source guards, quest reward authority and Planner placement; Quests/Planner include 11/7 exact codec comparisons. |
+| Original-source preparation | **125 Python tests passed** | All prior preparation tests plus source POD/FIX metadata, rules, exact original SWF display lists and shared shape366. |
+| Source/assets | **67,152 checks passed** | 6,562 SourceAssets, 140 building records and 28 monster records. Baseline and final ZIP checks separately verify every original asset byte is preserved. |
+| Transport and controller | **238 codec/stream and 71 controller assertions; 456 exact real snapshot comparisons** | Idle, production, invasion, map, HCC/Juicer and missions. No native sockets or engine RPC transport are executed. |
+| Packaging and module guards | **24 texture-guard assertions; 3 modules/111 source files/58 InputCore references** | Actual selected packaged/editor source guard and direct module dependencies, including required negative controls. These are not Windows compilation/cooking. |
+| Native Unreal automation | **201 included tests; not executed in Unreal** | 178 runtime and 23 editor tests. Includes menu action/layout coverage at five viewports/four DPI settings and production/repair store coverage at four viewports/three DPI settings. |
+| UE5.8 Windows build, native UI/rendering, packaging and host/client play | **Not run here** | Unreal Engine is unavailable. Portable source checks cannot establish UHT/UBT compatibility, Slate geometry or native save/quit behavior. |
+
+Current input hashes in `Tools/OfflineValidation` were checked again before packaging. No native automation result is inferred from the portable runner. Source review identified and corrected oversized repair consent data; a 1,000-building native-body test proves that the actual host purchase remains within the existing request-size limit. A retained construction test's hard-coded coordinate overlapped a generated mushroom after the new fixtures changed its yard seed. It now selects one empty footprint from the live snapshot and issues one ordinary build; sixteen executions across advancing mushroom seeds passed 432 assertions. No production collision check was relaxed. New test-fixture ownership and margin mistakes were also corrected before this clean run.
+
+Idle recurring encoded application payload is **2,550 bytes over 60 seconds**, with an initial frame of **12,803 bytes**. These values exclude native RPC/packet overhead and are not measured connection throughput. Default network cadence, compression and the automatic 60 FPS preset are unchanged.
+
+### Target-engine acceptance
+
+Open the normal `.uproject`, rebuild and check Menu at normal, short and high-DPI sizes. Help may scroll; Stop Host/Log out and Exit Game must remain visible. In a disposable host test, verify normal exit saves and returns control through Unreal, then simulate a save failure and confirm the game remains open with the error visible inside the menu. A remote client's exit must not stop the host.
+
+Inspect General Store → Speed Ups → Boosts & Repairs. Confirm POD's original icon, 200-Shiny price and twelve-hour duration, then check doubled collector batches, normal batch intervals, faster source animation, territory income, expiry and restart. Test free Start all repairs and separately confirmed FIX, including a destroyed completed Store and a building with unfinished paid work. Verify health restores while upgrade/construction progress, queues and workers remain intact. Repeat from a packaged remote client. These are unexecuted engine acceptance steps.
+
+## Retained Store and sparse-page validation — 0.2.5
+
+Validated on 2 December 2026 against frozen inputs. This update adds original resource bundles and Hatchery Overdrive and fixes the reported stretched page-two card. It retains the earlier Quests, Yard Planner and editor-link correction.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Complete host simulation | **162 native test bodies, 176,803 assertions, zero failures** | Actual production implementation and unchanged test bodies compiled with explicit non-Unreal adapters; includes source purchase math, quote/replay, tier priority, expiry, independent queues, repair/work boundaries, offline saves and rival purchases. |
+| Store entry, labels and purchases | **723 assertions; 10 exact codec comparisons; 6 wiring checks** | Real host construction, controller enrichment, actual HUD selection/confirmation methods, original HOD label fallbacks, resource rounding, stale/increased/replayed quotes, smaller Fill, local metadata controls and save/reload. |
+| Construction discovery/paging | **48 assertions; 8 sparse-layout source checks** | Actual fresh host → enrichment → HUD page selection, eleven cards across two pages, reserved grid dimensions and a required missing-reservation rejection. These source checks do not execute Slate geometry. |
+| Retained Quests and Planner | **498 / 330 assertions; 11 / 7 exact codec comparisons** | Current source entry and command paths, preserved quest reward authority, Planner moves, save/reload and missing/hostile local data. |
+| Original-source preparation | **121 tests passed** | Includes exact original Store symbol/frame extraction, all fifteen icon hashes, source labels, pricing/rates/duration and all retained preparation tests. |
+| Source/assets | **67,123 checks passed** | 6,562 SourceAssets, 140 building records, 28 monster records. Full archive comparison separately verifies original asset bytes are unchanged. |
+| Codec/stream and real snapshots | **6 bodies/238 assertions; 456 exact comparisons** | Idle, production, invasion, map, HCC/Juicer and missions. Idle recurring encoded application payload remains 2,550 bytes over 60 seconds, excluding the initial state and native networking overhead. |
+| Controller and packaging guards | **71 controller assertions, 3 RPC checks; 24 packaging-guard assertions** | Actual selected source with isolated engine/API substitutes; not a packaged Windows build. |
+| Direct module dependencies | **3 modules, 108 source files, 58 InputCore references** | Direct Build.cs dependencies plus six negative controls retain the previous editor link fix. Static check only. |
+| Native Unreal automation | **185 included tests; not executed in Unreal** | 164 runtime and 21 editor tests. Native construction tests compare full/sparse page card/art geometry; new Store tests use actual enriched host data, visibility, confirmation actions and viewport/DPI layout. |
+| UE5.8 Windows compilation/cook, rendering and packaged host/client | **Not run here** | Unreal is unavailable in this environment. Portable C++ and source checks cannot certify UHT/UBT or native rendering. |
+
+Every current executable report is recorded under `Tools/OfflineValidation`, with exact dependency hashes checked again before packaging. The optional tools and their adapters are isolated from the game build and do not add runtime dependencies. `REVIEW_0_2_5.md` records the corrected label/rounding defects and source review.
+
+### Target-engine acceptance
+
+Open the normal `.uproject` in `BackyardMonstersNXT-v0.2.5`, rebuild and inspect Buildings → Buildings pages one and two. The Academy card should match page-one size and retain its original proportions; repeat after viewport resizing and DPI changes. Empty slots must not accept clicks.
+
+Build/open the General Store. Inspect the twelve resource offers, full-storage reasons, Shiny price and explicit confirmation. Buy a small bundle and confirm the host resource/XP/Shiny changes. Open Speed Ups → Hatchery Overdrive; inspect all three original labels/icons, buy a tier during hatching and check the active clock and shorter wall-time estimate in both Hatchery and HCC. Test simultaneous different stages, damaged/full-Housing pauses, expiry and host restart. Earlier quest/Planner screens should remain available.
+
+Repeat purchases from a remote client and run the included native automation. These are unexecuted engine acceptance steps, not reported results. Preserve progress by stopping the old host and copying its complete Saved folder to the new project.
+
+## Retained editor link correction — 0.2.4.1
+
+The supplied UE5.8.4 Windows log identifies two missing InputCore key symbols in the editor DLL. The corrected editor Build.cs now declares InputCore directly. No gameplay/UI implementation or assets changed; the compiled version stamp identifies this correction.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Direct module dependency regression | **PASS: 3 modules, 106 source files, 58 references** | Actual source and literal Build.cs dependency lists; six negative controls reject the previous missing dependency and misleading mentions. This is a static contract, not an Unreal link. |
+| Fresh construction discovery | **48 assertions passed** | Current compiled-version source, actual simulation, controller enrichment and construction selection; all eleven cards remain reachable. Explicit non-Unreal adapters. |
+| Source/asset validation | **67,109 checks passed** | All 6,562 SourceAssets retained. Full archive comparison also verifies unchanged gameplay, native UI and content bytes. |
+| Supplied native build evidence | **Previous UHT/C++/runtime DLL stages completed** | Observed in the user's log; editor DLL failed on the two reported keys. The two font deprecations were warnings. |
+| Corrected UE5.8 Windows editor link | **Not run here** | Unreal Engine/Windows toolchain unavailable. Open the normal project to rebuild the corrected dependency list. |
+
+The complete 0.2.4 simulation run below (154 bodies/176,568 assertions), Planner/Missions checks and network records retain their original hashes. They were not rerun for this build-rule correction. Their only runtime-source hash difference is the compiled version label; current construction discovery verifies the new label. Current checks are `module-dependency-results.json`, `construction-discovery-results.json` and `OFFLINE_VALIDATION.json`. See `COMPILE_FIX_0_2_4_1.md`.
+
+## Retained Yard Planner validation — 0.2.4
+
+Validated on 2 December 2026 against frozen current inputs. The user confirmed the preceding 0.2.3 Quests build working. This update adds original building 10 and its default old-planner workflow; it does not claim complete original-game parity.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Complete host simulation | **154 native test bodies, 176,568 assertions, zero failures** | Current actual simulation and test bodies compiled with explicit non-Unreal adapters; includes six planner cases and 105 assertions. |
+| Planner entry, interaction and authority | **330 assertions; 7 exact codec comparisons** | Real host construction, controller enrichment, actual canvas data binding, pickup/placement, HUD command, ownership/stale/busy rejection, save/reload, source zoom and inverse geometry. |
+| Construction discovery/paging | **48 assertions** | Fresh host → exact enrichment → exact HUD selection: ten first-page cards including Planner 10, Juicer 9 and HCC 16; Academy 26 on page two. Locked prerequisites remain visible. |
+| Retained Quests discovery | **498 assertions; 11 exact codec comparisons** | Actual mission UI handlers, private progress/claims, missing-data controls, partial quotes/replay and locked-monster ownership. |
+| Original-source preparation | **113 tests passed** | Includes nine planner tests, actual SWF decoding, all 205 timeline frames, 144 glyph mappings and 37 existing original image hashes. |
+| Source/assets | **67,109 checks passed** | All 6,562 SourceAssets retained; 140 buildings and 28 monsters. No new or rewritten SourceAssets. |
+| Codec/stream and gameplay snapshots | **6 bodies/238 assertions; 456 exact snapshot comparisons** | Idle, production, invasion, Map Room, HCC/Juicer and mission activity. Payload statistics exclude native Unreal packet overhead. |
+| Controller and packaging guards | **71 controller assertions, 3 RPC checks; 24 texture-guard assertions** | Actual selected source with isolated engine/API substitutes; not a packaged Windows build. |
+| Native Unreal automation | **176 tests included; not executed in Unreal** | 156 runtime and 20 editor tests, including actual Planner Slate layout/pointer coverage and two-page construction discovery. |
+| UE5.8 Windows build/cook, rendering and packaged host/client | **Not run here** | Unreal is unavailable in this environment. The preceding version's user confirmation does not verify this version's engine build. |
+
+All current executable reports record their dependency hashes under `Tools/OfflineValidation`; inputs were checked again before packaging. Planner validation compiles the actual leaf interaction/geometry and HUD action methods, with explicit layout-coordinate/RPC substitutes. It cannot validate Slate painting or engine event routing. Source review corrected the empty-canvas binding, stale/local rejection feedback, next-expansion display and preview cleanup; see `REVIEW_0_2_4.md`.
+
+### Target-engine acceptance
+
+Open the normal `.uproject` from the versioned source folder and rebuild. In **Buildings → Buildings**, check both pages and the Planner's Town Hall 3 prerequisite. Build it, open the completed structure and inspect original glyphs, tower ranges and wall levels. Pick/place buildings, attempt overlaps and border crossings, cancel with Esc/right-click, and check zoom/pan at small and high-DPI viewports. Ordinary snapshots and completed building work should preserve the open planner's zoom/pan.
+
+Open Expand Yard, inspect the existing source price/quote, purchase an expansion and use Back to Yard Planner. Confirm the new real border and next border, including the maximum-size case. Reject a stale move, begin an invasion, visit a rival and disconnect while a preview is picked; no unconfirmed move should alter the host. Save/restart the host and compare accepted positions. Repeat from a remote client and run the included native automation. These are unexecuted engine acceptance steps, not reported test results.
+
+## Retained original-Missions validation — 0.2.3
+
+Validated on 2 December 2026 against frozen current inputs. The user confirmed the preceding 0.2.2.1 build working. This update adds 53 original missions and their native UI/host rules; it does not claim complete original-game parity.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Complete host simulation regression | **148 bodies, 176,463 assertions, zero failures** | Actual complete current simulation and native runtime bodies with explicit Unreal substitutes; includes ten new mission bodies/113 assertions. |
+| Actual mission discovery and claim integration | **496 assertions; 11 exact codec snapshot comparisons** | Fresh host → actual controller enrichment/command allowlist → actual HUD list/claim handlers; prerequisites, over-cap resources, stale/replayed/active-battle requests, private views, partial loss and locked gift reload. |
+| Existing construction discovery | **34 assertions passed** | Actual fresh owner snapshot, enrichment and construction selection still expose all ten Buildings cards, including Juicer and HCC. |
+| Original-source and asset tests | **104 tests passed** | Original mission definitions/localization, strict parser controls, all 21 retained source references, original SWF relationships, 97 mission art inputs and unchanged existing conversion tests. |
+| Source and asset integrity | **67,095 checks passed** | All 6,562 SourceAssets, 140 building definitions and 28 monster records. No existing asset bytes changed. |
+| Actual transport and gameplay snapshots | **6 bodies/238 assertions; 456 snapshots match** | Idle, production, invasion, Map Room, HCC/200 Juicer arrivals and actual mission claim/replay. Application bytes only; no socket-throughput or capacity claim. The six bodies are also in the complete-suite count. |
+| Controller transport integration | **71 assertions and 3 RPC declaration checks passed** | Actual controller dispatch/ACK/reset functions with role/clock/RPC substitutes. |
+| Reported compiler-error contracts | **3 corrected snippets compile; 5 invalid expressions fail as expected** | Strict shared-string JSON keys, narrow Slate API signatures, math include controls. |
+| Texture-readiness packaging contract | **24 actual-source behavior assertions passed** | WITH_EDITOR=0/1 strict stubs, plus required failure for the old game-target expression; not a complete Windows package. |
+| Independent review | **Completed; concrete findings corrected** | Source reward/latching semantics, gifted stock, private save state, UI hit blocking/levels, stale confirmation and actual discovery. |
+| Native Unreal automation | **169 included; not executed in Unreal here** | 150 runtime and 19 editor tests. 148 runtime bodies execute in the portable harness; two account/SaveGame bodies and editor tests require the engine. |
+| UE5.8 Windows build/cook, rendering and packaged multiplayer | **Not run here** | Unreal is unavailable. Source/body execution does not prove UHT/UBT, native Slate rendering or production server capacity. |
+
+Exact current input hashes and output are in the reports under `Tools/OfflineValidation`: `last-run-manifest.json`, `last-run.txt`, `mission-discovery-results.json`, `construction-discovery-results.json`, `network-transport-results.json`, `network-controller-results.json` and `packaging-contract-results.json`. Mission integration additionally checks missing local data becomes a visible one-time status and cannot change host authority. An injected local reward/quote object cannot replace the host's claim outcome. The source/asset report is `OFFLINE_VALIDATION.json`.
+
+### Target-engine acceptance for Missions
+
+Open the normal `.uproject` from the new versioned source folder and rebuild. In a starter yard, inspect the visible Quests dock, ready-first rows, scroll/minimize/expand controls, original artwork and details. Confirm both new management buildings remain in Buildings. Change viewport size/DPI and verify the dock never blocks yard input while hidden, visiting, in battle or viewing the world map.
+
+Claim a starter mission, inspect the resource/XP result, and verify its disappearance plus newly eligible prerequisites. Upgrade/complete a building, including free Shiny speedup completion, and check readiness immediately. Complete mushroom picking, bank a collector into a full wallet, unlock a species and dispatch a Juicer conversion; check exact source counters and one-time progress. Normal mission resource rewards must remain over storage capacity after ticking and reload.
+
+Exercise a monster reward with full, partial and no Housing space. Decline confirmation and verify no change. Change Housing or research while confirmation is open and verify stale consent cannot collect. Confirm a partial reward, use its locked species through Housing/Bunker/deployment/Juicer, reload, and verify no Locker unlock or repeat reward appears. Repeat with a remote client and the existing host save. Run the included native mission layout/discovery suites. These are unexecuted engine acceptance steps, not reported engine-test results.
+
+## Retained construction discovery check — 0.2.2.1
+
+Validated on 2 December 2026. The exact fresh simulation → controller enrichment → construction selection/page path passed **34 assertions**, with **93 unchanged input hashes**. It produces all ten Buildings cards, including Juicer 9 (buildable on the default starter) and HCC 16 (visible with locked prerequisites). A negative control omitting only advertised host types 9/16 reproduces the screenshot's eight cards. This does not establish which binary or data was loaded on the user's computer.
+
+The current transport rerun passed **6 bodies/238 assertions and 425 exact gameplay-snapshot comparisons**. The controller check passed **71 assertions plus 3 RPC declaration checks**. Current source/asset validation passed **67,074 checks**. Production gameplay and asset bytes are unchanged apart from the additional host runtime-version field and menu version labels. The previous full 138-body/176,350-assertion run below was not repeated; its manifest remains revision-specific. The previous readiness-guard check remains applicable to the unchanged board source.
+
+`Tools/OfflineValidation/construction-discovery-results.json` records exact current dependencies and output. The source contains 157 native automation tests (140 runtime and 17 editor). The new editor test drives a spawned actual controller and actual Slate Construction screen; it has not run in Unreal. Native UE5.8 Windows compilation, rendering, cooking and packaged execution remain unverified here.
+
+## Retained full monster-management validation — 0.2.2
+
+Validated on 2 December 2026 against frozen source inputs. This update adds the Hatchery Control Center, Monster Juicer, C15 Zafreeti healing and their native UI/presentation. The complete portable simulation run finished successfully. The checks below execute production source with explicit engine substitutes or inspect original data; they are not an Unreal build.
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Complete host simulation regression | **138 native test bodies, 176,350 assertions, zero failures** | Current complete simulation, actual runtime test bodies, existing gameplay and all new management/healing/animation cases. Frozen input hashes match. |
+| Original-source and prepared-asset tests | **86 tests passed** | Includes all 51 Juicer image cells independently recomposed from original pixels, source queue/prices and all 27 retained management source references. |
+| Source and asset integrity | **67,065 checks passed** | 6,562 prepared assets, 6,450 importable images/WAVs, 140 buildings and 28 monsters. One new derived Juicer atlas; existing source asset bytes are retained. |
+| Actual codec/stream and gameplay snapshots | **6 bodies, 238 assertions; all 425 snapshots match** | Idle, production, invasion, Map Room, and HCC production with 200 Juicer journeys through arrival/payout. These six bodies are also included in the full-suite count above. |
+| Controller transport integration | **71 assertions and 3 RPC declaration checks passed** | Actual dispatch/receive/ACK/reset methods with engine-role, clock and RPC substitutes. |
+| Previous compile-error regression contracts | **3 corrected snippets compile; 5 invalid expressions fail as expected** | JSON shared-key and narrow Slate API signatures; direct math include and missing-include control. |
+| Packaged/editor texture-readiness guard | **24 actual-source behavior assertions passed** | WITH_EDITOR=0/1 strict stubs; old game expression must fail compilation. This is a focused compile check, not a Windows package. |
+| Independent implementation review | **Completed; concrete findings corrected** | Authority, save/load, costs, UI contracts, bounded presentation and duplicate network fields. See REVIEW_0_2_2.md. |
+| Native Unreal automation | **156 tests included; not executed in Unreal** | 140 runtime tests and 16 editor tests. The portable runner executes 138 actual runtime bodies; two account/SaveGame bodies and editor tests require Unreal. |
+| UE5.8 Windows build/cook, Slate/material rendering and packaged host/client | **Not run here** | Unreal is unavailable. The preceding 0.2.1.1 build was confirmed working by the user; that confirmation does not establish this version's native build. |
+
+Exact current source hashes and outputs are stored in `Tools/OfflineValidation/last-run-manifest.json`, `last-run.txt`, `network-transport-results.json`, `network-controller-results.json` and `packaging-contract-results.json`. `OFFLINE_VALIDATION.json` records current asset checks. Historical records below retain their original revision scope and do not replace these current results. None of the check counts measures original-game completeness or establishes 100-player capacity.
+
+### Target-engine acceptance for this update
+
+Open the ordinary `BackyardMonstersNXT.uproject` and rebuild normally. Allow automatic asset refresh to finish; verify the new Juicer atlas retains Default compression, sRGB and alpha. Inspect the machine at all three levels, stopped and blending, with its original sound/giblets and no atlas spill.
+
+Use an eligible yard to build the HCC. Check seven waiting groups, simultaneous Hatcheries, adjacent grouping, cancellation, Housing limits, damage and repair, and Finish Now's confirmation/charge. Test both owning-player and visiting-yard views. Resize management panels and confirmations at normal and high DPI, including long text, empty rosters and damaged buildings; run the included layout fixtures.
+
+Convert several ready species and Bunker stock. Verify distinct travel positions, capped visible journeys, no early Goo credit, one arrival payment, storage limits and pending-work reload. Repeated snapshots must not replay sounds or reset the machine. Test a large batch, switch yards while it travels, and return; only the displayed yard's actors should appear.
+
+Unlock/research/hatch C15 and deploy it alongside injured ground and flying allies. Inspect original directional cells, hover/shadow, projectile travel, healing at impact and withdrawal. Reload an active battle, deploy reserves after withdrawal, and finish normally. Repeat management and combat with a remote client and confirm the existing 60 FPS setting and bandwidth counters. These are unexecuted engine acceptance steps, not assertions of completed rendering or Windows tests.
+
+## Retained graphics-default update — 0.2.1.1
 
 Adds automatic 60 FPS rendering and conservative graphics defaults at game startup and local map entry. Source/asset validation passes; original source assets are unchanged. Independent source review checked lifecycle placement, dedicated-server guards, API includes and CVar priorities. Engine compilation, Windows packaging, visual output and GPU/FPS measurements are not available in this environment. The network implementation remains the v0.2.1 implementation; only the local BeginPlay graphics call is added to its controller file. Earlier execution records below retain their original revision scope.
 
@@ -21,7 +546,7 @@ Exact current source hashes are in network-transport-results.json and network-co
 
 Prepared on 27 November 2026 for v0.2.0.2. Both new Windows packaging logs show one blocking C2039 error: the game-target atlas readiness check calls an editor-only texture method. The initial editor target reports success. Only the readiness block in `BYMBoard.cpp` changes production code in this correction.
 
-## Current Windows packaging correction
+## Retained Windows packaging correction
 
 | Check | Result | Scope |
 | --- | --- | --- |

@@ -1,5 +1,7 @@
 #include "BYMPlayerController.h"
 #include "BYMBoard.h"
+#include "BYMCatapultRules.h"
+#include "BYMChaosCombatRules.h"
 #include "BYMGameInstance.h"
 #include "BYMGameMode.h"
 #include "BYMServerSubsystem.h"
@@ -12,6 +14,7 @@
 #include "GameFramework/GameSession.h"
 #include "HAL/PlatformTime.h"
 #include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "Misc/PackageName.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -46,6 +49,17 @@ namespace
         const TSharedPtr<FJsonObject>* Value = nullptr;
         return Obj && Obj->TryGetObjectField(Field, Value) && Value ? *Value : nullptr;
     }
+    double CatapultNumber(const TSharedPtr<FJsonObject>& Obj,const TCHAR* Field,double Default=0)
+    { double Value=Default;if(Obj)Obj->TryGetNumberField(Field,Value);return Value; }
+    bool CatapultFlag(const TSharedPtr<FJsonObject>& Obj,const TCHAR* Field)
+    { bool Value=false;return Obj&&Obj->TryGetBoolField(Field,Value)&&Value; }
+    TSharedPtr<FJsonObject> CatapultOffer(const TSharedPtr<FJsonObject>& State,const FString& Item)
+    {
+        const TArray<TSharedPtr<FJsonValue>>* Rows=nullptr;
+        if(State&&State->TryGetArrayField(TEXT("offers"),Rows)&&Rows)
+            for(const auto& Row:*Rows)if(Row&&Row->Type==EJson::Object&&StringField(Row->AsObject(),TEXT("id"))==Item)return Row->AsObject();
+        return nullptr;
+    }
     void Wipe(FString& Value)
     {
         if (!Value.IsEmpty()) { FMemory::Memzero(Value.GetCharArray().GetData(), Value.GetCharArray().Num() * sizeof(TCHAR)); }
@@ -71,6 +85,52 @@ bool ABYMPlayerController::IsMenuWorld() const
 bool ABYMPlayerController::IsHost() const
 {
     return !IsMenuWorld() && GetNetMode() != NM_Client;
+}
+
+bool ABYMPlayerController::CanUseHostAdmin() const
+{
+    // IsHost alone also matches remote controllers on the server. A real local
+    // player and its current authenticated host session are both required.
+    if (!HasAuthority() || !IsLocalController() || !GetLocalPlayer() || IsMenuWorld()
+        || !GetGameInstance() || AuthenticatedId.IsEmpty()) { return false; }
+    const UBYMServerSubsystem* Server = GetGameInstance()->GetSubsystem<UBYMServerSubsystem>();
+    return Server && Server->CanUseHostAdmin(this);
+}
+
+FString ABYMPlayerController::GetHostAdminSnapshot()
+{
+    if (!CanUseHostAdmin()) { return TEXT("{\"ok\":false,\"error\":\"Server administration is available only to the signed-in local host.\"}"); }
+    return GetGameInstance()->GetSubsystem<UBYMServerSubsystem>()->GetHostAdminSnapshot(this);
+}
+
+FString ABYMPlayerController::ExecuteHostAdminCommand(const FString& Command)
+{
+    if (!CanUseHostAdmin()) { return TEXT("{\"ok\":false,\"error\":\"Server administration is available only to the signed-in local host.\"}"); }
+    if (Command.Len() > 512) { return TEXT("{\"ok\":false,\"error\":\"Admin commands are limited to 512 characters.\"}"); }
+    const FString Result = GetGameInstance()->GetSubsystem<UBYMServerSubsystem>()->ExecuteHostAdmin(this, Command);
+    const TSharedPtr<FJsonObject> Response = ReadJson(Result);
+    bool bOk = false;
+    if (Response && Response->TryGetBoolField(TEXT("ok"), bOk) && bOk
+        && StringField(Response, TEXT("action")) == TEXT("shutdown"))
+    {
+        // The backend emits this action only after a successful durable save.
+        // Keep normal Unreal menu travel and host teardown, never force exit.
+        bHostAdminOpen = false;
+        LeaveServer();
+    }
+    return Result;
+}
+
+void ABYMPlayerController::AdminDisconnect(const FString& Reason)
+{
+    if (!HasAuthority() || IsLocalController()) { return; }
+    // Revoke ownership immediately even if transport teardown is delayed.
+    ReleaseServerSession();
+    ResetNetworkState();
+    bAuthenticated = false;
+    bAuthenticationInFlight = false;
+    ClientAuthentication(false, Reason.Left(300));
+    DisconnectAbusiveClient(Reason.Left(300));
 }
 
 void ABYMPlayerController::BeginPlay()
@@ -105,6 +165,11 @@ void ABYMPlayerController::BeginPlay()
 
 void ABYMPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+    CancelProtectionAction();
+    bHostAdminOpen = false;
+    bChampionNameOpen = false;
+    ClearChampionDeploymentSelection();
+    ClearChaosSelection();
     ReleaseServerSession();
     ResetNetworkState();
     Super::EndPlay(EndPlayReason);
@@ -124,7 +189,7 @@ void ABYMPlayerController::ReleaseServerSession()
 void ABYMPlayerController::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    if (IsLocalController()) { FlushPendingMapRequest(); }
+    if (IsLocalController()) { FlushPendingMapRequest(); FlushCatapultCancellation(); }
     if (IsMenuWorld() || !HasAuthority()) { return; }
     const double Now = FPlatformTime::Seconds();
     if (AuthenticatedId.IsEmpty())
@@ -228,11 +293,12 @@ void ABYMPlayerController::ServerAuthenticate_Implementation(const FString& User
             Self->ViewedYardId.Empty();
             Self->ClientAuthentication(true, TEXT("Welcome to your yard."));
             Self->RefreshSnapshot(true);
-        });
+        }, HasAuthority() && IsLocalController() && GetLocalPlayer() != nullptr);
 }
 
 void ABYMPlayerController::ClientAuthentication_Implementation(bool bSuccess, const FString& Message)
 {
+    LastInfernoMap.Empty();++InfernoMapRevision;
     bAuthenticated = bSuccess;
     bConnecting = false;
     StatusMessage = Message.Left(500);
@@ -244,6 +310,37 @@ void ABYMPlayerController::ClientAuthentication_Implementation(bool bSuccess, co
     }
 }
 
+bool ABYMPlayerController::ProtectionConfirmationCurrent() const
+{
+    if(!bAuthenticated||PendingProtectionOperation.IsEmpty()||IsCommandPending())return false;
+    const auto Snapshot=ReadJson(LastSnapshot);
+    const double Now=CatapultSnapshotTime+FMath::Max(0.,FPlatformTime::Seconds()-CatapultSnapshotClock);
+    const double Until=CatapultNumber(ObjectField(Snapshot,PendingProtectionOperation==TEXT("infernoMapInvade")?TEXT("inferno"):TEXT("home")),TEXT("shieldUntil"));
+    return StringField(Snapshot,TEXT("selfId"))==PendingProtectionSelf
+        &&StringField(ObjectField(Snapshot,TEXT("yard")),TEXT("id"))==PendingProtectionYard
+        &&StringField(ObjectField(Snapshot,TEXT("battle")),TEXT("id"))==PendingProtectionBattle
+        &&(Until==PendingProtectionUntil||Until<=Now);
+}
+
+void ABYMPlayerController::CancelProtectionAction()
+{
+    PendingProtectionOperation.Empty();PendingProtectionPayload.Empty();PendingProtectionSelf.Empty();
+    PendingProtectionYard.Empty();PendingProtectionBattle.Empty();PendingProtectionUntil=0;
+}
+
+bool ABYMPlayerController::ConfirmProtectionAction()
+{
+    if(!ProtectionConfirmationCurrent())
+    {StatusMessage=TEXT("Your protection or selected battle changed. Close this warning and choose the action again.");return false;}
+    const FString Operation=PendingProtectionOperation;
+    const auto Request=ReadJson(PendingProtectionPayload);
+    if(!Request){CancelProtectionAction();return false;}
+    Request->SetNumberField(TEXT("acceptedShieldUntil"),PendingProtectionUntil);
+    // Clear before calling SendCommand: listen-host dispatch can finish inline.
+    CancelProtectionAction();
+    return SendCommand(Operation,WriteJson(Request.ToSharedRef()));
+}
+
 bool ABYMPlayerController::SendCommand(const FString& Op, const FString& Payload)
 {
     if (!bAuthenticated || Op.Len() > 32 || Payload.Len() > 16384) { return false; }
@@ -251,6 +348,28 @@ bool ABYMPlayerController::SendCommand(const FString& Op, const FString& Payload
     {
         StatusMessage = TEXT("Waiting for the host to confirm the previous action…");
         return false;
+    }
+    if(!PendingProtectionOperation.IsEmpty())
+    {StatusMessage=TEXT("Confirm or cancel the protection warning first.");return false;}
+    const bool Hostile=Op==TEXT("invade")||Op==TEXT("mapInvade")||Op==TEXT("infernoInvade")||Op==TEXT("infernoMapInvade")||Op==TEXT("eventInvade")||Op==TEXT("deploy")
+        ||Op==TEXT("championDeploy")||Op==TEXT("catapultFire")||Op==TEXT("chaosDeploy");
+    if(Hostile)
+    {
+        const auto Snapshot=ReadJson(LastSnapshot),Battle=ObjectField(Snapshot,TEXT("battle"));
+        const auto Request=ReadJson(Payload);
+        const double Until=CatapultNumber(ObjectField(Snapshot,Op==TEXT("infernoMapInvade")?TEXT("inferno"):TEXT("home")),TEXT("shieldUntil"));
+        const double ServerNow=CatapultSnapshotTime+FMath::Max(0.,FPlatformTime::Seconds()-CatapultSnapshotClock);
+        const bool Entry=Op==TEXT("invade")||Op==TEXT("mapInvade")||Op==TEXT("infernoInvade")||Op==TEXT("infernoMapInvade")||Op==TEXT("eventInvade");
+        if(Request&&Until>ServerNow&&CatapultNumber(Request,TEXT("acceptedShieldUntil"))!=Until
+            &&(Entry||CatapultNumber(Battle,TEXT("shieldConsentUntil"))!=Until))
+        {
+            PendingProtectionOperation=Op;PendingProtectionPayload=Payload;PendingProtectionUntil=Until;
+            PendingProtectionSelf=StringField(Snapshot,TEXT("selfId"));
+            PendingProtectionYard=StringField(ObjectField(Snapshot,TEXT("yard")),TEXT("id"));
+            PendingProtectionBattle=StringField(Battle,TEXT("id"));
+            StatusMessage=TEXT("Review your remaining damage protection before attacking.");
+            return true;
+        }
     }
     const double Now = FPlatformTime::Seconds();
     if (Now - LastLocalCommandAt < 0.10)
@@ -261,7 +380,35 @@ bool ABYMPlayerController::SendCommand(const FString& Op, const FString& Payload
     LastLocalCommandAt = Now;
     // Set before invoking the RPC: on a listen host the result may arrive inline.
     PendingOperation = Op;
-    ServerCommand(Op, Payload);
+    FString RoutedPayload=Payload;
+    static const TSet<FString> YardOperations{TEXT("build"),TEXT("upgrade"),TEXT("move"),TEXT("collect"),TEXT("repair"),TEXT("repairAll"),
+        TEXT("cancelConstruction"),TEXT("cancelUpgrade"),TEXT("train"),TEXT("unlock"),TEXT("research"),TEXT("cancelTraining"),TEXT("cancelUnlock"),TEXT("cancelResearch"),
+        TEXT("hccFinish"),TEXT("shopBuy"),TEXT("shopSpeedup"),TEXT("bunkerTransfer"),TEXT("bunkerDismiss"),TEXT("bunkerJuice"),TEXT("juice"),TEXT("recycleTrap"),TEXT("recycleBuilding")};
+    if(YardOperations.Contains(Op))
+    {
+        const auto Current=ReadJson(LastSnapshot),Yard=ObjectField(Current,TEXT("yard"));
+        if(CatapultFlag(Yard,TEXT("inferno"))&&StringField(Yard,TEXT("ownerId"))==StringField(Current,TEXT("selfId"))
+            &&StringField(Yard,TEXT("id"))==StringField(Current,TEXT("ownYardId")))
+        {
+            const auto Request=ReadJson(Payload);
+            if(Request){Request->SetStringField(TEXT("yard"),StringField(Yard,TEXT("id")));RoutedPayload=WriteJson(Request.ToSharedRef());}
+        }
+    }
+    if(Op==TEXT("deploy")||Op==TEXT("retreat"))
+    {
+        const auto Current=ReadJson(LastSnapshot),Battle=ObjectField(Current,TEXT("battle"));
+        const FString Army=StringField(Current,TEXT("armyYardId"));
+        if(!Army.IsEmpty()&&Army==StringField(Current,TEXT("ownYardId"))&&Army==StringField(Battle,TEXT("attackerYardId"))
+            &&StringField(Battle,TEXT("attackerOwnerId"))==StringField(Current,TEXT("selfId"))&&CatapultFlag(Battle,TEXT("isAttacker")))
+        {
+            const auto Request=ReadJson(RoutedPayload);
+            if(Request){Request->SetStringField(TEXT("yard"),Army);RoutedPayload=WriteJson(Request.ToSharedRef());}
+        }
+    }
+#if WITH_DEV_AUTOMATION_TESTS
+    if(CommandDispatchForAutomation){CommandDispatchForAutomation(Op,RoutedPayload);return true;}
+#endif
+    ServerCommand(Op, RoutedPayload);
     return true;
 }
 
@@ -272,12 +419,22 @@ void ABYMPlayerController::ServerCommand_Implementation(const FString& Operation
         ClientCommandResult(Operation, false, TEXT(""));
         return;
     }
-    static const TSet<FString> Allowed{TEXT("build"),TEXT("upgrade"),TEXT("move"),TEXT("collect"),TEXT("train"),
-        TEXT("invade"),TEXT("deploy"),TEXT("retreat"),TEXT("repair"),TEXT("inspect"),
+    static const TSet<FString> Allowed{TEXT("recycleTrap"),TEXT("recycleBuilding"),TEXT("build"),TEXT("upgrade"),TEXT("move"),TEXT("collect"),TEXT("train"),
+        TEXT("invade"),TEXT("deploy"),TEXT("retreat"),TEXT("repair"),TEXT("repairAll"),TEXT("inspect"),
         TEXT("unlock"),TEXT("research"),TEXT("cancelUnlock"),TEXT("cancelResearch"),TEXT("cancelTraining"),
         TEXT("cancelConstruction"),TEXT("cancelUpgrade"),TEXT("bunkerTransfer"),TEXT("bunkerDismiss"),
+        TEXT("labStart"),TEXT("labInstant"),TEXT("labCancel"),TEXT("labFinish"),
+        TEXT("catapultArm"),TEXT("catapultFire"),TEXT("catapultCancel"),
+        TEXT("chaosResearch"),TEXT("chaosResearchInstant"),TEXT("chaosResearchMissing"),
+        TEXT("chaosProduce"),TEXT("chaosProduceInstant"),TEXT("chaosProduceMissing"),TEXT("chaosCancel"),TEXT("chaosFinish"),TEXT("chaosDeploy"),
+        TEXT("infernoEmerge"),TEXT("infernoScout"),TEXT("infernoInvade"),TEXT("infernoEnter"),TEXT("infernoReturn"),
+        TEXT("infernoMap"),TEXT("infernoMapScout"),TEXT("infernoMapInvade"),
+        TEXT("eventInfo"),TEXT("eventScout"),TEXT("eventInvade"),
+        TEXT("championRaise"),TEXT("championFeed"),TEXT("championEvolve"),TEXT("championHeal"),TEXT("championRename"),
+        TEXT("championFreeze"),TEXT("championThaw"),TEXT("championRelease"),TEXT("championDeploy"),TEXT("championRetreat"),
+        TEXT("hccFinish"),TEXT("juice"),TEXT("bunkerJuice"),TEXT("missionClaim"),TEXT("plannerMove"),
         TEXT("shopBuy"),TEXT("shopSpeedup"),TEXT("decorate"),TEXT("clearmushroom"),
-        TEXT("mapInspect"),TEXT("mapInvade"),TEXT("mapBookmark"),TEXT("mapRepair"),TEXT("mapMove"),TEXT("mapAbandon"),TEXT("mapRelocate")};
+        TEXT("mapFindTribe"),TEXT("mapInspect"),TEXT("mapInvade"),TEXT("mapBookmark"),TEXT("mapRepair"),TEXT("mapMove"),TEXT("mapAbandon"),TEXT("mapRelocate")};
     if (!Allowed.Contains(Operation)) { ClientCommandResult(Operation, false, TEXT("Unknown action.")); return; }
     const FString Result = GetGameInstance()->GetSubsystem<UBYMServerSubsystem>()->Execute(AuthenticatedId, Operation, Payload);
     const TSharedPtr<FJsonObject> Obj = ReadJson(Result);
@@ -290,7 +447,7 @@ void ABYMPlayerController::ServerCommand_Implementation(const FString& Operation
         const TSharedPtr<FJsonObject> Request = ReadJson(Payload);
         ViewedYardId = StringField(Request, TEXT("target"));
     }
-    if (bOk && Operation == TEXT("retreat")) { ViewedYardId.Empty(); }
+    if (bOk && Operation == TEXT("retreat")) { ViewedYardId=StringField(Obj,TEXT("viewYardId")); }
     if (bOk && (Operation == TEXT("mapInspect") || Operation == TEXT("mapInvade")))
     {
         // The host resolves the selected map cell. Never trust a requested yard
@@ -299,6 +456,16 @@ void ABYMPlayerController::ServerCommand_Implementation(const FString& Operation
         if (!AuthorizedYard.IsEmpty()) { ViewedYardId = AuthorizedYard; }
     }
     if (bOk && Operation == TEXT("mapRelocate")) { ViewedYardId.Empty(); }
+    if(bOk&&(Operation==TEXT("infernoEmerge")||Operation==TEXT("infernoScout")||Operation==TEXT("infernoInvade")||Operation==TEXT("infernoEnter")||Operation==TEXT("infernoReturn")||Operation==TEXT("infernoMapScout")||Operation==TEXT("infernoMapInvade")||Operation==TEXT("eventScout")||Operation==TEXT("eventInvade")))
+    {
+        const FString AuthorizedYard=StringField(Obj,TEXT("viewYardId"));
+        if(!AuthorizedYard.IsEmpty())ViewedYardId=AuthorizedYard;
+    }
+    if (bOk && (Operation == TEXT("mapFindTribe")||Operation==TEXT("infernoMap")))
+    {
+        bServerMapRequestQueued=false;
+        QueueNetworkPayload(1,Result,true);
+    }
     ClientCommandResult(Operation, bOk, Message);
     RefreshSnapshot(true);
 }
@@ -310,18 +477,30 @@ void ABYMPlayerController::ClientCommandResult_Implementation(const FString& Ope
     bLastCommandSucceeded = bSuccess;
     ++CommandRevision;
     if (!Message.IsEmpty()) { StatusMessage = Message.Left(500); }
+    if(Operation==TEXT("catapultArm"))
+    {
+        if(bSuccess){bCatapultArmAccepted=true;ReconcileCatapultSelection();}
+        else ClearCatapultSelection();
+    }
+    if(Operation==TEXT("catapultFire")&&bSuccess)ClearCatapultSelection();
+    if(Operation==TEXT("championDeploy")&&bSuccess)ClearChampionDeploymentSelection();
+    if(Operation==TEXT("chaosDeploy")&&bSuccess)ClearChaosSelection();
+    if(bSuccess&&(Operation==TEXT("invade")||Operation==TEXT("retreat")||Operation==TEXT("mapInspect")||Operation==TEXT("mapInvade")))ClearCatapultSelection();
     // Keep failed placement tools active so the player can choose another cell.
     // A move must never appear complete before the host has accepted it.
-    if (bSuccess && (Operation == TEXT("build") || Operation == TEXT("decorate") || Operation == TEXT("move") || Operation == TEXT("mapMove") || Operation == TEXT("retreat")))
+    const bool bRepeatTrap=Operation==TEXT("build")&&PlacementMode==TEXT("build")&&(SelectedBuildingType==24||SelectedBuildingType==117);
+    if (bSuccess && !bRepeatTrap && (Operation == TEXT("build") || Operation == TEXT("decorate") || Operation == TEXT("move") || Operation == TEXT("mapMove") || Operation == TEXT("retreat")))
     {
         PlacementMode.Empty();
     }
+    if(bSuccess&&bRepeatTrap)RefreshTrapPlacement();
     if (bSuccess && (Operation == TEXT("invade") || Operation == TEXT("retreat") || Operation == TEXT("mapInspect") || Operation == TEXT("mapInvade")))
     {
+        ClearChampionDeploymentSelection();
         SelectedBuilding.Empty();
         PlacementMode.Empty();
     }
-    if (bSuccess && FSlateApplication::IsInitialized())
+    if (bSuccess && Operation != TEXT("infernoMap") && FSlateApplication::IsInitialized())
     {
         FSlateApplication::Get().SetAllUserFocusToGameViewport();
     }
@@ -362,16 +541,33 @@ void ABYMPlayerController::ApplySnapshotJson(const FString& Json)
     const FString CurrentYard = StringField(ObjectField(Snapshot, TEXT("yard")), TEXT("id"));
     if (!PreviousYard.IsEmpty() && PreviousYard != CurrentYard)
     {
+        ClearChampionDeploymentSelection();
         PlacementMode.Empty();
         SelectedBuilding.Empty();
     }
     const TSharedPtr<FJsonObject> Battle = ObjectField(Snapshot, TEXT("battle"));
-    if (PlacementMode == TEXT("deploy") && (!Battle || StringField(Battle, TEXT("attacker")) != StringField(Snapshot, TEXT("selfId"))))
+    // An authoritative transition retires the queued action. In particular a
+    // finished battle must show its normal result, not reopen a stale warning.
+    if(!PendingProtectionOperation.IsEmpty()&&(StringField(Snapshot,TEXT("selfId"))!=PendingProtectionSelf
+        ||CurrentYard!=PendingProtectionYard||StringField(Battle,TEXT("id"))!=PendingProtectionBattle))CancelProtectionAction();
+    ReconcileChampionDeploymentSelection();
+    if (PlacementMode == TEXT("deploy") && (!Battle || (StringField(Battle, TEXT("attacker")) != StringField(Snapshot, TEXT("selfId"))
+        &&!(CatapultFlag(Battle,TEXT("isAttacker"))&&StringField(Battle,TEXT("attackerOwnerId"))==StringField(Snapshot,TEXT("selfId"))))))
     {
         // A finished or expired invasion cannot leave a stale deployment cursor.
         PlacementMode.Empty();
     }
+    const FString CurrentBattleId=StringField(Battle,TEXT("id"));
+    if(CurrentBattleId!=CatapultArmHistoryBattle){CatapultArmHistoryBattle=CurrentBattleId;RetiredCatapultArms.Reset();}
+    CatapultSnapshotCache=Snapshot;
+    ReconcileChaosSelection();
+    CatapultSnapshotTime=CatapultNumber(Snapshot,TEXT("now"));CatapultSnapshotClock=FPlatformTime::Seconds();
+    ReconcileCatapultSelection();
+    RefreshTrapPlacement();
     ++SnapshotRevision;
+#if WITH_DEV_AUTOMATION_TESTS
+    if(bSkipBoardForAutomation)return;
+#endif
     if (!Board.IsValid())
     {
         for (TActorIterator<ABYMBoard> It(GetWorld()); It; ++It) { Board = *It; break; }
@@ -385,15 +581,20 @@ void ABYMPlayerController::ApplySnapshotJson(const FString& Json)
     }
 }
 
-void ABYMPlayerController::RequestLadder(int32 Page)
+void ABYMPlayerController::RequestLadder(int32 Page, bool bBeginnerOnly)
 {
-    if (bAuthenticated) { ServerLadder(FMath::Max(0, Page)); }
+    if (!bAuthenticated) { return; }
+    Page=FMath::Clamp(Page,0,100000);
+#if WITH_DEV_AUTOMATION_TESTS
+    if(LadderDispatchForAutomation){LadderDispatchForAutomation(Page,bBeginnerOnly);return;}
+#endif
+    ServerLadder(Page,bBeginnerOnly);
 }
 
-void ABYMPlayerController::ServerLadder_Implementation(int32 Page)
+void ABYMPlayerController::ServerLadder_Implementation(int32 Page, bool bBeginnerOnly)
 {
     if (!AllowServerCall(0, true)) { return; }
-    QueueNetworkPayload(2, GetGameInstance()->GetSubsystem<UBYMServerSubsystem>()->GetLadder(AuthenticatedId, FMath::Clamp(Page, 0, 100000)), false);
+    QueueNetworkPayload(2, GetGameInstance()->GetSubsystem<UBYMServerSubsystem>()->GetLadder(AuthenticatedId, FMath::Clamp(Page, 0, 100000), bBeginnerOnly), false);
 }
 
 void ABYMPlayerController::ApplyLadderJson(const FString& Json)
@@ -411,6 +612,16 @@ void ABYMPlayerController::RequestWorldMap(int32 CenterX, int32 CenterY, int32 R
     QueuedMapX=FMath::Clamp(CenterX,-1,499);QueuedMapY=FMath::Clamp(CenterY,-1,499);
     QueuedMapRadius=FMath::Clamp(Radius,4,15);QueuedMapSelected=SelectedCell;QueuedOwnedPage=FMath::Clamp(OwnedPage,0,5000);bMapRequestQueued=true;
     FlushPendingMapRequest();
+}
+
+bool ABYMPlayerController::FindTribeTarget(int32 TribeIndex)
+{
+    if(TribeIndex<0||TribeIndex>3)return false;
+    const TSharedRef<FJsonObject> Request=MakeShared<FJsonObject>();
+    Request->SetNumberField(TEXT("tribeIndex"),TribeIndex);
+    if(!SendCommand(TEXT("mapFindTribe"),WriteJson(Request)))return false;
+    bMapRequestQueued=false;
+    return true;
 }
 
 void ABYMPlayerController::FlushPendingMapRequest()
@@ -464,16 +675,25 @@ void ABYMPlayerController::ApplyWorldMapJson(const FString& Json)
         const FString Error = StringField(Response,TEXT("error"));
         if (!Error.IsEmpty()) { StatusMessage = Error.Left(500); }
     }
+    if(ObjectField(Response,TEXT("infernoMap")))
+    {LastInfernoMap=Json;++InfernoMapRevision;return;}
     LastWorldMap = Json;
     ++WorldMapRevision;
+    const auto Search=ObjectField(ObjectField(Response,TEXT("map")),TEXT("tribeSearch"));
+    bool bFound=false;
+    if(bOk&&Search&&Search->TryGetBoolField(TEXT("found"),bFound)&&bFound)
+    {LastTribeTargetMap=Json;++TribeTargetRevision;}
 }
 
 void ABYMPlayerController::ViewYard(const FString& Id)
 {
     if (bAuthenticated && Id.Len() <= 128)
     {
-        PlacementMode.Empty();
+        CancelPlacement();
         SelectedBuilding.Empty();
+#if WITH_DEV_AUTOMATION_TESTS
+        if(ViewYardDispatchForAutomation){ViewYardDispatchForAutomation(Id);return;}
+#endif
         ServerViewYard(Id);
     }
 }
@@ -484,7 +704,8 @@ void ABYMPlayerController::ServerViewYard_Implementation(const FString& YardId)
     UBYMServerSubsystem* Server = GetGameInstance()->GetSubsystem<UBYMServerSubsystem>();
     const TSharedPtr<FJsonObject> Snapshot = ReadJson(Server->GetSnapshot(AuthenticatedId, ViewedYardId));
     const TSharedPtr<FJsonObject> Battle = ObjectField(Snapshot, TEXT("battle"));
-    if (StringField(Battle, TEXT("attacker")) == AuthenticatedId
+    if ((StringField(Battle, TEXT("attacker")) == AuthenticatedId
+        ||(CatapultFlag(Battle,TEXT("isAttacker"))&&StringField(Battle,TEXT("attackerOwnerId"))==AuthenticatedId))
         && YardId != StringField(Battle, TEXT("defender")))
     {
         ClientStatus(TEXT("Finish or retreat from this invasion before visiting another yard."));
@@ -510,23 +731,72 @@ void ABYMPlayerController::ServerViewYard_Implementation(const FString& YardId)
 
 void ABYMPlayerController::ReturnHome()
 {
-    PlacementMode.Empty();
+    CancelProtectionAction();
+    const bool bLeavingCatapult=HasCatapultSelection()||PendingOperation==TEXT("catapultArm")||PendingOperation==TEXT("catapultFire")||PendingOperation==TEXT("catapultCancel");
+    ClearCatapultSelection();PlacementMode.Empty();
+    QueuedCatapultCancelBattle.Empty();QueuedCatapultCancelArm.Empty();
     SelectedBuilding.Empty();
     const TSharedPtr<FJsonObject> Snapshot = ReadJson(LastSnapshot);
     if (const TSharedPtr<FJsonObject> Battle = ObjectField(Snapshot, TEXT("battle")))
     {
-        if (StringField(Battle, TEXT("attacker")) == StringField(Snapshot, TEXT("selfId")))
+        if (StringField(Battle, TEXT("attacker")) == StringField(Snapshot, TEXT("selfId"))
+            ||(CatapultFlag(Battle,TEXT("isAttacker"))&&StringField(Battle,TEXT("attackerOwnerId"))==StringField(Snapshot,TEXT("selfId"))))
         {
-            SendCommand(TEXT("retreat"), TEXT("{}"));
+            // Retreat already destroys the arm. Sending cancel first would
+            // consume the action slot and turn one Home click into two.
+            if(bLeavingCatapult&&(IsCommandPending()||FPlatformTime::Seconds()-LastLocalCommandAt<.10))
+            {QueuedCatapultReturnBattle=StringField(Battle,TEXT("id"));StatusMessage=TEXT("Returning to your yard after the host confirms the current action…");}
+            else SendCommand(TEXT("retreat"), TEXT("{}"));
             return;
         }
     }
     ViewYard(TEXT(""));
 }
 
+bool ABYMPlayerController::ReturnHomeFromBattleResult()
+{
+    const auto Result=ObjectField(ReadJson(LastSnapshot),TEXT("lastBattle"));
+    if(CatapultFlag(Result,TEXT("inferno")))
+    {
+        // Resolve the owned secondary yard on the host; do not derive a client
+        // target ID or let an old Inferno result change ordinary Home behaviour.
+        CancelProtectionAction();
+        return SendCommand(TEXT("infernoEnter"),TEXT("{}"));
+    }
+    ReturnHome();return true;
+}
+
 void ABYMPlayerController::LeaveServer()
 {
+    CancelProtectionAction();
+    bHostAdminOpen = false;
+    bChampionNameOpen = false;
+    ClearChampionDeploymentSelection();
+    ClearChaosSelection();
+    ClearCatapultSelection();
     if (UBYMGameInstance* GI = Cast<UBYMGameInstance>(GetGameInstance())) { GI->ReturnToMenu(); }
+}
+
+bool ABYMPlayerController::ExitGame()
+{
+    // Exit is a local action, never a client request to stop somebody else's host.
+    if (!IsLocalController()) { return false; }
+    if (IsHost() && GetDefault<UBYMSettings>()->bSaveOnShutdown)
+    {
+        UGameInstance* GI = GetGameInstance();
+        UBYMServerSubsystem* Server = GI ? GI->GetSubsystem<UBYMServerSubsystem>() : nullptr;
+        FString Error;
+        if (Server && Server->IsAuthorityRunning() && !Server->SaveNow(Error))
+        {
+            StatusMessage = TEXT("Unable to save the hosted world. The game is still running. ") + Error.Left(350);
+            return false;
+        }
+    }
+    // Let Unreal close PIE/Standalone/the packaged game normally. Its existing
+    // GameInstance::Shutdown path stops authority and retains the world lock
+    // until the final host flush; do not force-terminate the process here.
+    UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, false);
+    return true;
 }
 
 void ABYMPlayerController::ClientStatus_Implementation(const FString& Message)
@@ -538,14 +808,58 @@ void ABYMPlayerController::ClientStatus_Implementation(const FString& Message)
     }
 }
 
+bool ABYMPlayerController::RefreshTrapPlacement()
+{
+    if(PlacementMode!=TEXT("build")||(SelectedBuildingType!=24&&SelectedBuildingType!=117))return true;
+    const auto Snapshot=ReadJson(LastSnapshot),Yard=ObjectField(Snapshot,TEXT("yard"));
+    const auto Offer=ObjectField(ObjectField(Snapshot,TEXT("buildOptions")),*FString::FromInt(SelectedBuildingType));
+    const auto Wallet=ObjectField(ObjectField(Snapshot,TEXT("home")),TEXT("resources")),Costs=ObjectField(Offer,TEXT("costs"));
+    bool bCanBuild=false;double Owned=0,Limit=0;
+    if(Offer){Offer->TryGetBoolField(TEXT("canBuild"),bCanBuild);Offer->TryGetNumberField(TEXT("owned"),Owned);Offer->TryGetNumberField(TEXT("limit"),Limit);}
+    bool bKeep=Offer&&Costs&&Wallet&&StringField(Yard,TEXT("id"))==StringField(Snapshot,TEXT("selfId"))
+        &&!ObjectField(Snapshot,TEXT("battle"))&&Owned<Limit;
+    bool bAffordable=true;
+    for(const TCHAR* Resource:{TEXT("twigs"),TEXT("pebbles"),TEXT("putty"),TEXT("goo")})
+    {
+        double Price=0,Balance=0;if(Costs)Costs->TryGetNumberField(Resource,Price);if(Wallet)Wallet->TryGetNumberField(Resource,Balance);
+        bAffordable=bAffordable&&Balance>=Price;
+    }
+    bKeep=bKeep&&bAffordable;
+    if(!bKeep)PlacementMode.Empty();
+    if(!bKeep||!bCanBuild)
+    {
+        const FString Reason=StringField(Offer,TEXT("reason"));
+        if(Offer&&Owned>=Limit)StatusMessage=TEXT("Trap quantity limit reached for your current Town Hall. Open Buildings to review its requirements.");
+        else if(!bAffordable)StatusMessage=TEXT("Not enough resources for another trap. Open Buildings to review its cost.");
+        else StatusMessage=Reason.IsEmpty()?FString(TEXT("Trap placement is no longer available. Open Buildings to choose another item.")):Reason;
+        return false;
+    }
+    return true;
+}
+
 void ABYMPlayerController::HandleBoardClick(int32 X, int32 Y, const FString& BuildingId)
 {
-    if (!bAuthenticated) { return; }
+    if (!bAuthenticated || bHostAdminOpen || bChampionNameOpen || !PendingProtectionOperation.IsEmpty()) { return; }
     TSharedRef<FJsonObject> Request = MakeShared<FJsonObject>();
     Request->SetNumberField(TEXT("x"), X);
     Request->SetNumberField(TEXT("y"), Y);
-    if (PlacementMode == TEXT("build") || PlacementMode == TEXT("decorate"))
+    if (PlacementMode == TEXT("deployChampion"))
     {
+        ReconcileChampionDeploymentSelection();
+        if (!IsChampionDeploymentSelected()) { return; }
+        const auto State = ObjectField(ReadJson(LastSnapshot), TEXT("champions"));
+        const auto Action = ObjectField(ObjectField(ObjectField(State, TEXT("active")), TEXT("actions")), TEXT("deploy"));
+        const auto Quote = ObjectField(Action, TEXT("payload"));
+        if (!Quote || !CatapultFlag(Action, TEXT("allowed"))) { return; }
+        // Use the current host quote. Never invent a new champion identity or
+        // turn a normal troop request into a champion deployment locally.
+        Request->Values = Quote->Values;
+        Request->SetNumberField(TEXT("x"), X); Request->SetNumberField(TEXT("y"), Y);
+        SendCommand(TEXT("championDeploy"), WriteJson(Request));
+    }
+    else if (PlacementMode == TEXT("build") || PlacementMode == TEXT("decorate"))
+    {
+        if(!RefreshTrapPlacement())return;
         Request->SetNumberField(TEXT("type"), SelectedBuildingType);
         SendCommand(PlacementMode == TEXT("decorate") ? TEXT("decorate") : TEXT("build"), WriteJson(Request));
     }
@@ -568,12 +882,239 @@ void ABYMPlayerController::HandleBoardClick(int32 X, int32 Y, const FString& Bui
         }
         else SendCommand(TEXT("move"), WriteJson(Request));
     }
+    else if(PlacementMode==TEXT("catapult")||PlacementMode==TEXT("deployChaos"))
+    {
+        // Catapult input must use HandleCatapultTargetClick with fractional cells.
+        return;
+    }
     else
     {
         SelectedBuilding = BuildingId;
         StatusMessage = BuildingId.IsEmpty() ? TEXT("Select a building, or choose a construction or deployment tool.") : TEXT("Building selected. Upgrade, repair, or move it from the Yard panel.");
     }
 }
+
+bool ABYMPlayerController::SelectChampionForDeployment(const FString& ChampionId)
+{
+    const auto Snapshot = ReadJson(LastSnapshot), Battle = ObjectField(Snapshot, TEXT("battle"));
+    const auto State = ObjectField(Snapshot, TEXT("champions")), Active = ObjectField(State, TEXT("active"));
+    const auto Action = ObjectField(ObjectField(Active, TEXT("actions")), TEXT("deploy"));
+    if (!bAuthenticated || bHostAdminOpen || bChampionNameOpen || IsCommandPending() || ChampionId.IsEmpty()
+        || ChampionId != StringField(Active, TEXT("id")) || !CatapultFlag(Action, TEXT("allowed"))
+        || !Battle || StringField(Battle, TEXT("attacker")) != StringField(Snapshot, TEXT("selfId"))
+        || StringField(ObjectField(Snapshot, TEXT("yard")), TEXT("id")) != StringField(Battle, TEXT("defender"))) return false;
+    const FString BattleId = StringField(Battle, TEXT("id"));
+    if (BattleId.IsEmpty() || !ObjectField(Action, TEXT("payload"))) return false;
+    CancelPlacement();
+    // Cancelling a pending Catapult arm can dispatch a host request. Let that
+    // acknowledgement finish before beginning a different placement action.
+    if (IsCommandPending() || HasCatapultSelection()) return false;
+    SelectedChampionId = ChampionId; SelectedChampionBattle = BattleId;
+    PlacementMode = TEXT("deployChampion"); SelectedBuilding.Empty();
+    StatusMessage = TEXT("Choose a highlighted outer-yard deployment cell for your champion. Escape cancels.");
+    return true;
+}
+
+bool ABYMPlayerController::IsChampionDeploymentSelected() const
+{
+    return PlacementMode == TEXT("deployChampion") && !SelectedChampionId.IsEmpty() && !SelectedChampionBattle.IsEmpty();
+}
+
+void ABYMPlayerController::ClearChampionDeploymentSelection()
+{
+    SelectedChampionId.Empty(); SelectedChampionBattle.Empty();
+    if (PlacementMode == TEXT("deployChampion"))
+    {
+        PlacementMode.Empty();
+        if (Board.IsValid()) Board->ClearHover();
+    }
+}
+
+void ABYMPlayerController::ReconcileChampionDeploymentSelection()
+{
+    if (SelectedChampionId.IsEmpty()) return;
+    const auto Snapshot = ReadJson(LastSnapshot), Battle = ObjectField(Snapshot, TEXT("battle"));
+    const auto Active = ObjectField(ObjectField(Snapshot, TEXT("champions")), TEXT("active"));
+    const auto Action = ObjectField(ObjectField(Active, TEXT("actions")), TEXT("deploy"));
+    if (!bAuthenticated || PlacementMode != TEXT("deployChampion") || !Battle
+        || StringField(Battle, TEXT("id")) != SelectedChampionBattle
+        || StringField(Battle, TEXT("attacker")) != StringField(Snapshot, TEXT("selfId"))
+        || StringField(ObjectField(Snapshot, TEXT("yard")), TEXT("id")) != StringField(Battle, TEXT("defender"))
+        || StringField(Active, TEXT("id")) != SelectedChampionId || !CatapultFlag(Action, TEXT("allowed")))
+        ClearChampionDeploymentSelection();
+}
+
+bool ABYMPlayerController::ArmCatapult(const FString& Item)
+{
+    const auto Snapshot=(CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),Battle=ObjectField(Snapshot,TEXT("battle"));
+    const auto State=ObjectField(Battle,TEXT("catapult")),Offer=CatapultOffer(State,Item);
+    if(!bAuthenticated||IsCommandPending()||!Battle||StringField(Battle,TEXT("attacker"))!=StringField(Snapshot,TEXT("selfId"))
+        ||!CatapultFlag(Offer,TEXT("available"))||!BYMCatapultRules::Find(Item))return false;
+    const FString BattleId=StringField(Battle,TEXT("id"));if(BattleId.IsEmpty())return false;
+    ClearCatapultSelection();
+    SelectedCatapultBattle=BattleId;SelectedCatapultItem=Item;SelectedCatapultPrice=CatapultNumber(Offer,TEXT("cost"));
+    PreviousCatapultArm=StringField(ObjectField(State,TEXT("arm")),TEXT("id"));
+    if(!PreviousCatapultArm.IsEmpty())RetiredCatapultArms.Add(PreviousCatapultArm);
+    bCatapultAwaitingArm=true;bCatapultArmAccepted=false;bCatapultSelectionCancelled=false;
+    const auto Request=MakeShared<FJsonObject>();Request->SetStringField(TEXT("battle"),BattleId);
+    Request->SetStringField(TEXT("item"),Item);Request->SetNumberField(TEXT("price"),SelectedCatapultPrice);
+    if(!SendCommand(TEXT("catapultArm"),WriteJson(Request))){ClearCatapultSelection();return false;}
+    return true;
+}
+
+void ABYMPlayerController::ClearCatapultSelection()
+{
+    if(!SelectedCatapultArm.IsEmpty())RetiredCatapultArms.Add(SelectedCatapultArm);
+    if(PlacementMode==TEXT("catapult"))PlacementMode.Empty();
+    SelectedCatapultBattle.Empty();SelectedCatapultItem.Empty();SelectedCatapultArm.Empty();PreviousCatapultArm.Empty();
+    SelectedCatapultPrice=SelectedCatapultRadius=SelectedCatapultReadyAt=0;
+    bCatapultAwaitingArm=bCatapultArmAccepted=bCatapultSelectionCancelled=false;
+    if(Board.IsValid())Board->ClearHover();
+}
+
+void ABYMPlayerController::CancelPlacement()
+{
+    if(!PendingProtectionOperation.IsEmpty()){CancelProtectionAction();return;}
+    ClearChampionDeploymentSelection();
+    ClearChaosSelection();
+    PlacementMode.Empty();
+    if(Board.IsValid())Board->ClearHover();
+    if(bCatapultAwaitingArm)
+    {
+        // ESC while the arm is in flight must not resurrect the targeting tool.
+        // Cancel the newly assigned identity when its authoritative snapshot arrives.
+        bCatapultSelectionCancelled=true;
+        return;
+    }
+    if(!SelectedCatapultArm.IsEmpty())
+    {QueuedCatapultCancelBattle=SelectedCatapultBattle;QueuedCatapultCancelArm=SelectedCatapultArm;}
+    ClearCatapultSelection();FlushCatapultCancellation();
+}
+
+void ABYMPlayerController::FlushCatapultCancellation()
+{
+    if(!QueuedCatapultReturnBattle.IsEmpty())
+    {
+        const auto CurrentBattle=ObjectField(CatapultSnapshotCache,TEXT("battle"));
+        if(!bAuthenticated||StringField(CurrentBattle,TEXT("id"))!=QueuedCatapultReturnBattle){QueuedCatapultReturnBattle.Empty();return;}
+        if(IsCommandPending()||FPlatformTime::Seconds()-LastLocalCommandAt<.10)return;
+        const FString ReturnBattle=QueuedCatapultReturnBattle;QueuedCatapultReturnBattle.Empty();
+        if(!SendCommand(TEXT("retreat"),TEXT("{}")))QueuedCatapultReturnBattle=ReturnBattle;
+        return;
+    }
+    if(QueuedCatapultCancelArm.IsEmpty()||IsCommandPending())return;
+    const auto Snapshot=(CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),Battle=ObjectField(Snapshot,TEXT("battle"));
+    if(!bAuthenticated||StringField(Battle,TEXT("id"))!=QueuedCatapultCancelBattle)
+    {QueuedCatapultCancelBattle.Empty();QueuedCatapultCancelArm.Empty();return;}
+    if(FPlatformTime::Seconds()-LastLocalCommandAt<.10)return;
+    const auto Request=MakeShared<FJsonObject>();Request->SetStringField(TEXT("battle"),QueuedCatapultCancelBattle);
+    Request->SetStringField(TEXT("armId"),QueuedCatapultCancelArm);
+    // Clear before dispatch: a listen-server acknowledgement can arrive inline.
+    const FString BattleId=QueuedCatapultCancelBattle,ArmId=QueuedCatapultCancelArm;
+    QueuedCatapultCancelBattle.Empty();QueuedCatapultCancelArm.Empty();
+    if(!SendCommand(TEXT("catapultCancel"),WriteJson(Request)))
+    {QueuedCatapultCancelBattle=BattleId;QueuedCatapultCancelArm=ArmId;}
+}
+
+void ABYMPlayerController::ReconcileCatapultSelection()
+{
+    if(SelectedCatapultBattle.IsEmpty())return;
+    const auto Snapshot=(CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),Battle=ObjectField(Snapshot,TEXT("battle"));
+    if(!bAuthenticated||!Battle||StringField(Battle,TEXT("id"))!=SelectedCatapultBattle
+        ||StringField(Battle,TEXT("attacker"))!=StringField(Snapshot,TEXT("selfId"))
+        ||StringField(ObjectField(Snapshot,TEXT("yard")),TEXT("id"))!=StringField(Battle,TEXT("defender")))
+    {ClearCatapultSelection();return;}
+    const auto State=ObjectField(Battle,TEXT("catapult")),Arm=ObjectField(State,TEXT("arm"));
+    const FString ArmId=StringField(Arm,TEXT("id"));
+    if(bCatapultAwaitingArm&&bCatapultArmAccepted&&!ArmId.IsEmpty()&&ArmId!=PreviousCatapultArm&&!RetiredCatapultArms.Contains(ArmId)
+        &&StringField(Arm,TEXT("item"))==SelectedCatapultItem&&CatapultNumber(Arm,TEXT("price"))==SelectedCatapultPrice)
+    {
+        if(bCatapultSelectionCancelled)
+        {
+            RetiredCatapultArms.Add(ArmId);
+            QueuedCatapultCancelBattle=SelectedCatapultBattle;QueuedCatapultCancelArm=ArmId;
+            ClearCatapultSelection();FlushCatapultCancellation();return;
+        }
+        SelectedCatapultArm=ArmId;SelectedCatapultRadius=CatapultNumber(Arm,TEXT("radius"));
+        SelectedCatapultReadyAt=CatapultNumber(Arm,TEXT("readyAt"));bCatapultAwaitingArm=false;
+        PlacementMode=TEXT("catapult");SelectedBuilding.Empty();StatusMessage=CatapultTargetStatus();
+    }
+    else if(!SelectedCatapultArm.IsEmpty())
+    {
+        const auto Offer=CatapultOffer(State,SelectedCatapultItem);
+        // Coalesced older snapshots may still have an empty arm. They cannot
+        // replace our accepted identity; family consumption or another arm can.
+        if(CatapultFlag(Offer,TEXT("used"))||(!ArmId.IsEmpty()&&ArmId!=SelectedCatapultArm))ClearCatapultSelection();
+    }
+}
+
+bool ABYMPlayerController::IsCatapultTargeting() const
+{
+    return PlacementMode==TEXT("catapult")&&!SelectedCatapultArm.IsEmpty();
+}
+
+FString ABYMPlayerController::CatapultTargetStatus() const
+{
+    if(bCatapultAwaitingArm)return bCatapultSelectionCancelled?TEXT("Cancelling Catapult selection…"):TEXT("Waiting for the host to arm the Catapult…");
+    if(!IsCatapultTargeting())return FString();
+    if(CatapultSnapshotTime+FPlatformTime::Seconds()-CatapultSnapshotClock<SelectedCatapultReadyAt)
+        return TEXT("Arming Catapult… Escape cancels without spending resources.");
+    const auto Offer=CatapultOffer(ObjectField(ObjectField((CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),TEXT("battle")),TEXT("catapult")),SelectedCatapultItem);
+    if(!CatapultFlag(Offer,TEXT("available")))return StringField(Offer,TEXT("reason"));
+    return (SelectedCatapultItem.StartsWith(TEXT("pu"))?TEXT("Target your deployed monsters with the bright ellipse. "):TEXT("Target enemy buildings with the bright ellipse. "))
+        +FString(TEXT("Click to fire; Escape cancels. Resources are spent only when fired."));
+}
+
+bool ABYMPlayerController::CanTargetCatapult(const FVector2D& GridPoint) const
+{
+    if(!IsCatapultTargeting()||IsCommandPending()||!FMath::IsFinite(GridPoint.X)||!FMath::IsFinite(GridPoint.Y)
+        ||CatapultSnapshotTime+FPlatformTime::Seconds()-CatapultSnapshotClock<SelectedCatapultReadyAt)return false;
+    const auto Snapshot=(CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),Battle=ObjectField(Snapshot,TEXT("battle")),Yard=ObjectField(Snapshot,TEXT("yard"));
+    const auto Offer=CatapultOffer(ObjectField(Battle,TEXT("catapult")),SelectedCatapultItem);
+    if(StringField(Battle,TEXT("id"))!=SelectedCatapultBattle||StringField(Battle,TEXT("attacker"))!=StringField(Snapshot,TEXT("selfId"))
+        ||!CatapultFlag(Offer,TEXT("available")))return false;
+    const auto Bounds=Yard&&Yard->HasField(TEXT("minX"))?Yard:ObjectField(Yard,TEXT("economy"));
+    const double MinX=CatapultNumber(Bounds,TEXT("minX")),MinY=CatapultNumber(Bounds,TEXT("minY"));
+    if(GridPoint.X<MinX||GridPoint.Y<MinY||GridPoint.X>=MinX+CatapultNumber(Bounds,TEXT("width"))
+        ||GridPoint.Y>=MinY+CatapultNumber(Bounds,TEXT("height")))return false;
+    const auto* Ammo=BYMCatapultRules::Find(SelectedCatapultItem);if(!Ammo)return false;
+    const TArray<TSharedPtr<FJsonValue>>* Rows=nullptr;
+    if(Ammo->Resource==3)
+    {
+        if(Battle&&Battle->TryGetArrayField(TEXT("troops"),Rows)&&Rows)
+            for(const auto& Row:*Rows)if(Row&&Row->Type==EJson::Object)
+            {
+                const auto Unit=Row->AsObject();
+                if(CatapultNumber(Unit,TEXT("hp"))>0&&!CatapultFlag(Unit,TEXT("retreated"))&&StringField(Unit,TEXT("state"))!=TEXT("retreated")&&CatapultNumber(Unit,TEXT("catapultSize"))>0
+                    &&BYMCatapultRules::BuildingAdmission(GridPoint,FVector2D(CatapultNumber(Unit,TEXT("x"))+CatapultNumber(Unit,TEXT("catapultOffsetX")),
+                        CatapultNumber(Unit,TEXT("y"))+CatapultNumber(Unit,TEXT("catapultOffsetY"))),Ammo->Radius,CatapultNumber(Unit,TEXT("catapultSize"))))return true;
+            }
+    }
+    else if(Yard&&Yard->TryGetArrayField(TEXT("buildings"),Rows)&&Rows)
+        for(const auto& Row:*Rows)if(Row&&Row->Type==EJson::Object)
+        {
+            const auto Building=Row->AsObject();const double Size=CatapultNumber(Building,TEXT("catapultSize"));
+            const FString Class=StringField(Building,TEXT("plannerClass"));
+            if(Class==TEXT("trap")||Class==TEXT("decoration"))continue;
+            if(CatapultNumber(Building,TEXT("hp"))>0&&Size>0&&BYMCatapultRules::BuildingAdmission(GridPoint,
+                FVector2D(CatapultNumber(Building,TEXT("x"))+CatapultNumber(Building,TEXT("catapultOffsetX")),
+                    CatapultNumber(Building,TEXT("y"))+CatapultNumber(Building,TEXT("catapultOffsetY"))),Ammo->Radius,Size))return true;
+        }
+    return false;
+}
+
+void ABYMPlayerController::HandleCatapultTargetClick(const FVector2D& GridPoint)
+{
+    if (bHostAdminOpen || bChampionNameOpen || !PendingProtectionOperation.IsEmpty()) { return; }
+    if(!CanTargetCatapult(GridPoint))
+    {StatusMessage=CatapultTargetStatus();if(IsCatapultTargeting())StatusMessage+=TEXT(" Choose a valid target inside this yard.");return;}
+    const auto Request=MakeShared<FJsonObject>();Request->SetStringField(TEXT("battle"),SelectedCatapultBattle);
+    Request->SetStringField(TEXT("item"),SelectedCatapultItem);Request->SetStringField(TEXT("armId"),SelectedCatapultArm);
+    Request->SetNumberField(TEXT("price"),SelectedCatapultPrice);Request->SetNumberField(TEXT("x"),GridPoint.X);Request->SetNumberField(TEXT("y"),GridPoint.Y);
+    SendCommand(TEXT("catapultFire"),WriteJson(Request));
+}
+
+#include "BYMPlayerControllerChaos.inl"
 
 void ABYMPlayerController::ResetNetworkState()
 {
@@ -769,6 +1310,115 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
         {
             LocalCatalog = ReadJson(CatalogText);
         }
+        // Mission prose/art is identical for every player. Load it locally once;
+        // only owned progress and authoritative claim quotes travel in snapshots.
+        if (Plugin.IsValid())
+        {
+            auto LoadMissionDefinitions = [&Plugin](const TCHAR* FileName, TMap<FString, TSharedPtr<FJsonObject>>& Destination,
+                TSharedPtr<FJsonObject>& UI)
+            {
+                FString Text;
+                if (!FFileHelper::LoadFileToString(Text, *FPaths::Combine(Plugin->GetContentDir(), FileName))) return;
+                const TSharedPtr<FJsonObject> Root = ReadJson(Text);
+                const TArray<TSharedPtr<FJsonValue>>* Rows = nullptr;
+                if (!Root || !Root->TryGetArrayField(TEXT("missions"), Rows) || !Rows || Rows->Num() > 128) return;
+                UI = ObjectField(Root, TEXT("ui"));
+                for (const TSharedPtr<FJsonValue>& Value : *Rows)
+                {
+                    if (!Value.IsValid() || Value->Type != EJson::Object) continue;
+                    const TSharedPtr<FJsonObject> Definition = Value->AsObject();
+                    const FString Id = StringField(Definition, TEXT("id"));
+                    if (!Id.IsEmpty()) Destination.Add(Id, Definition);
+                }
+            };
+            LoadMissionDefinitions(TEXT("Data/missions-rules.json"), LocalMissionDefinitions, LocalMissionUI);
+            LoadMissionDefinitions(TEXT("Data/mission-art.json"), LocalMissionArt, LocalMissionPresentation);
+            // Both realms use the original shared quest frame and controls.
+            // Only the owning realm's progress travels over the connection;
+            // static Inferno prose/art joins the local identity lookup once.
+            TSharedPtr<FJsonObject> InfernoMissionMetadata;
+            LoadMissionDefinitions(TEXT("Data/inferno-missions-rules.json"), LocalMissionDefinitions, InfernoMissionMetadata);
+            LoadMissionDefinitions(TEXT("Data/inferno-mission-art.json"), LocalMissionArt, InfernoMissionMetadata);
+            LoadMissionDefinitions(TEXT("Data/chaos-missions-rules.json"), LocalMissionDefinitions, InfernoMissionMetadata);
+            LoadMissionDefinitions(TEXT("Data/chaos-mission-art.json"), LocalMissionArt, InfernoMissionMetadata);
+            auto LoadLabDefinitions = [&Plugin](const TCHAR* FileName, TMap<FString, TSharedPtr<FJsonObject>>& Destination,
+                TSharedPtr<FJsonObject>& UI)
+            {
+                FString Text;
+                if (!FFileHelper::LoadFileToString(Text, *FPaths::Combine(Plugin->GetContentDir(), FileName))) return;
+                const TSharedPtr<FJsonObject> Root = ReadJson(Text);
+                const TArray<TSharedPtr<FJsonValue>>* Rows = nullptr;
+                if (!Root || !Root->TryGetArrayField(TEXT("powers"), Rows) || !Rows || Rows->Num() != 10) return;
+                UI = ObjectField(Root, TEXT("ui"));
+                for (const TSharedPtr<FJsonValue>& Value : *Rows)
+                {
+                    if (!Value.IsValid() || Value->Type != EJson::Object) continue;
+                    const TSharedPtr<FJsonObject> Definition = Value->AsObject();
+                    const FString Type = StringField(Definition, TEXT("type"));
+                    if (!Type.IsEmpty()) Destination.Add(Type, Definition);
+                }
+            };
+            LoadLabDefinitions(TEXT("Data/lab-rules.json"), LocalLabDefinitions, LocalLabUI);
+            LoadLabDefinitions(TEXT("Data/lab-art.json"), LocalLabArt, LocalLabPresentation);
+            FString ChampionDataText;
+            if (FFileHelper::LoadFileToString(ChampionDataText, *FPaths::Combine(Plugin->GetContentDir(), TEXT("Data/champions-rules.json"))))
+                LocalChampionRules = ReadJson(ChampionDataText);
+            if (FFileHelper::LoadFileToString(ChampionDataText, *FPaths::Combine(Plugin->GetContentDir(), TEXT("Data/champions-art.json"))))
+                LocalChampionArt = ReadJson(ChampionDataText);
+            if(FFileHelper::LoadFileToString(ChampionDataText,*FPaths::Combine(Plugin->GetContentDir(),TEXT("Data/chaos-rules.json"))))
+                LocalChaosRules=ReadJson(ChampionDataText);
+            if(FFileHelper::LoadFileToString(ChampionDataText,*FPaths::Combine(Plugin->GetContentDir(),TEXT("Data/chaos-art.json"))))
+                LocalChaosArt=ReadJson(ChampionDataText);
+            if(FFileHelper::LoadFileToString(ChampionDataText,*FPaths::Combine(Plugin->GetContentDir(),TEXT("Data/inferno-art.json"))))
+                LocalInfernoArt=ReadJson(ChampionDataText);
+            if(FFileHelper::LoadFileToString(ChampionDataText,*FPaths::Combine(Plugin->GetContentDir(),TEXT("Data/creature-carnage-art.json"))))
+                LocalCarnageArt=ReadJson(ChampionDataText);
+            FString CatapultText;
+            if(FFileHelper::LoadFileToString(CatapultText,*FPaths::Combine(Plugin->GetContentDir(),TEXT("Data/catapult-rules.json"))))
+            {
+                const auto Root=ReadJson(CatapultText);const TArray<TSharedPtr<FJsonValue>>* Rows=nullptr;
+                LocalCatapultUI=ObjectField(Root,TEXT("ui"));
+                if(Root&&Root->TryGetArrayField(TEXT("bombs"),Rows)&&Rows&&Rows->Num()==BYMCatapultRules::AmmoCount)
+                    for(const auto& Row:*Rows)if(Row&&Row->Type==EJson::Object)
+                    {const auto Item=Row->AsObject();const FString Id=StringField(Item,TEXT("id"));if(BYMCatapultRules::Find(Id))LocalCatapultDefinitions.Add(Id,Item);}
+            }
+            if(FFileHelper::LoadFileToString(CatapultText,*FPaths::Combine(Plugin->GetContentDir(),TEXT("Data/catapult-art.json"))))
+                LocalCatapultPresentation=ObjectField(ReadJson(CatapultText),TEXT("ui"));
+            FString StoreText;
+            if (FFileHelper::LoadFileToString(StoreText, *FPaths::Combine(Plugin->GetContentDir(), TEXT("Data/store-rules.json"))))
+            {
+                const TSharedPtr<FJsonObject> StoreRoot = ReadJson(StoreText);
+                const TArray<TSharedPtr<FJsonValue>>* Products = nullptr;
+                if (StoreRoot && StoreRoot->TryGetArrayField(TEXT("products"), Products) && Products && Products->Num() <= 64)
+                    for (const TSharedPtr<FJsonValue>& Value : *Products)
+                    {
+                        if (!Value.IsValid() || Value->Type != EJson::Object) continue;
+                        const TSharedPtr<FJsonObject> Definition = Value->AsObject();
+                        const FString Code = StringField(Definition, TEXT("code"));
+                        if (!Code.IsEmpty()) LocalStoreProducts.Add(Code, Definition);
+                    }
+            }
+            // Planner labels, glyphs and range metadata stay local. The host
+            // sends only access rules and the normal authoritative yard state.
+            FString PlannerText;
+            if (FFileHelper::LoadFileToString(PlannerText, *FPaths::Combine(Plugin->GetContentDir(), TEXT("Data/planner-rules.json"))))
+                LocalPlannerUI = ObjectField(ReadJson(PlannerText), TEXT("ui"));
+            if (FFileHelper::LoadFileToString(PlannerText, *FPaths::Combine(Plugin->GetContentDir(), TEXT("Data/planner-art.json"))))
+            {
+                LocalPlannerPresentation = ObjectField(ReadJson(PlannerText), TEXT("ui"));
+                const TArray<TSharedPtr<FJsonValue>>* Glyphs = nullptr;
+                if (LocalPlannerPresentation && LocalPlannerPresentation->TryGetArrayField(TEXT("glyphs"), Glyphs) && Glyphs && Glyphs->Num() <= 256)
+                    for (const TSharedPtr<FJsonValue>& Value : *Glyphs)
+                    {
+                        if (!Value.IsValid() || Value->Type != EJson::Object) continue;
+                        const TSharedPtr<FJsonObject> Glyph = Value->AsObject();
+                        double Frame = 0;
+                        const FString Texture = StringField(Glyph, TEXT("texture"));
+                        if (Glyph && Glyph->TryGetNumberField(TEXT("frame"), Frame) && FMath::IsFinite(Frame) && Frame >= 1 && Frame <= 256 && !Texture.IsEmpty())
+                            LocalPlannerIcons.Add(static_cast<int32>(Frame), Texture);
+                    }
+            }
+        }
     }
     TSharedPtr<FJsonObject> SnapshotObject = ReadJson(Json);
     if (!SnapshotObject || !LocalCatalog)
@@ -791,12 +1441,19 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
     const TSharedPtr<FJsonObject> Rules = RulesPointer ? *RulesPointer : nullptr;
     const double ConstructionTimeMultiplier = Number(Rules, TEXT("constructionTimeMultiplier"), 1.0);
     const double TrainingTimeMultiplier = Number(Rules, TEXT("trainingTimeMultiplier"), 1.0);
-    TMap<int32,TSharedPtr<FJsonObject>> Definitions;
+    const auto ViewedYard=ObjectField(SnapshotObject,TEXT("yard"));
+    const bool bInfernoView=CatapultFlag(ViewedYard,TEXT("inferno"));
+    const bool bOwnInfernoContext=bInfernoView&&StringField(ViewedYard,TEXT("ownerId"))==StringField(SnapshotObject,TEXT("selfId"))
+        &&StringField(ViewedYard,TEXT("id"))==StringField(SnapshotObject,TEXT("ownYardId"));
+    TMap<int32,TSharedPtr<FJsonObject>> Definitions,InfernoDefinitions,SurfaceDefinitions;
     for (const TSharedPtr<FJsonValue>& Value : Array(LocalCatalog,TEXT("buildings")))
     {
         const TSharedPtr<FJsonObject> Definition = Value->AsObject();
-        if (Definition) { Definitions.Add(static_cast<int32>(Number(Definition,TEXT("id"))),Definition); }
+        if (Definition) { SurfaceDefinitions.Add(static_cast<int32>(Number(Definition,TEXT("id"))),Definition); }
     }
+    for(const auto& Value:Array(LocalCatalog,TEXT("infernoBuildings")))if(Value&&Value->Type==EJson::Object)
+    {const auto Definition=Value->AsObject();InfernoDefinitions.Add(static_cast<int32>(Number(Definition,TEXT("id"))),Definition);}
+    Definitions=bOwnInfernoContext?InfernoDefinitions:SurfaceDefinitions;
     auto MakeCost = [&Number](const TSharedPtr<FJsonObject>& Level) -> TSharedRef<FJsonObject>
     {
         TSharedRef<FJsonObject> Cost = MakeShared<FJsonObject>();
@@ -856,7 +1513,7 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
             const int32 RequiredId = static_cast<int32>(Requirement[0]->AsNumber());
             const TSharedPtr<FJsonObject>* RequiredDef = Definitions.Find(RequiredId);
             Required.Add(FString::Printf(TEXT("%d × %s L%d"),static_cast<int32>(Requirement[1]->AsNumber()),
-                RequiredDef ? *StringField(*RequiredDef,TEXT("name")) : *FString::FromInt(RequiredId),static_cast<int32>(Requirement[2]->AsNumber())));
+                RequiredId==999?TEXT("UnderHall"):RequiredDef ? *StringField(*RequiredDef,TEXT("name")) : *FString::FromInt(RequiredId),static_cast<int32>(Requirement[2]->AsNumber())));
         }
         Public->SetStringField(TEXT("requirementsText"),FString::Join(Required,TEXT(", ")));
         PublicBuildings.Add(MakeShared<FJsonValueObject>(Public));
@@ -918,6 +1575,176 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
     }
     PublicCatalog->SetArrayField(TEXT("monsters"),PublicMonsters);
     SnapshotObject->SetObjectField(TEXT("catalog"),PublicCatalog);
+    const TSharedPtr<FJsonObject> Missions = ObjectField(ObjectField(SnapshotObject, TEXT("home")), TEXT("missions"));
+    if (Missions)
+    {
+        bool bMissingMissionData = LocalMissionDefinitions.IsEmpty() || LocalMissionArt.IsEmpty() || !LocalMissionUI;
+        if (LocalMissionUI) Missions->SetObjectField(TEXT("ui"), LocalMissionUI);
+        if (LocalMissionPresentation) Missions->SetObjectField(TEXT("presentation"), LocalMissionPresentation);
+        for (const TSharedPtr<FJsonValue>& Value : Array(Missions, TEXT("entries")))
+        {
+            if (!Value.IsValid() || Value->Type != EJson::Object) continue;
+            const TSharedPtr<FJsonObject> Entry = Value->AsObject();
+            const FString Id = StringField(Entry, TEXT("id"));
+            const TSharedPtr<FJsonObject>* Definition = LocalMissionDefinitions.Find(Id);
+            const TSharedPtr<FJsonObject>* Art = LocalMissionArt.Find(Id);
+            if (!Definition || !Definition->IsValid() || !Art || !Art->IsValid())
+            {
+                bMissingMissionData = true;
+                Entry->SetBoolField(TEXT("canClaim"), false);
+                continue;
+            }
+            // Never replace host state, visibility, prices, reward fit, XP or its
+            // consent token with locally supplied presentation metadata.
+            for (const TCHAR* Key : {TEXT("name"), TEXT("description"), TEXT("hint")})
+                Entry->SetStringField(Key, StringField(*Definition, Key));
+            for (const TCHAR* Key : {TEXT("order"), TEXT("group"), TEXT("priority")})
+                Entry->SetNumberField(Key, Number(*Definition, Key));
+            if((*Definition)->HasField(TEXT("tribeIndex")))Entry->SetNumberField(TEXT("tribeIndex"),Number(*Definition,TEXT("tribeIndex")));
+            const TSharedPtr<FJsonObject> Rewards = ObjectField(*Definition, TEXT("rewards"));
+            if (Rewards) Entry->SetObjectField(TEXT("rewards"), Rewards);
+            const TSharedPtr<FJsonObject> DisplayRules = ObjectField(*Definition, TEXT("rules"));
+            if (DisplayRules) Entry->SetObjectField(TEXT("rules"), DisplayRules);
+            for (const TCHAR* Key : {TEXT("iconTexture"), TEXT("imageTexture")})
+                Entry->SetStringField(Key, StringField(*Art, Key));
+        }
+        if (bMissingMissionData)
+        {
+            Missions->SetBoolField(TEXT("available"), false);
+            const FString Reason = TEXT("This game package is missing the mission text or artwork catalog. Use the complete matching game package.");
+            Missions->SetStringField(TEXT("reason"), Reason);
+            if (!bMissionCatalogWarningShown)
+            {
+                StatusMessage = Reason;
+                bMissionCatalogWarningShown = true;
+            }
+        }
+    }
+    for (const TSharedPtr<FJsonValue>& Value : Array(Shop, TEXT("products")))
+    {
+        if (!Value.IsValid() || Value->Type != EJson::Object) continue;
+        const TSharedPtr<FJsonObject> Product = Value->AsObject();
+        const FString Kind = StringField(Product, TEXT("kind"));
+        if (Kind != TEXT("resource") && Kind != TEXT("overdrive") && Kind != TEXT("production") && Kind != TEXT("repair")
+            && Kind != TEXT("protection") && Kind != TEXT("combat") && Kind != TEXT("tools")) continue;
+        const TSharedPtr<FJsonObject>* Definition = LocalStoreProducts.Find(StringField(Product, TEXT("code")));
+        if (!Definition || !Definition->IsValid() || StringField(*Definition, TEXT("name")).IsEmpty()
+            || StringField(*Definition, TEXT("texture")).IsEmpty())
+        {
+            const FString Reason = TEXT("This game package is missing original General Store product data. Use the complete matching game package.");
+            Product->SetBoolField(TEXT("canBuy"), false);
+            Product->SetStringField(TEXT("reason"), Reason);
+            Product->SetStringField(TEXT("name"), StringField(Product, TEXT("code")));
+            if (!bStoreCatalogWarningShown) { StatusMessage = Reason; bStoreCatalogWarningShown = true; }
+            continue;
+        }
+        // Only presentation is local. Prices, purchase revisions, capacity,
+        // quantities, XP, availability, multiplier and expiry remain host-owned.
+        for (const TCHAR* Key : {TEXT("name"), TEXT("description"), TEXT("nameTemplate"), TEXT("descriptionTemplate"),
+            TEXT("noRoomDescription"), TEXT("texture"), TEXT("category")})
+            Product->SetStringField(Key, StringField(*Definition, Key));
+        if(bOwnInfernoContext&&StringField(Product,TEXT("code"))==TEXT("BIP")&&!StringField(*Definition,TEXT("infernoDescription")).IsEmpty())
+            Product->SetStringField(TEXT("description"),StringField(*Definition,TEXT("infernoDescription")));
+        for (const TCHAR* Key : {TEXT("categoryIndex"), TEXT("order")})
+            Product->SetNumberField(Key, Number(*Definition, Key));
+    }
+    const TSharedPtr<FJsonObject> Lab = ObjectField(ObjectField(SnapshotObject, TEXT("home")), TEXT("lab"));
+    if (Lab)
+    {
+        bool bMissingLabData = LocalLabDefinitions.Num() != 10 || LocalLabArt.Num() != 10 || !LocalLabUI || !LocalLabPresentation;
+        if (LocalLabUI) Lab->SetObjectField(TEXT("ui"), LocalLabUI);
+        if (LocalLabPresentation) Lab->SetObjectField(TEXT("presentation"), LocalLabPresentation);
+        for (const TSharedPtr<FJsonValue>& Value : Array(Lab, TEXT("powers")))
+        {
+            if (!Value.IsValid() || Value->Type != EJson::Object) continue;
+            const TSharedPtr<FJsonObject> Power = Value->AsObject();
+            const FString Type = StringField(Power, TEXT("type"));
+            const TSharedPtr<FJsonObject>* Definition = LocalLabDefinitions.Find(Type);
+            const TSharedPtr<FJsonObject>* Artwork = LocalLabArt.Find(Type);
+            if (!Definition || !Definition->IsValid() || !Artwork || !Artwork->IsValid()
+                || StringField(*Definition, TEXT("name")).IsEmpty() || StringField(*Artwork, TEXT("portrait")).IsEmpty())
+            {
+                bMissingLabData = true;
+                Power->SetBoolField(TEXT("canStart"), false); Power->SetBoolField(TEXT("canInstant"), false);
+                continue;
+            }
+            // The host owns research levels, requirements, costs, timers, job
+            // identity and consent revision. Local files supply prose/art only.
+            for (const TCHAR* Key : {TEXT("name"), TEXT("description"), TEXT("upgradeDescription"), TEXT("abilityLabel")})
+                Power->SetStringField(Key, StringField(*Definition, Key));
+            for (const TCHAR* Key : {TEXT("portrait"), TEXT("status"), TEXT("icon")})
+                Power->SetStringField(Key, StringField(*Artwork, Key));
+        }
+        if (bMissingLabData)
+        {
+            const FString Reason = TEXT("This game package is missing original Monster Lab text or artwork. Use the complete matching game package.");
+            Lab->SetBoolField(TEXT("canOpen"), false); Lab->SetStringField(TEXT("reason"), Reason);
+            if (!bLabCatalogWarningShown) { StatusMessage = Reason; bLabCatalogWarningShown = true; }
+        }
+    }
+    const auto Chaos=ObjectField(ObjectField(SnapshotObject,TEXT("home")),TEXT("chaos"));
+    if(Chaos)
+    {
+        // No prices, stock, levels or job identities are loaded from local art.
+        if(LocalChaosRules)Chaos->SetObjectField(TEXT("definitions"),ObjectField(LocalChaosRules,TEXT("weapons")));
+        if(LocalChaosArt)Chaos->SetObjectField(TEXT("presentation"),LocalChaosArt);
+        if(!LocalChaosRules||!LocalChaosArt)
+        {
+            Chaos->SetStringField(TEXT("assetError"),TEXT("Original Chaos weapon artwork or definitions are missing. Use the complete matching game package."));
+            for(const TCHAR* Key:{TEXT("factory"),TEXT("lab")})if(const auto Building=ObjectField(Chaos,Key))Building->SetBoolField(TEXT("canOpen"),false);
+        }
+    }
+    if(const auto Inferno=ObjectField(SnapshotObject,TEXT("inferno"));Inferno&&LocalInfernoArt)
+    {const auto Presentation=MakeShared<FJsonObject>();Presentation->SetObjectField(TEXT("resources"),ObjectField(LocalInfernoArt,TEXT("resources")));Inferno->SetObjectField(TEXT("presentation"),Presentation);}
+    const auto Catapult=ObjectField(ObjectField(SnapshotObject,TEXT("battle")),TEXT("catapult"));
+    if(Catapult)
+    {
+        bool bMissing=LocalCatapultDefinitions.Num()!=BYMCatapultRules::AmmoCount||!LocalCatapultUI||!LocalCatapultPresentation;
+        if(LocalCatapultUI)Catapult->SetObjectField(TEXT("ui"),LocalCatapultUI);
+        if(LocalCatapultPresentation)Catapult->SetObjectField(TEXT("presentation"),LocalCatapultPresentation);
+        for(const auto& Value:Array(Catapult,TEXT("offers")))
+        {
+            if(!Value||Value->Type!=EJson::Object)continue;
+            const auto Offer=Value->AsObject();const auto* Definition=LocalCatapultDefinitions.Find(StringField(Offer,TEXT("id")));
+            if(!Definition||!Definition->IsValid()||StringField(*Definition,TEXT("image")).IsEmpty())
+            {bMissing=true;Offer->SetBoolField(TEXT("available"),false);Offer->SetStringField(TEXT("reason"),TEXT("Original Catapult ammunition data is missing from this package."));continue;}
+            // Only original labels/art are local. Money, unlocks, family use,
+            // radius, attack state and the one-second arm remain host authority.
+            for(const TCHAR* Key:{TEXT("name"),TEXT("description"),TEXT("image")})Offer->SetStringField(Key,StringField(*Definition,Key));
+        }
+        if(bMissing&&!bCatapultCatalogWarningShown)
+        {StatusMessage=TEXT("This game package is missing original Catapult text or artwork. Use the complete matching game package.");bCatapultCatalogWarningShown=true;}
+    }
+    if (const auto Events = ObjectField(SnapshotObject, TEXT("events")))
+    {
+        // Original logos and reward portraits are package content, not recurring
+        // network payload. Event timing, eligibility and progress remain host data.
+        if (LocalCarnageArt) Events->SetObjectField(TEXT("presentation"), LocalCarnageArt);
+        else Events->SetStringField(TEXT("assetError"), TEXT("Original event artwork is missing. Use the complete matching game package."));
+    }
+    const auto Champions = ObjectField(SnapshotObject, TEXT("champions"));
+    if (Champions)
+    {
+        // Artwork and immutable source definitions are loaded from this package;
+        // HP, ownership, action availability and all quotes stay host-owned.
+        if (LocalChampionRules) Champions->SetArrayField(TEXT("definitions"), Array(LocalChampionRules, TEXT("champions")));
+        if (LocalChampionArt) Champions->SetObjectField(TEXT("presentation"), LocalChampionArt);
+        if (!LocalChampionRules || !LocalChampionArt)
+            Champions->SetStringField(TEXT("assetError"), TEXT("Original champion definitions or artwork are missing. Use the complete matching game package."));
+    }
+    const TSharedPtr<FJsonObject> Planner = ObjectField(ObjectField(SnapshotObject, TEXT("home")), TEXT("planner"));
+    if (Planner)
+    {
+        if (LocalPlannerUI) Planner->SetObjectField(TEXT("ui"), LocalPlannerUI);
+        if (LocalPlannerPresentation) Planner->SetObjectField(TEXT("presentation"), LocalPlannerPresentation);
+        if (!LocalPlannerUI || !LocalPlannerPresentation || LocalPlannerIcons.IsEmpty())
+        {
+            Planner->SetBoolField(TEXT("available"), false);
+            const FString Reason = TEXT("This game package is missing the Yard Planner artwork or labels. Use the complete matching game package.");
+            Planner->SetStringField(TEXT("reason"), Reason);
+            if (!bPlannerCatalogWarningShown) { StatusMessage = Reason; bPlannerCatalogWarningShown = true; }
+        }
+    }
     for (const TCHAR* YardKey : {TEXT("yard"),TEXT("home")})
     {
         const TSharedPtr<FJsonObject>* Yard = nullptr;
@@ -926,7 +1753,8 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
         {
             const TSharedPtr<FJsonObject> Building = BuildingValue->AsObject();
             if (!Building) { continue; }
-            const TSharedPtr<FJsonObject>* Definition = Definitions.Find(static_cast<int32>(Number(Building,TEXT("type"))));
+            const bool bInfernoYard=FString(YardKey)==TEXT("yard")?bInfernoView:bOwnInfernoContext;
+            const TSharedPtr<FJsonObject>* Definition = (bInfernoYard?InfernoDefinitions:SurfaceDefinitions).Find(static_cast<int32>(Number(Building,TEXT("type"))));
             if (!Definition) { continue; }
             const TArray<TSharedPtr<FJsonValue>> Levels = Array(*Definition,TEXT("levels"));
             const int32 CurrentLevel = FMath::Max(1,static_cast<int32>(Number(Building,TEXT("level"),1)));
@@ -934,6 +1762,12 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
             Building->SetStringField(TEXT("description"),StringField(*Definition,TEXT("description")));
             Building->SetNumberField(TEXT("maxLevel"),Levels.Num());
             const TSharedPtr<FJsonObject> Level = Levels.IsValidIndex(CurrentLevel-1) ? Levels[CurrentLevel-1]->AsObject() : nullptr;
+            const int32 Type = static_cast<int32>(Number(Building, TEXT("type")));
+            const int32 PlannerFrame = Type == 17 ? 200 + CurrentLevel : Type;
+            Building->SetStringField(TEXT("plannerClass"), StringField(*Definition, TEXT("type")));
+            Building->SetNumberField(TEXT("plannerFrame"), PlannerFrame);
+            Building->SetStringField(TEXT("plannerIconTexture"), LocalPlannerIcons.FindRef(PlannerFrame));
+            Building->SetNumberField(TEXT("plannerRange"), StringField(*Definition, TEXT("type")) == TEXT("tower") ? Number(Level, TEXT("range")) : 0);
             FString Texture = StringField(Level,TEXT("compositeTexture"));
             if (Texture.IsEmpty()) { Texture = StringField(*Definition,TEXT("texture")); }
             Building->SetStringField(TEXT("texture"),Texture);

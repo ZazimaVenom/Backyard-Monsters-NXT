@@ -1,0 +1,414 @@
+{
+  "schema": 1,
+  "resourceDomain": "surface",
+  "missions": [
+    {
+      "id": "SW4",
+      "order": 59,
+      "group": 2,
+      "list": true,
+      "priority": 0,
+      "resourceDomain": "surface",
+      "prereq": [
+        "C16"
+      ],
+      "rules": {
+        "siege_decoy_level": 1
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0,
+        "weaponType": "decoy",
+        "weaponCount": 1
+      },
+      "name": "Unlock Marilyn Monstroe",
+      "description": "Unlock the Marilyn Monstroe weapon.",
+      "hint": "The Marilyn Monstroe weapon can be unlocked in the Chaos Lab.",
+      "questicon": "icon_siegeweapon_decoy.v2.png",
+      "questimage": "siegeweapon_decoy.jpg",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1388,
+        "localizationKeys": {
+          "name": "q_unlockweapon_name",
+          "description": "q_unlockweapon_desc",
+          "hint": "q_unlockweapon_hint"
+        },
+        "keyvars": {
+          "v1": "Marilyn Monstroe"
+        }
+      }
+    },
+    {
+      "id": "SW5",
+      "order": 60,
+      "group": 2,
+      "list": true,
+      "priority": 0,
+      "resourceDomain": "surface",
+      "prereq": [
+        "C16"
+      ],
+      "rules": {
+        "siege_vacuum_level": 1
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0,
+        "weaponType": "vacuum",
+        "weaponCount": 1
+      },
+      "name": "Unlock Loot-O-Tron 5000",
+      "description": "Unlock the Loot-O-Tron 5000 weapon.",
+      "hint": "The Loot-O-Tron 5000 weapon can be unlocked in the Chaos Lab.",
+      "questicon": "icon_siegeweapon_vacuum.v2.png",
+      "questimage": "siegeweapon_vacuum.jpg",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1408,
+        "localizationKeys": {
+          "name": "q_unlockweapon_name",
+          "description": "q_unlockweapon_desc",
+          "hint": "q_unlockweapon_hint"
+        },
+        "keyvars": {
+          "v1": "Loot-O-Tron 5000"
+        }
+      }
+    },
+    {
+      "id": "SW6",
+      "order": 61,
+      "group": 2,
+      "list": true,
+      "priority": 0,
+      "resourceDomain": "surface",
+      "prereq": [
+        "C16"
+      ],
+      "rules": {
+        "siege_jars_level": 1
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0,
+        "weaponType": "jars",
+        "weaponCount": 1
+      },
+      "name": "Unlock Candy Jars",
+      "description": "Unlock the Candy Jars weapon.",
+      "hint": "The Candy Jars weapon can be unlocked in the Chaos Lab.",
+      "questicon": "icon_siegeweapon_jars.v2.png",
+      "questimage": "siegeweapon_jars.jpg",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1428,
+        "localizationKeys": {
+          "name": "q_unlockweapon_name",
+          "description": "q_unlockweapon_desc",
+          "hint": "q_unlockweapon_hint"
+        },
+        "keyvars": {
+          "v1": "Candy Jars"
+        }
+      }
+    },
+    {
+      "id": "SW7",
+      "order": 62,
+      "group": 2,
+      "list": true,
+      "priority": 0,
+      "resourceDomain": "surface",
+      "prereq": [
+        "SW4"
+      ],
+      "rules": {
+        "siege_decoy_level": 5
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0,
+        "weaponType": "decoy",
+        "weaponCount": 1
+      },
+      "name": "Upgrade Marilyn Monstroe",
+      "description": "Upgrade the Marilyn Monstroe weapon to Level 5.",
+      "hint": "The Marilyn Monstroe weapon can be upgraded in the Chaos Lab.",
+      "questicon": "icon_siegeweapon_decoy.v2.png",
+      "questimage": "siegeweapon_decoy.jpg",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1448,
+        "localizationKeys": {
+          "name": "q_upgradeweapon_name",
+          "description": "q_upgradeweapon_desc",
+          "hint": "q_upgradeweapon_hint"
+        },
+        "keyvars": {
+          "v1": "Marilyn Monstroe",
+          "v2": 5
+        }
+      }
+    },
+    {
+      "id": "SW8",
+      "order": 63,
+      "group": 2,
+      "list": true,
+      "priority": 0,
+      "resourceDomain": "surface",
+      "prereq": [
+        "SW5"
+      ],
+      "rules": {
+        "siege_vacuum_level": 5
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0,
+        "weaponType": "vacuum",
+        "weaponCount": 1
+      },
+      "name": "Upgrade Loot-O-Tron 5000",
+      "description": "Upgrade the Loot-O-Tron 5000 weapon to Level 5.",
+      "hint": "The Loot-O-Tron 5000 weapon can be upgraded in the Chaos Lab.",
+      "questicon": "icon_siegeweapon_vacuum.v2.png",
+      "questimage": "siegeweapon_vacuum.jpg",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1471,
+        "localizationKeys": {
+          "name": "q_upgradeweapon_name",
+          "description": "q_upgradeweapon_desc",
+          "hint": "q_upgradeweapon_hint"
+        },
+        "keyvars": {
+          "v1": "Loot-O-Tron 5000",
+          "v2": 5
+        }
+      }
+    },
+    {
+      "id": "SW9",
+      "order": 64,
+      "group": 2,
+      "list": true,
+      "priority": 0,
+      "resourceDomain": "surface",
+      "prereq": [
+        "SW6"
+      ],
+      "rules": {
+        "siege_jars_level": 5
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0,
+        "weaponType": "jars",
+        "weaponCount": 1
+      },
+      "name": "Upgrade Candy Jars",
+      "description": "Upgrade the Candy Jars weapon to Level 5.",
+      "hint": "The Candy Jars weapon can be upgraded in the Chaos Lab.",
+      "questicon": "icon_siegeweapon_jars.v2.png",
+      "questimage": "siegeweapon_jars.jpg",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1494,
+        "localizationKeys": {
+          "name": "q_upgradeweapon_name",
+          "description": "q_upgradeweapon_desc",
+          "hint": "q_upgradeweapon_hint"
+        },
+        "keyvars": {
+          "v1": "Candy Jars",
+          "v2": 5
+        }
+      }
+    },
+    {
+      "id": "SW10",
+      "order": 65,
+      "group": 2,
+      "list": true,
+      "priority": 0,
+      "resourceDomain": "surface",
+      "prereq": [
+        "SW7"
+      ],
+      "rules": {
+        "siege_decoy_level": 10
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0,
+        "weaponType": "decoy",
+        "weaponCount": 1
+      },
+      "name": "Upgrade Marilyn Monstroe",
+      "description": "Upgrade the Marilyn Monstroe weapon to Level 10.",
+      "hint": "The Marilyn Monstroe weapon can be upgraded in the Chaos Lab.",
+      "questicon": "icon_siegeweapon_decoy.v2.png",
+      "questimage": "siegeweapon_decoy.jpg",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1517,
+        "localizationKeys": {
+          "name": "q_upgradeweapon_name",
+          "description": "q_upgradeweapon_desc",
+          "hint": "q_upgradeweapon_hint"
+        },
+        "keyvars": {
+          "v1": "Marilyn Monstroe",
+          "v2": 10
+        }
+      }
+    },
+    {
+      "id": "SW11",
+      "order": 66,
+      "group": 2,
+      "list": true,
+      "priority": 0,
+      "resourceDomain": "surface",
+      "prereq": [
+        "SW8"
+      ],
+      "rules": {
+        "siege_vacuum_level": 10
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0,
+        "weaponType": "vacuum",
+        "weaponCount": 1
+      },
+      "name": "Upgrade Loot-O-Tron 5000",
+      "description": "Upgrade the Loot-O-Tron 5000 weapon to Level 10.",
+      "hint": "The Loot-O-Tron 5000 weapon can be upgraded in the Chaos Lab.",
+      "questicon": "icon_siegeweapon_vacuum.v2.png",
+      "questimage": "siegeweapon_vacuum.jpg",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1540,
+        "localizationKeys": {
+          "name": "q_upgradeweapon_name",
+          "description": "q_upgradeweapon_desc",
+          "hint": "q_upgradeweapon_hint"
+        },
+        "keyvars": {
+          "v1": "Loot-O-Tron 5000",
+          "v2": 10
+        }
+      }
+    },
+    {
+      "id": "SW12",
+      "order": 67,
+      "group": 2,
+      "list": true,
+      "priority": 0,
+      "resourceDomain": "surface",
+      "prereq": [
+        "SW9"
+      ],
+      "rules": {
+        "siege_jars_level": 10
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0,
+        "weaponType": "jars",
+        "weaponCount": 1
+      },
+      "name": "Upgrade Candy Jars",
+      "description": "Upgrade the Candy Jars weapon to Level 10.",
+      "hint": "The Candy Jars weapon can be upgraded in the Chaos Lab.",
+      "questicon": "icon_siegeweapon_jars.v2.png",
+      "questimage": "siegeweapon_jars.jpg",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1563,
+        "localizationKeys": {
+          "name": "q_upgradeweapon_name",
+          "description": "q_upgradeweapon_desc",
+          "hint": "q_upgradeweapon_hint"
+        },
+        "keyvars": {
+          "v1": "Candy Jars",
+          "v2": 10
+        }
+      }
+    }
+  ],
+  "ui": {
+    "noWeaponRoom": "You cannot collect this reward now.  You may need to build a Chaos Factory first.  Otherwise, your Chaos Factory is building a Chaos Weapon, or currently has one stored."
+  },
+  "rewardSemantics": {
+    "weaponCount": 1,
+    "weaponLevel": "current researched level",
+    "resourceCost": 0,
+    "shinyCost": 0,
+    "xp": 0,
+    "requiresEmptyFactory": true,
+    "activeProductionBlocks": true,
+    "independentLabResearchBlocks": false,
+    "damagedCompletedFactoryBlocks": false,
+    "partialWeaponClaims": false
+  }
+}

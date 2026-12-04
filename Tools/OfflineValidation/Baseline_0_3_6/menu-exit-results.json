@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "assertions": 44,
+  "source_contract_checks": 11,
+  "scope": "Actual controller ExitGame and HUD MenuSessionAction bodies with substituted engine quit/save/local-role services, plus source wiring contracts. No actual save I/O, native shutdown, Slate layout, UHT/UBT or Windows build.",
+  "output": "44 actual exit/leave assertions passed\n",
+  "inputs_changed_during_run": [],
+  "sha256": {
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMGameInstance.cpp": "5170e75ebe774855833bf0ff6489b956758401af37a47edc905fe2b084a0eba7",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp": "5d7e38f4480cb6212c294b946a54c8b867e2d1733b506e4a5ca3d649a57810ce",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMPlayerController.cpp": "256ea77546c97f00616b8a089228c9c282d980fbb8ae56d946a52b8d38a0f346",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMServerSubsystem.cpp": "c768a4d969c80c84cde00e5005adf9c465cd0841422cb4aa049473bfbb43d721",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMPlayerController.h": "8b1f10477e9be28b7d5a2b71e96779395182b61d583d3fe9bdc316224d19fefb",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMSettings.h": "188e30a1e5fe50d26935ca5e75f00376ac296a10a53e97d5110e5e23491b834f",
+    "Tools/OfflineValidation/Adapters/CoreMinimal.h": "94a4610ab44ddc6112f7c1085fad49c53c3759324e56b7b2c4abc1e6c5a37b0c",
+    "Tools/OfflineValidation/check_menu_exit.py": "f0c20bd9d48f1def22fafc8d914ddf7147c495394f52c082183327d4bc45b55c"
+  }
+}

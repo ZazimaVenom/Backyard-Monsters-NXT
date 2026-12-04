@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "sources": {
+    "client/scripts/YARD_PROPS.as": {
+      "file": "YARD_PROPS.as",
+      "bytes": 375554,
+      "sha256": "53a68b85c398be7d1410cc48b2843ae2fb9a712072c8c88a34caec309b99b894"
+    },
+    "client/scripts/HATCHERYCC.as": {
+      "file": "HATCHERYCC.as",
+      "bytes": 1363,
+      "sha256": "4cc49398cfeb5a1a956b7dea4165237d0fd2ee6503c0b24d2e1f98b0792e0c21"
+    },
+    "client/scripts/HATCHERYCCPOPUP.as": {
+      "file": "HATCHERYCCPOPUP.as",
+      "bytes": 38231,
+      "sha256": "c14c3692d8756a44b5d481b2b4b7b4a28ad68d46c7ba58ff38c8e4814ec026a0"
+    },
+    "client/scripts/HATCHERYCCPOPUP_CLIP.as": {
+      "file": "HATCHERYCCPOPUP_CLIP.as",
+      "bytes": 3917,
+      "sha256": "6afa008f000e844d79e767df8e8b93dd2b716145d96d693a492633305483fc9f"
+    },
+    "client/scripts/BUILDING16.as": {
+      "file": "BUILDING16.as",
+      "bytes": 13216,
+      "sha256": "7194fee5f1e09770b933f1e8e178e6bf7982ee028719976ae0d4a60c1ef7f328"
+    },
+    "client/scripts/BUILDING9.as": {
+      "file": "BUILDING9.as",
+      "bytes": 8052,
+      "sha256": "e77b69eb8c7ee3ce6578aa84842e363764df3dc59f02cab3e64235761d85906a"
+    },
+    "client/scripts/HOUSINGPOPUP.as": {
+      "file": "HOUSINGPOPUP.as",
+      "bytes": 18180,
+      "sha256": "b19fec1791b90b3e9e41121160212a9e7568e6f0efefd143abc184f5c5ccf35e"
+    },
+    "client/scripts/HOUSINGPOPUP_CLIP.as": {
+      "file": "HOUSINGPOPUP_CLIP.as",
+      "bytes": 1004,
+      "sha256": "2b7cf4d18ae4db47e908ebfb7fe4215914dec59be65151c6b792202cb4f473a4"
+    },
+    "client/scripts/BUILDING13.as": {
+      "file": "BUILDING13.as",
+      "bytes": 23023,
+      "sha256": "3740086ebfe3211345fe20e8c2b9b07d4149971c3e94eb9d026b1de129177631"
+    },
+    "client/scripts/HatcheryBase.as": {
+      "file": "HatcheryBase.as",
+      "bytes": 632,
+      "sha256": "9bb8c788dae16a2b0d0c7ac361aa8691f599284e73bd00a3caa22777b55d4f9a"
+    },
+    "client/scripts/HATCHERY.as": {
+      "file": "HATCHERY.as",
+      "bytes": 1179,
+      "sha256": "058618c64f6cf3813e06acc3635da8fc0f93c34ea7fedda8badfbda2399dd864"
+    },
+    "client/scripts/BUILDINGINFO.as": {
+      "file": "BUILDINGINFO.as",
+      "bytes": 31624,
+      "sha256": "c73f3b4806d9ab445fff2186a1f378d76b9ae417a050bf201431a8edd62b1d9b"
+    },
+    "client/scripts/STORE.as": {
+      "file": "STORE.as",
+      "bytes": 134055,
+      "sha256": "6269301ca0485ff6e571378989500686b797f4eb1214d4c19c9c4271ede95b87"
+    },
+    "client/scripts/BASE.as": {
+      "file": "BASE.as",
+      "bytes": 271598,
+      "sha256": "12b017340b09f671e29aa7140ab9b32a2cda894f63f3fb568c1da6352d03bd2f"
+    },
+    "client/scripts/MONSTERBUNKERPOPUP.as": {
+      "file": "MONSTERBUNKERPOPUP.as",
+      "bytes": 37363,
+      "sha256": "c5c312fbc5b74061adbbac88df16155c3a005b437cc1d3d82f6ad16a8e55802a"
+    },
+    "client/scripts/CREATURELOCKER.as": {
+      "file": "CREATURELOCKER.as",
+      "bytes": 62824,
+      "sha256": "06bf63980fd38d931d4630ded77b5e5d136772b3d6495c17ab21a70928975371"
+    },
+    "client/scripts/FIREBALLS.as": {
+      "file": "FIREBALLS.as",
+      "bytes": 5895,
+      "sha256": "55957bdc4931b46029702549d6f0a118e8812be59fdb41c7d9f15e5704c353db"
+    },
+    "client/scripts/GIBLET_CLIP.as": {
+      "file": "GIBLET_CLIP.as",
+      "bytes": 298,
+      "sha256": "a2a6b2221d2186f329e46b41f5dd3fb73ffe8826e5d969ae252392b1f02c7559"
+    },
+    "client/scripts/GIBLET.as": {
+      "file": "GIBLET.as",
+      "bytes": 2264,
+      "sha256": "f84b74d2d99973971180b5728dd1f487eabcd08bdc2b277376bf28eadcb826f2"
+    },
+    "client/scripts/GIBLETS.as": {
+      "file": "GIBLETS.as",
+      "bytes": 3647,
+      "sha256": "a3bbc598ff1a00ae2419a3b99d1ac72288c3bf022178e5f65421c323e1e39c8d"
+    },
+    "client/scripts/FIREBALL.as": {
+      "file": "FIREBALL.as",
+      "bytes": 14077,
+      "sha256": "a2cd92f9ea1b51092f407bbe9936ef9779663a10ebafb25ce6bfd6239bd579ff"
+    },
+    "client/scripts/CREATURES.as": {
+      "file": "CREATURES.as",
+      "bytes": 11357,
+      "sha256": "e1cad92ee00b4a51817a09487ea6de4f8636680250a78d0539ab7f192253a9b6"
+    },
+    "client/scripts/com/monsters/monsters/MonsterBase.as": {
+      "file": "com/monsters/monsters/MonsterBase.as",
+      "bytes": 52480,
+      "sha256": "f8bd10187026024407b1ebd020102a9b9ac9f75612bedc427dbbc568359047e5"
+    },
+    "client/scripts/com/monsters/pathing/PATHING.as": {
+      "file": "com/monsters/pathing/PATHING.as",
+      "bytes": 34262,
+      "sha256": "d23752c71edae421f9f1efafcaccfbb60da5ae7d2072b55fd90e530ffe7193bd"
+    },
+    "client/scripts/com/monsters/monsters/creeps/CreepBase.as": {
+      "file": "com/monsters/monsters/creeps/CreepBase.as",
+      "bytes": 90786,
+      "sha256": "9b857d54d541e134d606f7d523fbd418aec4ac06f00f502bf21a108ced1449dc"
+    },
+    "client/scripts/com/monsters/monsters/creeps/Zafreeti.as": {
+      "file": "com/monsters/monsters/creeps/Zafreeti.as",
+      "bytes": 1563,
+      "sha256": "3e8b6e8ffb7c51f33087652d43bf930b2d0f5901aa0ee5a1b7a03c49a7ff8093"
+    },
+    "client/scripts/com/monsters/monsters/creeps/Vorg.as": {
+      "file": "com/monsters/monsters/creeps/Vorg.as",
+      "bytes": 1457,
+      "sha256": "02f2048050e3898516d1298983e122d364d83b3b16c6982b2fd00c36909ce194"
+    }
+  },
+  "originalPixelsModified": false,
+  "juicer": {
+    "uniqueAtlases": 1,
+    "buildingLevels": 3,
+    "animation": {
+      "texture": "derived/buildings/animations/9_L1_normal.png",
+      "frameWidth": 99,
+      "frameHeight": 84,
+      "textureWidth": 792,
+      "textureHeight": 588,
+      "pixelWidth": 99,
+      "pixelHeight": 84,
+      "pivotX": 44,
+      "pivotY": 17,
+      "columns": 8,
+      "rows": 7,
+      "frames": 51,
+      "layers": [
+        {
+          "layer": "shadow",
+          "texture": "buildings/monsterjuiceloosener/shadow.2.jpg",
+          "offset": [
+            -44,
+            16
+          ],
+          "frameWidth": 99,
+          "frameHeight": 51,
+          "textureWidth": 99,
+          "textureHeight": 51,
+          "availableFrames": 1,
+          "declaredFrames": 1,
+          "sourceImageWidth": 99,
+          "sourceImageHeight": 51,
+          "sha256": "eec40b9069d32759be8d8db831eb62010dd14fc17826f9a9f08fdd444ef46cbc"
+        },
+        {
+          "layer": "top",
+          "texture": "buildings/monsterjuiceloosener/top.2.png",
+          "offset": [
+            -44,
+            -8
+          ],
+          "frameWidth": 88,
+          "frameHeight": 71,
+          "textureWidth": 88,
+          "textureHeight": 71,
+          "availableFrames": 1,
+          "declaredFrames": 1,
+          "sourceImageWidth": 88,
+          "sourceImageHeight": 71,
+          "sha256": "2b09eab9a205e9a7dafb101f11ba44aac3675afe0d8e1b1c7ed826d842d90be2"
+        },
+        {
+          "layer": "anim",
+          "texture": "buildings/monsterjuiceloosener/anim.2.png",
+          "offset": [
+            -30,
+            -17
+          ],
+          "frameWidth": 60,
+          "frameHeight": 39,
+          "textureWidth": 3060,
+          "textureHeight": 39,
+          "availableFrames": 51,
+          "declaredFrames": 51,
+          "sourceImageWidth": 3060,
+          "sourceImageHeight": 39,
+          "sha256": "fb1809563d7c358d8012fa8954c582fc444e15a3aec01b58c1ba47be4a33814a"
+        }
+      ],
+      "layout": "linear_frame_index_in_row_major_atlas",
+      "method": "Original layer offsets; full source animation frames; multiply shadows encoded as alpha",
+      "mode": "juicer",
+      "fps": 20,
+      "loop": false,
+      "directions": 1,
+      "sourceDisplayHz": 40,
+      "sourceTickDivisor": 2,
+      "sourceDeclaredFrames": 51,
+      "sourcePlaybackFrames": 52,
+      "sourceFrameCycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        50
+      ],
+      "idleFrame": 0,
+      "idleFrames": [
+        0
+      ],
+      "sourceInitialTick": 2,
+      "soundFrame": 0,
+      "gibletFrame": 14,
+      "source": "client/scripts/BUILDING9.as:TickFast/AnimFrame/Setup",
+      "endpointPolicy": "Runtime cell51 is absent in the 3060px strip; hold complete cell50. After wrap the counter resets to0 and playback stops until another arrival."
+    },
+    "conversionRates": [
+      0.6,
+      0.8,
+      1.0
+    ],
+    "sourceHealthGate": "strictly greater than half HP, built, not upgrading"
+  },
+  "hcc": {
+    "queueGroups": 7,
+    "groupLimit": 20,
+    "dispatchHealthAbove": 10,
+    "constructionWaitingRefund": 1.0,
+    "destructionWaitingRefund": 0.75,
+    "source": "BUILDING16.as; HATCHERYCC.as; HATCHERYCCPOPUP.as"
+  },
+  "healers": {
+    "activeClass": "Zafreeti",
+    "sourceBlockedClass": "Vorg",
+    "rangePixels": 150,
+    "searchGroundPixels": 600,
+    "projectileSource": "FIREBALLS.as:Spawn2 frame2",
+    "antiHeal": true
+  },
+  "giblet": {
+    "texture": "source_client/shapes/1707.png",
+    "textureWidth": 6,
+    "textureHeight": 6,
+    "frameWidth": 6,
+    "frameHeight": 6,
+    "pixelWidth": 6,
+    "pixelHeight": 6,
+    "columns": 1,
+    "rows": 1,
+    "frames": 1,
+    "directions": 1,
+    "fps": 0,
+    "loop": false,
+    "pivotX": 2.55,
+    "pivotY": 2.8,
+    "sourceShape": 1707,
+    "sourceScale": 0.8,
+    "source": "client/scripts/_assets/assets.swf: GIBLET_CLIP symbol1709 -> mcDot sprite1708 -> shape1707",
+    "sourcePlacement": {
+      "sprite": 1708,
+      "translateX": -2.55,
+      "translateY": -2.8
+    },
+    "animationMode": "source_particle_arc"
+  }
+}

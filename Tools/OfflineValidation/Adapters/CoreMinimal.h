@@ -50,14 +50,30 @@ public:
  int32 Len()const{return static_cast<int32>(size());}
  const char* operator*()const{return c_str();}
  FString Mid(int32 start)const{return substr(start);}
+ FString Left(int32 count)const{return substr(0,static_cast<size_t>(std::max(0,count)));}
  bool Contains(const FString& fragment)const{return find(fragment)!=npos;}
  bool StartsWith(const FString& prefix)const{return rfind(prefix,0)==0;}
+ bool EndsWith(const FString& suffix)const{return suffix.size()<=size()&&compare(size()-suffix.size(),suffix.size(),suffix)==0;}
  bool IsNumeric()const{return !empty()&&std::all_of(begin(),end(),[](unsigned char c){return std::isdigit(c);});}
  int32 Compare(const FString&other,ESearchCase kind=ESearchCase::CaseSensitive)const{FString a=*this,b=other;if(kind==ESearchCase::IgnoreCase){for(char&c:a)c=static_cast<char>(std::tolower(c));for(char&c:b)c=static_cast<char>(std::tolower(c));}return a.compare(b);}
  template<class List>static FString Join(const List&items,const FString&separator){FString result;for(const auto&value:items){if(!result.empty())result+=separator;result+=value;}return result;}
  static FString Printf(const char*format,...){va_list args;va_start(args,format);va_list copied;va_copy(copied,args);int length=vsnprintf(nullptr,0,format,copied);va_end(copied);std::vector<char>buf(static_cast<size_t>(length)+1);vsnprintf(buf.data(),buf.size(),format,args);va_end(args);return FString(buf.data());}
  void Reset(){clear();}
  void Empty(){clear();}
+ FString& AppendChar(TCHAR value){push_back(value);return *this;}
+ int32 ReplaceInline(const TCHAR*from,const TCHAR*to,ESearchCase kind=ESearchCase::IgnoreCase){
+  const std::string needle(from),replacement(to);if(needle.empty())return 0;
+  int32 count=0;size_t cursor=0;
+  while(cursor+needle.size()<=size()){
+   bool matches=true;for(size_t i=0;i<needle.size();++i){
+    unsigned char a=static_cast<unsigned char>((*this)[cursor+i]),b=static_cast<unsigned char>(needle[i]);
+    if(kind==ESearchCase::IgnoreCase){a=static_cast<unsigned char>(std::tolower(a));b=static_cast<unsigned char>(std::tolower(b));}
+    if(a!=b){matches=false;break;}
+   }
+   if(matches){replace(cursor,needle.size(),replacement);cursor+=replacement.size();++count;}else ++cursor;
+  }
+  return count;
+ }
  static FString FromInt(int32 n){return std::to_string(n);}
  static FString ChrN(int32 n,TCHAR c){return FString(n,c);}
 };
@@ -81,6 +97,7 @@ public:
  void Append(const T*values,int32 count){if(count>0)this->insert(this->end(),values,values+count);}
  void Append(const TArray<T>&values){this->insert(this->end(),values.begin(),values.end());}
  void Init(const T&v,int32 n){this->assign(n,v);}
+ int32 AddDefaulted(){const int32 index=Num();this->emplace_back();return index;}
  void Add(const T&v){this->push_back(v);}
  void Add(T&&v){this->push_back(std::move(v));}
  void Sort(){std::sort(this->begin(),this->end());}
@@ -121,10 +138,13 @@ public:
  void Reserve(int32 n){TArray<TPair<K,V>>::Reserve(n);Index.reserve(static_cast<size_t>(n));}
 };
 template<class T>class TSet:public TArray<T>{
-public:bool Contains(const T&v)const{return std::find(this->begin(),this->end(),v)!=this->end();}
+public:TSet()=default;
+ TSet(std::initializer_list<T> Values){for(const auto& Value:Values)Add(Value);}
+ bool Contains(const T&v)const{return std::find(this->begin(),this->end(),v)!=this->end();}
  void Add(const T&v){if(!Contains(v))this->push_back(v);}
 };
 struct FMath{
+ static int32 RoundToInt(double Value){return static_cast<int32>(std::floor(Value+.5));}
  template<class T>static T Clamp(T v,T lo,T hi){return std::clamp(v,lo,hi);}
  template<class T>static T Min(T a,T b){return std::min(a,b);}
  template<class T>static T Max(T a,T b){return std::max(a,b);}
@@ -140,6 +160,7 @@ struct FMath{
  template<class T>static T Min3(T a,T b,T c){return std::min(a,std::min(b,c));}
  template<class T>static T DivideAndRoundUp(T a,T b){return (a+b-1)/b;}
  template<class T>static int32 CeilToInt(T v){return int32(std::ceil(v));}
+ template<class T>static int64 CeilToInt64(T v){return int64(std::ceil(v));}
  static double Cos(double v){return std::cos(v);}
  static double Sin(double v){return std::sin(v);}
 };

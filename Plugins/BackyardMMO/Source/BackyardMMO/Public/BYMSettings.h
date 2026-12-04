@@ -23,8 +23,18 @@ public:
     int32 ServerPort = 7777;
     UPROPERTY(Config, EditAnywhere, Category="Connection", meta=(ClampMin="1", ClampMax="1000", ToolTip="Includes the local host. Capacity is a limit, not a tested performance guarantee."))
     int32 MaxPlayers = 100;
+    UPROPERTY(Config, EditAnywhere, Category="Calendar events", meta=(ToolTip="Enable the original ten-yard Creature Carnage event. Uses the host PC's local date/time and timezone, never client clocks. Events repeat weekly; earned rewards stay unlocked."))
+    bool bCreatureCarnageEnabled = true;
+    UPROPERTY(Config, EditAnywhere, Category="Calendar events", meta=(ClampMin="0", ClampMax="6", EditCondition="bCreatureCarnageEnabled", ToolTip="Host local starting weekday: Monday=0, Tuesday=1, Wednesday=2, Thursday=3, Friday=4, Saturday=5, Sunday=6. Default Monday."))
+    int32 CreatureCarnageStartWeekday = 0;
+    UPROPERTY(Config, EditAnywhere, Category="Calendar events", meta=(ClampMin="0", ClampMax="23", EditCondition="bCreatureCarnageEnabled", ToolTip="Starting hour in the host PC's local timezone. Default midnight. Restart the host after changing calendar settings."))
+    int32 CreatureCarnageStartHour = 0;
+    UPROPERTY(Config, EditAnywhere, Category="Calendar events", meta=(ClampMin="1", ClampMax="6", EditCondition="bCreatureCarnageEnabled", ToolTip="Calendar days per weekly run. Default six original days, followed by one countdown day. DST follows the host timezone; elapsed hours may differ by one."))
+    int32 CreatureCarnageDurationDays = 6;
     UPROPERTY(Config, EditAnywhere, Category="Rivals", meta=(ClampMin="0", ClampMax="10000", ToolTip="Active rival population. Lowering preserves dormant rivals and their saved yards."))
     int32 RivalBotCount = 1000;
+    UPROPERTY(Config, EditAnywhere, Category="Rivals", meta=(ClampMin="0", ClampMax="100", ToolTip="Percentage of active rivals kept permanently at starter strength with level-one Pokeys. Rounded up to a whole rival; existing battles finish before conversion."))
+    int32 BeginnerRivalPercent = 15;
     UPROPERTY(Config, EditAnywhere, Category="Rivals", meta=(ClampMin="1", ClampMax="100"))
     int32 BotActionsPerTick = 4;
     UPROPERTY(Config, EditAnywhere, Category="Rivals", meta=(ClampMin="5.0", ClampMax="86400.0"))

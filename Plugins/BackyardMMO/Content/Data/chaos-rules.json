@@ -1,0 +1,2458 @@
+{
+  "schema": 1,
+  "sourceDisplayHz": 40,
+  "sourceSimulationHz": 72,
+  "sourcePixelsPerNativeCell": 20,
+  "resourceDomain": "inferno",
+  "resourceNames": [
+    "bones",
+    "coal",
+    "sulfur",
+    "magma"
+  ],
+  "buildings": {
+    "133": {
+      "id": 133,
+      "name": "Chaos Factory",
+      "description": "Construct and launch Chaos Weapons to destroy your enemies.",
+      "sourceNominalSize": 90,
+      "collisionFootprints": [
+        [
+          0,
+          0,
+          100,
+          100
+        ]
+      ],
+      "placementPixels": 100,
+      "placementCells": 5,
+      "quantityByUnderHall": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "rawCost": {
+            "bones": 1500000,
+            "coal": 1500000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 1500000,
+            "coal": 1500000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 86400,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ],
+            [
+              134,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ],
+            [
+              {
+                "symbol": "SiegeLab.ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 10000,
+          "repairSeconds": 3600
+        }
+      ],
+      "isCombatTower": false
+    },
+    "134": {
+      "id": 134,
+      "name": "Chaos Lab",
+      "description": "Research Chaos Weapons to unleash more mayhem on your enemies.",
+      "sourceNominalSize": 90,
+      "collisionFootprints": [
+        [
+          0,
+          0,
+          100,
+          100
+        ]
+      ],
+      "placementPixels": 100,
+      "placementCells": 5,
+      "quantityByUnderHall": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "rawCost": {
+            "bones": 600000,
+            "coal": 600000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 600000,
+            "coal": 600000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 43200,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 10000,
+          "repairSeconds": 3600
+        },
+        {
+          "level": 2,
+          "rawCost": {
+            "bones": 1200000,
+            "coal": 1200000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 1200000,
+            "coal": 1200000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 64800,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 14400,
+          "repairSeconds": 3600
+        },
+        {
+          "level": 3,
+          "rawCost": {
+            "bones": 1800000,
+            "coal": 1800000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 1800000,
+            "coal": 1800000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 86400,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 19200,
+          "repairSeconds": 3600
+        },
+        {
+          "level": 4,
+          "rawCost": {
+            "bones": 2400000,
+            "coal": 2400000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 2400000,
+            "coal": 2400000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 129600,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 26100,
+          "repairSeconds": 3600
+        },
+        {
+          "level": 5,
+          "rawCost": {
+            "bones": 3000000,
+            "coal": 3000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 3000000,
+            "coal": 3000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 172800,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 35300,
+          "repairSeconds": 3600
+        },
+        {
+          "level": 6,
+          "rawCost": {
+            "bones": 4000000,
+            "coal": 4000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 4000000,
+            "coal": 4000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 216000,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 43200,
+          "repairSeconds": 3600
+        },
+        {
+          "level": 7,
+          "rawCost": {
+            "bones": 5000000,
+            "coal": 5000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 5000000,
+            "coal": 5000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 259200,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 52000,
+          "repairSeconds": 3600
+        },
+        {
+          "level": 8,
+          "rawCost": {
+            "bones": 6000000,
+            "coal": 6000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 6000000,
+            "coal": 6000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 302400,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 60000,
+          "repairSeconds": 3600
+        },
+        {
+          "level": 9,
+          "rawCost": {
+            "bones": 7500000,
+            "coal": 7500000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 7500000,
+            "coal": 7500000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 345600,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 72000,
+          "repairSeconds": 3600
+        },
+        {
+          "level": 10,
+          "rawCost": {
+            "bones": 9000000,
+            "coal": 9000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "cost": {
+            "bones": 9000000,
+            "coal": 9000000,
+            "sulfur": 0,
+            "magma": 0
+          },
+          "seconds": 432000,
+          "requirements": [
+            [
+              999,
+              1,
+              1
+            ]
+          ],
+          "rawRequirements": [
+            [
+              {
+                "symbol": "INFERNOQUAKETOWER.UNDERHALL_ID"
+              },
+              1,
+              1
+            ]
+          ],
+          "hp": 84000,
+          "repairSeconds": 3600
+        }
+      ],
+      "isCombatTower": false
+    }
+  },
+  "weapons": {
+    "decoy": {
+      "id": "decoy",
+      "name": "Marilyn Monstroe",
+      "description": "Marilyn Monstroe uses her feminine wiles to attract defending monsters, including those housed in bunkers. Then she delivers a kiss of death in the form of a massive explosion.",
+      "tooltip": "Drop Marilyn Monstroe near enemy bunkers to lure out defending monsters.",
+      "sourceClass": "client/scripts/com/monsters/siege/weapons/Decoy.as",
+      "initialLevel": 0,
+      "initialQuantity": 0,
+      "maxLevel": 10,
+      "levels": [
+        {
+          "level": 1,
+          "damage": 1000,
+          "range": 250,
+          "duration": 10,
+          "research": {
+            "rawCost": {
+              "bones": 37599.9587467407,
+              "coal": 43866.6185378641,
+              "sulfur": 43866.6185378641,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 37599,
+              "coal": 43866,
+              "sulfur": 43866,
+              "magma": 0
+            },
+            "seconds": 14400
+          },
+          "production": {
+            "rawCost": {
+              "bones": 14324,
+              "coal": 28648,
+              "sulfur": 28648,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 14324,
+              "coal": 28648,
+              "sulfur": 28648,
+              "magma": 0
+            },
+            "seconds": 3000
+          }
+        },
+        {
+          "level": 2,
+          "damage": 1500,
+          "range": 270,
+          "duration": 11,
+          "research": {
+            "rawCost": {
+              "bones": 72169.829039505,
+              "coal": 84198.1338794225,
+              "sulfur": 84198.1338794225,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 72169,
+              "coal": 84198,
+              "sulfur": 84198,
+              "magma": 0
+            },
+            "seconds": 18900
+          },
+          "production": {
+            "rawCost": {
+              "bones": 27493,
+              "coal": 54987,
+              "sulfur": 54987,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 27493,
+              "coal": 54987,
+              "sulfur": 54987,
+              "magma": 0
+            },
+            "seconds": 4500
+          }
+        },
+        {
+          "level": 3,
+          "damage": 2500,
+          "range": 290,
+          "duration": 12,
+          "research": {
+            "rawCost": {
+              "bones": 138513.14459241,
+              "coal": 161598.668691145,
+              "sulfur": 161598.668691145,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 138513,
+              "coal": 161598,
+              "sulfur": 161598,
+              "magma": 0
+            },
+            "seconds": 25200
+          },
+          "production": {
+            "rawCost": {
+              "bones": 52767,
+              "coal": 105534,
+              "sulfur": 105534,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 52767,
+              "coal": 105534,
+              "sulfur": 105534,
+              "magma": 0
+            },
+            "seconds": 7200
+          }
+        },
+        {
+          "level": 4,
+          "damage": 3500,
+          "range": 310,
+          "duration": 12,
+          "research": {
+            "rawCost": {
+              "bones": 265769.311821143,
+              "coal": 310064.197124667,
+              "sulfur": 310064.197124667,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 265769,
+              "coal": 310064,
+              "sulfur": 310064,
+              "magma": 0
+            },
+            "seconds": 36000
+          },
+          "production": {
+            "rawCost": {
+              "bones": 101245,
+              "coal": 202491,
+              "sulfur": 202491,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 101245,
+              "coal": 202491,
+              "sulfur": 202491,
+              "magma": 0
+            },
+            "seconds": 9900
+          }
+        },
+        {
+          "level": 5,
+          "damage": 4500,
+          "range": 320,
+          "duration": 14,
+          "research": {
+            "rawCost": {
+              "bones": 509415.86296686,
+              "coal": 594318.50679467,
+              "sulfur": 594318.50679467,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 509415,
+              "coal": 594318,
+              "sulfur": 594318,
+              "magma": 0
+            },
+            "seconds": 55800
+          },
+          "production": {
+            "rawCost": {
+              "bones": 194063,
+              "coal": 388126,
+              "sulfur": 388126,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 194063,
+              "coal": 388126,
+              "sulfur": 388126,
+              "magma": 0
+            },
+            "seconds": 15300
+          }
+        },
+        {
+          "level": 6,
+          "damage": 6500,
+          "range": 350,
+          "duration": 15,
+          "research": {
+            "rawCost": {
+              "bones": 972778.278801511,
+              "coal": 1134907.9919351,
+              "sulfur": 1134907.9919351,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 972778,
+              "coal": 1134907,
+              "sulfur": 1134907,
+              "magma": 0
+            },
+            "seconds": 86400
+          },
+          "production": {
+            "rawCost": {
+              "bones": 370582,
+              "coal": 741164,
+              "sulfur": 741164,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 370582,
+              "coal": 741164,
+              "sulfur": 741164,
+              "magma": 0
+            },
+            "seconds": 22500
+          }
+        },
+        {
+          "level": 7,
+          "damage": 9000,
+          "range": 380,
+          "duration": 17,
+          "research": {
+            "rawCost": {
+              "bones": 1833130.23035504,
+              "coal": 2138651.93541421,
+              "sulfur": 2138651.93541421,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 1833130,
+              "coal": 2138651,
+              "sulfur": 2138651,
+              "magma": 0
+            },
+            "seconds": 216000
+          },
+          "production": {
+            "rawCost": {
+              "bones": 698335,
+              "coal": 1396671,
+              "sulfur": 1396671,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 698335,
+              "coal": 1396671,
+              "sulfur": 1396671,
+              "magma": 0
+            },
+            "seconds": 34200
+          }
+        },
+        {
+          "level": 8,
+          "damage": 12500,
+          "range": 410,
+          "duration": 18,
+          "research": {
+            "rawCost": {
+              "bones": 3309676.9374281,
+              "coal": 3861289.76033278,
+              "sulfur": 3861289.76033278,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 3309676,
+              "coal": 3861289,
+              "sulfur": 3861289,
+              "magma": 0
+            },
+            "seconds": 302400
+          },
+          "production": {
+            "rawCost": {
+              "bones": 1260829,
+              "coal": 2521659,
+              "sulfur": 2521659,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 1260829,
+              "coal": 2521659,
+              "sulfur": 2521659,
+              "magma": 0
+            },
+            "seconds": 51300
+          }
+        },
+        {
+          "level": 9,
+          "damage": 17000,
+          "range": 440,
+          "duration": 19,
+          "research": {
+            "rawCost": {
+              "bones": 5369777.93088871,
+              "coal": 6264740.91937016,
+              "sulfur": 6264740.91937016,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 5369777,
+              "coal": 6264740,
+              "sulfur": 6264740,
+              "magma": 0
+            },
+            "seconds": 345600
+          },
+          "production": {
+            "rawCost": {
+              "bones": 2045630,
+              "coal": 4091259,
+              "sulfur": 4091259,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 2045630,
+              "coal": 4091259,
+              "sulfur": 4091259,
+              "magma": 0
+            },
+            "seconds": 76500
+          }
+        },
+        {
+          "level": 10,
+          "damage": 23500,
+          "range": 480,
+          "duration": 21,
+          "research": {
+            "rawCost": {
+              "bones": 7386672.13671496,
+              "coal": 8617784.15950078,
+              "sulfur": 8617784.15950078,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 7386672,
+              "coal": 8617784,
+              "sulfur": 8617784,
+              "magma": 0
+            },
+            "seconds": 388800
+          },
+          "production": {
+            "rawCost": {
+              "bones": 2813970,
+              "coal": 5627941,
+              "sulfur": 5627941,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 2813970,
+              "coal": 5627941,
+              "sulfur": 5627941,
+              "magma": 0
+            },
+            "seconds": 86400
+          }
+        }
+      ],
+      "stats": [
+        {
+          "key": "damage",
+          "sourceProperty": "DAMAGE",
+          "order": 1,
+          "label": "Damage:",
+          "description": "Does up to #v1# damage when she explodes"
+        },
+        {
+          "key": "range",
+          "sourceProperty": "RANGE",
+          "order": 2,
+          "label": "Attraction Range:",
+          "description": "Attracts all defending monsters within a range of #v1#"
+        },
+        {
+          "key": "duration",
+          "sourceProperty": "DURATION",
+          "order": 3,
+          "label": "Countdown:",
+          "description": "Marilyn Monstroe blows up after #v1# seconds"
+        }
+      ],
+      "rawProperties": {
+        "DAMAGE": {
+          "values": [
+            1000,
+            1500,
+            2500,
+            3500,
+            4500,
+            6500,
+            9000,
+            12500,
+            17000,
+            23500
+          ],
+          "order": 1
+        },
+        "RANGE": {
+          "values": [
+            250,
+            270,
+            290,
+            310,
+            320,
+            350,
+            380,
+            410,
+            440,
+            480
+          ],
+          "order": 2
+        },
+        "DURATION": {
+          "values": [
+            10,
+            11,
+            12,
+            12,
+            14,
+            15,
+            17,
+            18,
+            19,
+            21
+          ],
+          "order": 3
+        },
+        "UPGRADE_COSTS": {
+          "values": [
+            {
+              "r1": 37599.9587467407,
+              "r2": 43866.6185378641,
+              "r3": 43866.6185378641,
+              "r4": 0,
+              "time": 14400
+            },
+            {
+              "r1": 72169.829039505,
+              "r2": 84198.1338794225,
+              "r3": 84198.1338794225,
+              "r4": 0,
+              "time": 18900
+            },
+            {
+              "r1": 138513.14459241,
+              "r2": 161598.668691145,
+              "r3": 161598.668691145,
+              "r4": 0,
+              "time": 25200
+            },
+            {
+              "r1": 265769.311821143,
+              "r2": 310064.197124667,
+              "r3": 310064.197124667,
+              "r4": 0,
+              "time": 36000
+            },
+            {
+              "r1": 509415.86296686,
+              "r2": 594318.50679467,
+              "r3": 594318.50679467,
+              "r4": 0,
+              "time": 55800
+            },
+            {
+              "r1": 972778.278801511,
+              "r2": 1134907.9919351,
+              "r3": 1134907.9919351,
+              "r4": 0,
+              "time": 86400
+            },
+            {
+              "r1": 1833130.23035504,
+              "r2": 2138651.93541421,
+              "r3": 2138651.93541421,
+              "r4": 0,
+              "time": 216000
+            },
+            {
+              "r1": 3309676.9374281,
+              "r2": 3861289.76033278,
+              "r3": 3861289.76033278,
+              "r4": 0,
+              "time": 302400
+            },
+            {
+              "r1": 5369777.93088871,
+              "r2": 6264740.91937016,
+              "r3": 6264740.91937016,
+              "r4": 0,
+              "time": 345600
+            },
+            {
+              "r1": 7386672.13671496,
+              "r2": 8617784.15950078,
+              "r3": 8617784.15950078,
+              "r4": 0,
+              "time": 388800
+            }
+          ],
+          "order": 0
+        },
+        "BUILD_COSTS": {
+          "values": [
+            {
+              "r1": 14324,
+              "r2": 28648,
+              "r3": 28648,
+              "r4": 0,
+              "time": 3000
+            },
+            {
+              "r1": 27493,
+              "r2": 54987,
+              "r3": 54987,
+              "r4": 0,
+              "time": 4500
+            },
+            {
+              "r1": 52767,
+              "r2": 105534,
+              "r3": 105534,
+              "r4": 0,
+              "time": 7200
+            },
+            {
+              "r1": 101245,
+              "r2": 202491,
+              "r3": 202491,
+              "r4": 0,
+              "time": 9900
+            },
+            {
+              "r1": 194063,
+              "r2": 388126,
+              "r3": 388126,
+              "r4": 0,
+              "time": 15300
+            },
+            {
+              "r1": 370582,
+              "r2": 741164,
+              "r3": 741164,
+              "r4": 0,
+              "time": 22500
+            },
+            {
+              "r1": 698335,
+              "r2": 1396671,
+              "r3": 1396671,
+              "r4": 0,
+              "time": 34200
+            },
+            {
+              "r1": 1260829,
+              "r2": 2521659,
+              "r3": 2521659,
+              "r4": 0,
+              "time": 51300
+            },
+            {
+              "r1": 2045630,
+              "r2": 4091259,
+              "r3": 4091259,
+              "r4": 0,
+              "time": 76500
+            },
+            {
+              "r1": 2813970,
+              "r2": 5627941,
+              "r3": 5627941,
+              "r4": 0,
+              "time": 86400
+            }
+          ],
+          "order": 0
+        }
+      }
+    },
+    "jars": {
+      "id": "jars",
+      "name": "Candy Jars",
+      "description": "Your victory will be sweet as you slap empty Candy Jars on your foe's defensive towers, rendering them useless until they can shoot their way out of the glass.",
+      "tooltip": "Select an area with multiple towers to disable as many as possible.\n",
+      "sourceClass": "client/scripts/com/monsters/siege/weapons/Jars.as",
+      "initialLevel": 0,
+      "initialQuantity": 0,
+      "maxLevel": 10,
+      "levels": [
+        {
+          "level": 1,
+          "range": 200,
+          "durability": 2000,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 54788.2570728397,
+              "coal": 73051.0094304529,
+              "sulfur": 54788.2570728397,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 54788,
+              "coal": 73051,
+              "sulfur": 54788,
+              "magma": 0
+            },
+            "seconds": 8100
+          },
+          "production": {
+            "rawCost": {
+              "bones": 42971,
+              "coal": 42971,
+              "sulfur": 21486,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 42971,
+              "coal": 42971,
+              "sulfur": 21486,
+              "magma": 0
+            },
+            "seconds": 3600
+          }
+        },
+        {
+          "level": 2,
+          "range": 210,
+          "durability": 3000,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 94981.5611740237,
+              "coal": 126642.081565365,
+              "sulfur": 94981.5611740237,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 94981,
+              "coal": 126642,
+              "sulfur": 94981,
+              "magma": 0
+            },
+            "seconds": 13500
+          },
+          "production": {
+            "rawCost": {
+              "bones": 74495,
+              "coal": 74495,
+              "sulfur": 37248,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 74495,
+              "coal": 74495,
+              "sulfur": 37248,
+              "magma": 0
+            },
+            "seconds": 5400
+          }
+        },
+        {
+          "level": 3,
+          "range": 235,
+          "durability": 4500,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 164651.086038632,
+              "coal": 219534.781384843,
+              "sulfur": 164651.086038632,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 164651,
+              "coal": 219534,
+              "sulfur": 164651,
+              "magma": 0
+            },
+            "seconds": 19800
+          },
+          "production": {
+            "rawCost": {
+              "bones": 129138,
+              "coal": 129138,
+              "sulfur": 64569,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 129138,
+              "coal": 129138,
+              "sulfur": 64569,
+              "magma": 0
+            },
+            "seconds": 8100
+          }
+        },
+        {
+          "level": 4,
+          "range": 335,
+          "durability": 7000,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 285371.258002827,
+              "coal": 380495.010670437,
+              "sulfur": 285371.258002827,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 285371,
+              "coal": 380495,
+              "sulfur": 285371,
+              "magma": 0
+            },
+            "seconds": 30600
+          },
+          "production": {
+            "rawCost": {
+              "bones": 223821,
+              "coal": 223821,
+              "sulfur": 111910,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 223821,
+              "coal": 223821,
+              "sulfur": 111910,
+              "magma": 0
+            },
+            "seconds": 12600
+          }
+        },
+        {
+          "level": 5,
+          "range": 360,
+          "durability": 11000,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 494329.891507663,
+              "coal": 659106.522010217,
+              "sulfur": 494329.891507663,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 494329,
+              "coal": 659106,
+              "sulfur": 494329,
+              "magma": 0
+            },
+            "seconds": 51300
+          },
+          "production": {
+            "rawCost": {
+              "bones": 387710,
+              "coal": 387710,
+              "sulfur": 193855,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 387710,
+              "coal": 387710,
+              "sulfur": 193855,
+              "magma": 0
+            },
+            "seconds": 18000
+          }
+        },
+        {
+          "level": 6,
+          "range": 370,
+          "durability": 13500,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 854888.169815886,
+              "coal": 1139850.89308785,
+              "sulfur": 854888.169815886,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 854888,
+              "coal": 1139850,
+              "sulfur": 854888,
+              "magma": 0
+            },
+            "seconds": 86400
+          },
+          "production": {
+            "rawCost": {
+              "bones": 670501,
+              "coal": 670501,
+              "sulfur": 335250,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 670501,
+              "coal": 670501,
+              "sulfur": 335250,
+              "magma": 0
+            },
+            "seconds": 27000
+          }
+        },
+        {
+          "level": 7,
+          "range": 380,
+          "durability": 16500,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 1471266.3489287,
+              "coal": 1961688.46523827,
+              "sulfur": 1471266.3489287,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 1471266,
+              "coal": 1961688,
+              "sulfur": 1471266,
+              "magma": 0
+            },
+            "seconds": 216000
+          },
+          "production": {
+            "rawCost": {
+              "bones": 1153934,
+              "coal": 1153934,
+              "sulfur": 576967,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 1153934,
+              "coal": 1153934,
+              "sulfur": 576967,
+              "magma": 0
+            },
+            "seconds": 41400
+          }
+        },
+        {
+          "level": 8,
+          "range": 390,
+          "durability": 20500,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 2497108.33129819,
+              "coal": 3329477.77506425,
+              "sulfur": 2497108.33129819,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 2497108,
+              "coal": 3329477,
+              "sulfur": 2497108,
+              "magma": 0
+            },
+            "seconds": 302400
+          },
+          "production": {
+            "rawCost": {
+              "bones": 1958516,
+              "coal": 1958516,
+              "sulfur": 979258,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 1958516,
+              "coal": 1958516,
+              "sulfur": 979258,
+              "magma": 0
+            },
+            "seconds": 61200
+          }
+        },
+        {
+          "level": 9,
+          "range": 400,
+          "durability": 25500,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 4086751.48181388,
+              "coal": 5449001.97575184,
+              "sulfur": 4086751.48181388,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 4086751,
+              "coal": 5449001,
+              "sulfur": 4086751,
+              "magma": 0
+            },
+            "seconds": 345600
+          },
+          "production": {
+            "rawCost": {
+              "bones": 3205295,
+              "coal": 3205295,
+              "sulfur": 1602648,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 3205295,
+              "coal": 3205295,
+              "sulfur": 1602648,
+              "magma": 0
+            },
+            "seconds": 86400
+          }
+        },
+        {
+          "level": 10,
+          "range": 410,
+          "durability": 31500,
+          "duration": 0,
+          "research": {
+            "rawCost": {
+              "bones": 6188066.53345743,
+              "coal": 8250755.37794324,
+              "sulfur": 6188066.53345743,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 6188066,
+              "coal": 8250755,
+              "sulfur": 6188066,
+              "magma": 0
+            },
+            "seconds": 388800
+          },
+          "production": {
+            "rawCost": {
+              "bones": 4853386,
+              "coal": 4853386,
+              "sulfur": 2426693,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 4853386,
+              "coal": 4853386,
+              "sulfur": 2426693,
+              "magma": 0
+            },
+            "seconds": 172800
+          }
+        }
+      ],
+      "stats": [
+        {
+          "key": "range",
+          "sourceProperty": "RANGE",
+          "order": 1,
+          "label": "Range:",
+          "description": "Jars drop on all defensive towers within a range of #v1#"
+        },
+        {
+          "key": "durability",
+          "sourceProperty": "DURABILITY",
+          "order": 2,
+          "label": "Durability:",
+          "description": "Can withstand #v1# damage"
+        }
+      ],
+      "rawProperties": {
+        "RANGE": {
+          "values": [
+            200,
+            210,
+            235,
+            335,
+            360,
+            370,
+            380,
+            390,
+            400,
+            410
+          ],
+          "order": 1
+        },
+        "DURABILITY": {
+          "values": [
+            2000,
+            3000,
+            4500,
+            7000,
+            11000,
+            13500,
+            16500,
+            20500,
+            25500,
+            31500
+          ],
+          "order": 2
+        },
+        "DURATION": {
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "order": 0
+        },
+        "UPGRADE_COSTS": {
+          "values": [
+            {
+              "r1": 54788.2570728397,
+              "r2": 73051.0094304529,
+              "r3": 54788.2570728397,
+              "r4": 0,
+              "time": 8100
+            },
+            {
+              "r1": 94981.5611740237,
+              "r2": 126642.081565365,
+              "r3": 94981.5611740237,
+              "r4": 0,
+              "time": 13500
+            },
+            {
+              "r1": 164651.086038632,
+              "r2": 219534.781384843,
+              "r3": 164651.086038632,
+              "r4": 0,
+              "time": 19800
+            },
+            {
+              "r1": 285371.258002827,
+              "r2": 380495.010670437,
+              "r3": 285371.258002827,
+              "r4": 0,
+              "time": 30600
+            },
+            {
+              "r1": 494329.891507663,
+              "r2": 659106.522010217,
+              "r3": 494329.891507663,
+              "r4": 0,
+              "time": 51300
+            },
+            {
+              "r1": 854888.169815886,
+              "r2": 1139850.89308785,
+              "r3": 854888.169815886,
+              "r4": 0,
+              "time": 86400
+            },
+            {
+              "r1": 1471266.3489287,
+              "r2": 1961688.46523827,
+              "r3": 1471266.3489287,
+              "r4": 0,
+              "time": 216000
+            },
+            {
+              "r1": 2497108.33129819,
+              "r2": 3329477.77506425,
+              "r3": 2497108.33129819,
+              "r4": 0,
+              "time": 302400
+            },
+            {
+              "r1": 4086751.48181388,
+              "r2": 5449001.97575184,
+              "r3": 4086751.48181388,
+              "r4": 0,
+              "time": 345600
+            },
+            {
+              "r1": 6188066.53345743,
+              "r2": 8250755.37794324,
+              "r3": 6188066.53345743,
+              "r4": 0,
+              "time": 388800
+            }
+          ],
+          "order": 0
+        },
+        "BUILD_COSTS": {
+          "values": [
+            {
+              "r4": 0,
+              "r1": 42971,
+              "r2": 42971,
+              "r3": 21486,
+              "time": 3600
+            },
+            {
+              "r4": 0,
+              "r1": 74495,
+              "r2": 74495,
+              "r3": 37248,
+              "time": 5400
+            },
+            {
+              "r4": 0,
+              "r1": 129138,
+              "r2": 129138,
+              "r3": 64569,
+              "time": 8100
+            },
+            {
+              "r4": 0,
+              "r1": 223821,
+              "r2": 223821,
+              "r3": 111910,
+              "time": 12600
+            },
+            {
+              "r4": 0,
+              "r1": 387710,
+              "r2": 387710,
+              "r3": 193855,
+              "time": 18000
+            },
+            {
+              "r4": 0,
+              "r1": 670501,
+              "r2": 670501,
+              "r3": 335250,
+              "time": 27000
+            },
+            {
+              "r4": 0,
+              "r1": 1153934,
+              "r2": 1153934,
+              "r3": 576967,
+              "time": 41400
+            },
+            {
+              "r4": 0,
+              "r1": 1958516,
+              "r2": 1958516,
+              "r3": 979258,
+              "time": 61200
+            },
+            {
+              "r4": 0,
+              "r1": 3205295,
+              "r2": 3205295,
+              "r3": 1602648,
+              "time": 86400
+            },
+            {
+              "r4": 0,
+              "r1": 4853386,
+              "r2": 4853386,
+              "r3": 2426693,
+              "time": 172800
+            }
+          ],
+          "order": 0
+        }
+      }
+    },
+    "vacuum": {
+      "id": "vacuum",
+      "name": "Loot-O-Tron 5000",
+      "description": "Using patented hyper-vacuum technology, the Loot-O-Tron 5000 latches onto enemy Town Halls and sucks the resources right out of them.",
+      "tooltip": "Click to activate the Loot-O-Tron 5000.\n",
+      "sourceClass": "client/scripts/com/monsters/siege/weapons/Vacuum.as",
+      "initialLevel": 0,
+      "initialQuantity": 0,
+      "maxLevel": 10,
+      "levels": [
+        {
+          "level": 1,
+          "lootRate": 25000,
+          "durability": 6000,
+          "duration": 30,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 36525.6742111195,
+              "coal": 35451.3896754984,
+              "sulfur": 35451.3896754984,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 36525,
+              "coal": 35451,
+              "sulfur": 35451,
+              "magma": 0
+            },
+            "seconds": 7200
+          },
+          "production": {
+            "rawCost": {
+              "bones": 28648,
+              "coal": 14324,
+              "sulfur": 28648,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 28648,
+              "coal": 14324,
+              "sulfur": 28648,
+              "magma": 0
+            },
+            "seconds": 14400
+          }
+        },
+        {
+          "level": 2,
+          "lootRate": 38153,
+          "durability": 7200,
+          "duration": 35,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 72856.8101856925,
+              "coal": 70713.9628272898,
+              "sulfur": 70713.9628272898,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 72856,
+              "coal": 70713,
+              "sulfur": 70713,
+              "magma": 0
+            },
+            "seconds": 11700
+          },
+          "production": {
+            "rawCost": {
+              "bones": 57143,
+              "coal": 28571,
+              "sulfur": 57143,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 57143,
+              "coal": 28571,
+              "sulfur": 57143,
+              "magma": 0
+            },
+            "seconds": 19800
+          }
+        },
+        {
+          "level": 3,
+          "lootRate": 58225,
+          "durability": 7800,
+          "duration": 40,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 145311.983388114,
+              "coal": 141038.101523758,
+              "sulfur": 141038.101523758,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 145311,
+              "coal": 141038,
+              "sulfur": 141038,
+              "magma": 0
+            },
+            "seconds": 18900
+          },
+          "production": {
+            "rawCost": {
+              "bones": 113970,
+              "coal": 56985,
+              "sulfur": 113970,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 113970,
+              "coal": 56985,
+              "sulfur": 113970,
+              "magma": 0
+            },
+            "seconds": 27900
+          }
+        },
+        {
+          "level": 4,
+          "lootRate": 88856,
+          "durability": 9400,
+          "duration": 45,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 289715.138033823,
+              "coal": 281194.10456224,
+              "sulfur": 281194.10456224,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 289715,
+              "coal": 281194,
+              "sulfur": 281194,
+              "magma": 0
+            },
+            "seconds": 28800
+          },
+          "production": {
+            "rawCost": {
+              "bones": 227228,
+              "coal": 113614,
+              "sulfur": 227228,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 227228,
+              "coal": 113614,
+              "sulfur": 227228,
+              "magma": 0
+            },
+            "seconds": 39600
+          }
+        },
+        {
+          "level": 5,
+          "lootRate": 135604,
+          "durability": 10300,
+          "duration": 50,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 576767.5769981,
+              "coal": 559803.82473345,
+              "sulfur": 559803.82473345,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 576767,
+              "coal": 559803,
+              "sulfur": 559803,
+              "magma": 0
+            },
+            "seconds": 49500
+          },
+          "production": {
+            "rawCost": {
+              "bones": 452367,
+              "coal": 226183,
+              "sulfur": 452367,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 452367,
+              "coal": 226183,
+              "sulfur": 452367,
+              "magma": 0
+            },
+            "seconds": 54900
+          }
+        },
+        {
+          "level": 6,
+          "lootRate": 206945,
+          "durability": 11200,
+          "duration": 60,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 1141625.06806759,
+              "coal": 1108047.86018325,
+              "sulfur": 1108047.86018325,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 1141625,
+              "coal": 1108047,
+              "sulfur": 1108047,
+              "magma": 0
+            },
+            "seconds": 86400
+          },
+          "production": {
+            "rawCost": {
+              "bones": 895392,
+              "coal": 447696,
+              "sulfur": 895392,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 895392,
+              "coal": 447696,
+              "sulfur": 895392,
+              "magma": 0
+            },
+            "seconds": 77400
+          }
+        },
+        {
+          "level": 7,
+          "lootRate": 292002,
+          "durability": 14600,
+          "duration": 65,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 2211351.3581495,
+              "coal": 2146311.61232158,
+              "sulfur": 2146311.61232158,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 2211351,
+              "coal": 2146311,
+              "sulfur": 2146311,
+              "magma": 0
+            },
+            "seconds": 259200
+          },
+          "production": {
+            "rawCost": {
+              "bones": 1734393,
+              "coal": 867197,
+              "sulfur": 1734393,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 1734393,
+              "coal": 867197,
+              "sulfur": 1734393,
+              "magma": 0
+            },
+            "seconds": 86400
+          }
+        },
+        {
+          "level": 8,
+          "lootRate": 380324,
+          "durability": 20500,
+          "duration": 70,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 3995477.90599582,
+              "coal": 3877963.84993712,
+              "sulfur": 3877963.84993712,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 3995477,
+              "coal": 3877963,
+              "sulfur": 3877963,
+              "magma": 0
+            },
+            "seconds": 388800
+          },
+          "production": {
+            "rawCost": {
+              "bones": 3133708,
+              "coal": 1566854,
+              "sulfur": 3133708,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 3133708,
+              "coal": 1566854,
+              "sulfur": 3133708,
+              "magma": 0
+            },
+            "seconds": 129600
+          }
+        },
+        {
+          "level": 9,
+          "lootRate": 495361,
+          "durability": 29000,
+          "duration": 80,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 6194145.1020071,
+              "coal": 6011964.36371277,
+              "sulfur": 6011964.36371277,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 6194145,
+              "coal": 6011964,
+              "sulfur": 6011964,
+              "magma": 0
+            },
+            "seconds": 475200
+          },
+          "production": {
+            "rawCost": {
+              "bones": 4858153,
+              "coal": 2429077,
+              "sulfur": 4858153,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 4858153,
+              "coal": 2429077,
+              "sulfur": 4858153,
+              "magma": 0
+            },
+            "seconds": 172800
+          }
+        },
+        {
+          "level": 10,
+          "lootRate": 593977,
+          "durability": 44200,
+          "duration": 85,
+          "range": 0,
+          "research": {
+            "rawCost": {
+              "bones": 7981712.40588686,
+              "coal": 7746956.15865489,
+              "sulfur": 7746956.15865489,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 7981712,
+              "coal": 7746956,
+              "sulfur": 7746956,
+              "magma": 0
+            },
+            "seconds": 475200
+          },
+          "production": {
+            "rawCost": {
+              "bones": 6260167,
+              "coal": 3130083,
+              "sulfur": 6260167,
+              "magma": 0
+            },
+            "cost": {
+              "bones": 6260167,
+              "coal": 3130083,
+              "sulfur": 6260167,
+              "magma": 0
+            },
+            "seconds": 259200
+          }
+        }
+      ],
+      "stats": [
+        {
+          "key": "lootRate",
+          "sourceProperty": "LOOT_BONUS",
+          "order": 1,
+          "label": "Loot Rate:",
+          "description": "Steals resources at the rate of #v1# per second"
+        },
+        {
+          "key": "durability",
+          "sourceProperty": "DURABILITY",
+          "order": 2,
+          "label": "Durability:",
+          "description": "Can withstand #v1# damage"
+        },
+        {
+          "key": "duration",
+          "sourceProperty": "DURATION",
+          "order": 3,
+          "label": "Duration:",
+          "description": "Will operate for #v1# seconds"
+        }
+      ],
+      "rawProperties": {
+        "LOOT_BONUS": {
+          "values": [
+            25000,
+            38153,
+            58225,
+            88856,
+            135604,
+            206945,
+            292002,
+            380324,
+            495361,
+            593977
+          ],
+          "order": 1
+        },
+        "DURABILITY": {
+          "values": [
+            6000,
+            7200,
+            7800,
+            9400,
+            10300,
+            11200,
+            14600,
+            20500,
+            29000,
+            44200
+          ],
+          "order": 2
+        },
+        "DURATION": {
+          "values": [
+            30,
+            35,
+            40,
+            45,
+            50,
+            60,
+            65,
+            70,
+            80,
+            85
+          ],
+          "order": 3
+        },
+        "RANGE": {
+          "values": [],
+          "order": 0
+        },
+        "UPGRADE_COSTS": {
+          "values": [
+            {
+              "r1": 36525.6742111195,
+              "r2": 35451.3896754984,
+              "r3": 35451.3896754984,
+              "r4": 0,
+              "time": 7200
+            },
+            {
+              "r1": 72856.8101856925,
+              "r2": 70713.9628272898,
+              "r3": 70713.9628272898,
+              "r4": 0,
+              "time": 11700
+            },
+            {
+              "r1": 145311.983388114,
+              "r2": 141038.101523758,
+              "r3": 141038.101523758,
+              "r4": 0,
+              "time": 18900
+            },
+            {
+              "r1": 289715.138033823,
+              "r2": 281194.10456224,
+              "r3": 281194.10456224,
+              "r4": 0,
+              "time": 28800
+            },
+            {
+              "r1": 576767.5769981,
+              "r2": 559803.82473345,
+              "r3": 559803.82473345,
+              "r4": 0,
+              "time": 49500
+            },
+            {
+              "r1": 1141625.06806759,
+              "r2": 1108047.86018325,
+              "r3": 1108047.86018325,
+              "r4": 0,
+              "time": 86400
+            },
+            {
+              "r1": 2211351.3581495,
+              "r2": 2146311.61232158,
+              "r3": 2146311.61232158,
+              "r4": 0,
+              "time": 259200
+            },
+            {
+              "r1": 3995477.90599582,
+              "r2": 3877963.84993712,
+              "r3": 3877963.84993712,
+              "r4": 0,
+              "time": 388800
+            },
+            {
+              "r1": 6194145.1020071,
+              "r2": 6011964.36371277,
+              "r3": 6011964.36371277,
+              "r4": 0,
+              "time": 475200
+            },
+            {
+              "r1": 7981712.40588686,
+              "r2": 7746956.15865489,
+              "r3": 7746956.15865489,
+              "r4": 0,
+              "time": 475200
+            }
+          ],
+          "order": 0
+        },
+        "BUILD_COSTS": {
+          "values": [
+            {
+              "r1": 28648,
+              "r2": 14324,
+              "r3": 28648,
+              "r4": 0,
+              "time": 14400
+            },
+            {
+              "r1": 57143,
+              "r2": 28571,
+              "r3": 57143,
+              "r4": 0,
+              "time": 19800
+            },
+            {
+              "r1": 113970,
+              "r2": 56985,
+              "r3": 113970,
+              "r4": 0,
+              "time": 27900
+            },
+            {
+              "r1": 227228,
+              "r2": 113614,
+              "r3": 227228,
+              "r4": 0,
+              "time": 39600
+            },
+            {
+              "r1": 452367,
+              "r2": 226183,
+              "r3": 452367,
+              "r4": 0,
+              "time": 54900
+            },
+            {
+              "r1": 895392,
+              "r2": 447696,
+              "r3": 895392,
+              "r4": 0,
+              "time": 77400
+            },
+            {
+              "r1": 1734393,
+              "r2": 867197,
+              "r3": 1734393,
+              "r4": 0,
+              "time": 86400
+            },
+            {
+              "r1": 3133708,
+              "r2": 1566854,
+              "r3": 3133708,
+              "r4": 0,
+              "time": 129600
+            },
+            {
+              "r1": 4858153,
+              "r2": 2429077,
+              "r3": 4858153,
+              "r4": 0,
+              "time": 172800
+            },
+            {
+              "r1": 6260167,
+              "r2": 3130083,
+              "r3": 6260167,
+              "r4": 0,
+              "time": 259200
+            }
+          ],
+          "order": 0
+        }
+      }
+    }
+  },
+  "prerequisite": {
+    "type": "underHall",
+    "sourcePseudoBuildingId": 999,
+    "sourceStat": "underhalLevel",
+    "minimumLevel": 1,
+    "sourceDescentRequired": true,
+    "nativeMainYardSubstitution": null
+  },
+  "jobRules": {
+    "oneResearchJob": true,
+    "oneProductionJob": true,
+    "researchAndProductionCanRunTogether": true,
+    "oneStockedWeaponAcrossAllTypes": true,
+    "labLevelMustReachTargetWeaponLevel": true,
+    "factoryLevelRequired": 1,
+    "openHealthFraction": 0.5,
+    "openDuringBuildingUpgrade": false,
+    "pauseJobOnlyWhenDestroyed": true,
+    "resumeAtRepairStart": true,
+    "workerRequiredForWeaponJob": false,
+    "workerSpeedBoostApplies": false,
+    "weaponLevelsSurviveLabRecycling": true,
+    "sourceStockLevel": "current researched level at launch",
+    "cancelRefundFraction": 1,
+    "cancelRefundCappedAtStorage": true,
+    "nativeRefundPolicy": "Refund the recorded paid integer amount; do not copy the source concurrent-research refund exploit.",
+    "sourceSaveRemainingSeconds": "unlockingWeapons2",
+    "sourceLegacyAbsoluteSeconds": "unlockingWeapons",
+    "completionAwardsXP": false
+  },
+  "shinyRules": {
+    "freeRemainingTimeSeconds": 300,
+    "timeCost": "0 when seconds<=300; otherwise min(ceil(seconds*20/3600),floor(sqrt(seconds*.8)))",
+    "resourceCost": "ceil(pow(sqrt(sum(raw resource costs)/2),.75))",
+    "idleInstant": "full raw resource Shiny plus full time Shiny; no resource debit",
+    "finishActive": "remaining time Shiny only",
+    "buyMissing": "missing raw resource Shiny only, then normal timer; validate capacity first",
+    "integerDebit": "floor each resource individually",
+    "rawResearchCostsPreserved": true
+  },
+  "sourceScope": "Chaos buildings stand in the normal yard but require Under Hall progression and spend Inferno resources. Native adaptations must be separate and explicitly labeled.",
+  "sourceFiles": {
+    "client/scripts/com/monsters/siege/SiegeBuilding.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeBuilding.as",
+      "sha256": "bb90941f3a58c8648714758390adc0a47c4ed568b5dbbba5821402e2989e594b",
+      "bytes": 5187
+    },
+    "client/scripts/com/monsters/siege/SiegeFactory.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeFactory.as",
+      "sha256": "365e8a22d5339caac1950442deabdcd309be41f6aeca51751c188c968a5a2578",
+      "bytes": 7386
+    },
+    "client/scripts/com/monsters/siege/SiegeLab.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeLab.as",
+      "sha256": "9f9300f739f883446ace54ec87a6d2acb219651ec0fa374c9777f4368d33192a",
+      "bytes": 5977
+    },
+    "client/scripts/com/monsters/siege/SiegeBuildingPopup.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeBuildingPopup.as",
+      "sha256": "e5f92efea47b32f7aba33bb4486b16198b5c3cd5dbea17801dfffaffcc158f06",
+      "bytes": 34387
+    },
+    "client/scripts/com/monsters/siege/SiegeWeaponProperty.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeWeaponProperty.as",
+      "sha256": "8f4d6526ec91f83962499e42e9a1f90bc8982eaa0ec2cf84b837351ef84033a3",
+      "bytes": 1101
+    },
+    "client/scripts/com/monsters/siege/SiegeWeapons.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeWeapons.as",
+      "sha256": "c0f6736bcb28d87a03f0a5aa86b70013dade93d83b2e99bf58e92ba2ba029640",
+      "bytes": 6844
+    },
+    "client/scripts/com/monsters/siege/weapons/SiegeWeapon.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/SiegeWeapon.as",
+      "sha256": "d929643f232a4d7de8f9122d44eb4961faa35699b2ec679fce458d4920f03429",
+      "bytes": 10659
+    },
+    "client/scripts/com/monsters/siege/weapons/Decoy.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/Decoy.as",
+      "sha256": "94951417b6c32802c46a522a941b0a6d8f5cafabf19da25e0c2a8a9f8f6e8a2b",
+      "bytes": 15640
+    },
+    "client/scripts/com/monsters/siege/weapons/Jars.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/Jars.as",
+      "sha256": "ee530a3f5c5a8b80133b5d372c7fc153dd8f7bb46e603cd6bbfe1cf7c76acba2",
+      "bytes": 10161
+    },
+    "client/scripts/com/monsters/siege/weapons/Vacuum.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/Vacuum.as",
+      "sha256": "0a276f3cf72ae13cb9bdd6698677f8a78dcd02355379a471187748434786c0dc",
+      "bytes": 9782
+    },
+    "client/scripts/com/monsters/siege/weapons/VacuumHose.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/VacuumHose.as",
+      "sha256": "2ae6f4f0e9e27fc30166d1aab6462a3272fb6af3feab7adb242af222ee392d0f",
+      "bytes": 11919
+    },
+    "client/scripts/com/monsters/siege/weapons/IDurable.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/IDurable.as",
+      "sha256": "de427b2a1ebb11f176b39788be2654de18b56839a6b1712e068fbb98267ab1bf",
+      "bytes": 174
+    },
+    "client/scripts/SIEGEWEAPONPOPUP.as": {
+      "file": "Original/Chaos/client/scripts/SIEGEWEAPONPOPUP.as",
+      "sha256": "5d8c0d1b4a0e94d32401524f1026c6fdc0bbc7afa38efa505821e3ef01e74c58",
+      "bytes": 19273
+    },
+    "client/scripts/ParticleVacuumLoot.as": {
+      "file": "Original/Chaos/client/scripts/ParticleVacuumLoot.as",
+      "sha256": "76d9588c28e987a3906adae0b6db402a9cddb2b7756329290289cbdbab5728c7",
+      "bytes": 2064
+    },
+    "client/scripts/INFERNOQUAKETOWER.as": {
+      "file": "Original/Chaos/client/scripts/INFERNOQUAKETOWER.as",
+      "sha256": "c0bead7b234019f14d0c0e6fe6bea7e5265ea90a140fca16a4afb9f9dfd3ffc4",
+      "bytes": 12894
+    },
+    "client/scripts/BUILDING14.as": {
+      "file": "Original/Chaos/client/scripts/BUILDING14.as",
+      "sha256": "3f0e55a09f45f529487f7c68b72247503c29f7b5286be6b3c57bb02caa340f1a",
+      "bytes": 7705
+    },
+    "client/scripts/BUILDING13.as": {
+      "file": "Original/Chaos/client/scripts/BUILDING13.as",
+      "sha256": "3740086ebfe3211345fe20e8c2b9b07d4149971c3e94eb9d026b1de129177631",
+      "bytes": 23023
+    },
+    "client/scripts/BUILDINGOPTIONSPOPUP.as": {
+      "file": "Original/Chaos/client/scripts/BUILDINGOPTIONSPOPUP.as",
+      "sha256": "2f38013c9b72ce3ca76ee9616d3eedbce59ffc7cfaf2b46799bdac45a729eb20",
+      "bytes": 46244
+    },
+    "client/scripts/DROPZONE.as": {
+      "file": "Original/Chaos/client/scripts/DROPZONE.as",
+      "sha256": "753d2e8eeb50fec5ddd913b8a1ac2dd603e18f511d7e500df575df2a69bae719",
+      "bytes": 8053
+    },
+    "client/scripts/com/monsters/display/SpriteSheetAnimation.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/display/SpriteSheetAnimation.as",
+      "sha256": "11d70fcd99f0d1f1e5f7101623518f5aae8fd174551910cfb6f6074c42e5f232",
+      "bytes": 1755
+    },
+    "client/scripts/com/monsters/display/SpriteData.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/display/SpriteData.as",
+      "sha256": "0cfcd578b439b9a2b5caf3d2a1904dd8c0f0627cfe1670ce02c39dfb58dee3b5",
+      "bytes": 1228
+    },
+    "client/scripts/YARD_PROPS.as": {
+      "file": "Original/MapRoom3/client/scripts/YARD_PROPS.as",
+      "sha256": "53a68b85c398be7d1410cc48b2843ae2fb9a712072c8c88a34caec309b99b894",
+      "bytes": 375554,
+      "shared": true
+    },
+    "server/public/gamestage/assets/english.json": {
+      "file": "Original/Store/server/public/gamestage/assets/english.json",
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6",
+      "bytes": 338078,
+      "shared": true
+    },
+    "asconfig.json": {
+      "file": "Original/Combat/asconfig.json",
+      "sha256": "7871c607322cafeedbd93abc51abda6cc022e426e24f8029d54296ecb195c78e",
+      "bytes": 808,
+      "shared": true
+    },
+    "client/scripts/GLOBAL.as": {
+      "file": "Original/Combat/GLOBAL.as",
+      "sha256": "4e4c3fe3cedaf0239eb150ac64ee6e72371f2562155a545210fdeee575cba1a4",
+      "bytes": 89645,
+      "shared": true
+    },
+    "client/scripts/BFOUNDATION.as": {
+      "file": "Original/MapRoom3/client/scripts/BFOUNDATION.as",
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b",
+      "bytes": 165031,
+      "shared": true
+    },
+    "client/scripts/BTOWER.as": {
+      "file": "Original/MapRoom3/client/scripts/BTOWER.as",
+      "sha256": "24bb3377e4f1f26c07fabcfffba04e6b271fa193cdc261f24f355f70e4ec5501",
+      "bytes": 22064,
+      "shared": true
+    },
+    "client/scripts/BASE.as": {
+      "file": "Original/MapRoom3/client/scripts/BASE.as",
+      "sha256": "12b017340b09f671e29aa7140ab9b32a2cda894f63f3fb568c1da6352d03bd2f",
+      "bytes": 271598,
+      "shared": true
+    },
+    "client/scripts/STORE.as": {
+      "file": "Original/MapRoom3/client/scripts/STORE.as",
+      "sha256": "6269301ca0485ff6e571378989500686b797f4eb1214d4c19c9c4271ede95b87",
+      "bytes": 134055,
+      "shared": true
+    },
+    "client/scripts/SPRITES.as": {
+      "file": "Original/Store/client/scripts/SPRITES.as",
+      "sha256": "b9f309a94ffddbab922d499e911cdfd872aa70bdb4a6021f87c5ee9af42c1339",
+      "bytes": 20218,
+      "shared": true
+    },
+    "client/scripts/_assets/assets.swf": {
+      "file": "Original/Store/client/scripts/_assets/assets.swf",
+      "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+      "bytes": 2242443,
+      "shared": true
+    }
+  }
+}

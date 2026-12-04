@@ -19,7 +19,7 @@ namespace BYMMapState
         if (Cell.Kind == BYMMapRoomRules::Fortification) return TEXT("Outpost Defender");
         if (Cell.Kind == BYMMapRoomRules::Tribe)
         {
-            static const TCHAR* Names[] = {TEXT("Legionnaire"), TEXT("Kozu"), TEXT("Abunakki"), TEXT("Dreadnaught")};
+            static const TCHAR* Names[] = {TEXT("Legionnaire"), TEXT("Kozu"), TEXT("Abunakki"), TEXT("Dreadnaut")};
             return FString(Names[FMath::Clamp(Cell.TribeIndex, 0, 3)]) + TEXT(" Outpost");
         }
         return Cell.Kind == BYMMapRoomRules::Player ? TEXT("Backyard") : TEXT("Terrain");
@@ -28,11 +28,24 @@ namespace BYMMapState
     { return Kind == BYMMapRoomRules::Resource || Kind == BYMMapRoomRules::Stronghold || Kind == BYMMapRoomRules::Fortification; }
 }
 
+#if WITH_DEV_AUTOMATION_TESTS
+bool FBYMSimulation::SetMapRulesForAutomation(const FString& Json)
+{
+    if (Impl->bInitialized || Impl->bMapReady) return false;
+    Impl->MapRulesOverrideForAutomation = Json;
+    return true;
+}
+#endif
+
 bool FBYMSimulation::FImpl::LoadMapRules(FString& Error)
 {
     const TSharedPtr<IPlugin> Plugin = IPluginManager::Get().FindPlugin(TEXT("BackyardMMO"));
     FString Text; FObject Rules, World;
-    if (!Plugin || !FFileHelper::LoadFileToString(Text, *FPaths::Combine(Plugin->GetContentDir(), TEXT("Data/maproom-rules.json"))) || !Decode(Text, Rules)
+    bool bLoadedRules = Plugin && FFileHelper::LoadFileToString(Text, *FPaths::Combine(Plugin->GetContentDir(), TEXT("Data/maproom-rules.json")));
+#if WITH_DEV_AUTOMATION_TESTS
+    if (!MapRulesOverrideForAutomation.IsEmpty()) { Text = MapRulesOverrideForAutomation; bLoadedRules = true; }
+#endif
+    if (!Plugin || !bLoadedRules || !Decode(Text, Rules)
         || Number(Rules, TEXT("schema")) != 1)
     { Error = TEXT("Original Map Room rules are missing or invalid. Restore the full source content."); return false; }
     if (!FFileHelper::LoadFileToString(Text, *FPaths::Combine(Plugin->GetContentDir(), TEXT("Data/maproom-world.json"))) || !Decode(Text, World)
@@ -75,6 +88,16 @@ bool FBYMSimulation::FImpl::LoadMapRules(FString& Error)
             if (!D || Number(BO, TEXT("level"), 1) < 1 || Number(BO, TEXT("level"), 1) > D->Levels.Num())
             { Error = TEXT("A Map Room template refers to a missing building level."); return false; }
         }
+        // Hidden consumables cannot disclose their positions by enlarging the
+        // public yard. A future/modded source trap must fit the bounds derived
+        // from the ordinary authored structures and the fixed base rectangle.
+        const FYard BoundedSite = CreateMapSite(FMapCell(), Template);
+        for (const FBuilding& Building : BoundedSite.Buildings)
+            if (BYMTrapRules::IsTrap(Building.Type)
+                && (Building.X < YardMinX(BoundedSite) || Building.Y < YardMinY(BoundedSite)
+                    || Building.X + Footprint(Building) > YardMinX(BoundedSite) + YardWidth(BoundedSite)
+                    || Building.Y + Footprint(Building) > YardMinY(BoundedSite) + YardHeight(BoundedSite)))
+            { Error = TEXT("A hidden Map Room trap lies outside the original public yard bounds."); return false; }
         MapTemplates.Add(Key, Template);
     }
     if (MapTemplates.Num() != 26) { Error = TEXT("The full set of original Map Room templates is required."); return false; }
@@ -93,6 +116,8 @@ bool FBYMSimulation::FImpl::LoadMapRules(FString& Error)
         if (!Integer(O, TEXT("level"), 1, 50, Cell.Level) || MapBaseCells.Contains(Cell.Id))
         { Error = TEXT("Duplicate or invalid original Map Room structure."); return false; }
         Cell.TribeIndex = static_cast<int32>(Number(O, TEXT("tribeIndex")));
+        if (Cell.Kind == BYMMapRoomRules::Tribe && !Integer(O, TEXT("tribeIndex"), 0, 3, Cell.TribeIndex))
+        { Error = TEXT("An original wild tribe cell has an invalid tribe identity."); return false; }
         int32 ParentX = 0, ParentY = 0;
         if (Integer(O, TEXT("parentX"), 0, 499, ParentX) && Integer(O, TEXT("parentY"), 0, 499, ParentY)) Cell.Parent = BYMMapState::CellId(ParentX, ParentY);
         Cell.YardId = TEXT("map-") + Cell.Id;
@@ -221,10 +246,13 @@ FYard FBYMSimulation::FImpl::CreateMapSite(const FMapCell& Cell, const FObject& 
         B.Y = 20. + Number(O, TEXT("sourceY")) / SourcePixelsPerCell;
         const FLevel* L = Stats(B); const FBuildingDef* D = Buildings.Find(B.Type); if (!L || !D) continue;
         B.HP = L->HP;
-        MinX = FMath::Min(MinX, B.X - 4.); MinY = FMath::Min(MinY, B.Y - 4.);
-        double ExtentX = D->Cells, ExtentY = D->Cells;
-        for (const FCombatRect& R : D->CombatRects) { ExtentX = FMath::Max(ExtentX, R.Max.X); ExtentY = FMath::Max(ExtentY, R.Max.Y); }
-        MaxX = FMath::Max(MaxX, B.X + ExtentX + 4.); MaxY = FMath::Max(MaxY, B.Y + ExtentY + 4.);
+        if (!BYMTrapRules::IsTrap(B.Type))
+        {
+            MinX = FMath::Min(MinX, B.X - 4.); MinY = FMath::Min(MinY, B.Y - 4.);
+            double ExtentX = D->Cells, ExtentY = D->Cells;
+            for (const FCombatRect& R : D->CombatRects) { ExtentX = FMath::Max(ExtentX, R.Max.X); ExtentY = FMath::Max(ExtentY, R.Max.Y); }
+            MaxX = FMath::Max(MaxX, B.X + ExtentX + 4.); MaxY = FMath::Max(MaxY, B.Y + ExtentY + 4.);
+        }
         Y.Buildings.Add(MoveTemp(B));
     }
     Y.MapMinX = static_cast<int32>(std::floor(MinX)); Y.MapMinY = static_cast<int32>(std::floor(MinY));
@@ -291,7 +319,9 @@ void FBYMSimulation::FImpl::AdvanceMapResources(FYard& Y, double End)
 {
     FMapPlayer* Player = MapPlayers.Find(Y.Id); if (!Player || End <= Player->ProductionAt) return;
     const int64 Rate = MapProduction(Y.Id);
-    const double Credit = Rate * FMath::Min(31536000., End - Player->ProductionAt) + Player->ProductionFraction;
+    const double Start = FMath::Max(Player->ProductionAt, End - 31536000.);
+    const double BoostedSeconds = FMath::Max(0., FMath::Min(End, Y.ProductionOverdriveExpires) - Start);
+    const double Credit = Rate * (End - Start + BoostedSeconds) + Player->ProductionFraction;
     const double Whole = std::floor(Credit + 1.e-8);
     const int64 Amount = static_cast<int64>(FMath::Min(ResourceLimit, Whole));
     Player->ProductionFraction = FMath::Clamp(Credit - Whole, 0., .999999999999);
@@ -394,7 +424,7 @@ int32 FBYMSimulation::FImpl::MapFortificationReduction(const FMapCell& Cell) con
     return BYMMapRoomRules::DamageReduction(Count);
 }
 double FBYMSimulation::FImpl::MapAttackBonus(const FBattle& Battle) const
-{ const FMapCell* Cell = MapCells.Find(Battle.MapCellId); return Cell ? 1. + MapStrongholdBonus(Battle.Attacker, *Cell) * .01 : 1.; }
+{ if (Battle.InfernoKind == 2) return Battle.InfernoWaveStrength; const FMapCell* Cell = MapCells.Find(Battle.MapCellId); return Cell ? 1. + MapStrongholdBonus(Battle.Attacker, *Cell) * .01 : 1.; }
 double FBYMSimulation::FImpl::MapTowerBonus(const FBattle& Battle) const
 { const FMapCell* Cell = MapCells.Find(Battle.MapCellId); return Cell ? 1. + MapStrongholdBonus(Cell->Owner, *Cell) * .01 : 1.; }
 double FBYMSimulation::FImpl::MapBuildingDamageMultiplier(const FBattle& Battle) const
@@ -405,7 +435,9 @@ double FBYMSimulation::FImpl::MapDamagePercent(const FYard& Yard) const
     for (const FBuilding& B : Yard.Buildings)
     {
         const FBuildingDef* D = Buildings.Find(B.Type); const FLevel* L = Stats(B);
-        if (!D || !L || B.Level <= 0 || D->Type == TEXT("wall") || B.Type == 7 || (D->Type == TEXT("trap") && B.HP <= 0)) continue;
+        // Match NXT's main-yard objective: hidden single-use traps are not
+        // capture targets, and consuming one must not change the denominator.
+        if (!D || !L || B.Level <= 0 || D->Type == TEXT("wall") || B.Type == 7 || D->Type == TEXT("trap")) continue;
         Maximum += L->HP; Remaining += FMath::Clamp(B.HP, 0., L->HP);
     }
     return BYMMapRoomRules::CapturePercent(Remaining, Maximum);
@@ -429,9 +461,10 @@ FString FBYMSimulation::FImpl::MapAttackReason(const FYard& Actor, const FMapCel
     }
     if (Cell.Kind == 102 && AttackerLevel >= 32 && Cell.Level <= 20) return TEXT("Players level 32 or higher cannot attack level 10 or 20 resource outposts.");
     if (Defender && Defender->ShieldUntil > Now) return TEXT("This yard is protected by a defense shield.");
-    if (Busy(Actor.Id) || Busy(Cell.YardId)) return TEXT("One of these yards is already in a battle.");
+    if (Busy(Actor.Id) || Busy(InfernoYardId(Actor.Id)) || Busy(Cell.YardId)
+        || (!Cell.Owner.IsEmpty() && Busy(InfernoYardId(Cell.Owner)))) return TEXT("One of these players already has a yard in battle.");
     if (Battles.Num() >= BattleLimit()) return TEXT("All battle slots are busy. Try again shortly.");
-    if (ArmyCount(Actor) < 1 || LevelOf(Actor, 5) < 1) return TEXT("Train an army and repair or complete your Flinger before attacking.");
+    if ((ArmyCount(Actor) < 1 && AttainedLevel(Actor, 51) < 1 && (!ActiveChampion(Actor) || ActiveChampion(Actor)->HP <= 0)) || LevelOf(Actor, 5) < 1) return TEXT("Train an army and repair or complete your Flinger before attacking.");
     const int64 Cost = BYMMapRoomRules::AttackCost(MapDistanceBeyondRange(Actor.Id, Cell), AttainedLevel(Actor, 14));
     for (int32 Index = 0; Index < 3; ++Index) if (Actor.Resource[Index] < Cost) return TEXT("Not enough Twigs, Pebbles or Putty for the distance cost.");
     return FString();
@@ -443,6 +476,7 @@ FObject FBYMSimulation::FImpl::MapCellJSON(const FYard& Actor, const FMapCell& C
     const bool bRegeneratedTribe = Cell.Kind == 1 && Cell.DestroyedUntil > 0 && Cell.DestroyedUntil <= Now;
     const double DamagePercent = Yard && !bRegeneratedTribe ? MapDamagePercent(*Yard) : 0.;
     O->SetStringField(TEXT("id"), Cell.Id); O->SetNumberField(TEXT("x"), Cell.X); O->SetNumberField(TEXT("y"), Cell.Y);
+    if (Cell.Kind == BYMMapRoomRules::Tribe) O->SetNumberField(TEXT("tribeIndex"), Cell.TribeIndex);
     O->SetNumberField(TEXT("kind"), Cell.Kind); O->SetNumberField(TEXT("level"), Cell.Kind == 101 && Yard ? BYMExperience::Progress(Yard->EarnedExperience, Yard->BaseValue).Level : Cell.Level);
     O->SetStringField(TEXT("name"), Cell.Kind == 101 && Yard ? Yard->Name : BYMMapState::Name(Cell));
     O->SetStringField(TEXT("ownerId"), Cell.Owner); O->SetStringField(TEXT("ownerName"), Owner ? Owner->Name : TEXT("Wild Monsters"));
@@ -548,7 +582,7 @@ FObject FBYMSimulation::FImpl::MapView(const FYard& Actor, const FObject& Params
         if (const FMapCell* Cell = MapCells.Find(Selected)) Map->SetObjectField(TEXT("selected"), MapCellJSON(Actor, *Cell, true));
     }
     Map->SetArrayField(TEXT("cells"), Cells); Map->SetArrayField(TEXT("ownedCells"), Owned); Map->SetArrayField(TEXT("bookmarks"), Bookmarks);
-    Map->SetNumberField(TEXT("resourceProductionPerSecond"), static_cast<double>(MapProduction(Actor.Id)));
+    Map->SetNumberField(TEXT("resourceProductionPerSecond"), static_cast<double>(MapProduction(Actor.Id)) * ProductionMultiplierAt(Actor, Now));
     Map->SetNumberField(TEXT("resourceCapacity"), static_cast<double>(MapStorage(Actor.Id)));
     return Result;
 }
@@ -562,6 +596,46 @@ FString FBYMSimulation::FImpl::ExecuteMap(FYard& Actor, const FString& Operation
         return Result ? Encode(Result) : Reply(false, TEXT("Invalid map viewport coordinates or radius."));
     }
     const FString Gate = MapGate(Actor); if (!Gate.IsEmpty()) return Reply(false, Gate);
+    if (Operation == TEXT("mapFindTribe"))
+    {
+        int32 TribeIndex = -1;
+        if (!Integer(Params, TEXT("tribeIndex"), 0, 3, TribeIndex)) return Reply(false, TEXT("Choose one of the four original wild tribes."));
+        const FMapPlayer* Player = MapPlayers.Find(Actor.Id);
+        const FMapCell* Home = Player ? MapCells.Find(Player->HomeCell) : nullptr;
+        if (!Home) return Reply(false, TEXT("Your backyard has no world-map position."));
+        if (Busy(Actor.Id)) return Reply(false, TEXT("Finish the current battle before finding a tribe target."));
+        // An explicit Find action examines at most 65 by 65 cells. It never
+        // instantiates yards or scans the entire shared 500 by 500 world.
+        constexpr int32 SearchRadius = 32;
+        const FMapCell* Target = nullptr; int32 BestDistance = MAX_int32;
+        for (int32 Row = FMath::Max(0, Home->Y - SearchRadius); Row <= FMath::Min(499, Home->Y + SearchRadius); ++Row)
+            for (int32 Column = FMath::Max(0, Home->X - SearchRadius); Column <= FMath::Min(499, Home->X + SearchRadius); ++Column)
+            {
+                const FMapCell* Candidate = MapCells.Find(BYMMapState::CellId(Column, Row));
+                if (!Candidate || Candidate->Kind != BYMMapRoomRules::Tribe || Candidate->TribeIndex != TribeIndex
+                    || !MapAttackReason(Actor, *Candidate).IsEmpty()) continue;
+                // A partially ruined camp cannot grant another player's Town
+                // Hall kill. Expired destroyed sites will restore their template.
+                if (const FYard* Yard = Yards.Find(Candidate->YardId))
+                    if (!(Candidate->DestroyedUntil > 0 && Candidate->DestroyedUntil <= Now))
+                    {
+                        bool Alive = false; for (const FBuilding& B : Yard->Buildings) if (B.Type == 14 && B.HP > 0) Alive = true;
+                        if (!Alive) continue;
+                    }
+                const int32 Distance = BYMMapRoomRules::HexDistance(FIntPoint(Home->X, Home->Y), FIntPoint(Candidate->X, Candidate->Y));
+                if (!Target || Distance < BestDistance || (Distance == BestDistance && Candidate->Id < Target->Id))
+                { Target = Candidate; BestDistance = Distance; }
+            }
+        if (!Target) return Reply(false, TEXT("No available tribe Town Hall was found within 32 tiles of your backyard. Check your army and distance resources, or browse the Map Room for other camps."));
+        FObject View = Obj(); View->SetNumberField(TEXT("x"), Target->X); View->SetNumberField(TEXT("y"), Target->Y);
+        View->SetNumberField(TEXT("radius"), 12); View->SetStringField(TEXT("selected"), Target->Id);
+        FObject Result = MapView(Actor, View), Search = Obj();
+        if (!Result) return Reply(false, TEXT("The tribe target changed. Find it again."));
+        Search->SetNumberField(TEXT("tribeIndex"), TribeIndex); Search->SetNumberField(TEXT("searchRadius"), SearchRadius); Search->SetBoolField(TEXT("found"), true);
+        Child(Result, TEXT("map"))->SetObjectField(TEXT("tribeSearch"), Search);
+        MapPlayers.FindChecked(Actor.Id).bEntered = true; Child(Result, TEXT("map"))->SetBoolField(TEXT("participant"), true);
+        return Encode(Result);
+    }
     if (Operation == TEXT("mapRelocate")) return RelocateMapPlayer(Actor, Params);
     const FString ActorId = Actor.Id, CellId = Str(Params, TEXT("cell")); FMapCell* Cell = MapCells.Find(CellId);
     if (!Cell) return Reply(false, TEXT("Choose a valid world-map territory."));
@@ -592,18 +666,21 @@ FString FBYMSimulation::FImpl::ExecuteMap(FYard& Actor, const FString& Operation
         if (!ReadResources(Child(Params, TEXT("maxCost")), Quoted) || Quoted[3] != 0)
             return Reply(false, TEXT("Confirm the host's current attack cost."));
         for (int32 Index = 0; Index < 3; ++Index) if (Price > Quoted[Index]) return Reply(false, TEXT("The attack cost increased. Refresh and confirm the new quote."));
+        double ShieldConsent=0.; if (!ReadShieldConsent(Actor,Params,ShieldConsent)) return Reply(false,TEXT("Protection has changed. Confirm the current shield before invading."));
         const FString DefenderId = Cell->YardId;
         FString Error; if (Cell->Kind != 101 && !EnsureMapSite(CellId, Error)) return Reply(false, Error);
         // Creating a lazy site may reallocate the yard map; reacquire both sides.
         FYard* Attacker = Yards.Find(ActorId); FYard* Defender = Yards.Find(DefenderId);
         if (!Attacker || !Defender) return Reply(false, TEXT("The selected territory yard is unavailable."));
         Advance(*Defender); for (int32 Index = 0; Index < 3; ++Index) Attacker->Resource[Index] -= Price;
-        FBattle Battle; Battle.Id = NewId(); Battle.Attacker = ActorId; Battle.Defender = DefenderId; Battle.MapCellId = CellId;
-        Battle.StartedAt = Now; Battle.SimulatedAt = Now; Battle.EndsAt = Now + BattleSeconds(); Battle.InitialBuildingHP = 0;
+        FBattle Battle; Battle.ShieldConsentUntil=ShieldConsent; Battle.Id = NewId(); Battle.Attacker = ActorId; Battle.Defender = DefenderId; Battle.MapCellId = CellId;
+        Battle.StartedAt = Now; Battle.SimulatedAt = Now; Battle.EndsAt = Now + BattleSeconds(); Battle.InitialBuildingHP = 0; Battle.CatapultLevel = FMath::Clamp(AttainedLevel(*Attacker, 51), 0, 4);
         for (const FBuilding& B : Defender->Buildings) if (IsCombatObjective(B))
         { const FLevel* L = Stats(B); if (L) Battle.InitialBuildingHP += L->HP; if (B.HP > 0) ++Battle.InitialBuildings; }
         if (Battle.InitialBuildingHP <= 0) Battle.InitialBuildingHP = 1;
         Battle.InitialBuildings = FMath::Max(1, Battle.InitialBuildings);
+        if (Cell->Kind == BYMMapRoomRules::Tribe && Cell->TribeIndex >= 0 && Cell->TribeIndex < 4)
+            for (const FBuilding& B : Defender->Buildings) if (B.Type == 14 && B.HP > 0) Battle.bTribeHallAliveAtStart = true;
         MapPlayers.FindChecked(ActorId).bEntered = true; MapDirtySites.Add(CellId);
         if (Cell->Kind == 101)
         {
@@ -615,7 +692,9 @@ FString FBYMSimulation::FImpl::ExecuteMap(FYard& Actor, const FString& Operation
                 if (AL - DL > 11) { FMapPlayer& Player = MapPlayers.FindChecked(ActorId); int32& Owed = Player.Retaliations.FindOrAdd(Cell->Owner); if (--Owed <= 0) Player.Retaliations.Remove(Cell->Owner); }
             }
         }
+        InitializeChampionDefense(Battle, *Defender);
         Battles.Add(ActorId, MoveTemp(Battle));
+        ReportBattleStart(Battles.FindChecked(ActorId));
         return BYMMapState::ReplyWithView(true, TEXT("Map attack started. Deploy your army; at least 90% building damage is required."), DefenderId);
     }
     if (Operation == TEXT("mapRepair") || Operation == TEXT("mapMove") || Operation == TEXT("mapAbandon"))
@@ -657,6 +736,19 @@ void FBYMSimulation::FImpl::FinishMapBattle(const FBattle& Battle, bool bWon, bo
     if (!Attacker || !Defender) return;
     Cell->ShieldUntil = Cell->Kind == 101 ? Defender->ShieldUntil : 0.; Defender->ShieldUntil = Cell->ShieldUntil;
     if (Cell->Kind != 101) MapDirtySites.Add(Cell->Id);
+    // Original WM1-WM4 concern the Town Hall, independently of MR3's 90%
+    // territory objective. Saved start evidence prevents ruined-yard visits or
+    // migrated battles with unknown history from receiving an invented kill.
+    if (Cell->Kind == BYMMapRoomRules::Tribe && Cell->TribeIndex >= 0 && Cell->TribeIndex < 4 && Battle.bTribeHallAliveAtStart)
+    {
+        bool HasHall = false, HallAlive = false;
+        for (const FBuilding& B : Defender->Buildings) if (B.Type == 14) { HasHall = true; if (B.HP > 0) HallAlive = true; }
+        if (HasHall && !HallAlive)
+        {
+            const FString Stat = TEXT("destroy_tribe") + FString::FromInt(Cell->TribeIndex + 1);
+            Attacker->MissionStats.FindOrAdd(Stat) = 1; Attacker->bMissionsDirty = true; RefreshMissions(*Attacker);
+        }
+    }
     if (!bWon || MapDamagePercent(*Defender) < 90) return;
     if (Cell->Kind == 101) return; // A main backyard is never transferable.
     AdvanceMapResources(*Attacker, Now);
@@ -677,7 +769,7 @@ void FBYMSimulation::FImpl::FinishMapBattle(const FBattle& Battle, bool bWon, bo
 
 bool FBYMSimulation::FImpl::BotMapAction(FYard& Actor)
 {
-    if (!MapGate(Actor).IsEmpty() || Busy(Actor.Id)) return false;
+    if (IsBeginnerRival(Actor) || !MapGate(Actor).IsEmpty() || Busy(Actor.Id)) return false;
     MapPlayers.FindChecked(Actor.Id).bEntered = true;
     const auto* Owned = MapOwned.Find(Actor.Id);
     if (Owned && Actor.Decisions % 5 == 0)
@@ -692,14 +784,23 @@ bool FBYMSimulation::FImpl::BotMapAction(FYard& Actor)
     const FMapPlayer* Player = MapPlayers.Find(Actor.Id); const FMapCell* Home = Player ? MapCells.Find(Player->HomeCell) : nullptr; if (!Home) return false;
     const int32 Radius = 16; const int32 Span = Radius * 2 + 1;
     const int32 Start = static_cast<int32>((GetTypeHash(Actor.Id) + static_cast<uint32>(Actor.Decisions)) % static_cast<uint32>(Span * Span));
+    // First seek an uncompleted tribe objective, then use the ordinary bounded
+    // territory/PvP selection. Both passes use the same paid host attack path.
+    for (int32 Pass = 0; Pass < 2; ++Pass)
     for (int32 Offset = 0; Offset < Span * Span; ++Offset)
     {
         const int32 Index = (Start + Offset * 17) % (Span * Span);
         const FMapCell* Cell = MapCells.Find(BYMMapState::CellId(Home->X + Index % Span - Radius, Home->Y + Index / Span - Radius));
-        if (!Cell || Cell->Owner == Actor.Id || (!BYMMapState::IsCapturable(Cell->Kind) && Cell->Kind != 101) || !MapAttackReason(Actor, *Cell).IsEmpty()) continue;
+        if (!Cell || Cell->Owner == Actor.Id || (!BYMMapState::IsCapturable(Cell->Kind) && Cell->Kind != 101 && Cell->Kind != BYMMapRoomRules::Tribe)) continue;
+        const bool Tribe = Cell->Kind == BYMMapRoomRules::Tribe && Cell->TribeIndex >= 0 && Cell->TribeIndex < 4;
+        if (Pass == 0 && (!Tribe || Actor.MissionStats.FindRef(TEXT("destroy_tribe") + FString::FromInt(Cell->TribeIndex + 1)) > 0)) continue;
+        if (!MapAttackReason(Actor, *Cell).IsEmpty()) continue;
+        if (Pass == 0) if (const FYard* Yard = Yards.Find(Cell->YardId))
+            if (!(Cell->DestroyedUntil > 0 && Cell->DestroyedUntil <= Now))
+            { bool Alive = false; for (const FBuilding& B : Yard->Buildings) if (B.Type == 14 && B.HP > 0) Alive = true; if (!Alive) continue; }
         FObject P = Obj(); P->SetStringField(TEXT("cell"), Cell->Id); P->SetStringField(TEXT("expectedOwner"), Cell->Owner); P->SetNumberField(TEXT("expectedRevision"), Cell->Revision);
         const int64 Cost = BYMMapRoomRules::AttackCost(MapDistanceBeyondRange(Actor.Id, *Cell), AttainedLevel(Actor, 14)); const int64 Costs[] = {Cost, Cost, Cost, 0};
-        P->SetObjectField(TEXT("maxCost"), ResourceObject(Costs));
+        P->SetObjectField(TEXT("maxCost"), ResourceObject(Costs)); P->SetNumberField(TEXT("acceptedShieldUntil"),Actor.ShieldUntil);
         FObject Response; Decode(ExecuteMap(Actor, TEXT("mapInvade"), P), Response); return Flag(Response, TEXT("ok"));
     }
     return false;

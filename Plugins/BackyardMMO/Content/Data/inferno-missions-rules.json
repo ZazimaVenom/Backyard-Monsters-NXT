@@ -1,0 +1,1342 @@
+{
+  "schema": 1,
+  "resourceDomain": "inferno",
+  "missions": [
+    {
+      "id": "IT1",
+      "order": 2,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b21lvl": 1
+      },
+      "rewards": {
+        "twigs": 2000,
+        "pebbles": 2000,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Build Sharpshooter",
+      "description": "Build a Sharpshooter",
+      "hint": "The Sharpshooter can be found in the Building Manager under the 'Defensive' tab.",
+      "questicon": "icon-sharpshooter.png",
+      "questimage": "building-sharpshooter.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 8,
+        "localizationKeys": {
+          "name": "q_build_name",
+          "description": "q_build_description",
+          "hint": "q_build_hint"
+        },
+        "keyvars": {
+          "v1": "Sharpshooter",
+          "v2": "1",
+          "v3": "Defensive"
+        }
+      }
+    },
+    {
+      "id": "ICR3",
+      "order": 3,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b128lvl": 1
+      },
+      "rewards": {
+        "twigs": 2000,
+        "pebbles": 2000,
+        "putty": 2000,
+        "goo": 2000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Build Compound",
+      "description": "Build a Compound",
+      "hint": "The Compound can be found in the Building Manager under the 'Buildings' tab.",
+      "questicon": "icon-compound.png",
+      "questimage": "building-compound.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 28,
+        "localizationKeys": {
+          "name": "q_build_name",
+          "description": "q_build_description",
+          "hint": "q_build_hint"
+        },
+        "keyvars": {
+          "v1": "Compound",
+          "v2": "1",
+          "v3": "Buildings"
+        }
+      }
+    },
+    {
+      "id": "ICR2",
+      "order": 4,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b13lvl": 1
+      },
+      "rewards": {
+        "twigs": 1000,
+        "pebbles": 1000,
+        "putty": 0,
+        "goo": 1000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Build Incubator",
+      "description": "Build a Incubator",
+      "hint": "The Incubator can be found in the Building Manager under the 'Buildings' tab.",
+      "questicon": "icon-incubator.png",
+      "questimage": "building-incubator.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 48,
+        "localizationKeys": {
+          "name": "q_build_name",
+          "description": "q_build_description",
+          "hint": "q_build_hint"
+        },
+        "keyvars": {
+          "v1": "Incubator",
+          "v2": "1",
+          "v3": "Buildings"
+        }
+      }
+    },
+    {
+      "id": "IC3",
+      "order": 5,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b1lvl": 2,
+        "b2lvl": 2,
+        "b3lvl": 2,
+        "b4lvl": 2
+      },
+      "rewards": {
+        "twigs": 8000,
+        "pebbles": 8000,
+        "putty": 8000,
+        "goo": 8000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Next Level II",
+      "description": "Upgrade one of each resource building to level 2",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_nextlevel.png",
+      "questimage": "nextlevel2.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 68,
+        "localizationKeys": {
+          "name": "q_c3_name",
+          "description": "q_c3_description",
+          "hint": "q_c3_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "IT2",
+      "order": 6,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b130lvl": 1
+      },
+      "rewards": {
+        "twigs": 2000,
+        "pebbles": 2000,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Build Blast Tower",
+      "description": "Build a Blast Tower",
+      "hint": "The Blast Tower can be found in the Building Manager under the 'Defensive' tab.",
+      "questicon": "icon-blast_tower.png",
+      "questimage": "building-blast_tower.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 88,
+        "localizationKeys": {
+          "name": "q_build_name",
+          "description": "q_build_description",
+          "hint": "q_build_hint"
+        },
+        "keyvars": {
+          "v1": "Blast Tower",
+          "v2": "1",
+          "v3": "Defensive"
+        }
+      }
+    },
+    {
+      "id": "IC13",
+      "order": 8,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b14lvl": 2
+      },
+      "rewards": {
+        "twigs": 4000,
+        "pebbles": 4000,
+        "putty": 0,
+        "goo": 500,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Under Hall to Level 2",
+      "description": "Upgrade Under Hall to Level 2\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-under_hall1.png",
+      "questimage": "building-under_hall1.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 108,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Under Hall",
+          "v2": "2",
+          "v3": "Buildings"
+        }
+      }
+    },
+    {
+      "id": "ICR1",
+      "order": 9,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IC13"
+      ],
+      "rules": {
+        "b8lvl": 1
+      },
+      "rewards": {
+        "twigs": 1000,
+        "pebbles": 1000,
+        "putty": 5000,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Strongbox to Level 1",
+      "description": "Build a Strongbox",
+      "hint": "The Strongbox can be found in the Building Manager under the 'Buildings' tab.",
+      "questicon": "icon-strongbox.png",
+      "questimage": "building-strongbox.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 129,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_build_description",
+          "hint": "q_build_hint"
+        },
+        "keyvars": {
+          "v1": "Strongbox",
+          "v2": "1",
+          "v3": "Buildings"
+        }
+      }
+    },
+    {
+      "id": "IUC2",
+      "order": 10,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "ICR1"
+      ],
+      "rules": {
+        "UNLOCK": "IC2"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "IC2",
+        "monsterCount": 10
+      },
+      "name": "Unlock Zagnoid",
+      "description": "Unlock Zagnoid in the Strongbox.",
+      "hint": "Unlock Zagnoid's in the Strongbox building. Once unlocked you will be able to produce them in the Incubator.",
+      "questicon": "icon_IC2.png",
+      "questimage": "inferno_monster2.png",
+      "creatureId": "IC2",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 150,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_idescription",
+          "hint": "inf_q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Zagnoid"
+        }
+      }
+    },
+    {
+      "id": "IUC3",
+      "order": 11,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IUC2"
+      ],
+      "rules": {
+        "UNLOCK": "IC3"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "IC3",
+        "monsterCount": 10
+      },
+      "name": "Unlock Malphus",
+      "description": "Unlock Malphus in the Strongbox.",
+      "hint": "Unlock Malphus's in the Strongbox building. Once unlocked you will be able to produce them in the Incubator.",
+      "questicon": "icon_IC3.png",
+      "questimage": "inferno_monster3.png",
+      "creatureId": "IC3",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 169,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_idescription",
+          "hint": "inf_q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Malphus"
+        }
+      }
+    },
+    {
+      "id": "IC9",
+      "order": 12,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b1lvl": 3
+      },
+      "rewards": {
+        "twigs": 10000,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Bone Cruncher to Level 3",
+      "description": "Upgrade Bone Cruncher to Level 3\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-bone_cruncher.png",
+      "questimage": "building-bone-cruncher.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 187,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Bone Cruncher",
+          "v2": "3",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IC10",
+      "order": 13,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b2lvl": 3
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 10000,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Coal Extractor to Level 3",
+      "description": "Upgrade Coal Extractor to Level 3\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-coal_extractor.png",
+      "questimage": "building-coal-extractor.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 207,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Coal Extractor",
+          "v2": "3",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IC11",
+      "order": 14,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b3lvl": 3
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 2500,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Sulfur Swirler to Level 3",
+      "description": "Upgrade Sulfur Swirler to Level 3\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-sulfur_swirler.png",
+      "questimage": "building-sulfur-swirler.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 227,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Sulfur Swirler",
+          "v2": "3",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IC12",
+      "order": 15,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b4lvl": 3
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 2000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Magma Pump to Level 3",
+      "description": "Upgrade Magma Pump to Level 3\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-magma_pump.png",
+      "questimage": "building-magma-pump.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 247,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Magma Pump",
+          "v2": "3",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IBK1",
+      "order": 17,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "singleclickbank": 1000
+      },
+      "rewards": {
+        "twigs": 1000,
+        "pebbles": 1000,
+        "putty": 1000,
+        "goo": 1000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Resource Gatherer",
+      "description": "Bank 1,000 resources with a single click.",
+      "hint": "Upgrade your harvesters to hold more resources and upgrade your Storage Silos for more capacity.",
+      "questicon": "icon_wallstreet.png",
+      "questimage": "gatherer.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 288,
+        "localizationKeys": {
+          "name": "q_bk1_name",
+          "description": "q_bk1_description",
+          "hint": "q_bk1_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "IC4",
+      "order": 18,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IC9"
+      ],
+      "rules": {
+        "b1lvl": 4
+      },
+      "rewards": {
+        "twigs": 20000,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Bone Cruncher to Level 4",
+      "description": "Upgrade Bone Cruncher to Level 4\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-bone_cruncher.png",
+      "questimage": "building-bone-cruncher.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 304,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Bone Cruncher",
+          "v2": "4",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IC5",
+      "order": 19,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IC10"
+      ],
+      "rules": {
+        "b2lvl": 4
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 20000,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Coal Extractor to Level 4",
+      "description": "Upgrade Coal Extractor to Level 4\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-coal_extractor.png",
+      "questimage": "building-coal-extractor.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 325,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Coal Extractor",
+          "v2": "4",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IC6",
+      "order": 20,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IC11"
+      ],
+      "rules": {
+        "b3lvl": 4
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 10000,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Sulfur Swirler to Level 4",
+      "description": "Upgrade Sulfur Swirler to Level 4\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-sulfur_swirler.png",
+      "questimage": "building-sulfur-swirler.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 346,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Sulfur Swirler",
+          "v2": "4",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IC7",
+      "order": 21,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IC12"
+      ],
+      "rules": {
+        "b4lvl": 4
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 10000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Magma Pump to Level 4",
+      "description": "Upgrade Magma Pump to Level 4\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-magma_pump.png",
+      "questimage": "building-magma-pump.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 367,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Magma Pump",
+          "v2": "4",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IC14",
+      "order": 23,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IC13"
+      ],
+      "rules": {
+        "b14lvl": 3
+      },
+      "rewards": {
+        "twigs": 5000,
+        "pebbles": 5000,
+        "putty": 2500,
+        "goo": 2500,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Under Hall to Level 3",
+      "description": "Upgrade Under Hall to Level 3\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-under_hall2.png",
+      "questimage": "building-under_hall2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 409,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Under Hall",
+          "v2": "3",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IC17",
+      "order": 26,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b26lvl": 1
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 5000,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Build Infernal Academy",
+      "description": "Build an Infernal Academy",
+      "hint": "The Infernal Academy can be found in the Building Manager under the 'Buildings' tab.",
+      "questicon": "icon_iacademy.png",
+      "questimage": "building_inferno_academy.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 471,
+        "localizationKeys": {
+          "name": "q_build_name",
+          "description": "q_build_description2",
+          "hint": "q_build_hint"
+        },
+        "keyvars": {
+          "v1": "Infernal Academy",
+          "v3": "Buildings"
+        }
+      }
+    },
+    {
+      "id": "IUC5",
+      "order": 27,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IC14"
+      ],
+      "rules": {
+        "UNLOCK": "IC5"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "IC4",
+        "monsterCount": 2
+      },
+      "name": "Unlock Valgos",
+      "description": "Unlock Valgos in the Strongbox.",
+      "hint": "Unlock Valgos's in the Strongbox building. Once unlocked you will be able to produce them in the Incubator.",
+      "questicon": "icon_IC4.png",
+      "questimage": "inferno_monster4.png",
+      "creatureId": "IC4",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 491,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_idescription",
+          "hint": "inf_q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Valgos"
+        }
+      }
+    },
+    {
+      "id": "IUC6",
+      "order": 28,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IUC5"
+      ],
+      "rules": {
+        "UNLOCK": "IC6"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "IC6",
+        "monsterCount": 15
+      },
+      "name": "Unlock Grokus",
+      "description": "Unlock Grokus in the Strongbox.",
+      "hint": "Unlock Grokus's in the Strongbox building. Once unlocked you will be able to produce them in the Incubator.",
+      "questicon": "icon_IC6.png",
+      "questimage": "inferno_monster6.png",
+      "creatureId": "IC6",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 510,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_idescription",
+          "hint": "inf_q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Grokus"
+        }
+      }
+    },
+    {
+      "id": "IT3",
+      "order": 29,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b132lvl": 1
+      },
+      "rewards": {
+        "twigs": 30000,
+        "pebbles": 20000,
+        "putty": 20000,
+        "goo": 20000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Build Magma Tower",
+      "description": "Build a Magma Tower",
+      "hint": "The Magma Tower can be found in the Building Manager under the 'Defensive' tab.",
+      "questicon": "icon-magma_tower.png",
+      "questimage": "building-magma_tower.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 528,
+        "localizationKeys": {
+          "name": "q_build_name",
+          "description": "q_build_description",
+          "hint": "q_build_hint"
+        },
+        "keyvars": {
+          "v1": "Magma Tower",
+          "v2": "",
+          "v3": "Defensive"
+        }
+      }
+    },
+    {
+      "id": "IQT1",
+      "order": 30,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [],
+      "rules": {
+        "b129lvl": 1
+      },
+      "rewards": {
+        "twigs": 30000,
+        "pebbles": 20000,
+        "putty": 20000,
+        "goo": 20000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Build Quake Tower",
+      "description": "Build a Quake Tower",
+      "hint": "The Quake Tower can be found in the Building Manager under the 'Defensive' tab.",
+      "questicon": "icon-quake_tower.png",
+      "questimage": "building-quake_tower.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 548,
+        "localizationKeys": {
+          "name": "q_build_name",
+          "description": "q_build_description",
+          "hint": "q_build_hint"
+        },
+        "keyvars": {
+          "v1": "Quake Tower",
+          "v2": "",
+          "v3": "Defensive"
+        }
+      }
+    },
+    {
+      "id": "IBK2",
+      "order": 31,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IBK1"
+      ],
+      "rules": {
+        "singleclickbank": 20000
+      },
+      "rewards": {
+        "twigs": 2000,
+        "pebbles": 2000,
+        "putty": 2000,
+        "goo": 2000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Resource Collector",
+      "description": "Bank 20,000 resources with a single click.",
+      "hint": "Upgrade your harvesters to hold more resources and upgrade your Storage Silos for more capacity.",
+      "questicon": "icon_wallstreet.png",
+      "questimage": "trenchcoat.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 569,
+        "localizationKeys": {
+          "name": "q_bk2_name",
+          "description": "q_bk2_description",
+          "hint": "q_bk2_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "IC15",
+      "order": 32,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IC14"
+      ],
+      "rules": {
+        "b14lvl": 4
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "IC4",
+        "monsterCount": 20
+      },
+      "name": "Upgrade Under Hall to Level 4",
+      "description": "Upgrade Under Hall to Level 4\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-under_hall3.png",
+      "questimage": "building-under_hall3.png",
+      "creatureId": "IC4",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 585,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Under Hall",
+          "v2": "4",
+          "v3": "Resources"
+        }
+      }
+    },
+    {
+      "id": "IUT3",
+      "order": 35,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IT3"
+      ],
+      "rules": {
+        "b132lvl": 3
+      },
+      "rewards": {
+        "twigs": 60000,
+        "pebbles": 40000,
+        "putty": 40000,
+        "goo": 40000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Magma Tower to Level 3",
+      "description": "Upgrade Magma Tower to Level 3\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-magma_tower.png",
+      "questimage": "building-magma_tower.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 646,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Magma Tower",
+          "v2": "3",
+          "v3": "Defensive"
+        }
+      }
+    },
+    {
+      "id": "IQT3",
+      "order": 36,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IQT1"
+      ],
+      "rules": {
+        "b129lvl": 3
+      },
+      "rewards": {
+        "twigs": 60000,
+        "pebbles": 40000,
+        "putty": 40000,
+        "goo": 40000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Upgrade Quake Tower to Level 3",
+      "description": "Upgrade Quake Tower to Level 3\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-quake_tower.png",
+      "questimage": "building-quake_tower.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 667,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Quake Tower",
+          "v2": "3",
+          "v3": "Defensive"
+        }
+      }
+    },
+    {
+      "id": "IC16",
+      "order": 37,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IC14"
+      ],
+      "rules": {
+        "b14lvl": 5
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "IC7",
+        "monsterCount": 5
+      },
+      "name": "Upgrade Under Hall to Level 5",
+      "description": "Upgrade Under Hall to Level 5\n",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon-under_hall3.png",
+      "questimage": "building-under_hall3.png",
+      "creatureId": "IC7",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 688,
+        "localizationKeys": {
+          "name": "q_upgrade_name",
+          "description": "q_upgrade_description",
+          "hint": "q_upgrade_hint"
+        },
+        "keyvars": {
+          "v1": "Under Hall",
+          "v2": "5",
+          "v3": "Buildings"
+        }
+      }
+    },
+    {
+      "id": "IBK3",
+      "order": 39,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IBK2"
+      ],
+      "rules": {
+        "singleclickbank": 100000
+      },
+      "rewards": {
+        "twigs": 10000,
+        "pebbles": 10000,
+        "putty": 10000,
+        "goo": 10000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Resource Trader",
+      "description": "Bank 100,000 resources with a single click.",
+      "hint": "Upgrade your harvesters to hold more resources and upgrade your Storage Silos for more capacity.",
+      "questicon": "icon_wallstreet.png",
+      "questimage": "wallstreet.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 730,
+        "localizationKeys": {
+          "name": "q_bk3_name",
+          "description": "q_bk3_description",
+          "hint": "q_bk3_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "IBK4",
+      "order": 40,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "resourceDomain": "inferno",
+      "prereq": [
+        "IBK3"
+      ],
+      "rules": {
+        "singleclickbank": 500000
+      },
+      "rewards": {
+        "twigs": 50000,
+        "pebbles": 50000,
+        "putty": 50000,
+        "goo": 50000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Resource Mogul",
+      "description": "Bank 500,000 resources with a single click.",
+      "hint": "Upgrade your harvesters to hold more resources and upgrade your Storage Silos for more capacity.",
+      "questicon": "icon_mogul.png",
+      "questimage": "mogul.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/INFERNO_QUESTS.as",
+        "line": 746,
+        "localizationKeys": {
+          "name": "q_bk4_name",
+          "description": "q_bk4_description",
+          "hint": "q_bk4_hint"
+        },
+        "keyvars": {}
+      }
+    }
+  ],
+  "resourceNames": [
+    "Bones",
+    "Coal",
+    "Sulfur",
+    "Magma",
+    "Shiny"
+  ],
+  "ui": {
+    "noHousing": "You do not have enough space in your Compound for any of the monsters in this Quest reward.  Do you wish to continue?",
+    "partialHousing": "You only have enough space in your Compound for #v1# of the monsters in this Quest reward.  Do you wish to continue?"
+  },
+  "rewardSemantics": {
+    "resourceStorageCapBypassed": true,
+    "xpFormula": "ceil((sum(nominal resource rewards) + nominal monster count * current researched Magma cost) / 50)",
+    "partialMonsterClaimRequiresConfirmation": true,
+    "partialMonsterClaimConsumesEntireReward": true,
+    "partialMonsterXpUsesNominalCount": true,
+    "walletAndXpDomain": "inferno",
+    "monsterDomain": "inferno"
+  },
+  "excluded": [
+    {
+      "id": "IS2",
+      "prereq": "IS1",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IS3",
+      "prereq": "IS2",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IS4",
+      "prereq": "IS3",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IS5",
+      "prereq": "IS4",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IUC10",
+      "prereq": "IUC9",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IUC11",
+      "prereq": "IUC10",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IUC12",
+      "prereq": "IUC13",
+      "reason": "Missing original prerequisite or descendant of one."
+    }
+  ]
+}

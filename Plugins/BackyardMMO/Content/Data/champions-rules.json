@@ -1,0 +1,2455 @@
+{
+  "schema": 1,
+  "worldMode": "MapRoom3",
+  "sourceSimulationHz": 72,
+  "sourceDisplayHz": 40,
+  "constants": {
+    "cageBuildingType": 114,
+    "chamberBuildingType": 119,
+    "juicerBuildingType": 9,
+    "feedSeconds": 82800,
+    "starveSeconds": 86400,
+    "maxActiveBasicChampions": 1,
+    "maxOwnedPerType": 1,
+    "maxFoodBonus": 3,
+    "renameLimit": 12,
+    "healTickSeconds": 5,
+    "earlyFeedMultiplier": 2,
+    "lootModifier": 1.5,
+    "lootMultiplier": 2,
+    "sourcePixelsPerNativeCell": 20,
+    "sourceMovementDivisor": 4,
+    "defenseMovementMultiplier": 1.5,
+    "penMovementMultiplier": 0.5
+  },
+  "lifecycle": {
+    "raise": "Free, level 1, full health, no feeds or bonus, first feed due after 23 hours.",
+    "healthyMonsterFeedsOnly": true,
+    "feedIsAtomic": true,
+    "evolveRestoresFullHealth": true,
+    "earlyEvolutionCost": "2 * feedShiny * (feedCount - feeds)",
+    "maxBonusHungryFeedRenewsTimer": true,
+    "bonusHealthOnFeed": "Add the new tier total bonus health, then clamp to new maximum, matching FeedGuardian.",
+    "starvation": "After nextFeedAt + 86400, lose feed progress or one level-six food bonus; evolution never decreases.",
+    "nativeStarvationCatchup": "At most one loss per observed expired deadline, then nextFeedAt = hostNow + 82800. No client-session immunity or elapsed-seconds bulk bonus penalty.",
+    "feedReadyComparison": "hostNow > nextFeedAt; equality remains fed and is eligible for freezing.",
+    "healCost": "min(ceil(int((maxHealth-health)/maxHealth*healSeconds)*20/3600), int(sqrt(int((maxHealth-health)/maxHealth*healSeconds)*0.8)))",
+    "healFiveMinuteWaiver": false,
+    "passiveHeal": "int(maxHealth*5/healSeconds) per 5 seconds at home",
+    "freezeRequiresFullHealth": true,
+    "freezeRequiresFed": true,
+    "freezePausesFeedClock": true,
+    "thawRequiresFullHealthChamber": true,
+    "frozenSurviveChamberDestruction": true,
+    "frozenConsumeHousing": false,
+    "chamberStorageLimit": "One record per champion type; no chamber-level slot limit exists in source.",
+    "recycleCageWithChampion": false,
+    "recycleChamberWithFrozen": false,
+    "deployRequiresPositiveHealth": true,
+    "defeatedChampionRetreats": true,
+    "release": "Source action is permanent juicing via Monster Juicer (9); no resource payout is created for a champion.",
+    "persistedSourceFields": [
+      "t",
+      "hp",
+      "l",
+      "ft",
+      "fd",
+      "fb",
+      "pl",
+      "nm",
+      "status"
+    ],
+    "statuses": {
+      "normal": 0,
+      "frozen": 1,
+      "juiced": 2,
+      "destroyed": 3,
+      "refund": 4,
+      "migrated": 5
+    }
+  },
+  "combatRules": {
+    "sourceSimulationHz": 72,
+    "meleeAttackDelayTicks": 56,
+    "meleeSteadyAttackTicks": 57,
+    "savedHealthZeroRetreats": true,
+    "championLootModifier": 1.5,
+    "baseMonsterLootMultiplier": 0.5,
+    "effectiveChampionLootMultiplier": 2,
+    "fomorProjectileLootMultiplier": 1,
+    "mr3StorageLootCreditFraction": 0.9,
+    "championReceivedHealingProjectileFactor": 0.1,
+    "lootApplication": "Per surviving hit: G1/G2 use BFOUNDATION.Loot multiplier 2; Fomor FIREBALL passes DummyTarget and uses multiplier 1. Never award the same harvested resources again at battle settlement.",
+    "nativeLootPolicy": "Preserve the existing storage cap and victory-only InvasionLootFraction against the remaining bank; do not import the legacy under-level-20 boost or overflow policy.",
+    "fomor": {
+      "attackDelayTicks": 8,
+      "steadyAttackTicks": 9,
+      "flyingFromLevel": 3,
+      "auraRadiusPixels": 250,
+      "auraCheckTicks": 30,
+      "auraExcludesOwner": true,
+      "auraEligible": [
+        "friendly_ground",
+        "friendly_flying",
+        "friendly_invisible"
+      ],
+      "auraStacksWithItself": false,
+      "auraBuff": "level.buffs + bonusLevel.buffs",
+      "auraMoveAndAttackSpeedFactor": "1 + 2 * auraBuff",
+      "auraDamageFactor": "(1 - auraBuff) * (1 - otherArmor)",
+      "supportAllySearchPixels": 1500,
+      "supportPreference": "nearest wounded ally",
+      "defenseSearchPixels": 800,
+      "projectileMaximumSpeed": 8,
+      "projectileISOPixelsPerStep": 4,
+      "projectileSteerTicks": 5,
+      "projectileHitPixels": 8,
+      "projectileClipFrame": 3,
+      "flyingAltitudeISOPixels": 108,
+      "projectileLaunch": "0.8 * (ownerGroundPosition + (0,-altitude)) + 0.2 * targetPosition"
+    }
+  },
+  "uiLabels": {
+    "mon_gorgodesc": "Discovered inside the Bermuda Triangle, Gorgo is a powerful 'tank' monster of simian origin.",
+    "mon_drulldesc": "Covered in red obsidian scales, this two-headed beast delivers overwhelming damage during attacks.",
+    "mon_fomordesc": "Known in the northern isles as the 'Flying Frog of Death', Fomor's presence provides a 'buff' to your monster army, granting armor and speed to nearby monsters.",
+    "btn_juiceguardian": "Juice Champion",
+    "gcage_instantFeed": "Keep your monsters and feed instantly!",
+    "gcage_instantEvolve": "Evolve your Champion instantly!",
+    "gcage_fullyEvolved": "Fully Evolved!",
+    "gcage_instantBuff": "Keep your monsters and buff instantly!",
+    "gcage_instantBuffAdd": "Add another buff instantly with Shiny!",
+    "gcage_hungry": "Hungry!  Will Starve In:",
+    "gcage_nextFeedIn": "Next Feeding In:",
+    "gcage_feedsFromEvo": " Feeds from Evolution ",
+    "gcage_evo": "Evolution:",
+    "gcage_labelDamage": "Damage",
+    "gcage_labelHealth": "Health",
+    "gcage_labelSpeed": "Speed",
+    "gcage_labelBuff": "Buff",
+    "gcage_day": "Bonus",
+    "gcage_msgNotHungry": "Your monster is not hungry yet.",
+    "gcage_msgFullBuff": "Your monster is fully buffed.",
+    "gcage_feedBuffDesc": "Each day you feed your Champion Monster will further improve his abilities, up to a maximum of three times.  Careful though, if he's not fed everyday, he will weaken.",
+    "btn_freeze": "Freeze",
+    "btn_thaw": "Thaw",
+    "mon_gorgotitle": "GORGO<br>High Defense",
+    "mon_fomortitle": "FOMOR<br>Buffs Monsters",
+    "mon_drulltitle": "DRULL<br>High Attack",
+    "btn_feednow": "Feed Now",
+    "btn_evolution": "Evolution",
+    "btn_dailyfeed": "Daily Feed",
+    "btn_healchampion": "Heal Champion",
+    "btn_thawname": "Thaw #v1#",
+    "btn_freezename": "Freeze #v1#",
+    "gcage_title": "CHAMPION CAGE",
+    "gcage_labelAbilities": "Abilities",
+    "gcage_labelSpecial": "Specials:"
+  },
+  "sourceQuirks": [
+    "evolveShiny and bonusFeedTime remain in sourceProps for provenance; live UI uses feedShiny*2*remaining feeds and FeedGuardian uses feedTime (23 hours).",
+    "Legacy non-MR3 diets are retained separately and are not used by the active MR3 game.",
+    "The old client _warnStarve flag can suppress repeat pre-level-six starvation in one loaded session; the native host must use explicit persisted deadlines rather than client-session flags.",
+    "ChampionBase constructor coerces zero health to one, but saved stock/deployment checks require positive health. Native save data must preserve injured health zero until healed.",
+    "Krallen has five stat levels and three power-level sprite atlases; it is not a six-level ordinary Cage champion."
+  ],
+  "buildings": [
+    {
+      "id": 114,
+      "name": "Champion Cage",
+      "maxLevel": 1,
+      "quantityByTownHall": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "cost": {
+        "twigs": 500000,
+        "pebbles": 500000,
+        "putty": 250000,
+        "goo": 0
+      },
+      "buildSeconds": 86400,
+      "requirements": [
+        [
+          14,
+          1,
+          4
+        ]
+      ],
+      "health": 10000,
+      "repairSeconds": 1080,
+      "invulnerable": true
+    },
+    {
+      "id": 119,
+      "name": "Champion Chamber",
+      "maxLevel": 1,
+      "quantityByTownHall": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "cost": {
+        "twigs": 500000,
+        "pebbles": 500000,
+        "putty": 250000,
+        "goo": 0
+      },
+      "buildSeconds": 86400,
+      "requirements": [
+        [
+          14,
+          1,
+          4
+        ],
+        [
+          114,
+          1,
+          1
+        ]
+      ],
+      "health": 16000,
+      "repairSeconds": 3600,
+      "invulnerable": false
+    }
+  ],
+  "champions": [
+    {
+      "id": "G1",
+      "type": 1,
+      "name": "Gorgo",
+      "description": "Discovered inside the Bermuda Triangle, Gorgo is a powerful 'tank' monster of simian origin.",
+      "title": "GORGO<br>High Defense",
+      "classType": "basic",
+      "trainable": true,
+      "initialPowerLevel": 1,
+      "maxLevel": 6,
+      "levels": [
+        {
+          "level": 1,
+          "health": 40000,
+          "damage": 1000,
+          "speed": 1,
+          "range": 35,
+          "healSeconds": 3600,
+          "feedCount": 3,
+          "feedSeconds": 82800,
+          "feedShiny": 26,
+          "feeds": {
+            "C2": 8
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 18.0,
+          "offsetX": -48,
+          "offsetY": -38
+        },
+        {
+          "level": 2,
+          "health": 80000,
+          "damage": 1200,
+          "speed": 1.2,
+          "range": 45,
+          "healSeconds": 7200,
+          "feedCount": 6,
+          "feedSeconds": 82800,
+          "feedShiny": 44,
+          "feeds": {
+            "C2": 5,
+            "C6": 3
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 21.599999999999998,
+          "offsetX": -38,
+          "offsetY": -36
+        },
+        {
+          "level": 3,
+          "health": 120000,
+          "damage": 1500,
+          "speed": 1.4,
+          "range": 55,
+          "healSeconds": 14400,
+          "feedCount": 9,
+          "feedSeconds": 82800,
+          "feedShiny": 75,
+          "feeds": {
+            "C6": 20
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 25.2,
+          "offsetX": -42,
+          "offsetY": -52
+        },
+        {
+          "level": 4,
+          "health": 140000,
+          "damage": 2000,
+          "speed": 1.6,
+          "range": 65,
+          "healSeconds": 28800,
+          "feedCount": 12,
+          "feedSeconds": 82800,
+          "feedShiny": 111,
+          "feeds": {
+            "C6": 5,
+            "C10": 5
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 28.8,
+          "offsetX": -52,
+          "offsetY": -82
+        },
+        {
+          "level": 5,
+          "health": 160000,
+          "damage": 2500,
+          "speed": 1.8,
+          "range": 70,
+          "healSeconds": 57600,
+          "feedCount": 15,
+          "feedSeconds": 82800,
+          "feedShiny": 136,
+          "feeds": {
+            "C10": 10
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 32.4,
+          "offsetX": -54,
+          "offsetY": -98
+        },
+        {
+          "level": 6,
+          "health": 200000,
+          "damage": 3000,
+          "speed": 2,
+          "range": 70,
+          "healSeconds": 115200,
+          "feedCount": 0,
+          "feedSeconds": 82800,
+          "feedShiny": 0,
+          "feeds": {},
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 36.0,
+          "offsetX": -46,
+          "offsetY": -80
+        }
+      ],
+      "bonusLevels": [
+        {
+          "level": 1,
+          "health": 12500,
+          "damage": 150,
+          "speed": 0.1,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "C10": 10
+          },
+          "feedShiny": 136
+        },
+        {
+          "level": 2,
+          "health": 27500,
+          "damage": 330,
+          "speed": 0.2,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "C10": 10
+          },
+          "feedShiny": 136
+        },
+        {
+          "level": 3,
+          "health": 50000,
+          "damage": 600,
+          "speed": 0.4,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "C10": 10
+          },
+          "feedShiny": 136
+        }
+      ],
+      "selectionTexture": "popups/guardian_select_gorgo.png",
+      "sourceProps": {
+        "speed": [
+          1,
+          1.2,
+          1.4,
+          1.6,
+          1.8,
+          2
+        ],
+        "health": [
+          40000,
+          80000,
+          120000,
+          140000,
+          160000,
+          200000
+        ],
+        "healtime": [
+          3600,
+          7200,
+          14400,
+          28800,
+          57600,
+          115200
+        ],
+        "range": [
+          35,
+          45,
+          55,
+          65,
+          70,
+          70
+        ],
+        "damage": [
+          1000,
+          1200,
+          1500,
+          2000,
+          2500,
+          3000
+        ],
+        "feeds": [
+          {
+            "C2": 8
+          },
+          {
+            "C2": 5,
+            "C6": 3
+          },
+          {
+            "C6": 20
+          },
+          {
+            "C6": 5,
+            "C10": 5
+          },
+          {
+            "C10": 10
+          }
+        ],
+        "feedShiny": [
+          26,
+          44,
+          75,
+          111,
+          136
+        ],
+        "evolveShiny": [
+          158,
+          530,
+          1358,
+          2664,
+          4076
+        ],
+        "feedCount": [
+          3,
+          6,
+          9,
+          12,
+          15
+        ],
+        "feedTime": [
+          82800
+        ],
+        "buffs": [
+          0
+        ],
+        "movement": [
+          "ground"
+        ],
+        "attack": [
+          "melee"
+        ],
+        "bucket": [
+          240
+        ],
+        "offset_x": [
+          -48,
+          -38,
+          -42,
+          -52,
+          -54,
+          -46
+        ],
+        "offset_y": [
+          -38,
+          -36,
+          -52,
+          -82,
+          -98,
+          -80
+        ],
+        "bonusSpeed": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "bonusHealth": [
+          12500,
+          27500,
+          50000
+        ],
+        "bonusRange": [
+          0,
+          0,
+          0
+        ],
+        "bonusDamage": [
+          150,
+          330,
+          600
+        ],
+        "bonusBuffs": [
+          0,
+          0,
+          0
+        ],
+        "bonusFeeds": [
+          {
+            "C10": 10
+          },
+          {
+            "C10": 10
+          },
+          {
+            "C10": 10
+          }
+        ],
+        "powerLevel": 1,
+        "bonusFeedShiny": [
+          136,
+          136,
+          136
+        ],
+        "bonusFeedTime": [
+          86400
+        ],
+        "abilities": [
+          null
+        ],
+        "targetGroup": [
+          0
+        ]
+      },
+      "nonMR3FeedOverrides": {
+        "feeds": [
+          {
+            "C2": 15
+          },
+          {
+            "C2": 10,
+            "C6": 5
+          },
+          {
+            "C6": 20
+          },
+          {
+            "C6": 10,
+            "C10": 10
+          },
+          {
+            "C10": 20
+          }
+        ],
+        "bonusFeeds": [
+          {
+            "C10": 20
+          },
+          {
+            "C10": 20
+          },
+          {
+            "C10": 20
+          }
+        ]
+      },
+      "acquisition": {
+        "method": "raise",
+        "resourceCost": 0,
+        "shinyCost": 0,
+        "seconds": 0
+      }
+    },
+    {
+      "id": "G2",
+      "type": 2,
+      "name": "Drull",
+      "description": "Covered in red obsidian scales, this two-headed beast delivers overwhelming damage during attacks.",
+      "title": "DRULL<br>High Attack",
+      "classType": "basic",
+      "trainable": true,
+      "initialPowerLevel": 1,
+      "maxLevel": 6,
+      "levels": [
+        {
+          "level": 1,
+          "health": 12000,
+          "damage": 3000,
+          "speed": 2,
+          "range": 35,
+          "healSeconds": 3600,
+          "feedCount": 3,
+          "feedSeconds": 82800,
+          "feedShiny": 26,
+          "feeds": {
+            "C1": 15
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 36.0,
+          "offsetX": -32,
+          "offsetY": -28
+        },
+        {
+          "level": 2,
+          "health": 20000,
+          "damage": 3600,
+          "speed": 2.2,
+          "range": 45,
+          "healSeconds": 7200,
+          "feedCount": 6,
+          "feedSeconds": 82800,
+          "feedShiny": 44,
+          "feeds": {
+            "C1": 10,
+            "C4": 8
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 39.6,
+          "offsetX": -38,
+          "offsetY": -36
+        },
+        {
+          "level": 3,
+          "health": 36000,
+          "damage": 4200,
+          "speed": 2.5,
+          "range": 55,
+          "healSeconds": 14400,
+          "feedCount": 9,
+          "feedSeconds": 82800,
+          "feedShiny": 75,
+          "feeds": {
+            "C7": 25
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 45.0,
+          "offsetX": -52,
+          "offsetY": -50
+        },
+        {
+          "level": 4,
+          "health": 42000,
+          "damage": 5500,
+          "speed": 2.8,
+          "range": 65,
+          "healSeconds": 28800,
+          "feedCount": 12,
+          "feedSeconds": 82800,
+          "feedShiny": 105,
+          "feeds": {
+            "C7": 5,
+            "C8": 18
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 50.4,
+          "offsetX": -56,
+          "offsetY": -52
+        },
+        {
+          "level": 5,
+          "health": 52000,
+          "damage": 6500,
+          "speed": 3.2,
+          "range": 85,
+          "healSeconds": 57600,
+          "feedCount": 15,
+          "feedSeconds": 82800,
+          "feedShiny": 131,
+          "feeds": {
+            "C8": 15
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 57.6,
+          "offsetX": -64,
+          "offsetY": -68
+        },
+        {
+          "level": 6,
+          "health": 60000,
+          "damage": 8000,
+          "speed": 3.6,
+          "range": 90,
+          "healSeconds": 115200,
+          "feedCount": 0,
+          "feedSeconds": 82800,
+          "feedShiny": 0,
+          "feeds": {},
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 64.8,
+          "offsetX": -70,
+          "offsetY": -76
+        }
+      ],
+      "bonusLevels": [
+        {
+          "level": 1,
+          "health": 2500,
+          "damage": 400,
+          "speed": 0.1,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "C8": 15
+          },
+          "feedShiny": 131
+        },
+        {
+          "level": 2,
+          "health": 5500,
+          "damage": 880,
+          "speed": 0.2,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "C8": 15
+          },
+          "feedShiny": 131
+        },
+        {
+          "level": 3,
+          "health": 10000,
+          "damage": 1600,
+          "speed": 0.4,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "C8": 15
+          },
+          "feedShiny": 131
+        }
+      ],
+      "selectionTexture": "popups/guardian_select_drull.png",
+      "sourceProps": {
+        "speed": [
+          2,
+          2.2,
+          2.5,
+          2.8,
+          3.2,
+          3.6
+        ],
+        "health": [
+          12000,
+          20000,
+          36000,
+          42000,
+          52000,
+          60000
+        ],
+        "healtime": [
+          3600,
+          7200,
+          14400,
+          28800,
+          57600,
+          115200
+        ],
+        "range": [
+          35,
+          45,
+          55,
+          65,
+          85,
+          90
+        ],
+        "damage": [
+          3000,
+          3600,
+          4200,
+          5500,
+          6500,
+          8000
+        ],
+        "feeds": [
+          {
+            "C1": 15
+          },
+          {
+            "C1": 10,
+            "C4": 8
+          },
+          {
+            "C7": 25
+          },
+          {
+            "C7": 5,
+            "C8": 18
+          },
+          {
+            "C8": 15
+          }
+        ],
+        "feedShiny": [
+          26,
+          44,
+          75,
+          105,
+          131
+        ],
+        "evolveShiny": [
+          158,
+          530,
+          1358,
+          2530,
+          3918
+        ],
+        "feedCount": [
+          3,
+          6,
+          9,
+          12,
+          15
+        ],
+        "feedTime": [
+          82800
+        ],
+        "buffs": [
+          0
+        ],
+        "movement": [
+          "ground"
+        ],
+        "attack": [
+          "melee"
+        ],
+        "bucket": [
+          180
+        ],
+        "offset_x": [
+          -32,
+          -38,
+          -52,
+          -56,
+          -64,
+          -70
+        ],
+        "offset_y": [
+          -28,
+          -36,
+          -50,
+          -52,
+          -68,
+          -76
+        ],
+        "bonusSpeed": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "bonusHealth": [
+          2500,
+          5500,
+          10000
+        ],
+        "bonusRange": [
+          0,
+          0,
+          0
+        ],
+        "bonusDamage": [
+          400,
+          880,
+          1600
+        ],
+        "bonusBuffs": [
+          0,
+          0,
+          0
+        ],
+        "bonusFeeds": [
+          {
+            "C8": 15
+          },
+          {
+            "C8": 15
+          },
+          {
+            "C8": 15
+          }
+        ],
+        "powerLevel": 1,
+        "bonusFeedShiny": [
+          131,
+          131,
+          131
+        ],
+        "bonusFeedTime": [
+          86400
+        ],
+        "abilities": [
+          null
+        ],
+        "targetGroup": [
+          0
+        ]
+      },
+      "nonMR3FeedOverrides": {
+        "feeds": [
+          {
+            "C1": 30
+          },
+          {
+            "C1": 20,
+            "C4": 15
+          },
+          {
+            "C7": 50
+          },
+          {
+            "C7": 10,
+            "C8": 15
+          },
+          {
+            "C8": 30
+          }
+        ],
+        "bonusFeeds": [
+          {
+            "C8": 30
+          },
+          {
+            "C8": 30
+          },
+          {
+            "C8": 30
+          }
+        ]
+      },
+      "acquisition": {
+        "method": "raise",
+        "resourceCost": 0,
+        "shinyCost": 0,
+        "seconds": 0
+      }
+    },
+    {
+      "id": "G3",
+      "type": 3,
+      "name": "Fomor",
+      "description": "Known in the northern isles as the 'Flying Frog of Death', Fomor's presence provides a 'buff' to your monster army, granting armor and speed to nearby monsters.",
+      "title": "FOMOR<br>Buffs Monsters",
+      "classType": "basic",
+      "trainable": true,
+      "initialPowerLevel": 1,
+      "maxLevel": 6,
+      "levels": [
+        {
+          "level": 1,
+          "health": 15000,
+          "damage": 70,
+          "speed": 1.2,
+          "range": 140,
+          "healSeconds": 3600,
+          "feedCount": 3,
+          "feedSeconds": 82800,
+          "feedShiny": 26,
+          "feeds": {
+            "C3": 10
+          },
+          "movement": "ground",
+          "attack": "ranged",
+          "buffs": 0.1,
+          "buffRadius": 0,
+          "attackDelayTicks": 8,
+          "attackIntervalTicks": 9,
+          "attackIntervalSeconds": 0.125,
+          "movementPixelsPerSecond": 21.599999999999998,
+          "offsetX": -20,
+          "offsetY": -21
+        },
+        {
+          "level": 2,
+          "health": 17500,
+          "damage": 80,
+          "speed": 1.4,
+          "range": 140,
+          "healSeconds": 7200,
+          "feedCount": 6,
+          "feedSeconds": 82800,
+          "feedShiny": 45,
+          "feeds": {
+            "C3": 10,
+            "C9": 1
+          },
+          "movement": "ground",
+          "attack": "ranged",
+          "buffs": 0.2,
+          "buffRadius": 0,
+          "attackDelayTicks": 8,
+          "attackIntervalTicks": 9,
+          "attackIntervalSeconds": 0.125,
+          "movementPixelsPerSecond": 25.2,
+          "offsetX": -38,
+          "offsetY": -36
+        },
+        {
+          "level": 3,
+          "health": 20000,
+          "damage": 90,
+          "speed": 2,
+          "range": 180,
+          "healSeconds": 14400,
+          "feedCount": 9,
+          "feedSeconds": 82800,
+          "feedShiny": 62,
+          "feeds": {
+            "C3": 20,
+            "C9": 3
+          },
+          "movement": "fly",
+          "attack": "ranged",
+          "buffs": 0.3,
+          "buffRadius": 0,
+          "attackDelayTicks": 8,
+          "attackIntervalTicks": 9,
+          "attackIntervalSeconds": 0.125,
+          "movementPixelsPerSecond": 36.0,
+          "offsetX": -52,
+          "offsetY": -50
+        },
+        {
+          "level": 4,
+          "health": 22500,
+          "damage": 100,
+          "speed": 2.1,
+          "range": 190,
+          "healSeconds": 28800,
+          "feedCount": 12,
+          "feedSeconds": 82800,
+          "feedShiny": 76,
+          "feeds": {
+            "C3": 15,
+            "C9": 5
+          },
+          "movement": "fly",
+          "attack": "ranged",
+          "buffs": 0.4,
+          "buffRadius": 0,
+          "attackDelayTicks": 8,
+          "attackIntervalTicks": 9,
+          "attackIntervalSeconds": 0.125,
+          "movementPixelsPerSecond": 37.800000000000004,
+          "offsetX": -56,
+          "offsetY": -52
+        },
+        {
+          "level": 5,
+          "health": 25000,
+          "damage": 110,
+          "speed": 2.2,
+          "range": 200,
+          "healSeconds": 57600,
+          "feedCount": 15,
+          "feedSeconds": 82800,
+          "feedShiny": 96,
+          "feeds": {
+            "C9": 10
+          },
+          "movement": "fly",
+          "attack": "ranged",
+          "buffs": 0.5,
+          "buffRadius": 0,
+          "attackDelayTicks": 8,
+          "attackIntervalTicks": 9,
+          "attackIntervalSeconds": 0.125,
+          "movementPixelsPerSecond": 39.6,
+          "offsetX": -60,
+          "offsetY": -68
+        },
+        {
+          "level": 6,
+          "health": 40000,
+          "damage": 120,
+          "speed": 2.3,
+          "range": 210,
+          "healSeconds": 115200,
+          "feedCount": 0,
+          "feedSeconds": 82800,
+          "feedShiny": 0,
+          "feeds": {},
+          "movement": "fly",
+          "attack": "ranged",
+          "buffs": 0.6,
+          "buffRadius": 0,
+          "attackDelayTicks": 8,
+          "attackIntervalTicks": 9,
+          "attackIntervalSeconds": 0.125,
+          "movementPixelsPerSecond": 41.4,
+          "offsetX": -58,
+          "offsetY": -98
+        }
+      ],
+      "bonusLevels": [
+        {
+          "level": 1,
+          "health": 1000,
+          "damage": 3,
+          "speed": 0.1,
+          "range": 3,
+          "buffs": 0.03,
+          "feeds": {
+            "C9": 10
+          },
+          "feedShiny": 96
+        },
+        {
+          "level": 2,
+          "health": 2200,
+          "damage": 6,
+          "speed": 0.2,
+          "range": 6,
+          "buffs": 0.06,
+          "feeds": {
+            "C9": 10
+          },
+          "feedShiny": 96
+        },
+        {
+          "level": 3,
+          "health": 4000,
+          "damage": 10,
+          "speed": 0.4,
+          "range": 10,
+          "buffs": 0.15,
+          "feeds": {
+            "C9": 10
+          },
+          "feedShiny": 96
+        }
+      ],
+      "selectionTexture": "popups/guardian_select_fomor.png",
+      "sourceProps": {
+        "speed": [
+          1.2,
+          1.4,
+          2,
+          2.1,
+          2.2,
+          2.3
+        ],
+        "health": [
+          15000,
+          17500,
+          20000,
+          22500,
+          25000,
+          40000
+        ],
+        "healtime": [
+          3600,
+          7200,
+          14400,
+          28800,
+          57600,
+          115200
+        ],
+        "range": [
+          140,
+          140,
+          180,
+          190,
+          200,
+          210
+        ],
+        "damage": [
+          70,
+          80,
+          90,
+          100,
+          110,
+          120
+        ],
+        "feeds": [
+          {
+            "C3": 10
+          },
+          {
+            "C3": 10,
+            "C9": 1
+          },
+          {
+            "C3": 20,
+            "C9": 3
+          },
+          {
+            "C3": 15,
+            "C9": 5
+          },
+          {
+            "C9": 10
+          }
+        ],
+        "feedShiny": [
+          26,
+          45,
+          62,
+          76,
+          96
+        ],
+        "evolveShiny": [
+          154,
+          537,
+          1116,
+          1822,
+          2891
+        ],
+        "feedCount": [
+          3,
+          6,
+          9,
+          12,
+          15
+        ],
+        "feedTime": [
+          82800
+        ],
+        "buffs": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ],
+        "movement": [
+          "ground",
+          "ground",
+          "fly"
+        ],
+        "attack": [
+          "ranged"
+        ],
+        "bucket": [
+          200
+        ],
+        "offset_x": [
+          -20,
+          -38,
+          -52,
+          -56,
+          -60,
+          -58
+        ],
+        "offset_y": [
+          -21,
+          -36,
+          -50,
+          -52,
+          -68,
+          -98
+        ],
+        "bonusSpeed": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "bonusHealth": [
+          1000,
+          2200,
+          4000
+        ],
+        "bonusRange": [
+          3,
+          6,
+          10
+        ],
+        "bonusDamage": [
+          3,
+          6,
+          10
+        ],
+        "bonusBuffs": [
+          0.03,
+          0.06,
+          0.15
+        ],
+        "bonusFeeds": [
+          {
+            "C9": 10
+          },
+          {
+            "C9": 10
+          },
+          {
+            "C9": 10
+          }
+        ],
+        "powerLevel": 1,
+        "bonusFeedShiny": [
+          96,
+          96,
+          96
+        ],
+        "bonusFeedTime": [
+          86400
+        ],
+        "abilities": [
+          null
+        ],
+        "targetGroup": [
+          0
+        ]
+      },
+      "nonMR3FeedOverrides": {
+        "feeds": [
+          {
+            "C3": 20
+          },
+          {
+            "C3": 20,
+            "C9": 2
+          },
+          {
+            "C3": 40,
+            "C9": 5
+          },
+          {
+            "C3": 30,
+            "C9": 10
+          },
+          {
+            "C9": 20
+          }
+        ],
+        "bonusFeeds": [
+          {
+            "C9": 20
+          },
+          {
+            "C9": 20
+          },
+          {
+            "C9": 20
+          }
+        ]
+      },
+      "acquisition": {
+        "method": "raise",
+        "resourceCost": 0,
+        "shinyCost": 0,
+        "seconds": 0
+      }
+    },
+    {
+      "id": "G4",
+      "type": 4,
+      "name": "Korath",
+      "description": "Spawned in the magma pits of Inferno, Korath uses his massive body and fiery core to eliminate enemies.",
+      "title": "KORATH<br>Inferno Monster",
+      "classType": "basic",
+      "trainable": false,
+      "initialPowerLevel": 0,
+      "maxLevel": 6,
+      "levels": [
+        {
+          "level": 1,
+          "health": 28000,
+          "damage": 2000,
+          "speed": 1.4,
+          "range": 35,
+          "healSeconds": 3600,
+          "feedCount": 3,
+          "feedSeconds": 82800,
+          "feedShiny": 26,
+          "feeds": {
+            "IC1": 10,
+            "IC2": 5
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 72,
+          "attackIntervalTicks": 73,
+          "attackIntervalSeconds": 1.0138888888888888,
+          "movementPixelsPerSecond": 25.2,
+          "offsetX": -36,
+          "offsetY": -35
+        },
+        {
+          "level": 2,
+          "health": 62000,
+          "damage": 2400,
+          "speed": 1.6,
+          "range": 45,
+          "healSeconds": 7200,
+          "feedCount": 6,
+          "feedSeconds": 82800,
+          "feedShiny": 44,
+          "feeds": {
+            "IC2": 5,
+            "IC7": 1
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 72,
+          "attackIntervalTicks": 73,
+          "attackIntervalSeconds": 1.0138888888888888,
+          "movementPixelsPerSecond": 28.8,
+          "offsetX": -61,
+          "offsetY": -49
+        },
+        {
+          "level": 3,
+          "health": 96000,
+          "damage": 3000,
+          "speed": 1.8,
+          "range": 55,
+          "healSeconds": 14400,
+          "feedCount": 9,
+          "feedSeconds": 82800,
+          "feedShiny": 75,
+          "feeds": {
+            "IC7": 3
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 80,
+          "attackIntervalTicks": 81,
+          "attackIntervalSeconds": 1.125,
+          "movementPixelsPerSecond": 32.4,
+          "offsetX": -52,
+          "offsetY": -70
+        },
+        {
+          "level": 4,
+          "health": 120000,
+          "damage": 3800,
+          "speed": 2,
+          "range": 60,
+          "healSeconds": 28800,
+          "feedCount": 12,
+          "feedSeconds": 82800,
+          "feedShiny": 111,
+          "feeds": {
+            "IC7": 5
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 80,
+          "attackIntervalTicks": 81,
+          "attackIntervalSeconds": 1.125,
+          "movementPixelsPerSecond": 36.0,
+          "offsetX": -62,
+          "offsetY": -95
+        },
+        {
+          "level": 5,
+          "health": 144000,
+          "damage": 5000,
+          "speed": 2.3,
+          "range": 65,
+          "healSeconds": 57600,
+          "feedCount": 15,
+          "feedSeconds": 82800,
+          "feedShiny": 136,
+          "feeds": {
+            "IC8": 2
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 80,
+          "attackIntervalTicks": 81,
+          "attackIntervalSeconds": 1.125,
+          "movementPixelsPerSecond": 41.4,
+          "offsetX": -81,
+          "offsetY": -126
+        },
+        {
+          "level": 6,
+          "health": 175000,
+          "damage": 6500,
+          "speed": 2.5,
+          "range": 65,
+          "healSeconds": 115200,
+          "feedCount": 0,
+          "feedSeconds": 82800,
+          "feedShiny": 0,
+          "feeds": {},
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0,
+          "buffRadius": 0,
+          "attackDelayTicks": 80,
+          "attackIntervalTicks": 81,
+          "attackIntervalSeconds": 1.125,
+          "movementPixelsPerSecond": 45.0,
+          "offsetX": -70,
+          "offsetY": -130
+        }
+      ],
+      "bonusLevels": [
+        {
+          "level": 1,
+          "health": 1000,
+          "damage": 300,
+          "speed": 0.1,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "IC8": 2
+          },
+          "feedShiny": 96
+        },
+        {
+          "level": 2,
+          "health": 2200,
+          "damage": 600,
+          "speed": 0.2,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "IC8": 2
+          },
+          "feedShiny": 96
+        },
+        {
+          "level": 3,
+          "health": 4000,
+          "damage": 1000,
+          "speed": 0.4,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "IC8": 2
+          },
+          "feedShiny": 96
+        }
+      ],
+      "selectionTexture": "popups/guardian_select_korath.v2.png",
+      "sourceProps": {
+        "speed": [
+          1.4,
+          1.6,
+          1.8,
+          2,
+          2.3,
+          2.5
+        ],
+        "health": [
+          28000,
+          62000,
+          96000,
+          120000,
+          144000,
+          175000
+        ],
+        "healtime": [
+          3600,
+          7200,
+          14400,
+          28800,
+          57600,
+          115200
+        ],
+        "range": [
+          35,
+          45,
+          55,
+          60,
+          65,
+          65
+        ],
+        "damage": [
+          2000,
+          2400,
+          3000,
+          3800,
+          5000,
+          6500
+        ],
+        "feeds": [
+          {
+            "IC1": 10,
+            "IC2": 5
+          },
+          {
+            "IC2": 5,
+            "IC7": 1
+          },
+          {
+            "IC7": 3
+          },
+          {
+            "IC7": 5
+          },
+          {
+            "IC8": 2
+          }
+        ],
+        "feedShiny": [
+          26,
+          44,
+          75,
+          111,
+          136
+        ],
+        "evolveShiny": [
+          158,
+          530,
+          1358,
+          2664,
+          4076
+        ],
+        "feedCount": [
+          3,
+          6,
+          9,
+          12,
+          15
+        ],
+        "feedTime": [
+          82800
+        ],
+        "buffs": [
+          0
+        ],
+        "movement": [
+          "ground"
+        ],
+        "attack": [
+          "melee"
+        ],
+        "bucket": [
+          200
+        ],
+        "offset_x": [
+          -36,
+          -61,
+          -52,
+          -62,
+          -81,
+          -70
+        ],
+        "offset_y": [
+          -35,
+          -49,
+          -70,
+          -95,
+          -126,
+          -130
+        ],
+        "bonusSpeed": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "bonusHealth": [
+          1000,
+          2200,
+          4000
+        ],
+        "bonusRange": [
+          0,
+          0,
+          0
+        ],
+        "bonusDamage": [
+          300,
+          600,
+          1000
+        ],
+        "bonusBuffs": [
+          0
+        ],
+        "bonusFeeds": [
+          {
+            "IC8": 2
+          },
+          {
+            "IC8": 2
+          },
+          {
+            "IC8": 2
+          }
+        ],
+        "powerLevel": 0,
+        "bonusFeedShiny": [
+          96,
+          96,
+          96
+        ],
+        "bonusFeedTime": [
+          86400
+        ],
+        "abilities": [
+          null
+        ],
+        "targetGroup": [
+          0
+        ]
+      },
+      "nonMR3FeedOverrides": {
+        "feeds": [
+          {
+            "IC1": 20,
+            "IC2": 10
+          },
+          {
+            "IC2": 10,
+            "IC7": 2
+          },
+          {
+            "IC7": 6
+          },
+          {
+            "IC7": 10
+          },
+          {
+            "IC8": 3
+          }
+        ],
+        "bonusFeeds": [
+          {
+            "IC8": 3
+          },
+          {
+            "IC8": 3
+          },
+          {
+            "IC8": 3
+          }
+        ]
+      },
+      "acquisition": {
+        "method": "event_reward",
+        "implemented": false,
+        "reason": "Korath requires an earned Monster Madness/Wrath of the Champion reward and Inferno feeding monsters. These dependent event/campaign systems are not implemented in NXT.",
+        "monsterMadnessScoreGoals": [
+          42000000,
+          94500000,
+          160125000
+        ],
+        "powerRewards": [
+          "Korath",
+          "Breath of Fire",
+          "Fists of Doom"
+        ],
+        "wrathOfTheChampionQualifiesInMR3": false
+      }
+    },
+    {
+      "id": "G5",
+      "type": 5,
+      "name": "Krallen",
+      "description": "Born in the blood-soaked grasslands of southeast Asia, Krallen can survive in any climate - wet or dry. He thinks only of his next kill.",
+      "title": "GORGO<br>High Defense",
+      "classType": "special",
+      "trainable": false,
+      "initialPowerLevel": 0,
+      "maxLevel": 5,
+      "levels": [
+        {
+          "level": 1,
+          "health": 50000,
+          "damage": 800,
+          "speed": 2.2,
+          "range": 35,
+          "healSeconds": 7200,
+          "feedCount": 3,
+          "feedSeconds": 82800,
+          "feedShiny": 26,
+          "feeds": {
+            "IC1": 20,
+            "IC2": 10
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0.2,
+          "buffRadius": 250,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 39.6,
+          "offsetX": -64,
+          "offsetY": -50
+        },
+        {
+          "level": 2,
+          "health": 52000,
+          "damage": 850,
+          "speed": 2.3,
+          "range": 45,
+          "healSeconds": 14400,
+          "feedCount": 6,
+          "feedSeconds": 82800,
+          "feedShiny": 44,
+          "feeds": {
+            "IC2": 10,
+            "IC7": 2
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0.22,
+          "buffRadius": 275,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 41.4,
+          "offsetX": -61,
+          "offsetY": -60
+        },
+        {
+          "level": 3,
+          "health": 54000,
+          "damage": 900,
+          "speed": 2.4,
+          "range": 55,
+          "healSeconds": 28800,
+          "feedCount": 9,
+          "feedSeconds": 82800,
+          "feedShiny": 75,
+          "feeds": {
+            "IC7": 6
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0.24,
+          "buffRadius": 300,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 43.199999999999996,
+          "offsetX": -52,
+          "offsetY": -72
+        },
+        {
+          "level": 4,
+          "health": 58000,
+          "damage": 1000,
+          "speed": 2.5,
+          "range": 60,
+          "healSeconds": 57600,
+          "feedCount": 12,
+          "feedSeconds": 82800,
+          "feedShiny": 111,
+          "feeds": {
+            "IC7": 10
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0.27,
+          "buffRadius": 325,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 45.0,
+          "offsetX": -52,
+          "offsetY": -72
+        },
+        {
+          "level": 5,
+          "health": 62000,
+          "damage": 1200,
+          "speed": 2.6,
+          "range": 65,
+          "healSeconds": 115200,
+          "feedCount": 15,
+          "feedSeconds": 82800,
+          "feedShiny": 136,
+          "feeds": {
+            "IC8": 3
+          },
+          "movement": "ground",
+          "attack": "melee",
+          "buffs": 0.3,
+          "buffRadius": 350,
+          "attackDelayTicks": 56,
+          "attackIntervalTicks": 57,
+          "attackIntervalSeconds": 0.7916666666666666,
+          "movementPixelsPerSecond": 46.800000000000004,
+          "offsetX": -52,
+          "offsetY": -72
+        }
+      ],
+      "bonusLevels": [
+        {
+          "level": 1,
+          "health": 0,
+          "damage": 0,
+          "speed": 0,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "IC8": 3
+          },
+          "feedShiny": 96
+        },
+        {
+          "level": 2,
+          "health": 0,
+          "damage": 0,
+          "speed": 0,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "IC8": 3
+          },
+          "feedShiny": 96
+        },
+        {
+          "level": 3,
+          "health": 0,
+          "damage": 0,
+          "speed": 0,
+          "range": 0,
+          "buffs": 0,
+          "feeds": {
+            "IC8": 3
+          },
+          "feedShiny": 96
+        }
+      ],
+      "selectionTexture": "popups/guardian_select_korath.v2.png",
+      "sourceProps": {
+        "speed": [
+          2.2,
+          2.3,
+          2.4,
+          2.5,
+          2.6
+        ],
+        "health": [
+          50000,
+          52000,
+          54000,
+          58000,
+          62000
+        ],
+        "healtime": [
+          7200,
+          14400,
+          28800,
+          57600,
+          115200
+        ],
+        "range": [
+          35,
+          45,
+          55,
+          60,
+          65
+        ],
+        "damage": [
+          800,
+          850,
+          900,
+          1000,
+          1200
+        ],
+        "feeds": [
+          {
+            "IC1": 20,
+            "IC2": 10
+          },
+          {
+            "IC2": 10,
+            "IC7": 2
+          },
+          {
+            "IC7": 6
+          },
+          {
+            "IC7": 10
+          },
+          {
+            "IC8": 3
+          }
+        ],
+        "feedShiny": [
+          26,
+          44,
+          75,
+          111,
+          136
+        ],
+        "evolveShiny": [
+          158,
+          530,
+          1358,
+          2664
+        ],
+        "feedCount": [
+          3,
+          6,
+          9,
+          12,
+          15
+        ],
+        "feedTime": [
+          82800
+        ],
+        "buffs": [
+          0.2,
+          0.22,
+          0.24,
+          0.27,
+          0.3
+        ],
+        "buffRadius": [
+          250,
+          275,
+          300,
+          325,
+          350
+        ],
+        "movement": [
+          "ground"
+        ],
+        "attack": [
+          "melee"
+        ],
+        "bucket": [
+          200
+        ],
+        "offset_x": [
+          -64,
+          -61,
+          -52,
+          -52,
+          -52
+        ],
+        "offset_y": [
+          -50,
+          -60,
+          -72,
+          -72,
+          -72
+        ],
+        "bonusSpeed": [
+          0,
+          0,
+          0
+        ],
+        "bonusHealth": [
+          0,
+          0,
+          0
+        ],
+        "bonusRange": [
+          0,
+          0,
+          0
+        ],
+        "bonusDamage": [
+          0,
+          0,
+          0
+        ],
+        "bonusBuffs": [
+          0
+        ],
+        "bonusFeeds": [
+          {
+            "IC8": 3
+          },
+          {
+            "IC8": 3
+          },
+          {
+            "IC8": 3
+          }
+        ],
+        "powerLevel": 0,
+        "bonusFeedShiny": [
+          96,
+          96,
+          96
+        ],
+        "bonusFeedTime": [
+          86400
+        ],
+        "abilities": [
+          null,
+          null,
+          {
+            "symbol": "ProximityLootBuff"
+          }
+        ],
+        "targetGroup": [
+          0
+        ]
+      },
+      "nonMR3FeedOverrides": {},
+      "acquisition": {
+        "method": "king_of_the_hill",
+        "implemented": false,
+        "reason": "Krallen is a special KOTH champion, not an ordinary Cage selection. KOTH is not implemented in NXT.",
+        "sourcePopupScoreGoals": [
+          1000000000,
+          1500000000,
+          2000000000
+        ],
+        "spriteLevelSource": "powerLevel",
+        "ordinaryEvolution": false
+      }
+    }
+  ],
+  "sourceFiles": [
+    {
+      "source": "client/scripts/CHAMPIONCAGE.as",
+      "retained": "Original/Champions/client/scripts/CHAMPIONCAGE.as",
+      "sha256": "30bcf84e240cecca60dedcb45e039e94533e1605341d90afe74c4a63ec48bb5f",
+      "bytes": 45706
+    },
+    {
+      "source": "client/scripts/com/monsters/monsters/champions/ChampionBase.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/monsters/champions/ChampionBase.as",
+      "sha256": "14dd2749c5e556382997996d9f054f9e4093e4310da853fa31a45a5c2144c9e1",
+      "bytes": 72161
+    },
+    {
+      "source": "client/scripts/CHAMPIONCHAMBER.as",
+      "retained": "Original/Champions/client/scripts/CHAMPIONCHAMBER.as",
+      "sha256": "c7e7590aa752d68a27c901ece64144559f97f2cd35c0bbc7b03fbedb3e948edc",
+      "bytes": 16208
+    },
+    {
+      "source": "client/scripts/CHAMPIONCAGEPOPUP.as",
+      "retained": "Original/Champions/client/scripts/CHAMPIONCAGEPOPUP.as",
+      "sha256": "dd8d0c0ceb50522fa6e5c182f51fa2ddcf4f28797e3e5f4ccf8cf1dfec3ad094",
+      "bytes": 68964
+    },
+    {
+      "source": "client/scripts/YARD_PROPS.as",
+      "retained": "Original/Champions/client/scripts/YARD_PROPS.as",
+      "sha256": "53a68b85c398be7d1410cc48b2843ae2fb9a712072c8c88a34caec309b99b894",
+      "bytes": 375554
+    },
+    {
+      "source": "client/scripts/SPRITES.as",
+      "retained": "Original/Champions/client/scripts/SPRITES.as",
+      "sha256": "b9f309a94ffddbab922d499e911cdfd872aa70bdb4a6021f87c5ee9af42c1339",
+      "bytes": 20218
+    },
+    {
+      "source": "server/public/gamestage/assets/english.json",
+      "retained": "Original/Champions/server/public/gamestage/assets/english.json",
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6",
+      "bytes": 338078
+    },
+    {
+      "source": "client/scripts/CHAMPIONSELECTPOPUP.as",
+      "retained": "Original/Champions/client/scripts/CHAMPIONSELECTPOPUP.as",
+      "sha256": "4f0b241f34c7af80c89c22e4c17e3dbb28077b3355578be19f3b610fd9a714ba",
+      "bytes": 4383
+    },
+    {
+      "source": "client/scripts/CHAMPIONCHAMBERPOPUP.as",
+      "retained": "Original/Champions/client/scripts/CHAMPIONCHAMBERPOPUP.as",
+      "sha256": "a4aed9fe57d25b432d308b6753fbfc389d1622d8fddd2787711b49454a52da1c",
+      "bytes": 9551
+    },
+    {
+      "source": "client/scripts/CHAMPIONNAMEPOPUP.as",
+      "retained": "Original/Champions/client/scripts/CHAMPIONNAMEPOPUP.as",
+      "sha256": "2e0d2796f18bedc6a425ce7cee61d42a7496aaacd162c9e8fae2d7bf96f94b44",
+      "bytes": 1949
+    },
+    {
+      "source": "client/scripts/STORE.as",
+      "retained": "Original/Champions/client/scripts/STORE.as",
+      "sha256": "6269301ca0485ff6e571378989500686b797f4eb1214d4c19c9c4271ede95b87",
+      "bytes": 134055
+    },
+    {
+      "source": "client/scripts/BUILDING9.as",
+      "retained": "Original/Champions/client/scripts/BUILDING9.as",
+      "sha256": "e77b69eb8c7ee3ce6578aa84842e363764df3dc59f02cab3e64235761d85906a",
+      "bytes": 8052
+    },
+    {
+      "source": "client/scripts/BUILDINGINFO.as",
+      "retained": "Original/Champions/client/scripts/BUILDINGINFO.as",
+      "sha256": "c73f3b4806d9ab445fff2186a1f378d76b9ae417a050bf201431a8edd62b1d9b",
+      "bytes": 31624
+    },
+    {
+      "source": "client/scripts/ATTACK.as",
+      "retained": "Original/Champions/client/scripts/ATTACK.as",
+      "sha256": "e5ae032de30dcc76491a356c51ac7cde98e1f596d10c700cbe14487995c1b3a6",
+      "bytes": 50448
+    },
+    {
+      "source": "client/scripts/CREATURES.as",
+      "retained": "Original/Champions/client/scripts/CREATURES.as",
+      "sha256": "e1cad92ee00b4a51817a09487ea6de4f8636680250a78d0539ab7f192253a9b6",
+      "bytes": 11357
+    },
+    {
+      "source": "client/scripts/com/monsters/monsters/champions/Fomor.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/monsters/champions/Fomor.as",
+      "sha256": "abba6ec2f5189cd373bad783cf95babb1068e31787e1be81e6f8396e4a15cc4c",
+      "bytes": 15695
+    },
+    {
+      "source": "client/scripts/com/monsters/monsters/champions/Korath.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/monsters/champions/Korath.as",
+      "sha256": "92b6faec6199b09d7abbe4a8a1f41d22de54f332e2fe0fb7ab96eca6591a50c0",
+      "bytes": 10633
+    },
+    {
+      "source": "client/scripts/com/monsters/monsters/champions/Krallen.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/monsters/champions/Krallen.as",
+      "sha256": "99dbfe57ee39118203fa7d8f9e8d934b1d19d35108c34e422268c7e840cfe1b7",
+      "bytes": 11418
+    },
+    {
+      "source": "client/scripts/com/monsters/display/SpriteData.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/display/SpriteData.as",
+      "sha256": "0cfcd578b439b9a2b5caf3d2a1904dd8c0f0627cfe1670ce02c39dfb58dee3b5",
+      "bytes": 1228
+    },
+    {
+      "source": "client/scripts/com/monsters/monsters/components/abilities/AOEEnrage.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/monsters/components/abilities/AOEEnrage.as",
+      "sha256": "35de0502809b499bf164b27dd6a5c272e4445b51d97a309dc36dc314751085ab",
+      "bytes": 4694
+    },
+    {
+      "source": "client/scripts/com/monsters/monsters/components/abilities/Enrage.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/monsters/components/abilities/Enrage.as",
+      "sha256": "8b6d29ac4f0b1255dea74ed00846a096552f2958eba659f3e954ba4f5ba8c004",
+      "bytes": 2538
+    },
+    {
+      "source": "client/scripts/com/monsters/monsters/components/modifiers/ArmorPropertyModifier.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/monsters/components/modifiers/ArmorPropertyModifier.as",
+      "sha256": "2db8cfbde4c77ca27d8a207870c940f8fb2945c5795fb9ee03b10f67fdd1c303",
+      "bytes": 986
+    },
+    {
+      "source": "client/scripts/com/monsters/monsters/MonsterBase.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/monsters/MonsterBase.as",
+      "sha256": "f8bd10187026024407b1ebd020102a9b9ac9f75612bedc427dbbc568359047e5",
+      "bytes": 52480
+    },
+    {
+      "source": "client/scripts/com/monsters/monsters/creeps/CreepBase.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/monsters/creeps/CreepBase.as",
+      "sha256": "9b857d54d541e134d606f7d523fbd418aec4ac06f00f502bf21a108ced1449dc",
+      "bytes": 90786
+    },
+    {
+      "source": "client/scripts/GIBLETS.as",
+      "retained": "Original/Champions/client/scripts/GIBLETS.as",
+      "sha256": "a3bbc598ff1a00ae2419a3b99d1ac72288c3bf022178e5f65421c323e1e39c8d",
+      "bytes": 3647
+    },
+    {
+      "source": "client/scripts/GIBLET.as",
+      "retained": "Original/Champions/client/scripts/GIBLET.as",
+      "sha256": "f84b74d2d99973971180b5728dd1f487eabcd08bdc2b277376bf28eadcb826f2",
+      "bytes": 2264
+    },
+    {
+      "source": "client/scripts/Targeting.as",
+      "retained": "Original/Champions/client/scripts/Targeting.as",
+      "sha256": "57e59eb7aa0fbc85d14e6aaef18bc7579f5d25044d740974e07c72691179132c",
+      "bytes": 16424
+    },
+    {
+      "source": "client/scripts/FIREBALL.as",
+      "retained": "Original/Champions/client/scripts/FIREBALL.as",
+      "sha256": "a2cd92f9ea1b51092f407bbe9936ef9779663a10ebafb25ce6bfd6239bd579ff",
+      "bytes": 14077
+    },
+    {
+      "source": "client/scripts/FIREBALLS.as",
+      "retained": "Original/Champions/client/scripts/FIREBALLS.as",
+      "sha256": "55957bdc4931b46029702549d6f0a118e8812be59fdb41c7d9f15e5704c353db",
+      "bytes": 5895
+    },
+    {
+      "source": "client/scripts/GLOBAL.as",
+      "retained": "Original/Champions/client/scripts/GLOBAL.as",
+      "sha256": "4e4c3fe3cedaf0239eb150ac64ee6e72371f2562155a545210fdeee575cba1a4",
+      "bytes": 89645
+    },
+    {
+      "source": "client/scripts/BFOUNDATION.as",
+      "retained": "Original/Champions/client/scripts/BFOUNDATION.as",
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b",
+      "bytes": 165031
+    },
+    {
+      "source": "client/scripts/BASE.as",
+      "retained": "Original/Champions/client/scripts/BASE.as",
+      "sha256": "12b017340b09f671e29aa7140ab9b32a2cda894f63f3fb568c1da6352d03bd2f",
+      "bytes": 271598
+    },
+    {
+      "source": "client/scripts/com/monsters/replayableEvents/attacking/monsterMadness/MonsterMadness.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/replayableEvents/attacking/monsterMadness/MonsterMadness.as",
+      "sha256": "7f7d8733b2fcbc383ff65e9e433c45a3604f8ec5e381a7686af9c6d42f187f7b",
+      "bytes": 8531
+    },
+    {
+      "source": "client/scripts/com/monsters/replayableEvents/looting/wotc/WrathOfTheChampion.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/replayableEvents/looting/wotc/WrathOfTheChampion.as",
+      "sha256": "9c77b64deeb7f10d5ea403321ce84605f7577cda380db241ae819f5c6fe42427",
+      "bytes": 5264
+    },
+    {
+      "source": "client/scripts/com/monsters/replayableEvents/looting/wotc/rewards/KorathRewards.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/replayableEvents/looting/wotc/rewards/KorathRewards.as",
+      "sha256": "d4db5c3c4d05369ba20c87a4b1f1a0dae87a14f9fd09ade65fb648534fbff62f",
+      "bytes": 1270
+    },
+    {
+      "source": "client/scripts/com/monsters/replayableEvents/looting/wotc/rewards/KorathReward.as",
+      "retained": "Original/Champions/client/scripts/com/monsters/replayableEvents/looting/wotc/rewards/KorathReward.as",
+      "sha256": "e93178917af07897a4c92ebb65f50a29308bf1d6f69c9c8293c36cdb7b15c305",
+      "bytes": 2299
+    },
+    {
+      "source": "server/src/game-data/stats/championStats.ts",
+      "retained": "Original/Champions/server/src/game-data/stats/championStats.ts",
+      "sha256": "a264f40f88366a3c108b9debbc308fd10341c45cae0a16c4157010be327f7157",
+      "bytes": 5613
+    },
+    {
+      "source": "server/src/schemas/ChampionSchema.ts",
+      "retained": "Original/Champions/server/src/schemas/ChampionSchema.ts",
+      "sha256": "13fa978d55a8ec3959a8423b6870ab204ca3c1b713ef5aaa149040c3f9142947",
+      "bytes": 1910
+    },
+    {
+      "source": "server/src/controllers/base/save/handlers/championHandler.ts",
+      "retained": "Original/Champions/server/src/controllers/base/save/handlers/championHandler.ts",
+      "sha256": "6062f5892e97126e568524fcdabbbf7e311eb6ebe3ce382c543d8c56fffc9910",
+      "bytes": 918
+    },
+    {
+      "source": "server/src/services/events/monsterMadness/korathRewards.ts",
+      "retained": "Original/Champions/server/src/services/events/monsterMadness/korathRewards.ts",
+      "sha256": "6d207b4c61420c6684313a0489443c063b91aa4cdd4881935bf69928a6251251",
+      "bytes": 2010
+    },
+    {
+      "source": "server/src/config/MonsterMadnessConfig.ts",
+      "retained": "Original/Champions/server/src/config/MonsterMadnessConfig.ts",
+      "sha256": "e4e92d904dd75879c4e074a3e96583d88d250e1e0de3a3b62672ab17c20ff130",
+      "bytes": 161
+    },
+    {
+      "source": "asconfig.json",
+      "retained": "Original/Champions/asconfig.json",
+      "sha256": "7871c607322cafeedbd93abc51abda6cc022e426e24f8029d54296ecb195c78e",
+      "bytes": 808
+    }
+  ]
+}

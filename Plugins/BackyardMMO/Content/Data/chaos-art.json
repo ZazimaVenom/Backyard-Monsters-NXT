@@ -1,0 +1,2685 @@
+{
+  "schema": 1,
+  "buildings": {
+    "133": {
+      "layeredAnimation": {
+        "base": {
+          "texture": "derived/buildings/chaos/133_base.png",
+          "pixelWidth": 217,
+          "pixelHeight": 125,
+          "pivotX": 75,
+          "pivotY": 23
+        },
+        "layers": [
+          {
+            "texture": "buildings/siegefactory/anim.1.v2.png",
+            "textureWidth": 4515,
+            "textureHeight": 77,
+            "frameWidth": 129,
+            "frameHeight": 77,
+            "pixelWidth": 129,
+            "pixelHeight": 77,
+            "columns": 35,
+            "rows": 1,
+            "frames": 35,
+            "directions": 1,
+            "pivotX": 58,
+            "pivotY": 99,
+            "fps": 40,
+            "loop": true,
+            "layout": "linear_frame_index_in_row_major_atlas",
+            "sourceFrameCycle": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ],
+            "sha256": "e6ac9b4e9acc5b62cb494d0e0659f614224ab1d0cd9f221e86cc8939c9de472a",
+            "key": "anim",
+            "mode": "activity",
+            "activityGate": "chaosProduction",
+            "idleFrames": [
+              0
+            ],
+            "sourceDisplayHz": 40,
+            "fastTickDivisor": 1,
+            "slowTickDivisor": 1,
+            "sourceRandomStart": false,
+            "sourceRandomStartFrames": 0,
+            "sourceDisplayPhaseCount": 1,
+            "pausedFrameBehavior": "hold",
+            "sourceInitialFrame": 0,
+            "jobStopBehavior": "reset_primary_to_zero",
+            "source": "client/scripts/com/monsters/siege/SiegeBuilding.as:TickFast; BFOUNDATION.as:AnimFrame/ImageLoaded"
+          }
+        ],
+        "source": "YARD_PROPS.as:133; SiegeBuilding.as:TickFast",
+        "damagedPolicy": "Use unchanged original damaged/destroyed composites; no intact overlays.",
+        "clockPolicy": "Start at0; advance40Hz only during the building weapon job. Primary counter resets at cancel/finish; secondary Lab counters hold."
+      },
+      "menu": {
+        "texture": "buildingbuttons/seige_factory.jpg",
+        "pixelWidth": 120,
+        "pixelHeight": 160
+      }
+    },
+    "134": {
+      "layeredAnimation": {
+        "base": {
+          "texture": "derived/buildings/chaos/134_base.png",
+          "pixelWidth": 207,
+          "pixelHeight": 156,
+          "pivotX": 69,
+          "pivotY": 68
+        },
+        "layers": [
+          {
+            "texture": "buildings/siegelab/anim1.v4.png",
+            "textureWidth": 2580,
+            "textureHeight": 39,
+            "frameWidth": 43,
+            "frameHeight": 39,
+            "pixelWidth": 43,
+            "pixelHeight": 39,
+            "columns": 60,
+            "rows": 1,
+            "frames": 60,
+            "directions": 1,
+            "pivotX": 54,
+            "pivotY": -22,
+            "fps": 40,
+            "loop": true,
+            "layout": "linear_frame_index_in_row_major_atlas",
+            "sourceFrameCycle": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59
+            ],
+            "sha256": "e6e7a645b456c07d6c678c14abcf6e4e3741e414a73d8ecf80088765563c6c8d",
+            "key": "anim",
+            "mode": "activity",
+            "activityGate": "chaosResearch",
+            "idleFrames": [
+              0
+            ],
+            "sourceDisplayHz": 40,
+            "fastTickDivisor": 1,
+            "slowTickDivisor": 1,
+            "sourceRandomStart": false,
+            "sourceRandomStartFrames": 0,
+            "sourceDisplayPhaseCount": 1,
+            "pausedFrameBehavior": "hold",
+            "sourceInitialFrame": 0,
+            "jobStopBehavior": "reset_primary_to_zero",
+            "source": "client/scripts/com/monsters/siege/SiegeBuilding.as:TickFast; BFOUNDATION.as:AnimFrame/ImageLoaded"
+          },
+          {
+            "texture": "buildings/siegelab/anim2.v3.png",
+            "textureWidth": 3540,
+            "textureHeight": 100,
+            "frameWidth": 59,
+            "frameHeight": 100,
+            "pixelWidth": 59,
+            "pixelHeight": 100,
+            "columns": 60,
+            "rows": 1,
+            "frames": 60,
+            "directions": 1,
+            "pivotX": 24,
+            "pivotY": 92,
+            "fps": 40,
+            "loop": true,
+            "layout": "linear_frame_index_in_row_major_atlas",
+            "sourceFrameCycle": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59
+            ],
+            "sha256": "cc9335ec55cb7371428b91bb55efcd0e988eb2369cc5497f27b4ac51b5e29147",
+            "key": "anim2",
+            "mode": "activity",
+            "activityGate": "chaosResearch",
+            "idleFrames": [
+              0
+            ],
+            "sourceDisplayHz": 40,
+            "fastTickDivisor": 1,
+            "slowTickDivisor": 1,
+            "sourceRandomStart": false,
+            "sourceRandomStartFrames": 0,
+            "sourceDisplayPhaseCount": 1,
+            "pausedFrameBehavior": "hold",
+            "sourceInitialFrame": 0,
+            "jobStopBehavior": "hold_secondary_counter",
+            "source": "client/scripts/com/monsters/siege/SiegeBuilding.as:TickFast; BFOUNDATION.as:AnimFrame/ImageLoaded"
+          },
+          {
+            "texture": "buildings/siegelab/anim3.v3.png",
+            "textureWidth": 2280,
+            "textureHeight": 40,
+            "frameWidth": 38,
+            "frameHeight": 40,
+            "pixelWidth": 38,
+            "pixelHeight": 40,
+            "columns": 60,
+            "rows": 1,
+            "frames": 60,
+            "directions": 1,
+            "pivotX": -19,
+            "pivotY": -11,
+            "fps": 40,
+            "loop": true,
+            "layout": "linear_frame_index_in_row_major_atlas",
+            "sourceFrameCycle": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59
+            ],
+            "sha256": "333f699728929f5b267525c93eeb60e3d0085fc0cc7c3ffe700923dc6aaf2f2f",
+            "key": "anim3",
+            "mode": "activity",
+            "activityGate": "chaosResearch",
+            "idleFrames": [
+              0
+            ],
+            "sourceDisplayHz": 40,
+            "fastTickDivisor": 1,
+            "slowTickDivisor": 1,
+            "sourceRandomStart": false,
+            "sourceRandomStartFrames": 0,
+            "sourceDisplayPhaseCount": 1,
+            "pausedFrameBehavior": "hold",
+            "sourceInitialFrame": 0,
+            "jobStopBehavior": "hold_secondary_counter",
+            "source": "client/scripts/com/monsters/siege/SiegeBuilding.as:TickFast; BFOUNDATION.as:AnimFrame/ImageLoaded"
+          }
+        ],
+        "source": "YARD_PROPS.as:134; SiegeBuilding.as:TickFast",
+        "damagedPolicy": "Use unchanged original damaged/destroyed composites; no intact overlays.",
+        "clockPolicy": "Start at0; advance40Hz only during the building weapon job. Primary counter resets at cancel/finish; secondary Lab counters hold."
+      },
+      "menu": {
+        "texture": "buildingbuttons/siege_lab.jpg",
+        "pixelWidth": 120,
+        "pixelHeight": 160
+      }
+    }
+  },
+  "effects": {
+    "jars": {
+      "texture": "siegeimages/jar_anim.v2.png",
+      "textureWidth": 3749,
+      "textureHeight": 150,
+      "frameWidth": 163,
+      "frameHeight": 150,
+      "pixelWidth": 163,
+      "pixelHeight": 150,
+      "columns": 23,
+      "rows": 1,
+      "frames": 23,
+      "directions": 1,
+      "pivotX": 81.5,
+      "pivotY": 75,
+      "fps": 72,
+      "loop": false,
+      "layout": "linear_frame_index_in_row_major_atlas",
+      "sourceFrameCycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "sha256": "f565b93a3705c7e490c947bca49f7df697286aa4d1f956bc0cb3e8d95cd99607",
+      "mode": "source_effect",
+      "source": "SPRITES.as; client/scripts/com/monsters/siege/weapons/Jars.as; BTOWER.as",
+      "idleFrames": [
+        0,
+        1,
+        2
+      ],
+      "healthThresholds": [
+        0.6,
+        0.3
+      ],
+      "breakStartsAtCurrentFrame": true,
+      "removeAtFrame": 23,
+      "sourceSimulationHz": 72,
+      "anchor": "Tower display origin plus half its _middle in screenX; centered163x150 bitmap.",
+      "dropDistancePixels": 300,
+      "dropSeconds": 0.6,
+      "rasterRendererDropSeconds": 1.0,
+      "dropEase": "Expo.easeIn"
+    },
+    "decoyWave": {
+      "texture": "siegeimages/decoy_wave_anim.png",
+      "textureWidth": 2745,
+      "textureHeight": 70,
+      "frameWidth": 61,
+      "frameHeight": 70,
+      "pixelWidth": 61,
+      "pixelHeight": 70,
+      "columns": 45,
+      "rows": 1,
+      "frames": 45,
+      "directions": 1,
+      "pivotX": 30.5,
+      "pivotY": 35,
+      "fps": 40,
+      "loop": true,
+      "layout": "linear_frame_index_in_row_major_atlas",
+      "sourceFrameCycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        0
+      ],
+      "sha256": "ef5cb67ad1af7030ee81aee9fa5dcbe8f040fe36c0f999c2c898ba59d230455a",
+      "mode": "source_effect",
+      "source": "SPRITES.as; client/scripts/com/monsters/siege/weapons/Decoy.as",
+      "dropDistancePixels": 300,
+      "dropSeconds": 0.6,
+      "dropEase": "Expo.easeIn",
+      "animationStartsAfterLanding": true,
+      "loopSoundGain": 0.8
+    },
+    "decoyFuse": {
+      "texture": "siegeimages/decoy_fuse_anim.png",
+      "textureWidth": 924,
+      "textureHeight": 49,
+      "frameWidth": 44,
+      "frameHeight": 49,
+      "pixelWidth": 44,
+      "pixelHeight": 49,
+      "columns": 21,
+      "rows": 1,
+      "frames": 21,
+      "directions": 1,
+      "pivotX": 38.5,
+      "pivotY": 5,
+      "fps": 40,
+      "loop": false,
+      "layout": "linear_frame_index_in_row_major_atlas",
+      "sourceFrameCycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sha256": "06a633159588a15dbcd3512082d0a33f8e867f8fca3b51f37f245b01dedf51cb",
+      "mode": "source_effect",
+      "source": "SPRITES.as; client/scripts/com/monsters/siege/weapons/Decoy.as",
+      "startSecondsBeforeEnd": 0.5,
+      "offsetFromWaveTopLeft": [
+        -8,
+        30
+      ]
+    },
+    "decoyExplosion": {
+      "texture": "siegeimages/decoy_explosion_anim.png",
+      "textureWidth": 6072,
+      "textureHeight": 195,
+      "frameWidth": 184,
+      "frameHeight": 195,
+      "pixelWidth": 184,
+      "pixelHeight": 195,
+      "columns": 33,
+      "rows": 1,
+      "frames": 33,
+      "directions": 1,
+      "pivotX": 92,
+      "pivotY": 97.5,
+      "fps": 40,
+      "loop": false,
+      "layout": "linear_frame_index_in_row_major_atlas",
+      "sourceFrameCycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "sha256": "d051a46fdf524d5a7196d00000dd63e802bac69762eeaec418e0d6d8ed0040df",
+      "mode": "source_effect",
+      "source": "SPRITES.as; client/scripts/com/monsters/siege/weapons/Decoy.as",
+      "removeAtFrame": 33
+    },
+    "vacuumEnd": {
+      "texture": "siegeimages/vacuum-end.png",
+      "textureWidth": 780,
+      "textureHeight": 52,
+      "frameWidth": 52,
+      "frameHeight": 52,
+      "pixelWidth": 52,
+      "pixelHeight": 52,
+      "columns": 15,
+      "rows": 1,
+      "frames": 15,
+      "directions": 1,
+      "pivotX": 26,
+      "pivotY": 52,
+      "fps": 40,
+      "loop": true,
+      "layout": "linear_frame_index_in_row_major_atlas",
+      "sourceFrameCycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "sha256": "3a34f7821b1d56efc61a53c55c1eff0d6e54b25ea22c4dee0cc32dfd98ed548b",
+      "mode": "source_effect",
+      "source": "SPRITES.as; client/scripts/com/monsters/siege/weapons/VacuumHose.as",
+      "arrivalSeconds": 2,
+      "removalSeconds": 2,
+      "ease": "Expo.easeOut",
+      "arrivalStartY": -400,
+      "settledYRelativeToSpout": -50,
+      "firstTickFrame": 1,
+      "framePauseWhenLootCapped": true,
+      "staleUnusedSourceUrls": [
+        "siegeimages/anim1.bottom.png",
+        "siegeimages/anim1.top.png"
+      ]
+    },
+    "vacuumPipe": {
+      "texture": "siegeimages/vacuum-pipe.png",
+      "textureWidth": 390,
+      "textureHeight": 97,
+      "frameWidth": 26,
+      "frameHeight": 97,
+      "pixelWidth": 26,
+      "pixelHeight": 97,
+      "columns": 15,
+      "rows": 1,
+      "frames": 15,
+      "directions": 1,
+      "pivotX": 13,
+      "pivotY": 97,
+      "fps": 40,
+      "loop": true,
+      "layout": "linear_frame_index_in_row_major_atlas",
+      "sourceFrameCycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "sha256": "08adc1b39c12b00fbbc6b2f3906ca17b1ea04a16c5fb8a82a5a357b31d3d54d9",
+      "mode": "source_effect",
+      "source": "SPRITES.as; client/scripts/com/monsters/siege/weapons/VacuumHose.as",
+      "arrivalSeconds": 2,
+      "removalSeconds": 2,
+      "ease": "Expo.easeOut",
+      "arrivalStartY": -400,
+      "settledYRelativeToSpout": -50,
+      "firstTickFrame": 1,
+      "framePauseWhenLootCapped": true,
+      "staleUnusedSourceUrls": [
+        "siegeimages/anim1.bottom.png",
+        "siegeimages/anim1.top.png"
+      ],
+      "segmentHeightPixels": 97,
+      "initialEndHeightPixels": 52,
+      "sourceExtent": "-GLOBAL._mapHeight",
+      "nativePolicy": "Bound and pool local segments to the visible terrain; never replicate individual pipes."
+    }
+  },
+  "sounds": {
+    "jarLand": [
+      {
+        "sourceId": "othersounds/jar_land_2.mp3",
+        "original": "sounds/othersounds/jar_land_2.mp3",
+        "playback": "sounds/othersounds/jar_land_2.wav",
+        "sha256Original": "394d231b3ee40215f45862f858dc1afb5bdb0140a74062a3f67bfc76a189e7c8",
+        "sha256Playback": "be7e33317cf1522429fec2b8eaa55da160856725d68a9dc406f5f425ae438c93",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 50554
+      }
+    ],
+    "jarCrack": [
+      {
+        "sourceId": "othersounds/glass_cracking_1.mp3",
+        "original": "sounds/othersounds/glass_cracking_1.mp3",
+        "playback": "sounds/othersounds/glass_cracking_1.wav",
+        "sha256Original": "743c28f41527e58175e2f2df14c23a4790f49a2aa3a11dedc65415605047ad7f",
+        "sha256Playback": "999faa35efc3db45f50f8e578672bd2eff3cd3a16353c885ff56ce96ba77946c",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 23890
+      },
+      {
+        "sourceId": "othersounds/glass_cracking_2.mp3",
+        "original": "sounds/othersounds/glass_cracking_2.mp3",
+        "playback": "sounds/othersounds/glass_cracking_2.wav",
+        "sha256Original": "edea993a694bd8bc5b1a3e323e97aac714e364fb9e49a88a667a3342901de63c",
+        "sha256Playback": "7afb1ee4a11dc66ab7fa0d6faf5805b23cd2283efbe677e7b6a0f97678df0ffa",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 18634
+      },
+      {
+        "sourceId": "othersounds/glass_cracking_3.mp3",
+        "original": "sounds/othersounds/glass_cracking_3.mp3",
+        "playback": "sounds/othersounds/glass_cracking_3.wav",
+        "sha256Original": "233780528b360acd3c5fdeacbb6a742c3ffd1f0bf52b5e46d73e7c9bdb2ed063",
+        "sha256Playback": "5200ad49877c481d325eddb06a09d9b7b63484cf410eed3e088d5772bb152455",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 19274
+      },
+      {
+        "sourceId": "othersounds/glass_cracking_4.mp3",
+        "original": "sounds/othersounds/glass_cracking_4.mp3",
+        "playback": "sounds/othersounds/glass_cracking_4.wav",
+        "sha256Original": "17f646d420c93d892c6d75effc25c6317295aa823076aae678b6e192a8484249",
+        "sha256Playback": "2b6b1724833d1c06f8549ea666f104c7828b78625b7cd4cd52035ee58d2e519b",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 25714
+      }
+    ],
+    "jarBreak": [
+      {
+        "sourceId": "othersounds/glass_explode_1.mp3",
+        "original": "sounds/othersounds/glass_explode_1.mp3",
+        "playback": "sounds/othersounds/glass_explode_1.wav",
+        "sha256Original": "053369d39b17d469865b99b0c98b1731a5da357ee1112d6e0855425377014cc4",
+        "sha256Playback": "4f3c71569d6907903cb6e3821331d667185a37653a2401d5a9dafe5b3eee2748",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 60618
+      },
+      {
+        "sourceId": "othersounds/glass_explode_2.mp3",
+        "original": "sounds/othersounds/glass_explode_2.mp3",
+        "playback": "sounds/othersounds/glass_explode_2.wav",
+        "sha256Original": "525fda65b457d311ef7a39e75d4d2ab42f09bae4dc5516dea42424e8af1c5039",
+        "sha256Playback": "7c06bbc2014a4d1a2d4c32d5b2909559c51dd464cf3461237b3251e1e09143e4",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 49954
+      }
+    ],
+    "decoyLand": [
+      {
+        "sourceId": "othersounds/decoyLandSound.mp3",
+        "original": "sounds/othersounds/decoyLandSound.mp3",
+        "playback": "sounds/othersounds/decoyLandSound.wav",
+        "sha256Original": "86eccfa62c7a2a2db9ae5ea31bdceb5316b340d8470d22734bb6f5b67115441d",
+        "sha256Playback": "ae3875769460f154c324ca852182c8ae665e996aee1dbf06a45462c18fe03deb",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 123786
+      }
+    ],
+    "decoyLoop": [
+      {
+        "sourceId": "othersounds/decoyLoopingSound.mp3",
+        "original": "sounds/othersounds/decoyLoopingSound.mp3",
+        "playback": "sounds/othersounds/decoyLoopingSound.wav",
+        "sha256Original": "276aceca556d4d1c398ae6b3135e7e37c58f1780273fbdcd2c81bfe3821edfc0",
+        "sha256Playback": "55df25329e36488bbf3eb2ddf3201f6f2cbdceac7612af3deaacd5645f76c08a",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 229552
+      }
+    ],
+    "decoyExplosion": [
+      {
+        "sourceId": "othersounds/decoyExplosionSound.mp3",
+        "original": "sounds/othersounds/decoyExplosionSound.mp3",
+        "playback": "sounds/othersounds/decoyExplosionSound.wav",
+        "sha256Original": "d04b13fea467b0296f3d2f8b70d1d35b2069b5f095b32719007f5bf89560c583",
+        "sha256Playback": "b6ae9214dcc551adc9b847e447f0647b3e07bc18717b0e5d9db20bfa1a018b83",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 132360
+      }
+    ],
+    "vacuumStart": [
+      {
+        "sourceId": "othersounds/vacuumstart.mp3",
+        "original": "sounds/othersounds/vacuumstart.mp3",
+        "playback": "sounds/othersounds/vacuumstart.wav",
+        "sha256Original": "dc726f0484f6ef7d4e77cf2cde5d94c8477cc2c00ebf662f3c04b6ca026ecb0e",
+        "sha256Playback": "df167fdf032438bc73cdba278d8096742c96a03e1779de335f820d9a211ca2eb",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 47232
+      }
+    ],
+    "vacuumLoop": [
+      {
+        "sourceId": "othersounds/vacuumloop.mp3",
+        "original": "sounds/othersounds/vacuumloop.mp3",
+        "playback": "sounds/othersounds/vacuumloop.wav",
+        "sha256Original": "9c45bcae874f77a685656ac35eb8ab3d09d155c74cf533ab417fac1c819addff",
+        "sha256Playback": "8817bea5d10dca5c18602caeb92c5d17a7f802da1b0299ddf33db8ed374869ba",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 46080
+      }
+    ],
+    "vacuumStop": [
+      {
+        "sourceId": "othersounds/vacuumloopoff.mp3",
+        "original": "sounds/othersounds/vacuumloopoff.mp3",
+        "playback": "sounds/othersounds/vacuumloopoff.wav",
+        "sha256Original": "f4c6599039516dabf3fa0c35d44bc23a34f938df60091dc550b9cc691b635c37",
+        "sha256Playback": "dca60056967488c0eaa89252027024ae1b7cb7713e6f7e50fa63b71aac4d4691",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 39168
+      }
+    ],
+    "vacuumBroken": [
+      {
+        "sourceId": "othersounds/vacuumbroken.mp3",
+        "original": "sounds/othersounds/vacuumbroken.mp3",
+        "playback": "sounds/othersounds/vacuumbroken.wav",
+        "sha256Original": "e019e34c70ed704324af99c133e742239cf87d79ad60b06a3f368f0c95113616",
+        "sha256Playback": "b8af701a6fdbf315bd91f1c25ee4a463da886d487a6bea4ceb4e938810be87c5",
+        "channels": 1,
+        "sampleRate": 44100,
+        "sampleWidth": 2,
+        "frames": 123264
+      }
+    ]
+  },
+  "weaponCards": {
+    "decoy": {
+      "button": {
+        "texture": "siegebuttons/decoy.png",
+        "pixelWidth": 50,
+        "pixelHeight": 50
+      },
+      "portrait": {
+        "texture": "popups/siege_icon_decoy.png",
+        "pixelWidth": 150,
+        "pixelHeight": 150
+      },
+      "missionIcon": {
+        "texture": "missionicon/icon_siegeweapon_decoy.v2.png",
+        "pixelWidth": 40,
+        "pixelHeight": 32
+      }
+    },
+    "jars": {
+      "button": {
+        "texture": "siegebuttons/jars.png",
+        "pixelWidth": 50,
+        "pixelHeight": 50
+      },
+      "portrait": {
+        "texture": "popups/siege_icon_jars.png",
+        "pixelWidth": 120,
+        "pixelHeight": 120
+      },
+      "missionIcon": {
+        "texture": "missionicon/icon_siegeweapon_jars.v2.png",
+        "pixelWidth": 40,
+        "pixelHeight": 32
+      }
+    },
+    "vacuum": {
+      "button": {
+        "texture": "siegebuttons/vacuum.png",
+        "pixelWidth": 50,
+        "pixelHeight": 50
+      },
+      "portrait": {
+        "texture": "popups/siege_icon_vacuum.png",
+        "pixelWidth": 150,
+        "pixelHeight": 150
+      },
+      "missionIcon": {
+        "texture": "missionicon/icon_siegeweapon_vacuum.v2.png",
+        "pixelWidth": 40,
+        "pixelHeight": 32
+      }
+    }
+  },
+  "ui": {
+    "frame": {
+      "texture": "source_client/shapes/225.png",
+      "pixelWidth": 762,
+      "pixelHeight": 522
+    },
+    "tab": {
+      "texture": "source_client/shapes/486.png",
+      "pixelWidth": 66,
+      "pixelHeight": 31
+    },
+    "previewBorder": {
+      "texture": "source_client/shapes/1590.png",
+      "pixelWidth": 403,
+      "pixelHeight": 178
+    },
+    "listBorder": {
+      "texture": "source_client/shapes/1596.png",
+      "pixelWidth": 212,
+      "pixelHeight": 392
+    },
+    "battleIconBackground": {
+      "texture": "source_client/shapes/1733.png",
+      "pixelWidth": 100,
+      "pixelHeight": 100
+    },
+    "battleBar": {
+      "texture": "source_client/shapes/2103.png",
+      "pixelWidth": 133,
+      "pixelHeight": 42
+    },
+    "starOn": {
+      "texture": "source_client/shapes/2411.png",
+      "pixelWidth": 11,
+      "pixelHeight": 10
+    },
+    "starOff": {
+      "texture": "source_client/shapes/2412.png",
+      "pixelWidth": 11,
+      "pixelHeight": 10
+    }
+  },
+  "uiSourceTrace": {
+    "source": "client/scripts/_assets/assets.swf",
+    "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+    "symbols": {
+      "SIEGEBUILDINGPOPUP_CLIP": 1599,
+      "SiegeBuildingPopup_ListItem_CLIP": 2416,
+      "SIEGEWEAPONPOPUP_view": 2124,
+      "frame3_CLIP": 226,
+      "ResourcePackage_CLIP": 1812
+    },
+    "firstFramePlacements": {
+      "1599": [
+        {
+          "depth": 1,
+          "symbol": 226,
+          "matrix": [
+            0.9473876953125,
+            0.0,
+            0.0,
+            0.96148681640625,
+            -360.0,
+            -240.0
+          ],
+          "name": "mcFrame"
+        },
+        {
+          "depth": 3,
+          "symbol": 491,
+          "matrix": [
+            3.84625244140625,
+            0.0,
+            0.0,
+            1.66668701171875,
+            -280.0,
+            -218.8
+          ],
+          "name": "tab_siegelab"
+        },
+        {
+          "depth": 6,
+          "symbol": 491,
+          "matrix": [
+            3.8461761474609375,
+            0.0,
+            0.0,
+            1.66668701171875,
+            10.0,
+            -218.8
+          ],
+          "name": "tab_siegefactory"
+        },
+        {
+          "depth": 9,
+          "symbol": 1569,
+          "matrix": [
+            1.066650390625,
+            0.0,
+            0.0,
+            1.0,
+            -335.0,
+            -183.8
+          ],
+          "name": "window"
+        },
+        {
+          "depth": 13,
+          "symbol": 1570,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -318.0,
+            2.0
+          ],
+          "name": "tNotice"
+        },
+        {
+          "depth": 14,
+          "symbol": 1571,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -86.0,
+            158.2
+          ],
+          "name": "tWarning"
+        },
+        {
+          "depth": 15,
+          "symbol": 1575,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -88.0,
+            153.5
+          ],
+          "name": "mcInstant"
+        },
+        {
+          "depth": 24,
+          "symbol": 1576,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -88.1,
+            193.5
+          ],
+          "name": "mcResources"
+        },
+        {
+          "depth": 46,
+          "symbol": 1580,
+          "matrix": [
+            2.4999847412109375,
+            0.0,
+            0.0,
+            1.6666259765625,
+            -88.0,
+            196.2
+          ],
+          "name": "mcTime"
+        },
+        {
+          "depth": 53,
+          "symbol": 1581,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -86.0,
+            203.2
+          ],
+          "name": "mcTimeTxt"
+        },
+        {
+          "depth": 54,
+          "symbol": 1582,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -86.0,
+            19.75
+          ],
+          "name": "tTitle"
+        },
+        {
+          "depth": 55,
+          "symbol": 1583,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            72.0,
+            19.75
+          ],
+          "name": "tTitleReady"
+        },
+        {
+          "depth": 56,
+          "symbol": 1580,
+          "matrix": [
+            1.2999725341796875,
+            0.0,
+            0.0,
+            1.111083984375,
+            182.0,
+            96.2
+          ],
+          "name": "stat3_bar"
+        },
+        {
+          "depth": 63,
+          "symbol": 1580,
+          "matrix": [
+            1.2999725341796875,
+            0.0,
+            0.0,
+            1.111083984375,
+            182.0,
+            62.2
+          ],
+          "name": "stat2_bar"
+        },
+        {
+          "depth": 70,
+          "symbol": 1580,
+          "matrix": [
+            1.2999725341796875,
+            0.0,
+            0.0,
+            1.111083984375,
+            182.0,
+            28.2
+          ],
+          "name": "stat1_bar"
+        },
+        {
+          "depth": 77,
+          "symbol": 1584,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            186.0,
+            98.2
+          ],
+          "name": "stat3_bartxt"
+        },
+        {
+          "depth": 78,
+          "symbol": 1584,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            186.0,
+            64.2
+          ],
+          "name": "stat2_bartxt"
+        },
+        {
+          "depth": 79,
+          "symbol": 1584,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            186.0,
+            30.2
+          ],
+          "name": "stat1_bartxt"
+        },
+        {
+          "depth": 80,
+          "symbol": 1585,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            181.5,
+            86.2
+          ],
+          "name": "stat3_label"
+        },
+        {
+          "depth": 81,
+          "symbol": 1586,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            181.5,
+            52.2
+          ],
+          "name": "stat2_label"
+        },
+        {
+          "depth": 82,
+          "symbol": 1587,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            181.5,
+            16.45
+          ],
+          "name": "stat1_label"
+        },
+        {
+          "depth": 83,
+          "symbol": 1588,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -86.0,
+            43.2
+          ],
+          "name": "tDesc"
+        },
+        {
+          "depth": 84,
+          "symbol": 13,
+          "matrix": [
+            2.1536102294921875,
+            0.0,
+            0.0,
+            1.0,
+            171.0,
+            196.2
+          ],
+          "name": "bCancel"
+        },
+        {
+          "depth": 87,
+          "symbol": 13,
+          "matrix": [
+            2.1536102294921875,
+            0.0,
+            0.0,
+            1.0,
+            170.0,
+            195.0
+          ],
+          "name": "bMap"
+        },
+        {
+          "depth": 90,
+          "symbol": 1591,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -88.0,
+            -165.0
+          ],
+          "name": "videoCanvas_mc"
+        },
+        {
+          "depth": 94,
+          "symbol": 1593,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -315.0,
+            -165.0
+          ],
+          "name": "weaponContainer_mask",
+          "clipDepth": 98
+        },
+        {
+          "depth": 96,
+          "symbol": 1593,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -315.0,
+            -163.8
+          ],
+          "name": "weaponContainer_mc"
+        },
+        {
+          "depth": 100,
+          "symbol": 1595,
+          "matrix": [
+            1.25,
+            0.0,
+            0.0,
+            1.1142578125,
+            -125.0,
+            -163.8
+          ],
+          "name": "scroller"
+        },
+        {
+          "depth": 102,
+          "symbol": 1597,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -315.0,
+            -165.0
+          ],
+          "name": "weaponContainer_frame"
+        },
+        {
+          "depth": 104,
+          "symbol": 1598,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -273.0,
+            -207.8
+          ],
+          "name": "title_siegelab"
+        },
+        {
+          "depth": 105,
+          "symbol": 1598,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            17.0,
+            -207.8
+          ],
+          "name": "title_siegefactory"
+        }
+      ],
+      "2416": [
+        {
+          "depth": 1,
+          "symbol": 59,
+          "matrix": [
+            10.49993896484375,
+            0.0,
+            0.0,
+            2.9998626708984375,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "depth": 2,
+          "symbol": 1488,
+          "matrix": [
+            0.384613037109375,
+            0.0,
+            0.0,
+            0.538787841796875,
+            5.0,
+            22.65
+          ],
+          "clipDepth": 6
+        },
+        {
+          "depth": 3,
+          "symbol": 236,
+          "matrix": [
+            0.4999847412109375,
+            0.0,
+            0.0,
+            1.6666717529296875,
+            5.0,
+            5.0
+          ]
+        },
+        {
+          "depth": 4,
+          "symbol": 60,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            5.0,
+            5.0
+          ],
+          "name": "mcImage"
+        },
+        {
+          "depth": 7,
+          "symbol": 2407,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "depth": 8,
+          "symbol": 1350,
+          "matrix": [
+            1.25,
+            0.0,
+            0.0,
+            1.0,
+            60.0,
+            33.55
+          ],
+          "name": "mcTime"
+        },
+        {
+          "depth": 13,
+          "symbol": 2408,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            62.0,
+            36.0
+          ],
+          "name": "tTime"
+        },
+        {
+          "depth": 14,
+          "symbol": 2409,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            62.0,
+            7.0
+          ],
+          "name": "tLabel"
+        },
+        {
+          "depth": 15,
+          "symbol": 2410,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            62.0,
+            19.5
+          ],
+          "name": "tDescription"
+        },
+        {
+          "depth": 16,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            60.0,
+            20.0
+          ],
+          "name": "star1"
+        },
+        {
+          "depth": 18,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            72.85,
+            20.0
+          ],
+          "name": "star2"
+        },
+        {
+          "depth": 20,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            85.8,
+            20.0
+          ],
+          "name": "star3"
+        },
+        {
+          "depth": 22,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            98.55,
+            20.0
+          ],
+          "name": "star4"
+        },
+        {
+          "depth": 24,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            111.5,
+            20.0
+          ],
+          "name": "star5"
+        },
+        {
+          "depth": 26,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            124.4,
+            20.0
+          ],
+          "name": "star6"
+        },
+        {
+          "depth": 28,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            137.15,
+            20.0
+          ],
+          "name": "star7"
+        },
+        {
+          "depth": 30,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            150.15,
+            20.0
+          ],
+          "name": "star8"
+        },
+        {
+          "depth": 32,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            163.0,
+            20.0
+          ],
+          "name": "star9"
+        },
+        {
+          "depth": 34,
+          "symbol": 2413,
+          "matrix": [
+            1.073333740234375,
+            0.0,
+            0.0,
+            1.0694580078125,
+            175.95,
+            20.0
+          ],
+          "name": "star10"
+        },
+        {
+          "depth": 36,
+          "symbol": 2414,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            62.0,
+            34.0
+          ],
+          "name": "tReady"
+        },
+        {
+          "depth": 37,
+          "symbol": 2415,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "2124": [
+        {
+          "depth": 1,
+          "symbol": 2106,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -368.0,
+            91.0
+          ],
+          "name": "_bar"
+        },
+        {
+          "depth": 10,
+          "symbol": 2107,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -338.55,
+            52.0
+          ],
+          "name": "_iconbg"
+        },
+        {
+          "depth": 12,
+          "symbol": 60,
+          "matrix": [
+            1.000335693359375,
+            0.0,
+            0.0,
+            1.000335693359375,
+            -318.0,
+            61.0
+          ],
+          "name": "_image"
+        },
+        {
+          "depth": 14,
+          "symbol": 2108,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -321.75,
+            123.0
+          ],
+          "name": "txtName"
+        },
+        {
+          "depth": 15,
+          "symbol": 2110,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            -313.85,
+            71.25
+          ],
+          "name": "timeLeftMC"
+        }
+      ],
+      "226": [
+        {
+          "depth": 1,
+          "symbol": 225,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "1812": [
+        {
+          "depth": 1,
+          "symbol": 1802,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            2.85,
+            6.0
+          ],
+          "name": "mcShadow"
+        },
+        {
+          "depth": 3,
+          "symbol": 1811,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "name": "mcDot"
+        }
+      ],
+      "491": [
+        {
+          "depth": 2,
+          "symbol": 486,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "1591": [
+        {
+          "depth": 1,
+          "symbol": 1589,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "name": "container"
+        },
+        {
+          "depth": 3,
+          "symbol": 1590,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "1597": [
+        {
+          "depth": 1,
+          "symbol": 1596,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "2106": [
+        {
+          "depth": 1,
+          "symbol": 2103,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "depth": 2,
+          "symbol": 1350,
+          "matrix": [
+            1.1999969482421875,
+            0.0,
+            0.0,
+            0.77777099609375,
+            22.0,
+            22.0
+          ],
+          "name": "timebar"
+        },
+        {
+          "depth": 7,
+          "symbol": 2104,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            2.0,
+            21.6
+          ],
+          "name": "_tB"
+        },
+        {
+          "depth": 8,
+          "symbol": 2105,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            2.0,
+            12.0
+          ],
+          "name": "_tA"
+        }
+      ],
+      "2107": [
+        {
+          "depth": 1,
+          "symbol": 1733,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "2413": [
+        {
+          "depth": 1,
+          "symbol": 2411,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "1811": [
+        {
+          "depth": 1,
+          "symbol": 1803,
+          "matrix": [
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "shapeBoundsPixels": {
+      "225": [
+        -0.5,
+        760.5,
+        -0.5,
+        520.5
+      ],
+      "486": [
+        0.0,
+        65.0,
+        0.0,
+        30.0
+      ],
+      "1590": [
+        -1.0,
+        401.0,
+        -1.0,
+        176.0
+      ],
+      "1596": [
+        -0.5,
+        210.5,
+        -0.5,
+        390.5
+      ],
+      "1733": [
+        0.0,
+        99.0,
+        0.0,
+        99.0
+      ],
+      "2103": [
+        14.7,
+        147.35,
+        -0.5,
+        40.5
+      ],
+      "2411": [
+        -0.25,
+        10.25,
+        -0.25,
+        9.6
+      ],
+      "2412": [
+        -0.25,
+        10.25,
+        -0.25,
+        9.6
+      ],
+      "1803": [
+        -5.5,
+        5.5,
+        -5.5,
+        5.5
+      ],
+      "1804": [
+        -5.5,
+        5.5,
+        -5.5,
+        5.5
+      ],
+      "1805": [
+        -5.5,
+        5.5,
+        -5.5,
+        5.5
+      ],
+      "1806": [
+        -5.5,
+        5.5,
+        -5.5,
+        5.5
+      ]
+    },
+    "popupLogicalSize": [
+      720,
+      500
+    ],
+    "weaponListSize": [
+      210,
+      390
+    ],
+    "weaponRowSize": [
+      210,
+      60
+    ],
+    "weaponPortraitSize": [
+      50,
+      50
+    ],
+    "previewSize": [
+      400,
+      175
+    ],
+    "note": "Coordinates are original Flash local pixels. Native text and interactions are supplied separately."
+  },
+  "vacuumLoot": {
+    "resources": {
+      "twigs": {
+        "texture": "source_client/shapes/1803.png",
+        "pixelWidth": 12,
+        "pixelHeight": 12,
+        "textureWidth": 12,
+        "textureHeight": 12,
+        "frameWidth": 12,
+        "frameHeight": 12,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "directions": 1,
+        "pivotX": 5.5,
+        "pivotY": 5.5,
+        "fps": 0,
+        "loop": false
+      },
+      "pebbles": {
+        "texture": "source_client/shapes/1804.png",
+        "pixelWidth": 12,
+        "pixelHeight": 12,
+        "textureWidth": 12,
+        "textureHeight": 12,
+        "frameWidth": 12,
+        "frameHeight": 12,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "directions": 1,
+        "pivotX": 5.5,
+        "pivotY": 5.5,
+        "fps": 0,
+        "loop": false
+      },
+      "putty": {
+        "texture": "source_client/shapes/1805.png",
+        "pixelWidth": 12,
+        "pixelHeight": 12,
+        "textureWidth": 12,
+        "textureHeight": 12,
+        "frameWidth": 12,
+        "frameHeight": 12,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "directions": 1,
+        "pivotX": 5.5,
+        "pivotY": 5.5,
+        "fps": 0,
+        "loop": false
+      },
+      "goo": {
+        "texture": "source_client/shapes/1806.png",
+        "pixelWidth": 12,
+        "pixelHeight": 12,
+        "textureWidth": 12,
+        "textureHeight": 12,
+        "frameWidth": 12,
+        "frameHeight": 12,
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "directions": 1,
+        "pivotX": 5.5,
+        "pivotY": 5.5,
+        "fps": 0,
+        "loop": false
+      }
+    },
+    "sourceClass": "ParticleVacuumLoot.as",
+    "durationSeconds": 1,
+    "randomHorizontalPixels": 10,
+    "riseRelativeToTownHallSpout": -200,
+    "ease": "Sine.easeIn",
+    "sourceShadowVisible": false,
+    "storageSpout": [
+      -28,
+      -58
+    ],
+    "townHallSpout": [
+      1,
+      -67
+    ]
+  },
+  "inputs": {
+    "buildings/siegefactory/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/siegefactory/shadow.1.jpg",
+      "sha256": "f4f632ae54534c941ba4dd2b917541f6f5a7da0ff8071adddcf003fe024d9bc4",
+      "bytes": 1839,
+      "width": 171,
+      "height": 88
+    },
+    "buildings/siegefactory/top.1.v3.png": {
+      "source": "server/public/assets/buildings/siegefactory/top.1.v3.png",
+      "sha256": "b238b155fd9152d40dc92593a182baf60d581f9091e16d8b4018a928dec98d6e",
+      "bytes": 26714,
+      "width": 153,
+      "height": 112
+    },
+    "buildings/siegefactory/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/siegefactory/anim.1.v2.png",
+      "sha256": "e6ac9b4e9acc5b62cb494d0e0659f614224ab1d0cd9f221e86cc8939c9de472a",
+      "bytes": 193838,
+      "width": 4515,
+      "height": 77
+    },
+    "buildings/siegefactory/top.1.damaged.v3.png": {
+      "source": "server/public/assets/buildings/siegefactory/top.1.damaged.v3.png",
+      "sha256": "886c8a8e8f4c61016a53579f8db910defd630e6a8132af6df16aed1dc72432ce",
+      "bytes": 56647,
+      "width": 153,
+      "height": 179
+    },
+    "buildings/siegefactory/top.1.destroyed.png": {
+      "source": "server/public/assets/buildings/siegefactory/top.1.destroyed.png",
+      "sha256": "16511b7cd3550becf8d2b511a673c346c5517948043680f9dc0a25d45f58e2f3",
+      "bytes": 41243,
+      "width": 153,
+      "height": 131
+    },
+    "buildingbuttons/seige_factory.jpg": {
+      "source": "server/public/assets/buildingbuttons/seige_factory.jpg",
+      "sha256": "161d2cc0506dd2cab72d11d793b230fdb8f64c2cfbbe1580a20f42cd8c4bd59c",
+      "bytes": 11718,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/siegelab/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/siegelab/shadow.1.jpg",
+      "sha256": "6828f2de280afbabd64b2619a7e510a6b557c9a2ca5411f069ea85aa34c0df37",
+      "bytes": 1758,
+      "width": 188,
+      "height": 82
+    },
+    "buildings/siegelab/top.1.v6.png": {
+      "source": "server/public/assets/buildings/siegelab/top.1.v6.png",
+      "sha256": "c46395055bc368b02098b494e3efc9ea2a3d3aca63e79bc62dea891a929d8321",
+      "bytes": 19332,
+      "width": 148,
+      "height": 156
+    },
+    "buildings/siegelab/anim1.v4.png": {
+      "source": "server/public/assets/buildings/siegelab/anim1.v4.png",
+      "sha256": "e6e7a645b456c07d6c678c14abcf6e4e3741e414a73d8ecf80088765563c6c8d",
+      "bytes": 48006,
+      "width": 2580,
+      "height": 39
+    },
+    "buildings/siegelab/anim2.v3.png": {
+      "source": "server/public/assets/buildings/siegelab/anim2.v3.png",
+      "sha256": "cc9335ec55cb7371428b91bb55efcd0e988eb2369cc5497f27b4ac51b5e29147",
+      "bytes": 217345,
+      "width": 3540,
+      "height": 100
+    },
+    "buildings/siegelab/anim3.v3.png": {
+      "source": "server/public/assets/buildings/siegelab/anim3.v3.png",
+      "sha256": "333f699728929f5b267525c93eeb60e3d0085fc0cc7c3ffe700923dc6aaf2f2f",
+      "bytes": 31247,
+      "width": 2280,
+      "height": 40
+    },
+    "buildings/siegelab/top.1.damaged.v4.png": {
+      "source": "server/public/assets/buildings/siegelab/top.1.damaged.v4.png",
+      "sha256": "9d8ea7c21e9916ecc618e3b2b1d3875266448c76601ef08a6da2c410e11991fb",
+      "bytes": 51374,
+      "width": 131,
+      "height": 188
+    },
+    "buildings/siegelab/top.1.destroyed.png": {
+      "source": "server/public/assets/buildings/siegelab/top.1.destroyed.png",
+      "sha256": "212ab173b17c88835ab544e7251f08d9e9e210167ca1e0d3ad37542bdee59cf3",
+      "bytes": 38004,
+      "width": 131,
+      "height": 124
+    },
+    "buildingbuttons/siege_lab.jpg": {
+      "source": "server/public/assets/buildingbuttons/siege_lab.jpg",
+      "sha256": "837b1295974597b2d49ce5c0a0389696eec84fb2880732b469eb2370b312049b",
+      "bytes": 11493,
+      "width": 120,
+      "height": 160
+    },
+    "siegeimages/jar_anim.v2.png": {
+      "source": "server/public/assets/siegeimages/jar_anim.v2.png",
+      "sha256": "f565b93a3705c7e490c947bca49f7df697286aa4d1f956bc0cb3e8d95cd99607",
+      "bytes": 496410,
+      "width": 3749,
+      "height": 150
+    },
+    "siegeimages/decoy_wave_anim.png": {
+      "source": "server/public/assets/siegeimages/decoy_wave_anim.png",
+      "sha256": "ef5cb67ad1af7030ee81aee9fa5dcbe8f040fe36c0f999c2c898ba59d230455a",
+      "bytes": 209478,
+      "width": 2745,
+      "height": 70
+    },
+    "siegeimages/decoy_fuse_anim.png": {
+      "source": "server/public/assets/siegeimages/decoy_fuse_anim.png",
+      "sha256": "06a633159588a15dbcd3512082d0a33f8e867f8fca3b51f37f245b01dedf51cb",
+      "bytes": 31882,
+      "width": 924,
+      "height": 49
+    },
+    "siegeimages/decoy_explosion_anim.png": {
+      "source": "server/public/assets/siegeimages/decoy_explosion_anim.png",
+      "sha256": "d051a46fdf524d5a7196d00000dd63e802bac69762eeaec418e0d6d8ed0040df",
+      "bytes": 1677399,
+      "width": 6072,
+      "height": 195
+    },
+    "siegeimages/vacuum-end.png": {
+      "source": "server/public/assets/siegeimages/vacuum-end.png",
+      "sha256": "3a34f7821b1d56efc61a53c55c1eff0d6e54b25ea22c4dee0cc32dfd98ed548b",
+      "bytes": 38516,
+      "width": 780,
+      "height": 52
+    },
+    "siegeimages/vacuum-pipe.png": {
+      "source": "server/public/assets/siegeimages/vacuum-pipe.png",
+      "sha256": "08adc1b39c12b00fbbc6b2f3906ca17b1ea04a16c5fb8a82a5a357b31d3d54d9",
+      "bytes": 59916,
+      "width": 390,
+      "height": 97
+    },
+    "source_client/shapes/1803.png": {
+      "source": "client/shapes/1803.png",
+      "sha256": "403702eded4efa5253cb7c64bf4ad3743c147febdc4eb785b181160f6c3738e5",
+      "bytes": 349,
+      "width": 12,
+      "height": 12
+    },
+    "source_client/shapes/1804.png": {
+      "source": "client/shapes/1804.png",
+      "sha256": "f291dd6ce53735cf374dc02bb8dfaa7905245ad7299912c1c4d2a41dbe2b22e4",
+      "bytes": 323,
+      "width": 12,
+      "height": 12
+    },
+    "source_client/shapes/1805.png": {
+      "source": "client/shapes/1805.png",
+      "sha256": "2cda4050a8407fab09797f3d991254c9c52c096a4d591c4fb3cd48587427ba31",
+      "bytes": 368,
+      "width": 12,
+      "height": 12
+    },
+    "source_client/shapes/1806.png": {
+      "source": "client/shapes/1806.png",
+      "sha256": "172ae5cc558ae8ee4f0ab78c18f413fb585b093a017339c41210921771353e41",
+      "bytes": 355,
+      "width": 12,
+      "height": 12
+    },
+    "source_client/shapes/225.png": {
+      "source": "client/shapes/225.png",
+      "sha256": "c1972afde6b21d813702193e596730790054bc1d18432f3590057f5eb6fe26d2",
+      "bytes": 4015,
+      "width": 762,
+      "height": 522
+    },
+    "source_client/shapes/486.png": {
+      "source": "client/shapes/486.png",
+      "sha256": "72a8c720d3ffafbca897f8168931654e5b78b4f9630bbdcfb32e51ba97a79487",
+      "bytes": 263,
+      "width": 66,
+      "height": 31
+    },
+    "source_client/shapes/1590.png": {
+      "source": "client/shapes/1590.png",
+      "sha256": "347b55e6d18d7467687fae5ef0e0351452b9227f5e2286ac153d35cf3e5df7ff",
+      "bytes": 747,
+      "width": 403,
+      "height": 178
+    },
+    "source_client/shapes/1596.png": {
+      "source": "client/shapes/1596.png",
+      "sha256": "15b8fb5f695238d02b6d1f37ac29f27db05f624266b20f60912a6f13cad84118",
+      "bytes": 1187,
+      "width": 212,
+      "height": 392
+    },
+    "source_client/shapes/1733.png": {
+      "source": "client/shapes/1733.png",
+      "sha256": "e4572a3f02a31061446e25f1f696869f8400ab3a4446eb29206ebf14b0ba346e",
+      "bytes": 4708,
+      "width": 100,
+      "height": 100
+    },
+    "source_client/shapes/2103.png": {
+      "source": "client/shapes/2103.png",
+      "sha256": "7599a36a9983a4b45fedcc3fddcb5dff2a6772df3b96fa22543003c97f03768f",
+      "bytes": 337,
+      "width": 133,
+      "height": 42
+    },
+    "source_client/shapes/2411.png": {
+      "source": "client/shapes/2411.png",
+      "sha256": "03567ab63bbaa6b8cbb2d9cadcf03c158ddc15dda2922b7f4bdf24f367b434cd",
+      "bytes": 353,
+      "width": 11,
+      "height": 10
+    },
+    "source_client/shapes/2412.png": {
+      "source": "client/shapes/2412.png",
+      "sha256": "10b8cf29bc207066dac9fc7127cdd3904478401464eb245e5aeb07348f20c154",
+      "bytes": 335,
+      "width": 11,
+      "height": 10
+    },
+    "siegebuttons/decoy.png": {
+      "source": "server/public/assets/siegebuttons/decoy.png",
+      "sha256": "36b910954dc59568fbec08a8d44b321b5c91c0ae06c7910fa8c1800e0e6afe79",
+      "bytes": 7739,
+      "width": 50,
+      "height": 50
+    },
+    "popups/siege_icon_decoy.png": {
+      "source": "server/public/assets/popups/siege_icon_decoy.png",
+      "sha256": "ee0cf66e0fabee9083a489cf2a404b983f9b00360c4d96e206811009193b46be",
+      "bytes": 48056,
+      "width": 150,
+      "height": 150
+    },
+    "missionicon/icon_siegeweapon_decoy.v2.png": {
+      "source": "server/public/assets/missionicon/icon_siegeweapon_decoy.v2.png",
+      "sha256": "fbd88607583413690aa4c2bb959015349552ad44ebc8eba4509155f686baac2d",
+      "bytes": 3101,
+      "width": 40,
+      "height": 32
+    },
+    "siegebuttons/jars.png": {
+      "source": "server/public/assets/siegebuttons/jars.png",
+      "sha256": "49edab9b44cd5ab79a6be9d8f1c1c726450341daaf8fcaf890623a25523c1bef",
+      "bytes": 6699,
+      "width": 50,
+      "height": 50
+    },
+    "popups/siege_icon_jars.png": {
+      "source": "server/public/assets/popups/siege_icon_jars.png",
+      "sha256": "4c278a15aeedd6acea414c6053086e634de62f88c2679f7dc7b19d0915fd6fc3",
+      "bytes": 28278,
+      "width": 120,
+      "height": 120
+    },
+    "missionicon/icon_siegeweapon_jars.v2.png": {
+      "source": "server/public/assets/missionicon/icon_siegeweapon_jars.v2.png",
+      "sha256": "d8dd447152c57ae434087be7865c4bc34dd1a813d8a24093a549d3ac48092a0b",
+      "bytes": 2903,
+      "width": 40,
+      "height": 32
+    },
+    "siegebuttons/vacuum.png": {
+      "source": "server/public/assets/siegebuttons/vacuum.png",
+      "sha256": "67689f04af08128bf00826874bcafe20a735b1d9559a4679907d74879e21734b",
+      "bytes": 7185,
+      "width": 50,
+      "height": 50
+    },
+    "popups/siege_icon_vacuum.png": {
+      "source": "server/public/assets/popups/siege_icon_vacuum.png",
+      "sha256": "e7605f0243f6fcbe7cce0748fa2432f3e3ae00d6d031a928f785555807da3bec",
+      "bytes": 46182,
+      "width": 150,
+      "height": 150
+    },
+    "missionicon/icon_siegeweapon_vacuum.v2.png": {
+      "source": "server/public/assets/missionicon/icon_siegeweapon_vacuum.v2.png",
+      "sha256": "80f1d1ff5153fddb9e755cee922756505be75a0c25ad1b016bf9f5af216bd424",
+      "bytes": 5598,
+      "width": 40,
+      "height": 32
+    }
+  },
+  "sourceFiles": {
+    "client/scripts/com/monsters/siege/SiegeBuilding.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeBuilding.as",
+      "sha256": "bb90941f3a58c8648714758390adc0a47c4ed568b5dbbba5821402e2989e594b",
+      "bytes": 5187
+    },
+    "client/scripts/com/monsters/siege/SiegeFactory.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeFactory.as",
+      "sha256": "365e8a22d5339caac1950442deabdcd309be41f6aeca51751c188c968a5a2578",
+      "bytes": 7386
+    },
+    "client/scripts/com/monsters/siege/SiegeLab.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeLab.as",
+      "sha256": "9f9300f739f883446ace54ec87a6d2acb219651ec0fa374c9777f4368d33192a",
+      "bytes": 5977
+    },
+    "client/scripts/com/monsters/siege/SiegeBuildingPopup.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeBuildingPopup.as",
+      "sha256": "e5f92efea47b32f7aba33bb4486b16198b5c3cd5dbea17801dfffaffcc158f06",
+      "bytes": 34387
+    },
+    "client/scripts/com/monsters/siege/SiegeWeaponProperty.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeWeaponProperty.as",
+      "sha256": "8f4d6526ec91f83962499e42e9a1f90bc8982eaa0ec2cf84b837351ef84033a3",
+      "bytes": 1101
+    },
+    "client/scripts/com/monsters/siege/SiegeWeapons.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/SiegeWeapons.as",
+      "sha256": "c0f6736bcb28d87a03f0a5aa86b70013dade93d83b2e99bf58e92ba2ba029640",
+      "bytes": 6844
+    },
+    "client/scripts/com/monsters/siege/weapons/SiegeWeapon.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/SiegeWeapon.as",
+      "sha256": "d929643f232a4d7de8f9122d44eb4961faa35699b2ec679fce458d4920f03429",
+      "bytes": 10659
+    },
+    "client/scripts/com/monsters/siege/weapons/Decoy.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/Decoy.as",
+      "sha256": "94951417b6c32802c46a522a941b0a6d8f5cafabf19da25e0c2a8a9f8f6e8a2b",
+      "bytes": 15640
+    },
+    "client/scripts/com/monsters/siege/weapons/Jars.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/Jars.as",
+      "sha256": "ee530a3f5c5a8b80133b5d372c7fc153dd8f7bb46e603cd6bbfe1cf7c76acba2",
+      "bytes": 10161
+    },
+    "client/scripts/com/monsters/siege/weapons/Vacuum.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/Vacuum.as",
+      "sha256": "0a276f3cf72ae13cb9bdd6698677f8a78dcd02355379a471187748434786c0dc",
+      "bytes": 9782
+    },
+    "client/scripts/com/monsters/siege/weapons/VacuumHose.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/VacuumHose.as",
+      "sha256": "2ae6f4f0e9e27fc30166d1aab6462a3272fb6af3feab7adb242af222ee392d0f",
+      "bytes": 11919
+    },
+    "client/scripts/com/monsters/siege/weapons/IDurable.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/siege/weapons/IDurable.as",
+      "sha256": "de427b2a1ebb11f176b39788be2654de18b56839a6b1712e068fbb98267ab1bf",
+      "bytes": 174
+    },
+    "client/scripts/SIEGEWEAPONPOPUP.as": {
+      "file": "Original/Chaos/client/scripts/SIEGEWEAPONPOPUP.as",
+      "sha256": "5d8c0d1b4a0e94d32401524f1026c6fdc0bbc7afa38efa505821e3ef01e74c58",
+      "bytes": 19273
+    },
+    "client/scripts/ParticleVacuumLoot.as": {
+      "file": "Original/Chaos/client/scripts/ParticleVacuumLoot.as",
+      "sha256": "76d9588c28e987a3906adae0b6db402a9cddb2b7756329290289cbdbab5728c7",
+      "bytes": 2064
+    },
+    "client/scripts/INFERNOQUAKETOWER.as": {
+      "file": "Original/Chaos/client/scripts/INFERNOQUAKETOWER.as",
+      "sha256": "c0bead7b234019f14d0c0e6fe6bea7e5265ea90a140fca16a4afb9f9dfd3ffc4",
+      "bytes": 12894
+    },
+    "client/scripts/BUILDING14.as": {
+      "file": "Original/Chaos/client/scripts/BUILDING14.as",
+      "sha256": "3f0e55a09f45f529487f7c68b72247503c29f7b5286be6b3c57bb02caa340f1a",
+      "bytes": 7705
+    },
+    "client/scripts/BUILDING13.as": {
+      "file": "Original/Chaos/client/scripts/BUILDING13.as",
+      "sha256": "3740086ebfe3211345fe20e8c2b9b07d4149971c3e94eb9d026b1de129177631",
+      "bytes": 23023
+    },
+    "client/scripts/BUILDINGOPTIONSPOPUP.as": {
+      "file": "Original/Chaos/client/scripts/BUILDINGOPTIONSPOPUP.as",
+      "sha256": "2f38013c9b72ce3ca76ee9616d3eedbce59ffc7cfaf2b46799bdac45a729eb20",
+      "bytes": 46244
+    },
+    "client/scripts/DROPZONE.as": {
+      "file": "Original/Chaos/client/scripts/DROPZONE.as",
+      "sha256": "753d2e8eeb50fec5ddd913b8a1ac2dd603e18f511d7e500df575df2a69bae719",
+      "bytes": 8053
+    },
+    "client/scripts/com/monsters/display/SpriteSheetAnimation.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/display/SpriteSheetAnimation.as",
+      "sha256": "11d70fcd99f0d1f1e5f7101623518f5aae8fd174551910cfb6f6074c42e5f232",
+      "bytes": 1755
+    },
+    "client/scripts/com/monsters/display/SpriteData.as": {
+      "file": "Original/Chaos/client/scripts/com/monsters/display/SpriteData.as",
+      "sha256": "0cfcd578b439b9a2b5caf3d2a1904dd8c0f0627cfe1670ce02c39dfb58dee3b5",
+      "bytes": 1228
+    },
+    "client/scripts/YARD_PROPS.as": {
+      "file": "Original/MapRoom3/client/scripts/YARD_PROPS.as",
+      "sha256": "53a68b85c398be7d1410cc48b2843ae2fb9a712072c8c88a34caec309b99b894",
+      "bytes": 375554,
+      "shared": true
+    },
+    "server/public/gamestage/assets/english.json": {
+      "file": "Original/Store/server/public/gamestage/assets/english.json",
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6",
+      "bytes": 338078,
+      "shared": true
+    },
+    "asconfig.json": {
+      "file": "Original/Combat/asconfig.json",
+      "sha256": "7871c607322cafeedbd93abc51abda6cc022e426e24f8029d54296ecb195c78e",
+      "bytes": 808,
+      "shared": true
+    },
+    "client/scripts/GLOBAL.as": {
+      "file": "Original/Combat/GLOBAL.as",
+      "sha256": "4e4c3fe3cedaf0239eb150ac64ee6e72371f2562155a545210fdeee575cba1a4",
+      "bytes": 89645,
+      "shared": true
+    },
+    "client/scripts/BFOUNDATION.as": {
+      "file": "Original/MapRoom3/client/scripts/BFOUNDATION.as",
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b",
+      "bytes": 165031,
+      "shared": true
+    },
+    "client/scripts/BTOWER.as": {
+      "file": "Original/MapRoom3/client/scripts/BTOWER.as",
+      "sha256": "24bb3377e4f1f26c07fabcfffba04e6b271fa193cdc261f24f355f70e4ec5501",
+      "bytes": 22064,
+      "shared": true
+    },
+    "client/scripts/BASE.as": {
+      "file": "Original/MapRoom3/client/scripts/BASE.as",
+      "sha256": "12b017340b09f671e29aa7140ab9b32a2cda894f63f3fb568c1da6352d03bd2f",
+      "bytes": 271598,
+      "shared": true
+    },
+    "client/scripts/STORE.as": {
+      "file": "Original/MapRoom3/client/scripts/STORE.as",
+      "sha256": "6269301ca0485ff6e571378989500686b797f4eb1214d4c19c9c4271ede95b87",
+      "bytes": 134055,
+      "shared": true
+    },
+    "client/scripts/SPRITES.as": {
+      "file": "Original/Store/client/scripts/SPRITES.as",
+      "sha256": "b9f309a94ffddbab922d499e911cdfd872aa70bdb4a6021f87c5ee9af42c1339",
+      "bytes": 20218,
+      "shared": true
+    },
+    "client/scripts/_assets/assets.swf": {
+      "file": "Original/Store/client/scripts/_assets/assets.swf",
+      "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+      "bytes": 2242443,
+      "shared": true
+    }
+  },
+  "derived": [
+    {
+      "texture": "derived/buildings/chaos/133_base.png",
+      "sha256": "8e48b67db4292510256f4dbdf8878bad536bdaaec9c09edc6904025f9c340c0b",
+      "bytes": 36372,
+      "sourceLayers": [
+        {
+          "texture": "buildings/siegefactory/shadow.1.jpg",
+          "offset": [
+            -29,
+            14
+          ],
+          "sha256": "f4f632ae54534c941ba4dd2b917541f6f5a7da0ff8071adddcf003fe024d9bc4"
+        },
+        {
+          "texture": "buildings/siegefactory/top.1.v3.png",
+          "offset": [
+            -75,
+            -23
+          ],
+          "sha256": "b238b155fd9152d40dc92593a182baf60d581f9091e16d8b4018a928dec98d6e"
+        }
+      ],
+      "pixelMethod": "Unscaled original shadow/top only; grayscale multiply shadow encoded as alpha. Animated layers are excluded."
+    },
+    {
+      "texture": "derived/buildings/chaos/134_base.png",
+      "sha256": "2c22ab98768de777b52c89a676e61892207a2c9fcb459172452541d577bc6801",
+      "bytes": 26735,
+      "sourceLayers": [
+        {
+          "texture": "buildings/siegelab/shadow.1.jpg",
+          "offset": [
+            -50,
+            4
+          ],
+          "sha256": "6828f2de280afbabd64b2619a7e510a6b557c9a2ca5411f069ea85aa34c0df37"
+        },
+        {
+          "texture": "buildings/siegelab/top.1.v6.png",
+          "offset": [
+            -69,
+            -68
+          ],
+          "sha256": "c46395055bc368b02098b494e3efc9ea2a3d3aca63e79bc62dea891a929d8321"
+        }
+      ],
+      "pixelMethod": "Unscaled original shadow/top only; grayscale multiply shadow encoded as alpha. Animated layers are excluded."
+    }
+  ],
+  "originalPixelsModified": false,
+  "engineRenderingVerified": false,
+  "missingOptionalOriginalFiles": [
+    "videos/decoy400x175.flv",
+    "videos/decoy_preview.png",
+    "siegebuild_decoy.png",
+    "quests/siege_decoy_stream.png",
+    "siegebuttons/decoy_tiny.png",
+    "videos/jars400x175.flv",
+    "videos/jars_preview.png",
+    "siegebuild_jars.png",
+    "quests/siege_jars_stream.png",
+    "siegebuttons/jars_tiny.png",
+    "videos/vacuum400x175.flv",
+    "videos/vacuum_preview.png",
+    "siegebuild_vacuum.png",
+    "quests/siege_vacuum_stream.png",
+    "siegebuttons/vacuum_tiny.png"
+  ],
+  "previewPolicy": "Original FLV/poster files are absent. Native previews may animate the verified original weapon sheets; never claim missing source videos were recreated.",
+  "policy": "All old SourceAssets remain byte-identical. Only two separately named static bases are added, without any baked animation frames."
+}

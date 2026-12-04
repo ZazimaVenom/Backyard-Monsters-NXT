@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "sources": {
+    "server/src/game-data/tribes/events/creatureCarnage.ts": {
+      "file": "Original/CreatureCarnage/server/src/game-data/tribes/events/creatureCarnage.ts",
+      "sha256": "39bedfb18e690662e7abc6f118c9a70ca79333d23354e56a62093a47220787a5",
+      "bytes": 44117
+    },
+    "server/src/game-data/tribes/events/eventBaseDefaults.ts": {
+      "file": "Original/CreatureCarnage/server/src/game-data/tribes/events/eventBaseDefaults.ts",
+      "sha256": "274211ea75d997f29500e53bd4ac3645ff4e7074591133506f084844035c77c9",
+      "bytes": 620
+    },
+    "server/src/game-data/tribes/events/index.ts": {
+      "file": "Original/CreatureCarnage/server/src/game-data/tribes/events/index.ts",
+      "sha256": "7571b36b530ba1b795b5089cca50b887425f160ca4e753da49834d6cd4dfce7f",
+      "bytes": 1443
+    },
+    "server/src/services/events/replayable/eventBases.ts": {
+      "file": "Original/CreatureCarnage/server/src/services/events/replayable/eventBases.ts",
+      "sha256": "fda7d384d1fa274e8fec2316bd898a8fb1da1a2ca047ffe92036eb2d99e12daa",
+      "bytes": 9655
+    },
+    "server/src/services/events/replayable/eventScore.ts": {
+      "file": "Original/CreatureCarnage/server/src/services/events/replayable/eventScore.ts",
+      "sha256": "c4a630360c2f185b15c256e5b47b0291d58db1ff0bc401a1a6db538ae7cef5fd",
+      "bytes": 2051
+    },
+    "server/src/config/EventCalendarConfig.ts": {
+      "file": "Original/CreatureCarnage/server/src/config/EventCalendarConfig.ts",
+      "sha256": "fd2feb541ffa4edd32c0eecd80e142a5952fb4611d9d3a633065bdb70bcbdab1",
+      "bytes": 3379
+    },
+    "server/src/services/events/calendar/eventCalendar.ts": {
+      "file": "Original/CreatureCarnage/server/src/services/events/calendar/eventCalendar.ts",
+      "sha256": "58b49ef76ba66f56a477501f93879bf70fdd7ebea085f13d2a87ba52ea792bd4",
+      "bytes": 6535
+    },
+    "client/scripts/com/monsters/replayableEvents/yardCrawl/battletoads/Battletoads.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/replayableEvents/yardCrawl/battletoads/Battletoads.as",
+      "sha256": "7abc2883ecf9275fe8d2a9d2d4fe66fc33f91d7428c5775106dcbeb8d4d97652",
+      "bytes": 2791
+    },
+    "client/scripts/com/monsters/replayableEvents/yardCrawl/YardCrawl.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/replayableEvents/yardCrawl/YardCrawl.as",
+      "sha256": "cc67d8e4a8b34fb2c10112a5a3e8bed3dcd87a14bed40bc220c9dfa2b17f7bc7",
+      "bytes": 4217
+    },
+    "client/scripts/com/monsters/replayableEvents/ReplayableEvent.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/replayableEvents/ReplayableEvent.as",
+      "sha256": "306e062ed478f664732073ce00ab7fa3ef7dce68fca655bca9ad44f96cd67831",
+      "bytes": 12051
+    },
+    "client/scripts/com/monsters/rewarding/rewards/vorg/UnlockVorgReward.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/rewarding/rewards/vorg/UnlockVorgReward.as",
+      "sha256": "7b6de467eae904eb7ca70effdb0c993265547637671b77b7ec8e69ba0db7e8aa",
+      "bytes": 343
+    },
+    "client/scripts/com/monsters/rewarding/rewards/vorg/UnblockVorgReward.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/rewarding/rewards/vorg/UnblockVorgReward.as",
+      "sha256": "3473261471805c716423a213cddf9c9e9c9f3ccc564288f9dde16f5ff1b32cf7",
+      "bytes": 334
+    },
+    "client/scripts/com/monsters/rewarding/rewards/UnblockUnlockMonsterAward.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/rewarding/rewards/UnblockUnlockMonsterAward.as",
+      "sha256": "8b79a0f848e2b3fea5c28f311e1824e16980b744f28745b29c488e7f641324e7",
+      "bytes": 558
+    },
+    "client/scripts/com/monsters/rewarding/rewards/UnblockMonsterAward.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/rewarding/rewards/UnblockMonsterAward.as",
+      "sha256": "f93dd697d22a49b70ecaf0e8e86354c75654361e362f9f38ec630c74470659fe",
+      "bytes": 781
+    },
+    "client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsRewardMessage.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsRewardMessage.as",
+      "sha256": "0cedad0107fa5a635ea10e518167d051a8d636fc70143c15530ce15488914314",
+      "bytes": 747
+    },
+    "client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsStartMessage.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsStartMessage.as",
+      "sha256": "88411ed9d0584047fe735066ead327250bd3101cc8e52e4690b4611239e51495",
+      "bytes": 612
+    },
+    "client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsEndMessage.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsEndMessage.as",
+      "sha256": "f685def9533c438a52e29888897e2f0da33efa08d634e14cb00a5d46fec8d27a",
+      "bytes": 386
+    },
+    "client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsPromoMessage1.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsPromoMessage1.as",
+      "sha256": "3789a0c4935554dc6e47a58257d625227b4d0fa798c43a45660e41abd665a9a0",
+      "bytes": 419
+    },
+    "client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsPromoMessage2.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsPromoMessage2.as",
+      "sha256": "04d926ba40717f692843334cb65ce2d3cbcf987d4be27de0621b964cbaefbedb",
+      "bytes": 419
+    },
+    "client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsPromoMessage3.as": {
+      "file": "Original/CreatureCarnage/client/scripts/com/monsters/frontPage/messages/events/battletoads/BattletoadsPromoMessage3.as",
+      "sha256": "68c84d8d42a39a49ce31fddb58c7d40672621148ccccca7119e3acfb1bd697c9",
+      "bytes": 419
+    },
+    "server/public/assets/events/creatureCarnage/creatureCarnage_logo.v3.png": {
+      "file": "Original/CreatureCarnage/server/public/assets/events/creatureCarnage/creatureCarnage_logo.v3.png",
+      "sha256": "262940817e994effcd0dde73ebdef1cb198f6eaaa81f9163529070bdec20cd3c",
+      "bytes": 4714
+    },
+    "server/public/assets/events/creatureCarnage/creatureCarnage_event.v3.png": {
+      "file": "Original/CreatureCarnage/server/public/assets/events/creatureCarnage/creatureCarnage_event.v3.png",
+      "sha256": "f6a5be8cccdfe01e6d1d39bbc3fb21ad4d2fc44f22582009a48f2aef513e60d7",
+      "bytes": 16918
+    },
+    "server/public/assets/popups/front_page/fp_event1reward.v2.jpg": {
+      "file": "Original/CreatureCarnage/server/public/assets/popups/front_page/fp_event1reward.v2.jpg",
+      "sha256": "2c45823d1c90125306729274e0d21567898c1ad35dc129d3a7d03531617b59bc",
+      "bytes": 84804
+    },
+    "server/public/assets/popups/monster16.v2.png": {
+      "file": "Original/CreatureCarnage/server/public/assets/popups/monster16.v2.png",
+      "sha256": "1c339a8607e9308628ec947eca766726f0b89ce1943751ca5ec0f0779c936d3d",
+      "bytes": 36565
+    },
+    "server/public/assets/popups/front_page/fp_event1start.v2.jpg": {
+      "file": "Original/CreatureCarnage/server/public/assets/popups/front_page/fp_event1start.v2.jpg",
+      "sha256": "3675061c6538254a0829231138d7cdce224c51e4ce0bfca0ccdec2e97ef0346c",
+      "bytes": 86441
+    },
+    "server/public/assets/popups/front_page/fp_event1end.v2.jpg": {
+      "file": "Original/CreatureCarnage/server/public/assets/popups/front_page/fp_event1end.v2.jpg",
+      "sha256": "2c45823d1c90125306729274e0d21567898c1ad35dc129d3a7d03531617b59bc",
+      "bytes": 84804
+    },
+    "server/public/assets/popups/front_page/fp_event1pop1.v2.jpg": {
+      "file": "Original/CreatureCarnage/server/public/assets/popups/front_page/fp_event1pop1.v2.jpg",
+      "sha256": "7fe8118c34b0d3dd8ba1bf8fc17660105c648f79eff2a1e2563fcae61009a70c",
+      "bytes": 89298
+    },
+    "server/public/assets/popups/front_page/fp_event1pop2.v2.jpg": {
+      "file": "Original/CreatureCarnage/server/public/assets/popups/front_page/fp_event1pop2.v2.jpg",
+      "sha256": "2c45823d1c90125306729274e0d21567898c1ad35dc129d3a7d03531617b59bc",
+      "bytes": 84804
+    },
+    "server/public/assets/popups/front_page/fp_event1pop3.v2.jpg": {
+      "file": "Original/CreatureCarnage/server/public/assets/popups/front_page/fp_event1pop3.v2.jpg",
+      "sha256": "2c45823d1c90125306729274e0d21567898c1ad35dc129d3a7d03531617b59bc",
+      "bytes": 84804
+    }
+  },
+  "sourceTemplateCount": 10,
+  "sourceBuildingCount": 366,
+  "preservedOriginalDetails": [
+    "All ten authored layouts retain source building IDs, coordinates, levels, resources and optional collector fields.",
+    "The supplied templates do not define resident monsters, Bunkers or champions. No defensive army is invented.",
+    "Each source yard uses seed zero. The established source-pixel grass composition remains unchanged.",
+    "Missing building level means original level one; it never means an unfinished native construction.",
+    "Progress is based on Town Hall destruction; failed attacks retain damage for 24 hours from their first attack.",
+    "The original Town Hall 2\u20134 qualification and level-5 unblock-only fallback are retained."
+  ],
+  "hostAdaptations": [
+    "NXT owns raids, progress and rewards on the host rather than trusting client-provided score.",
+    "Calendar scheduling uses the host PC date/time rather than the supplied service UTC calendar.",
+    "Event raids use the existing NXT source-pixel yard renderer and combat; the global Map Room mode is not temporarily rewritten by a client."
+  ],
+  "originalPixelsModified": false,
+  "nativeRenderingVerified": false
+}

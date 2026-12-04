@@ -4,6 +4,12 @@ namespace BYMStoreRules
 {
     constexpr int32 WorkerPrices[] = {250, 500, 1000, 2000};
     constexpr int32 ExpansionPrices[] = {50, 100, 150, 200, 250, 300};
+    constexpr int32 OverdrivePrices[] = {30, 50, 100};
+    constexpr int32 OverdriveRates[] = {4, 6, 10};
+    constexpr double OverdriveDuration = 3600.;
+    constexpr double ProductionOverdriveDuration = 43200.;
+    constexpr int32 ProductionOverdrivePrice = 200;
+    const TCHAR* OverdriveCodes[] = {TEXT("HOD"), TEXT("HOD2"), TEXT("HOD3")};
     constexpr double GrowthInterval = 17280.;
     constexpr double PickSeconds = 62. / 40.;
     constexpr int64 ShinyLimit = 1000000000;
@@ -87,7 +93,7 @@ bool FBYMSimulation::FImpl::EconomyFits(const FYard& Y, double X, double PosY, d
 
 bool FBYMSimulation::FImpl::SpawnMushroom(FYard& Y, bool bInitial)
 {
-    if (Y.Mushrooms.Num() >= 20) return false;
+    if (Y.bInferno || Y.Mushrooms.Num() >= 20) return false;
     const double MinX = YardMinX(Y) - 10., MinY = YardMinY(Y) - 10.;
     const double Width = YardWidth(Y) + 20., Height = YardHeight(Y) + 20.;
     for (int32 Attempt = 0; Attempt < 5000; ++Attempt)
@@ -118,8 +124,12 @@ bool FBYMSimulation::FImpl::SpawnMushroom(FYard& Y, bool bInitial)
 void FBYMSimulation::FImpl::InitializeEconomy(FYard& Y, bool bLegacy)
 {
     (void)bLegacy;
-    Y.Shiny = FMath::Clamp<int64>(GetDefault<UBYMSettings>()->StartingShiny, 0, BYMStoreRules::ShinyLimit);
+    Y.Shiny = Y.bInferno ? 0 : FMath::Clamp<int64>(GetDefault<UBYMSettings>()->StartingShiny, 0, BYMStoreRules::ShinyLimit);
     Y.PurchasedWorkers = 0; Y.ExpansionLevel = 0; Y.PackingLevel = 0;
+    Y.StorePurchaseRevision = 0;
+    for (double& Expiry : Y.HatcheryOverdriveExpires) Expiry = 0.;
+    Y.ProductionOverdriveExpires = 0.;
+    for (double& Expiry : Y.StoreBoostExpires) Expiry = 0.;
     Y.MushroomRandom = GetTypeHash(NewId()) | 1U; Y.MushroomLastGrowth = Now;
     Y.Mushrooms.Reset(); Y.MushroomsPicked = 0; Y.GoldenMushroomsPicked = 0; Y.MushroomShinyEarned = 0;
     for (int32 I = 0; I < 20; ++I) SpawnMushroom(Y, true);
@@ -147,8 +157,52 @@ bool FBYMSimulation::FImpl::ReadEconomy(FYard& Y, const FObject& Source, FString
         || !Integer(O, TEXT("goldenMushroomsPicked"), 0, Y.MushroomsPicked, Y.GoldenMushroomsPicked)
         || !BYMStoreRules::SavedWhole(O, TEXT("mushroomShinyEarned"), 0, BYMStoreRules::ShinyLimit, Value)) return Fail();
     Y.MushroomShinyEarned = static_cast<int64>(Value);
+    if (O->HasField(TEXT("storePurchases")))
+    {
+        const FObject Purchases = Child(O, TEXT("storePurchases"));
+        const FArray* Expiries = nullptr;
+        if (!Integer(Purchases, TEXT("version"), 1, 1, Version)
+            || !Integer(Purchases, TEXT("revision"), 0, 1000000000, Y.StorePurchaseRevision)
+            || !Purchases->TryGetArrayField(TEXT("overdriveExpires"), Expiries) || !Expiries || Expiries->Num() != 3) return Fail();
+        for (int32 I = 0; I < 3; ++I)
+        {
+            if (!(*Expiries)[I].IsValid() || (*Expiries)[I]->Type != EJson::Number) return Fail();
+            const double Expiry = (*Expiries)[I]->AsNumber();
+            if (!FMath::IsFinite(Expiry) || Expiry < 0 || Expiry > FMath::Max(Now, Y.LastEconomy) + BYMStoreRules::OverdriveDuration) return Fail();
+            Y.HatcheryOverdriveExpires[I] = Expiry;
+        }
+        // Optional extension: older worlds have no production boost.
+        if (Purchases->HasField(TEXT("productionExpiresAt"))
+            && (!Purchases->TryGetNumberField(TEXT("productionExpiresAt"), Y.ProductionOverdriveExpires)
+                || !FMath::IsFinite(Y.ProductionOverdriveExpires) || Y.ProductionOverdriveExpires < 0.
+                || Y.ProductionOverdriveExpires > FMath::Max(Now, Y.LastEconomy) + BYMStoreRules::ProductionOverdriveDuration)) return Fail();
+    }
+    // Optional v0.3.5 extension. Reject malformed records rather than silently
+    // dropping purchased state or accepting a client-controlled duration.
+    const FObject PurchasesForBoosts = Child(O, TEXT("storePurchases"));
+    if (PurchasesForBoosts.IsValid() && PurchasesForBoosts->HasField(TEXT("timedBoosts")))
+    {
+        const FObject Boosts=Child(PurchasesForBoosts,TEXT("timedBoosts")); const FArray* Expiries=nullptr;
+        int32 BoostVersion=0;
+        if (!Integer(Boosts,TEXT("version"),1,1,BoostVersion) || !Boosts->TryGetArrayField(TEXT("expires"),Expiries) || !Expiries || Expiries->Num()!=8) return Fail();
+        for (int32 I=0; I<8; ++I)
+        {
+            if (!(*Expiries)[I].IsValid() || (*Expiries)[I]->Type!=EJson::Number) return Fail();
+            const double Expiry=(*Expiries)[I]->AsNumber();
+            if (!FMath::IsFinite(Expiry) || Expiry<0. || Expiry>FMath::Max(Now,Y.LastEconomy)+BYMStoreBoostRules::Durations[I]) return Fail();
+            Y.StoreBoostExpires[I]=Expiry;
+        }
+    }
     const FArray* Items = nullptr;
     if (!O->TryGetArrayField(TEXT("mushrooms"), Items) || !Items || Items->Num() > 20) return Fail();
+    // Inferno STORE's authored branch has one worker, five ENLI tiers, no
+    // surface mushroom wallet, POD, monster combat boosts or Sharper Tools.
+    // Shiny is projected from the primary owner only during an authorized
+    // request; the secondary yard never persists another account wallet.
+    if (Y.bInferno && (Y.Shiny != 0 || Y.PurchasedWorkers != 0 || Y.ExpansionLevel > 5
+        || Y.ProductionOverdriveExpires != 0 || Y.StoreBoostExpires[3] != 0
+        || Y.StoreBoostExpires[4] != 0 || Y.StoreBoostExpires[5] != 0 || Y.StoreBoostExpires[7] != 0
+        || !Items->IsEmpty() || Y.MushroomsPicked != 0 || Y.GoldenMushroomsPicked != 0 || Y.MushroomShinyEarned != 0)) return Fail();
     TSet<FString> Ids;
     for (const TSharedPtr<FJsonValue>& Entry : *Items)
     {
@@ -185,12 +239,24 @@ void FBYMSimulation::FImpl::WriteEconomy(const FYard& Y, const FObject& Object) 
         Item->SetBoolField(TEXT("picking"), M.bPicking); Item->SetNumberField(TEXT("pickFinishAt"), M.PickFinishAt);
         Mushrooms.Add(MakeShared<FJsonValueObject>(Item));
     }
+    FObject Purchases = Obj(); FArray Expiries;
+    Purchases->SetNumberField(TEXT("version"), 1); Purchases->SetNumberField(TEXT("revision"), Y.StorePurchaseRevision);
+    for (double Expiry : Y.HatcheryOverdriveExpires) Expiries.Add(MakeShared<FJsonValueNumber>(Expiry));
+    Purchases->SetArrayField(TEXT("overdriveExpires"), Expiries);
+    Purchases->SetNumberField(TEXT("productionExpiresAt"), Y.ProductionOverdriveExpires);
+    FObject TimedBoosts=Obj(); FArray BoostExpiries; TimedBoosts->SetNumberField(TEXT("version"),1);
+    for (double Expiry:Y.StoreBoostExpires) BoostExpiries.Add(MakeShared<FJsonValueNumber>(Expiry));
+    TimedBoosts->SetArrayField(TEXT("expires"),BoostExpiries); Purchases->SetObjectField(TEXT("timedBoosts"),TimedBoosts);
+    O->SetObjectField(TEXT("storePurchases"), Purchases);
     O->SetArrayField(TEXT("mushrooms"), Mushrooms); Object->SetObjectField(TEXT("economy"), O);
 }
 
 FString FBYMSimulation::FImpl::StoreReason(const FYard& Y) const
 {
     if (Busy(Y.Id)) return TEXT("Return to your yard after the battle to use the General Store.");
+    // STORE.ShowB bypasses the General Store building gate outside the surface
+    // main yard. BASE.isMainYard explicitly excludes the owned Inferno yard.
+    if (Y.bInferno) return FString();
     bool bExists = false;
     for (const FBuilding& B : Y.Buildings) if (B.Type == 12)
     {
@@ -199,6 +265,93 @@ FString FBYMSimulation::FImpl::StoreReason(const FYard& Y) const
     }
     return bExists ? TEXT("Finish building or repair the General Store to at least half health.") : TEXT("Build a General Store to spend Shiny.");
 }
+// Work remains in unboosted seconds for save compatibility, cancellation and the
+// original HCC Finish Now price. Only elapsed production work uses these rates.
+int32 FBYMSimulation::FImpl::HatcheryRateAt(const FYard& Y, double At) const
+{
+    for (int32 I = 2; I >= 0; --I) if (Y.HatcheryOverdriveExpires[I] > At) return BYMStoreRules::OverdriveRates[I];
+    return 1;
+}
+double FBYMSimulation::FImpl::HatcheryRateExpiry(const FYard& Y, double At) const
+{
+    for (int32 I = 2; I >= 0; --I) if (Y.HatcheryOverdriveExpires[I] > At) return Y.HatcheryOverdriveExpires[I];
+    return 0.;
+}
+double FBYMSimulation::FImpl::HatcheryWallSeconds(const FYard& Y, double Work, double From) const
+{
+    double Cursor = From, Remaining = FMath::Max(0., Work);
+    // Three independent tiers produce at most three expiry boundaries.
+    for (int32 Segment = 0; Segment < 4; ++Segment)
+    {
+        double Boundary = Cursor + Remaining;
+        for (double Expiry : Y.HatcheryOverdriveExpires) if (Expiry > Cursor) Boundary = FMath::Min(Boundary, Expiry);
+        const double Rate = HatcheryRateAt(Y, Cursor), Available = FMath::Max(0., Boundary - Cursor) * Rate;
+        if (Remaining <= Available || Segment == 3) return Cursor - From + Remaining / Rate;
+        Remaining -= Available; Cursor = Boundary;
+    }
+    return Cursor - From;
+}
+
+bool FBYMSimulation::FImpl::ConsumableQuote(const FYard& Y, const FString& Code, FConsumableQuote& Quote) const
+{
+    Quote = FConsumableQuote(); Quote.Code = Code;
+    int32 Bundle = -1;
+    for (int32 Resource = 0; Resource < 4; ++Resource) for (int32 Size = 1; Size <= 3; ++Size)
+        if (Code == FString::Printf(TEXT("BR%d%d"), Resource + 1, Size)
+            || Code == FString::Printf(TEXT("BR%d%dI"), Resource + 1, Size)) { Quote.Resource = Resource; Bundle = Size; }
+    for (int32 Tier = 0; Tier < 3; ++Tier)
+        if (Code == BYMStoreRules::OverdriveCodes[Tier] || Code == FString(BYMStoreRules::OverdriveCodes[Tier]) + TEXT("I")) Quote.Tier = Tier;
+    if (Quote.Resource < 0 && Quote.Tier < 0) return false;
+    Quote.Reason = StoreReason(Y);
+    const bool bInfernoProduct = Code.EndsWith(TEXT("I"));
+    if ((Y.bInferno && !bInfernoProduct) || (!Y.bInferno && Quote.Tier >= 0 && bInfernoProduct))
+        Quote.Reason = TEXT("Choose a product for the yard you are visiting.");
+    if (bInfernoProduct && !InfernoUnlocked(Y)) Quote.Reason = TEXT("Complete the Inferno descent first.");
+    if (Quote.Reason.IsEmpty() && Y.StorePurchaseRevision >= 1000000000) Quote.Reason = TEXT("This yard cannot accept another store purchase.");
+    if (Quote.Resource >= 0)
+    {
+        Quote.Capacity = bInfernoProduct ? InfernoCapacity(Y, Quote.Resource) : Storage(Y);
+        const int64 Balance = bInfernoProduct ? InfernoBalance(Y, Quote.Resource) : Y.Resource[Quote.Resource];
+        const double Raw = Bundle == 3 ? FMath::Max(0., static_cast<double>(Quote.Capacity - Balance))
+            : static_cast<double>(Quote.Capacity) * (Bundle == 1 ? .1 : .5);
+        Quote.Quantity = static_cast<int64>(std::ceil(Raw));
+        Quote.Experience = static_cast<int64>(std::ceil(Raw * .3));
+        Quote.Price = static_cast<int32>(std::ceil(std::pow(std::sqrt(Raw / 2.), .75)));
+        // STORE checks the unrounded bundle with a strict less-than comparison.
+        // Fund receives ceil(bundle), then clamps the award to actual free room.
+        const bool bFits = Bundle == 3 ? Raw > 0. : Balance + Raw < Quote.Capacity;
+        if (Quote.Reason.IsEmpty() && (!bFits || Quote.Quantity <= 0)) Quote.Reason = TEXT("Not enough room in storage for this resource bundle.");
+    }
+    else
+    {
+        Quote.Price = BYMStoreRules::OverdrivePrices[Quote.Tier];
+        if (Quote.Reason.IsEmpty() && !Y.Buildings.ContainsByPredicate([](const FBuilding& B) { return B.Type == 13 && B.Level > 0; }))
+            Quote.Reason = Y.bInferno ? TEXT("Complete an Incubator before buying Incubator Overdrive.") : TEXT("Complete a Hatchery before buying Hatchery Overdrive.");
+        if (Quote.Reason.IsEmpty() && Y.HatcheryOverdriveExpires[Quote.Tier] > Now)
+            Quote.Reason = Y.bInferno ? TEXT("This Incubator Overdrive stage is already active.") : TEXT("This Hatchery Overdrive stage is already active.");
+    }
+    if (Quote.Reason.IsEmpty() && Y.Shiny < Quote.Price) Quote.Reason = TEXT("Not enough Shiny.");
+    return true;
+}
+FObject FBYMSimulation::FImpl::ConsumableProduct(const FYard& Y, const FConsumableQuote& Quote) const
+{
+    FObject P = Obj(); P->SetStringField(TEXT("code"), Quote.Code); P->SetNumberField(TEXT("price"), Quote.Price);
+    P->SetNumberField(TEXT("revision"), Y.StorePurchaseRevision); P->SetBoolField(TEXT("canBuy"), Quote.Reason.IsEmpty()); P->SetStringField(TEXT("reason"), Quote.Reason);
+    P->SetStringField(TEXT("kind"), Quote.Resource >= 0 ? TEXT("resource") : TEXT("overdrive"));
+    if (Quote.Resource >= 0)
+    {
+        P->SetStringField(TEXT("resourceDomain"), Quote.Code.EndsWith(TEXT("I")) ? TEXT("inferno") : TEXT("overworld"));
+        P->SetNumberField(TEXT("resource"), Quote.Resource); P->SetNumberField(TEXT("quantity"), static_cast<double>(Quote.Quantity));
+        P->SetNumberField(TEXT("xp"), static_cast<double>(Quote.Experience)); P->SetNumberField(TEXT("capacity"), static_cast<double>(Quote.Capacity));
+    }
+    else
+    {
+        P->SetNumberField(TEXT("multiplier"), BYMStoreRules::OverdriveRates[Quote.Tier]); P->SetNumberField(TEXT("durationSeconds"), BYMStoreRules::OverdriveDuration);
+        P->SetNumberField(TEXT("expiresAt"), Y.HatcheryOverdriveExpires[Quote.Tier]); P->SetBoolField(TEXT("tieractive"), Y.HatcheryOverdriveExpires[Quote.Tier] > Now);
+    }
+    return P;
+}
+
 FString FBYMSimulation::FImpl::MushroomClearReason(const FYard& Y) const
 {
     if (Busy(Y.Id)) return TEXT("Finish the battle before picking mushrooms.");
@@ -228,7 +381,7 @@ FString FBYMSimulation::FImpl::BuildingSpeedupReason(const FYard& Y, const FBuil
 
 FObject FBYMSimulation::FImpl::BuildingSpeedupOptions(const FYard& Y, const FBuilding& B) const
 {
-    FObject Job = Obj(); const FBuildingDef* Definition = Buildings.Find(B.Type);
+    FObject Job = Obj(); const FBuildingDef* Definition = this->Definition(B);
     Job->SetStringField(TEXT("building"), B.Id); Job->SetStringField(TEXT("job"), B.JobId);
     Job->SetStringField(TEXT("name"), Definition ? Definition->Name : FString(TEXT("Building")));
     Job->SetNumberField(TEXT("remaining"), B.WorkRemaining); Job->SetNumberField(TEXT("revision"), B.SpeedupRevision);
@@ -272,6 +425,8 @@ FObject FBYMSimulation::FImpl::EconomySnapshot(const FYard& Y, bool bPrivate) co
     O->SetNumberField(TEXT("mushroomsPicked"), Y.MushroomsPicked); O->SetNumberField(TEXT("mushroomShinyEarned"), static_cast<double>(Y.MushroomShinyEarned));
     O->SetBoolField(TEXT("canClearMushrooms"), ClearReason.IsEmpty()); O->SetStringField(TEXT("clearReason"), ClearReason);
     const FString ShopReason = StoreReason(Y); O->SetBoolField(TEXT("storeAvailable"), ShopReason.IsEmpty()); O->SetStringField(TEXT("storeReason"), ShopReason);
+    const FString RepairAllReason = StartAllRepairsReason(Y);
+    O->SetBoolField(TEXT("canStartAllRepairs"), RepairAllReason.IsEmpty()); O->SetStringField(TEXT("startAllRepairsReason"), RepairAllReason);
     FArray Products;
     auto Product = [&](const TCHAR* Code, const TCHAR* Name, const TCHAR* Description, int32 Owned, int32 Max, int32 Price, const TCHAR* Category)
     {
@@ -282,20 +437,48 @@ FObject FBYMSimulation::FImpl::EconomySnapshot(const FYard& Y, bool bPrivate) co
         if (Reason.IsEmpty() && Y.Shiny < Price) Reason = TEXT("Not enough Shiny.");
         P->SetBoolField(TEXT("canBuy"), Reason.IsEmpty()); P->SetStringField(TEXT("reason"), Reason); Products.Add(MakeShared<FJsonValueObject>(P));
     };
-    Product(TEXT("BEW"), TEXT("1 Extra Worker"), TEXT("One extra worker to help you build and upgrade your yard. Maximum five workers."),
+    if (!Y.bInferno) Product(TEXT("BEW"), TEXT("1 Extra Worker"), TEXT("One extra worker to help you build and upgrade your yard. Maximum five workers."),
         Y.PurchasedWorkers, 4, Y.PurchasedWorkers < 4 ? BYMStoreRules::WorkerPrices[Y.PurchasedWorkers] : 0, TEXT("Construction"));
-    Product(TEXT("ENL"), TEXT("More Yardage"), TEXT("Increase the width and height of your yard by 10% to make room for more stuff."),
-        Y.ExpansionLevel, 6, Y.ExpansionLevel < 6 ? BYMStoreRules::ExpansionPrices[Y.ExpansionLevel] : 0, TEXT("Construction"));
+    const int32 ExpansionMaximum = Y.bInferno ? 5 : 6;
+    Product(Y.bInferno ? TEXT("ENLI") : TEXT("ENL"), TEXT("More Yardage"), TEXT("Increase the width and height of your yard by 10% to make room for more stuff."),
+        Y.ExpansionLevel, ExpansionMaximum, Y.ExpansionLevel < ExpansionMaximum ? BYMStoreRules::ExpansionPrices[Y.ExpansionLevel] : 0, TEXT("Construction"));
     Product(TEXT("BIP"), TEXT("Improved packing skills"), TEXT("Improves the capacity of all resources by another 10%."),
         Y.PackingLevel, 10, Y.PackingLevel < 10 ? (Y.PackingLevel + 1) * 50 : 0, TEXT("Resources"));
+    for (int32 Resource = 0; Resource < 4; ++Resource) for (int32 Size = 1; Size <= 3; ++Size)
+    {
+        const FString ProductCode = FString::Printf(TEXT("BR%d%d%s"), Resource + 1, Size, Y.bInferno ? TEXT("I") : TEXT(""));
+        FConsumableQuote Quote; ConsumableQuote(Y, ProductCode, Quote);
+        Products.Add(MakeShared<FJsonValueObject>(ConsumableProduct(Y, Quote)));
+        if (!Y.bInferno && InfernoUnlocked(Y))
+        {
+            FConsumableQuote InfernoQuote; ConsumableQuote(Y, FString::Printf(TEXT("BR%d%dI"), Resource + 1, Size), InfernoQuote);
+            Products.Add(MakeShared<FJsonValueObject>(ConsumableProduct(Y, InfernoQuote)));
+        }
+    }
+    for (const TCHAR* Code : BYMStoreRules::OverdriveCodes)
+    {
+        FConsumableQuote Quote; ConsumableQuote(Y, Y.bInferno ? FString(Code) + TEXT("I") : FString(Code), Quote); Products.Add(MakeShared<FJsonValueObject>(ConsumableProduct(Y, Quote)));
+    }
+    FObject Overdrive = Obj(); Overdrive->SetNumberField(TEXT("multiplier"), HatcheryRateAt(Y, Now));
+    Overdrive->SetNumberField(TEXT("expiresAt"), HatcheryRateExpiry(Y, Now)); O->SetObjectField(TEXT("overdrive"), Overdrive);
+    if (!Y.bInferno) Products.Add(MakeShared<FJsonValueObject>(ProductionOverdriveProduct(Y)));
+    FObject ProductionBoost = Obj(); ProductionBoost->SetNumberField(TEXT("multiplier"), ProductionMultiplierAt(Y, Now));
+    ProductionBoost->SetNumberField(TEXT("expiresAt"), Y.ProductionOverdriveExpires); O->SetObjectField(TEXT("productionOverdrive"), ProductionBoost);
+    Products.Add(MakeShared<FJsonValueObject>(InstantRepairProduct(Y)));
+    AppendStoreBoostSnapshot(Y,O,Products);
     O->SetArrayField(TEXT("products"), Products);
     FArray Speedups;
-    for (const FBuilding& B : Y.Buildings) if (HasWork(B)) Speedups.Add(MakeShared<FJsonValueObject>(BuildingSpeedupOptions(Y, B)));
+    for (const FBuilding& B : Y.Buildings)
+    {
+        if (HasWork(B)) Speedups.Add(MakeShared<FJsonValueObject>(BuildingSpeedupOptions(Y,B)));
+        else { const FObject Offer=MonsterSpeedupOptions(Y,B); if (Offer.IsValid()) Speedups.Add(MakeShared<FJsonValueObject>(Offer)); }
+    }
     O->SetArrayField(TEXT("speedups"), Speedups);
     FArray Decorations;
     for (const FDecorationProduct& D : DecorationProducts)
     {
-        const FBuildingDef* Definition = Buildings.Find(D.Type); if (!Definition) continue;
+        const FBuildingDef* Definition = BuildingDefinitions(Y).Find(D.Type);
+        if (!Definition || !Definition->bBuildable || Definition->Type != TEXT("decoration")) continue;
         FObject P = Obj(); P->SetNumberField(TEXT("type"), D.Type); P->SetStringField(TEXT("name"), D.Name); P->SetNumberField(TEXT("price"), D.Price);
         P->SetStringField(TEXT("texture"), D.Texture); P->SetStringField(TEXT("menuTexture"), D.MenuTexture); P->SetStringField(TEXT("category"), D.Category);
         P->SetNumberField(TEXT("cells"), Definition->Cells); P->SetNumberField(TEXT("limit"), D.Limit); P->SetNumberField(TEXT("owned"), CountOf(Y, D.Type));
@@ -315,6 +498,8 @@ double FBYMSimulation::FImpl::EconomyNextBoundary(const FYard& Y, double Cursor,
 {
     double Boundary = End;
     for (const FYard::FMushroom& M : Y.Mushrooms) if (M.bPicking && M.PickFinishAt > Cursor) Boundary = FMath::Min(Boundary, M.PickFinishAt);
+    for (double Expiry : Y.HatcheryOverdriveExpires) if (Expiry > Cursor) Boundary = FMath::Min(Boundary, Expiry);
+    if (Y.ProductionOverdriveExpires > Cursor) Boundary = FMath::Min(Boundary, Y.ProductionOverdriveExpires);
     // Growth is processed in bounded catch-up batches, not one loop per interval.
     return Boundary;
 }
@@ -343,10 +528,11 @@ void FBYMSimulation::FImpl::AdvanceEconomy(FYard& Y, double End)
 }
 
 bool FBYMSimulation::FImpl::HandlesEconomyCommand(const FString& Op) const
-{ return Op == TEXT("shopBuy") || Op == TEXT("decorate") || Op == TEXT("clearmushroom") || Op == TEXT("shopSpeedup"); }
+{ return Op == TEXT("shopBuy") || Op == TEXT("decorate") || Op == TEXT("clearmushroom") || Op == TEXT("shopSpeedup") || Op == TEXT("repairAll"); }
 
 FString FBYMSimulation::FImpl::ExecuteEconomy(FYard& Y, const FString& Op, const FObject& Params)
 {
+    if (Op == TEXT("repairAll")) return StartAllRepairs(Y);
     if (Op == TEXT("clearmushroom"))
     {
         const FString Id = Str(Params, TEXT("id"));
@@ -362,6 +548,9 @@ FString FBYMSimulation::FImpl::ExecuteEconomy(FYard& Y, const FString& Op, const
     }
     if (Op == TEXT("shopSpeedup"))
     {
+        const FString Kind=Str(Params,TEXT("kind"));
+        if (Kind==TEXT("unlock") || Kind==TEXT("research")) return BuyMonsterSpeedup(Y,Params);
+        if (!Kind.IsEmpty() && Kind!=TEXT("building")) return Reply(false,TEXT("Unknown speedup job kind."));
         FBuilding* Building = FindBuilding(Y, Str(Params, TEXT("building"))); const FString Job = Str(Params, TEXT("job"));
         const FString Code = Str(Params, TEXT("code")); int32 Revision = -1, MaxPrice = -1;
         if (!Building || Job.IsEmpty() || Job != Building->JobId
@@ -383,14 +572,53 @@ FString FBYMSimulation::FImpl::ExecuteEconomy(FYard& Y, const FString& Op, const
         }
         return Reply(true, TEXT("Building work shortened."));
     }
+    // STORE's FIX shortcut deliberately bypasses a completed Store's damage
+    // gate. It still checks ownership, battle state and active repair jobs.
+    if (Op == TEXT("shopBuy") && Str(Params, TEXT("code")) == TEXT("FIX")) return BuyInstantRepair(Y, Params);
     const FString Reason = StoreReason(Y); if (!Reason.IsEmpty()) return Reply(false, Reason);
     if (Op == TEXT("shopBuy"))
     {
         const FString Code = Str(Params, TEXT("code")); int32 Expected = -1;
+        if (Code == TEXT("POD")) return BuyProductionOverdrive(Y, Params);
+        if (BYMStoreBoostRules::Index(Code)!=INDEX_NONE || Code == TEXT("TODI")) return BuyStoreBoost(Y,Params);
+        FConsumableQuote Quote;
+        if (ConsumableQuote(Y, Code, Quote))
+        {
+            int32 Revision = -1, MaxPrice = -1;
+            if (!Integer(Params, TEXT("revision"), 0, 1000000000, Revision) || Revision != Y.StorePurchaseRevision
+                || !Integer(Params, TEXT("maxPrice"), 0, 1000000000, MaxPrice))
+                return Reply(false, TEXT("That store quote has changed. Review it before purchasing."));
+            if (!Quote.Reason.IsEmpty()) return Reply(false, Quote.Reason);
+            if (Quote.Price > MaxPrice) return Reply(false, TEXT("The current price exceeds your displayed quote. Review it before purchasing."));
+            if (Quote.Resource >= 0)
+            {
+                int32 Capacity = -1, MaxQuantity = -1;
+                if (!Integer(Params, TEXT("capacity"), 0, 1000000000, Capacity) || Capacity != Quote.Capacity
+                    || !Integer(Params, TEXT("maxQuantity"), 1, 1000000000, MaxQuantity) || Quote.Quantity > MaxQuantity)
+                    return Reply(false, TEXT("The resource bundle or storage capacity has changed. Review it before purchasing."));
+                Y.Shiny -= Quote.Price; ++Y.StorePurchaseRevision;
+                if (Code.EndsWith(TEXT("I")))
+                    AddInfernoResource(Y, Quote.Resource, FMath::Min<int64>(Quote.Quantity, FMath::Max<int64>(0, Quote.Capacity - InfernoBalance(Y, Quote.Resource))));
+                else Y.Resource[Quote.Resource] += FMath::Min<int64>(Quote.Quantity, FMath::Max<int64>(0, Quote.Capacity - Y.Resource[Quote.Resource]));
+                Y.EarnedExperience = BYMExperience::Add(Y.EarnedExperience, Quote.Experience);
+                return Reply(true, TEXT("Resources purchased and delivered to storage."));
+            }
+            Y.Shiny -= Quote.Price; ++Y.StorePurchaseRevision;
+            Y.HatcheryOverdriveExpires[Quote.Tier] = Now + BYMStoreRules::OverdriveDuration;
+            return Reply(true, Y.bInferno ? TEXT("Incubator Overdrive activated for one hour.") : TEXT("Hatchery Overdrive activated for one hour."));
+        }
         if (!Integer(Params, TEXT("expectedLevel"), 0, 10, Expected)) return Reply(false, TEXT("Refresh the store price before purchasing."));
         int32* Owned = nullptr; int32 Maximum = 0, Price = 0;
-        if (Code == TEXT("BEW")) { Owned = &Y.PurchasedWorkers; Maximum = 4; if (*Owned < Maximum) Price = BYMStoreRules::WorkerPrices[*Owned]; }
-        else if (Code == TEXT("ENL")) { Owned = &Y.ExpansionLevel; Maximum = 6; if (*Owned < Maximum) Price = BYMStoreRules::ExpansionPrices[*Owned]; }
+        if (Code == TEXT("BEW"))
+        {
+            if (Y.bInferno) return Reply(false, TEXT("Inferno uses its original single worker."));
+            Owned = &Y.PurchasedWorkers; Maximum = 4; if (*Owned < Maximum) Price = BYMStoreRules::WorkerPrices[*Owned];
+        }
+        else if (Code == TEXT("ENL") || Code == TEXT("ENLI"))
+        {
+            if ((Code == TEXT("ENLI")) != Y.bInferno) return Reply(false, TEXT("Choose the expansion for this yard."));
+            Owned = &Y.ExpansionLevel; Maximum = Y.bInferno ? 5 : 6; if (*Owned < Maximum) Price = BYMStoreRules::ExpansionPrices[*Owned];
+        }
         else if (Code == TEXT("BIP")) { Owned = &Y.PackingLevel; Maximum = 10; if (*Owned < Maximum) Price = (*Owned + 1) * 50; }
         else return Reply(false, TEXT("That store product is unavailable."));
         if (Expected != *Owned) return Reply(false, TEXT("That purchase tier has changed. Review the current store price."));
@@ -398,7 +626,7 @@ FString FBYMSimulation::FImpl::ExecuteEconomy(FYard& Y, const FString& Op, const
         if (Price <= 0 || Y.Shiny < Price) return Reply(false, TEXT("Not enough Shiny."));
         Y.Shiny -= Price; ++*Owned;
         if (Code == TEXT("BEW")) SyncWorkers(Y, Now);
-        return Reply(true, Code == TEXT("BEW") ? TEXT("Extra worker hired.") : (Code == TEXT("ENL") ? TEXT("Your yard has expanded.") : TEXT("Resource packing capacity improved.")));
+        return Reply(true, Code == TEXT("BEW") ? TEXT("Extra worker hired.") : ((Code == TEXT("ENL") || Code == TEXT("ENLI")) ? TEXT("Your yard has expanded.") : TEXT("Resource packing capacity improved.")));
     }
     if (Op == TEXT("decorate"))
     {
@@ -407,13 +635,13 @@ FString FBYMSimulation::FImpl::ExecuteEconomy(FYard& Y, const FString& Op, const
             || !Integer(Params, TEXT("x"), YardMinX(Y), YardMinX(Y) + YardWidth(Y), X)
             || !Integer(Params, TEXT("y"), YardMinY(Y), YardMinY(Y) + YardHeight(Y), PosY)) return Reply(false, TEXT("Invalid decoration or placement coordinates."));
         const FDecorationProduct* Product = DecorationProducts.FindByPredicate([Type](const FDecorationProduct& P) { return P.Type == Type; });
-        const FBuildingDef* Definition = Buildings.Find(Type);
-        if (!Product || !Definition || Definition->Levels.IsEmpty()) return Reply(false, TEXT("That decoration is unavailable in the original shop."));
+        const FBuildingDef* Definition = BuildingDefinitions(Y).Find(Type);
+        if (!Product || !Definition || Definition->Levels.IsEmpty() || !Definition->bBuildable || Definition->Type != TEXT("decoration")) return Reply(false, TEXT("That decoration is unavailable in this yard's original shop."));
         if (Y.Buildings.Num() >= FMath::Clamp(GetDefault<UBYMSettings>()->MaxBuildingsPerYard, 1, 1000)
             || (Product->Limit > 0 && CountOf(Y, Type) >= Product->Limit)) return Reply(false, TEXT("The decoration or yard limit has been reached."));
         if (Y.Shiny < Product->Price) return Reply(false, TEXT("Not enough Shiny."));
         if (!Fits(Y, X, PosY, Definition->Cells)) return Reply(false, TEXT("Choose an empty location inside your yard border."));
-        FBuilding Building; Building.Id = NewId(); Building.Type = Type; Building.Level = 1; Building.TargetLevel = 1;
+        FBuilding Building; Building.bInferno = Y.bInferno; Building.Id = NewId(); Building.Type = Type; Building.Level = 1; Building.TargetLevel = 1;
         Building.X = X; Building.Y = PosY; Building.HP = Definition->Levels[0].HP;
         Y.Shiny -= Product->Price; Y.Buildings.Add(MoveTemp(Building));
         return Reply(true, TEXT("Decoration placed."));

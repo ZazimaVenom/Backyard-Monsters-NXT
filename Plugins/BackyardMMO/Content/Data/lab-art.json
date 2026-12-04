@@ -1,0 +1,3013 @@
+{
+  "schema": 1,
+  "buildingType": 116,
+  "powers": [
+    {
+      "type": "C3",
+      "portrait": "popups/C3-LAB-150.png",
+      "status": "popups/C3-LAB-75.jpg",
+      "icon": "popups/C3-LAB-50.jpg"
+    },
+    {
+      "type": "C4",
+      "portrait": "popups/C4-LAB-150.png",
+      "status": "popups/C4-LAB-75.jpg",
+      "icon": "popups/C4-LAB-50.jpg"
+    },
+    {
+      "type": "C7",
+      "portrait": "popups/C7-LAB-150.png",
+      "status": "popups/C7-LAB-75.jpg",
+      "icon": "popups/C7-LAB-50.jpg"
+    },
+    {
+      "type": "C8",
+      "portrait": "popups/C8-LAB-150.png",
+      "status": "popups/C8-LAB-75.jpg",
+      "icon": "popups/C8-LAB-50.jpg"
+    },
+    {
+      "type": "C5",
+      "portrait": "popups/C5-LAB-150.png",
+      "status": "popups/C5-LAB-75.jpg",
+      "icon": "popups/C5-LAB-50.jpg"
+    },
+    {
+      "type": "C9",
+      "portrait": "popups/C9-LAB-150.png",
+      "status": "popups/C9-LAB-75.jpg",
+      "icon": "popups/C9-LAB-50.jpg"
+    },
+    {
+      "type": "C11",
+      "portrait": "popups/C11-LAB-150.png",
+      "status": "popups/C11-LAB-75.jpg",
+      "icon": "popups/C11-LAB-50.jpg"
+    },
+    {
+      "type": "C13",
+      "portrait": "popups/C13-LAB-150.png",
+      "status": "popups/C13-LAB-75.jpg",
+      "icon": "popups/C13-LAB-50.jpg"
+    },
+    {
+      "type": "C14",
+      "portrait": "popups/C14-LAB-150.png",
+      "status": "popups/C14-LAB-75.jpg",
+      "icon": "popups/C14-LAB-50.jpg"
+    },
+    {
+      "type": "C12",
+      "portrait": "popups/C12-LAB-150.png",
+      "status": "popups/C12-LAB-75.jpg",
+      "icon": "popups/C12-LAB-50.jpg"
+    }
+  ],
+  "ui": {
+    "frame": {
+      "texture": "source_client/shapes/1.png",
+      "pixelWidth": 762,
+      "pixelHeight": 522,
+      "shape": 1,
+      "bounds": [
+        -0.5,
+        760.5,
+        -0.5,
+        520.5
+      ]
+    },
+    "button": {
+      "texture": "source_client/shapes/3032.png",
+      "pixelWidth": 66,
+      "pixelHeight": 31,
+      "shape": 8,
+      "bounds": [
+        0.0,
+        65.0,
+        0.0,
+        30.0
+      ]
+    },
+    "detailPanel": {
+      "texture": "source_client/shapes/1710.png",
+      "pixelWidth": 372,
+      "pixelHeight": 382,
+      "shape": 1710,
+      "bounds": [
+        -83.5,
+        287.5,
+        -155.5,
+        225.5
+      ]
+    },
+    "listOutline": {
+      "texture": "source_client/shapes/1718.png",
+      "pixelWidth": 192,
+      "pixelHeight": 422,
+      "shape": 1718,
+      "bounds": [
+        -0.5,
+        190.5,
+        -0.5,
+        420.5
+      ]
+    },
+    "rowBackground": {
+      "texture": "source_client/shapes/2521.png",
+      "pixelWidth": 191,
+      "pixelHeight": 61,
+      "shape": 2521,
+      "bounds": [
+        0.0,
+        190.0,
+        0.0,
+        60.0
+      ]
+    },
+    "rowOutline": {
+      "texture": "source_client/shapes/2524.png",
+      "pixelWidth": 192,
+      "pixelHeight": 62,
+      "shape": 2524,
+      "bounds": [
+        -0.5,
+        190.5,
+        -0.5,
+        60.5
+      ]
+    },
+    "rowIconFrame": {
+      "texture": "source_client/shapes/2525.png",
+      "pixelWidth": 52,
+      "pixelHeight": 52,
+      "shape": 2525,
+      "bounds": [
+        -0.5,
+        50.5,
+        -0.5,
+        50.5
+      ]
+    },
+    "portraitFrame": {
+      "texture": "source_client/shapes/241.png",
+      "pixelWidth": 152,
+      "pixelHeight": 152,
+      "shape": 241,
+      "bounds": [
+        -0.5,
+        150.5,
+        -0.5,
+        150.5
+      ]
+    },
+    "statusFrame": {
+      "texture": "source_client/shapes/1721.png",
+      "pixelWidth": 77,
+      "pixelHeight": 77,
+      "shape": 1721,
+      "bounds": [
+        -0.5,
+        75.5,
+        -0.5,
+        75.5
+      ]
+    },
+    "levelBadge": {
+      "texture": "source_client/shapes/2143.png",
+      "pixelWidth": 28,
+      "pixelHeight": 27,
+      "shape": 2143,
+      "bounds": [
+        -1.2,
+        26.35,
+        -1.65,
+        24.45
+      ]
+    },
+    "progressTrack": {
+      "texture": "source_client/shapes/1346.png",
+      "pixelWidth": 101,
+      "pixelHeight": 19,
+      "shape": 1346,
+      "bounds": [
+        0.0,
+        100.0,
+        0.0,
+        18.0
+      ]
+    },
+    "progressFill": {
+      "texture": "source_client/shapes/1577.png",
+      "pixelWidth": 101,
+      "pixelHeight": 20,
+      "shape": 1577,
+      "bounds": [
+        0.0,
+        100.5,
+        -0.5,
+        18.5
+      ]
+    },
+    "progressNext": {
+      "texture": "source_client/shapes/1433.png",
+      "pixelWidth": 101,
+      "pixelHeight": 20,
+      "shape": 1433,
+      "bounds": [
+        0.0,
+        100.5,
+        -0.5,
+        18.5
+      ]
+    },
+    "sourceRowPitch": 60,
+    "sourcePopupPlacements": {
+      "1": {
+        "id": 2,
+        "matrix": [
+          0.814483642578125,
+          0.0,
+          0.0,
+          0.892333984375,
+          -309.0,
+          -220.0
+        ],
+        "name": "mcFrame"
+      },
+      "3": {
+        "id": 1710,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "4": {
+        "id": 1711,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -72.5,
+          181.5
+        ],
+        "name": "mcResources"
+      },
+      "21": {
+        "id": 1715,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -74.5,
+          146.0
+        ],
+        "name": "mcInstant"
+      },
+      "30": {
+        "id": 1716,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -72.0,
+          -10.0
+        ],
+        "name": "mcPortraitIcon"
+      },
+      "37": {
+        "id": 1719,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -286.0,
+          -196.0
+        ],
+        "name": "mcList"
+      },
+      "45": {
+        "id": 1720,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -76.0,
+          -130.0
+        ],
+        "name": "tIdle"
+      },
+      "46": {
+        "id": 1722,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -72.5,
+          -136.0
+        ],
+        "name": "mcStatusIcon"
+      },
+      "53": {
+        "id": 13,
+        "matrix": [
+          1.6463623046875,
+          0.0,
+          0.0,
+          1.0,
+          167.5,
+          -91.5
+        ],
+        "name": "bAction"
+      },
+      "56": {
+        "id": 1580,
+        "matrix": [
+          1.47998046875,
+          0.0,
+          0.0,
+          1.6666717529296875,
+          11.2,
+          -91.0
+        ],
+        "name": "mcPBarStatus"
+      },
+      "63": {
+        "id": 1723,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -70.0,
+          -153.5
+        ],
+        "name": "tStatusTitle"
+      },
+      "64": {
+        "id": 1724,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          9.2,
+          -82.65
+        ],
+        "name": "tProgress"
+      },
+      "65": {
+        "id": 1725,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          16.0,
+          -134.0
+        ],
+        "name": "tStatusDesc"
+      },
+      "66": {
+        "id": 1726,
+        "matrix": [
+          0.9999847412109375,
+          -0.000274658203125,
+          0.000274658203125,
+          0.9999847412109375,
+          -76.55,
+          -194.35
+        ],
+        "name": "title_txt"
+      },
+      "67": {
+        "id": 1727,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          89.05,
+          75.0
+        ],
+        "name": "tStatsWarning"
+      },
+      "68": {
+        "id": 1728,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          89.05,
+          -13.0
+        ],
+        "name": "tStatsTitle"
+      },
+      "69": {
+        "id": 1580,
+        "matrix": [
+          1.8800048828125,
+          0.0,
+          0.0,
+          1.333343505859375,
+          87.5,
+          115.65
+        ],
+        "name": "mcPBarStats"
+      },
+      "76": {
+        "id": 1729,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          89.5,
+          100.4
+        ],
+        "name": "tStatsPBar"
+      },
+      "77": {
+        "id": 1730,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          96.5,
+          120.65
+        ],
+        "name": "tStatsPBarLabel"
+      }
+    },
+    "sourceRowPlacements": {
+      "1": {
+        "id": 2522,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "name": "mcBG"
+      },
+      "3": {
+        "id": 2523,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          57.5,
+          7.0
+        ],
+        "name": "tLabel"
+      },
+      "4": {
+        "id": 2524,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "5": {
+        "id": 2526,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          5.0,
+          5.0
+        ],
+        "name": "mcIcon"
+      },
+      "12": {
+        "id": 2145,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -1.1,
+          2.0
+        ],
+        "name": "mcLevel"
+      }
+    },
+    "sourceFonts": {
+      "2144": {
+        "bounds": [
+          -2.0,
+          16.0,
+          -2.0,
+          18.4
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 31,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          1,
+          109,
+          1,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Groboldov\" size=\"12\" color=\"#016d01\" letterSpacing=\"0.000000\" kerning=\"1\"><b>0</b></font></p>"
+      },
+      "2523": {
+        "bounds": [
+          -2.0,
+          132.0,
+          -2.0,
+          52.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          20
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>Label</b></font></p><p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">time</font></p>"
+      },
+      "1720": {
+        "bounds": [
+          -2.0,
+          358.0,
+          -2.0,
+          62.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          153,
+          153,
+          153,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          65476
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Verdana\" size=\"12\" color=\"#999999\" letterSpacing=\"0.000000\" kerning=\"1\">&gt;No abilities are currently being researched.</font></p><p align=\"center\"><font face=\"Verdana\" size=\"12\" color=\"#999999\" letterSpacing=\"0.000000\" kerning=\"1\">Select an ability to research from the list to the left.</font></p><p align=\"center\"></p><p align=\"center\"><font face=\"Verdana\" size=\"12\" color=\"#999999\" letterSpacing=\"0.000000\" kerning=\"1\">Each Monster Ability requires </font></p><p align=\"center\"><font face=\"Verdana\" size=\"12\" color=\"#999999\" letterSpacing=\"0.000000\" kerning=\"1\">additional Monster Training.</font></p>"
+      },
+      "1723": {
+        "bounds": [
+          -2.0,
+          344.5,
+          -2.0,
+          17.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>tStatusTitle</b></font></p>"
+      },
+      "1724": {
+        "bounds": [
+          -2.0,
+          153.6,
+          -2.0,
+          16.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          400
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>23days 23h 23m 23s</b></font></p>"
+      },
+      "1725": {
+        "bounds": [
+          -2.0,
+          258.0,
+          -2.0,
+          38.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">tStatusDesc</font></p>"
+      },
+      "1726": {
+        "bounds": [
+          -2.0,
+          361.55,
+          -2.0,
+          29.3
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 31,
+        "fontPixels": 20.0,
+        "colorRGBA": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Groboldov\" size=\"20\" color=\"#ffffff\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;MONSTER LABORATORY</b></font></p>"
+      },
+      "1727": {
+        "bounds": [
+          -2.0,
+          189.45,
+          -2.0,
+          26.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 10.0,
+        "colorRGBA": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          65496
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"10\" color=\"#ff0000\" letterSpacing=\"0.000000\" kerning=\"1\">Name</font></p><p align=\"left\"><font face=\"Verdana\" size=\"10\" color=\"#ff0000\" letterSpacing=\"0.000000\" kerning=\"1\">Description</font></p>"
+      },
+      "1728": {
+        "bounds": [
+          -2.0,
+          189.45,
+          -2.0,
+          97.55
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          65496
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>Name</b></font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Description</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 1</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 2</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 3</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 4</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 5</font></p>"
+      },
+      "1729": {
+        "bounds": [
+          -2.0,
+          178.0,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": false,
+          "Multiline": false,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": false,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          230
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;Damage</b></font></p>"
+      },
+      "1730": {
+        "bounds": [
+          -2.0,
+          171.0,
+          -2.0,
+          16.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          400
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">0</font></p>"
+      }
+    },
+    "sourceListScrollStep": 20,
+    "sourceListScrollbarX": 190
+  },
+  "sourceTrace": {
+    "symbols": {
+      "MONSTERLABITEM_CLIP": 2527,
+      "MONSTERLABPOPUP_CLIP": 1731
+    },
+    "sprites": {
+      "2": {
+        "frames": [
+          {
+            "1": {
+              "id": 1,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "13": {
+        "frames": [
+          {
+            "2": {
+              "id": 8,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 9,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 10,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 11,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "2": {
+              "id": 12,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "2145": {
+        "frames": [
+          {
+            "1": {
+              "id": 2143,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 2144,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                5.0,
+                8.0
+              ],
+              "name": "tLevel"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "2522": {
+        "frames": [
+          {
+            "1": {
+              "id": 2521,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "2526": {
+        "frames": [
+          {
+            "1": {
+              "id": 1230,
+              "matrix": [
+                0.5882415771484375,
+                0.0,
+                0.0,
+                0.76922607421875,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 1188,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                25.25,
+                25.5
+              ],
+              "name": "loading"
+            },
+            "4": {
+              "id": 60,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcImage"
+            },
+            "6": {
+              "id": 2525,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "2527": {
+        "frames": [
+          {
+            "1": {
+              "id": 2522,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcBG"
+            },
+            "3": {
+              "id": 2523,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                57.5,
+                7.0
+              ],
+              "name": "tLabel"
+            },
+            "4": {
+              "id": 2524,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "5": {
+              "id": 2526,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                5.0,
+                5.0
+              ],
+              "name": "mcIcon"
+            },
+            "12": {
+              "id": 2145,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -1.1,
+                2.0
+              ],
+              "name": "mcLevel"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1711": {
+        "frames": [
+          {
+            "1": {
+              "id": 1155,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                1.0
+              ],
+              "name": "mcR3"
+            },
+            "6": {
+              "id": 1155,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                73.5,
+                1.0
+              ],
+              "name": "mcR4"
+            },
+            "11": {
+              "id": 1155,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                147.0,
+                1.0
+              ],
+              "name": "mcTime"
+            },
+            "16": {
+              "id": 13,
+              "matrix": [
+                1.9228515625,
+                0.0,
+                0.0,
+                1.0,
+                223.0,
+                3.0
+              ],
+              "name": "bAction"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1715": {
+        "frames": [
+          {
+            "1": {
+              "id": 1713,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -149.0,
+                0.0
+              ],
+              "name": "gArrow"
+            },
+            "4": {
+              "id": 1714,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                4.0,
+                3.5
+              ],
+              "name": "tDescription"
+            },
+            "5": {
+              "id": 13,
+              "matrix": [
+                1.9233245849609375,
+                0.0,
+                0.0,
+                1.0,
+                225.0,
+                0.0
+              ],
+              "name": "bAction"
+            },
+            "8": {
+              "id": 518,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                206.0,
+                -3.0
+              ],
+              "name": "gCoin"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1716": {
+        "frames": [
+          {
+            "1": {
+              "id": 1230,
+              "matrix": [
+                1.76470947265625,
+                0.0,
+                0.0,
+                2.30767822265625,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 1188,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                74.0,
+                78.0
+              ],
+              "name": "loading"
+            },
+            "4": {
+              "id": 60,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcImage"
+            },
+            "6": {
+              "id": 241,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1719": {
+        "frames": [
+          {
+            "1": {
+              "id": 1717,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcMask",
+              "clipDepth": 5
+            },
+            "3": {
+              "id": 1717,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcContainer"
+            },
+            "7": {
+              "id": 1718,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1722": {
+        "frames": [
+          {
+            "1": {
+              "id": 1230,
+              "matrix": [
+                0.8823699951171875,
+                0.0,
+                0.0,
+                1.153839111328125,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 1188,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                36.0,
+                36.0
+              ],
+              "name": "loading"
+            },
+            "4": {
+              "id": 60,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcImage"
+            },
+            "6": {
+              "id": 1721,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1579": {
+        "frames": [
+          {
+            "1": {
+              "id": 1577,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 1578,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "1": {
+              "id": 1433,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1580": {
+        "frames": [
+          {
+            "1": {
+              "id": 1346,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 1579,
+              "matrix": [
+                0.46295166015625,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcBar2"
+            },
+            "4": {
+              "id": 1579,
+              "matrix": [
+                0.46295166015625,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ],
+              "name": "mcBar"
+            },
+            "6": {
+              "id": 120,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.720001220703125,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1731": {
+        "frames": [
+          {
+            "1": {
+              "id": 2,
+              "matrix": [
+                0.814483642578125,
+                0.0,
+                0.0,
+                0.892333984375,
+                -309.0,
+                -220.0
+              ],
+              "name": "mcFrame"
+            },
+            "3": {
+              "id": 1710,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "4": {
+              "id": 1711,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -72.5,
+                181.5
+              ],
+              "name": "mcResources"
+            },
+            "21": {
+              "id": 1715,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -74.5,
+                146.0
+              ],
+              "name": "mcInstant"
+            },
+            "30": {
+              "id": 1716,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -72.0,
+                -10.0
+              ],
+              "name": "mcPortraitIcon"
+            },
+            "37": {
+              "id": 1719,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -286.0,
+                -196.0
+              ],
+              "name": "mcList"
+            },
+            "45": {
+              "id": 1720,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -76.0,
+                -130.0
+              ],
+              "name": "tIdle"
+            },
+            "46": {
+              "id": 1722,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -72.5,
+                -136.0
+              ],
+              "name": "mcStatusIcon"
+            },
+            "53": {
+              "id": 13,
+              "matrix": [
+                1.6463623046875,
+                0.0,
+                0.0,
+                1.0,
+                167.5,
+                -91.5
+              ],
+              "name": "bAction"
+            },
+            "56": {
+              "id": 1580,
+              "matrix": [
+                1.47998046875,
+                0.0,
+                0.0,
+                1.6666717529296875,
+                11.2,
+                -91.0
+              ],
+              "name": "mcPBarStatus"
+            },
+            "63": {
+              "id": 1723,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -70.0,
+                -153.5
+              ],
+              "name": "tStatusTitle"
+            },
+            "64": {
+              "id": 1724,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                9.2,
+                -82.65
+              ],
+              "name": "tProgress"
+            },
+            "65": {
+              "id": 1725,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                16.0,
+                -134.0
+              ],
+              "name": "tStatusDesc"
+            },
+            "66": {
+              "id": 1726,
+              "matrix": [
+                0.9999847412109375,
+                -0.000274658203125,
+                0.000274658203125,
+                0.9999847412109375,
+                -76.55,
+                -194.35
+              ],
+              "name": "title_txt"
+            },
+            "67": {
+              "id": 1727,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                89.05,
+                75.0
+              ],
+              "name": "tStatsWarning"
+            },
+            "68": {
+              "id": 1728,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                89.05,
+                -13.0
+              ],
+              "name": "tStatsTitle"
+            },
+            "69": {
+              "id": 1580,
+              "matrix": [
+                1.8800048828125,
+                0.0,
+                0.0,
+                1.333343505859375,
+                87.5,
+                115.65
+              ],
+              "name": "mcPBarStats"
+            },
+            "76": {
+              "id": 1729,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                89.5,
+                100.4
+              ],
+              "name": "tStatsPBar"
+            },
+            "77": {
+              "id": 1730,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                96.5,
+                120.65
+              ],
+              "name": "tStatsPBarLabel"
+            }
+          },
+          {
+            "1": {
+              "id": 2,
+              "matrix": [
+                0.814483642578125,
+                0.0,
+                0.0,
+                0.892333984375,
+                -309.0,
+                -220.0
+              ],
+              "name": "mcFrame"
+            },
+            "3": {
+              "id": 1710,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "4": {
+              "id": 1711,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -72.5,
+                181.5
+              ],
+              "name": "mcResources"
+            },
+            "21": {
+              "id": 1715,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -74.5,
+                146.0
+              ],
+              "name": "mcInstant"
+            },
+            "30": {
+              "id": 1716,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -72.0,
+                -10.0
+              ],
+              "name": "mcPortraitIcon"
+            },
+            "37": {
+              "id": 1719,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -286.0,
+                -196.0
+              ],
+              "name": "mcList"
+            },
+            "45": {
+              "id": 1720,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -76.0,
+                -130.0
+              ],
+              "name": "tIdle"
+            },
+            "46": {
+              "id": 1722,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -72.5,
+                -136.0
+              ],
+              "name": "mcStatusIcon"
+            },
+            "53": {
+              "id": 13,
+              "matrix": [
+                1.6463623046875,
+                0.0,
+                0.0,
+                1.0,
+                167.5,
+                -91.5
+              ],
+              "name": "bAction"
+            },
+            "56": {
+              "id": 1580,
+              "matrix": [
+                1.47998046875,
+                0.0,
+                0.0,
+                1.6666717529296875,
+                11.2,
+                -91.0
+              ],
+              "name": "mcPBarStatus"
+            },
+            "63": {
+              "id": 1723,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -70.0,
+                -153.5
+              ],
+              "name": "tStatusTitle"
+            },
+            "64": {
+              "id": 1724,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                9.2,
+                -82.65
+              ],
+              "name": "tProgress"
+            },
+            "65": {
+              "id": 1725,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                16.0,
+                -134.0
+              ],
+              "name": "tStatusDesc"
+            },
+            "66": {
+              "id": 1726,
+              "matrix": [
+                0.9999847412109375,
+                -0.000274658203125,
+                0.000274658203125,
+                0.9999847412109375,
+                -76.55,
+                -194.35
+              ],
+              "name": "title_txt"
+            },
+            "67": {
+              "id": 1727,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                89.05,
+                75.0
+              ],
+              "name": "tStatsWarning"
+            },
+            "68": {
+              "id": 1728,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                89.05,
+                -13.0
+              ],
+              "name": "tStatsTitle"
+            },
+            "69": {
+              "id": 1580,
+              "matrix": [
+                1.8800048828125,
+                0.0,
+                0.0,
+                1.333343505859375,
+                87.5,
+                115.65
+              ],
+              "name": "mcPBarStats"
+            },
+            "76": {
+              "id": 1729,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                89.5,
+                100.4
+              ],
+              "name": "tStatsPBar"
+            },
+            "77": {
+              "id": 1730,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                96.5,
+                120.65
+              ],
+              "name": "tStatsPBarLabel"
+            },
+            "78": {
+              "id": 1257,
+              "matrix": [
+                1.09906005859375,
+                0.0,
+                0.0,
+                0.918182373046875,
+                -300.0,
+                -165.0
+              ],
+              "ratio": 1
+            },
+            "80": {
+              "id": 1259,
+              "matrix": [
+                0.6060791015625,
+                0.0,
+                0.0,
+                1.07147216796875,
+                93.05,
+                -30.0
+              ],
+              "ratio": 1
+            },
+            "82": {
+              "id": 1260,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -431.95,
+                -255.0
+              ]
+            },
+            "83": {
+              "id": 1261,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                168.45,
+                -11.0
+              ],
+              "ratio": 1,
+              "name": "txtGuide"
+            },
+            "84": {
+              "id": 13,
+              "matrix": [
+                2.7700653076171875,
+                0.0,
+                0.0,
+                1.0,
+                103.05,
+                140.0
+              ],
+              "ratio": 1,
+              "name": "bContinue"
+            }
+          }
+        ],
+        "labels": {
+          "2": "guide1"
+        }
+      }
+    },
+    "shapes": {
+      "1": {
+        "bounds": [
+          -0.5,
+          760.5,
+          -0.5,
+          520.5
+        ]
+      },
+      "1346": {
+        "bounds": [
+          0.0,
+          100.0,
+          0.0,
+          18.0
+        ]
+      },
+      "8": {
+        "bounds": [
+          0.0,
+          65.0,
+          0.0,
+          30.0
+        ]
+      },
+      "1433": {
+        "bounds": [
+          0.0,
+          100.5,
+          -0.5,
+          18.5
+        ]
+      },
+      "2143": {
+        "bounds": [
+          -1.2,
+          26.35,
+          -1.65,
+          24.45
+        ]
+      },
+      "2521": {
+        "bounds": [
+          0.0,
+          190.0,
+          0.0,
+          60.0
+        ]
+      },
+      "2524": {
+        "bounds": [
+          -0.5,
+          190.5,
+          -0.5,
+          60.5
+        ]
+      },
+      "2525": {
+        "bounds": [
+          -0.5,
+          50.5,
+          -0.5,
+          50.5
+        ]
+      },
+      "1710": {
+        "bounds": [
+          -83.5,
+          287.5,
+          -155.5,
+          225.5
+        ]
+      },
+      "241": {
+        "bounds": [
+          -0.5,
+          150.5,
+          -0.5,
+          150.5
+        ]
+      },
+      "1718": {
+        "bounds": [
+          -0.5,
+          190.5,
+          -0.5,
+          420.5
+        ]
+      },
+      "1721": {
+        "bounds": [
+          -0.5,
+          75.5,
+          -0.5,
+          75.5
+        ]
+      },
+      "1577": {
+        "bounds": [
+          0.0,
+          100.5,
+          -0.5,
+          18.5
+        ]
+      }
+    },
+    "text": {
+      "2144": {
+        "bounds": [
+          -2.0,
+          16.0,
+          -2.0,
+          18.4
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 31,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          1,
+          109,
+          1,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Groboldov\" size=\"12\" color=\"#016d01\" letterSpacing=\"0.000000\" kerning=\"1\"><b>0</b></font></p>"
+      },
+      "2523": {
+        "bounds": [
+          -2.0,
+          132.0,
+          -2.0,
+          52.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          20
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>Label</b></font></p><p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">time</font></p>"
+      },
+      "1720": {
+        "bounds": [
+          -2.0,
+          358.0,
+          -2.0,
+          62.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          153,
+          153,
+          153,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          65476
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Verdana\" size=\"12\" color=\"#999999\" letterSpacing=\"0.000000\" kerning=\"1\">&gt;No abilities are currently being researched.</font></p><p align=\"center\"><font face=\"Verdana\" size=\"12\" color=\"#999999\" letterSpacing=\"0.000000\" kerning=\"1\">Select an ability to research from the list to the left.</font></p><p align=\"center\"></p><p align=\"center\"><font face=\"Verdana\" size=\"12\" color=\"#999999\" letterSpacing=\"0.000000\" kerning=\"1\">Each Monster Ability requires </font></p><p align=\"center\"><font face=\"Verdana\" size=\"12\" color=\"#999999\" letterSpacing=\"0.000000\" kerning=\"1\">additional Monster Training.</font></p>"
+      },
+      "1723": {
+        "bounds": [
+          -2.0,
+          344.5,
+          -2.0,
+          17.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>tStatusTitle</b></font></p>"
+      },
+      "1724": {
+        "bounds": [
+          -2.0,
+          153.6,
+          -2.0,
+          16.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          400
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>23days 23h 23m 23s</b></font></p>"
+      },
+      "1725": {
+        "bounds": [
+          -2.0,
+          258.0,
+          -2.0,
+          38.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">tStatusDesc</font></p>"
+      },
+      "1726": {
+        "bounds": [
+          -2.0,
+          361.55,
+          -2.0,
+          29.3
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 31,
+        "fontPixels": 20.0,
+        "colorRGBA": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Groboldov\" size=\"20\" color=\"#ffffff\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;MONSTER LABORATORY</b></font></p>"
+      },
+      "1727": {
+        "bounds": [
+          -2.0,
+          189.45,
+          -2.0,
+          26.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 10.0,
+        "colorRGBA": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          65496
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"10\" color=\"#ff0000\" letterSpacing=\"0.000000\" kerning=\"1\">Name</font></p><p align=\"left\"><font face=\"Verdana\" size=\"10\" color=\"#ff0000\" letterSpacing=\"0.000000\" kerning=\"1\">Description</font></p>"
+      },
+      "1728": {
+        "bounds": [
+          -2.0,
+          189.45,
+          -2.0,
+          97.55
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          65496
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>Name</b></font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Description</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 1</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 2</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 3</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 4</font></p><p align=\"left\"><font face=\"Verdana\" size=\"12\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">Line 5</font></p>"
+      },
+      "1729": {
+        "bounds": [
+          -2.0,
+          178.0,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": false,
+          "Multiline": false,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": false,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          230
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;Damage</b></font></p>"
+      },
+      "1730": {
+        "bounds": [
+          -2.0,
+          171.0,
+          -2.0,
+          16.5
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 4,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 0,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          400
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"left\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\">0</font></p>"
+      }
+    }
+  },
+  "sourceFiles": {
+    "client/scripts/MONSTERLAB.as": {
+      "file": "Original/Lab/client/scripts/MONSTERLAB.as",
+      "sha256": "9ed1a65a100f5091f2d43470e95f395bd2bb6eb4d0f636491f3dd3614ca954cf",
+      "bytes": 20977
+    },
+    "client/scripts/MONSTERLABPOPUP.as": {
+      "file": "Original/Lab/client/scripts/MONSTERLABPOPUP.as",
+      "sha256": "6947ac5457a7b342b8f6cdb19f22b076e40daa587b6fd3fff2e5504e6167fe3f",
+      "bytes": 28969
+    },
+    "client/scripts/MONSTERLABPOPUP_CLIP.as": {
+      "file": "Original/Lab/client/scripts/MONSTERLABPOPUP_CLIP.as",
+      "sha256": "3a5fda8a7d4a005177f8c85892bfbb5eee8b38c9d4397ed0eff788f5f5293042",
+      "bytes": 1306
+    },
+    "client/scripts/MONSTERLABITEM_CLIP.as": {
+      "file": "Original/Lab/client/scripts/MONSTERLABITEM_CLIP.as",
+      "sha256": "d5865750231c4e86d592ab66d80131b1f96a38e4569e8cacfbe5bbd8fd4f89c5",
+      "bytes": 476
+    },
+    "server/public/gamestage/assets/english.json": {
+      "file": "Original/Lab/server/public/gamestage/assets/english.json",
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6",
+      "bytes": 338078
+    },
+    "client/scripts/_assets/assets.swf": {
+      "file": "Original/Store/client/scripts/_assets/assets.swf",
+      "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+      "bytes": 2242443,
+      "retained": "Relevant decoded sourceTrace records; full SWF is retained under Original/Store/client/scripts/_assets/assets.swf."
+    }
+  },
+  "inputs": {
+    "source_client/shapes/1.png": {
+      "source": "client/shapes/1.png",
+      "sha256": "9cdb3ee3d897afcc79aaf9547571cfb79e7791bdb31d10bb47ab6fc6812dcdeb",
+      "width": 762,
+      "height": 522
+    },
+    "source_client/shapes/3032.png": {
+      "source": "client/shapes/8.png",
+      "sha256": "c662110faab3247b60d33f05ff66810608f63dd78901d656bbe5259fc879d4c9",
+      "width": 66,
+      "height": 31
+    },
+    "source_client/shapes/1710.png": {
+      "source": "client/shapes/1710.png",
+      "sha256": "0e36f3d42e88f1568f9f951ba8fd734250ae3b0fde1eb01780fa9e56293a1762",
+      "width": 372,
+      "height": 382
+    },
+    "source_client/shapes/1718.png": {
+      "source": "client/shapes/1718.png",
+      "sha256": "d064ffe9922822a088a720a86d9baa2e80e686659193e0c98b032b468015e1c8",
+      "width": 192,
+      "height": 422
+    },
+    "source_client/shapes/2521.png": {
+      "source": "client/shapes/2521.png",
+      "sha256": "bff5097b19b7b21f02ef165e61fc7c4f0819139a685dd5269d457ca147ed1df4",
+      "width": 191,
+      "height": 61
+    },
+    "source_client/shapes/2524.png": {
+      "source": "client/shapes/2524.png",
+      "sha256": "f427fe727b7f9ac3f145aa06ef367beef1997e71d45c887b1aa222551352e95b",
+      "width": 192,
+      "height": 62
+    },
+    "source_client/shapes/2525.png": {
+      "source": "client/shapes/2525.png",
+      "sha256": "df72f643266ccb6e7e4c1f869ea59846a558cbe4d5fc4fbcb323f6827fff8ff6",
+      "width": 52,
+      "height": 52
+    },
+    "source_client/shapes/241.png": {
+      "source": "client/shapes/241.png",
+      "sha256": "cf3bef9f1c5e6987c4faac62ed32d0112416d0b26ee4b5f3ada76ab166f81f6b",
+      "width": 152,
+      "height": 152
+    },
+    "source_client/shapes/1721.png": {
+      "source": "client/shapes/1721.png",
+      "sha256": "d61415e48cca7f33deb08f289651bce51221c3b84401c36b4b2477eb0690f33f",
+      "width": 77,
+      "height": 77
+    },
+    "source_client/shapes/2143.png": {
+      "source": "client/shapes/2143.png",
+      "sha256": "6f4e615671dd1920682965960c6e8c8f3deb200c103ebc2766f8d97b8eef8ac9",
+      "width": 28,
+      "height": 27
+    },
+    "source_client/shapes/1346.png": {
+      "source": "client/shapes/1346.png",
+      "sha256": "fc6c09aa96d885bff039b31c444527c500e5f85ca9e1e58a83a4f682a30667f7",
+      "width": 101,
+      "height": 19
+    },
+    "source_client/shapes/1577.png": {
+      "source": "client/shapes/1577.png",
+      "sha256": "ad0012df7998f014ff7fdd3350fcbc6e7a3b593143dee2505f59ee6a8882c7e3",
+      "width": 101,
+      "height": 20
+    },
+    "source_client/shapes/1433.png": {
+      "source": "client/shapes/1433.png",
+      "sha256": "e9c606dfd30ef1d90a53beb12f0f118e60ef5548c8a0597763606bbfee5fdf8b",
+      "width": 101,
+      "height": 20
+    },
+    "popups/C3-LAB-150.png": {
+      "source": "server/public/assets/popups/C3-LAB-150.png",
+      "sha256": "18f302e8de7be6bace4aa5fa13a71cbd9d724b495a7e9843f98f35f5c7bcdd24",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C3-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C3-LAB-75.jpg",
+      "sha256": "31e92847a49536c5271e3ebb71ac585fae20e9775c76cede1f5eca9126244c8b",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C3-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C3-LAB-50.jpg",
+      "sha256": "f7cafa4722dba9f07ecf805294b1ea73fd3b6de6aeb4a447776da37ae1b2fa7c",
+      "width": 50,
+      "height": 50
+    },
+    "popups/C4-LAB-150.png": {
+      "source": "server/public/assets/popups/C4-LAB-150.png",
+      "sha256": "9e097acd991027f44b949cf8c8eec1f43b9b0c7bace57ae84275203d9dd3f5fe",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C4-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C4-LAB-75.jpg",
+      "sha256": "caeb9f9d086528e86f44c8ef08b2e033d4ab0c9af6d602ceb65b17d2d27d487b",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C4-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C4-LAB-50.jpg",
+      "sha256": "d4b381a2503d57fd91a358b23ceaafcae52cab6fbdb266870a4c7b1daf6420be",
+      "width": 50,
+      "height": 50
+    },
+    "popups/C7-LAB-150.png": {
+      "source": "server/public/assets/popups/C7-LAB-150.png",
+      "sha256": "2a1516e27765392c88be56b789c7e6b1f130b4ccc271349ef9330bf5f90d70e7",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C7-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C7-LAB-75.jpg",
+      "sha256": "651b05a0edbea05eec5942c558862810cdb3ef5e0d2b7d47fe4249a69a12b94f",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C7-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C7-LAB-50.jpg",
+      "sha256": "30b978dbc9321fffa1cc7afa3cf508b12e74f28440f4e35c418c4db7863709ec",
+      "width": 48,
+      "height": 50
+    },
+    "popups/C8-LAB-150.png": {
+      "source": "server/public/assets/popups/C8-LAB-150.png",
+      "sha256": "df76eb5a4f9a658cd9ba8d5a8b2d4e2fbbce4fd8d330384541ae7b31116948b3",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C8-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C8-LAB-75.jpg",
+      "sha256": "4779968a5ff406b8f7ecbe9ff3c028bc736c00752fbef19df24af0a5e5192f87",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C8-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C8-LAB-50.jpg",
+      "sha256": "b40ea16b12412e101dd06b8a2b41a29c81728caacb1e930136c82b99d5ab4a76",
+      "width": 50,
+      "height": 50
+    },
+    "popups/C5-LAB-150.png": {
+      "source": "server/public/assets/popups/C5-LAB-150.png",
+      "sha256": "71cbf51f5764574b196ae40e379f42923e709862f38b97a0722976a1cfb28018",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C5-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C5-LAB-75.jpg",
+      "sha256": "dd757182dd53d5b2da108321cc14852083c082999b0401d6156da2aa62d0dc4b",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C5-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C5-LAB-50.jpg",
+      "sha256": "77973d07fab9f73771d92de17a9b45f436d01ae402b6054a47780d1a3ec55398",
+      "width": 50,
+      "height": 50
+    },
+    "popups/C9-LAB-150.png": {
+      "source": "server/public/assets/popups/C9-LAB-150.png",
+      "sha256": "16cbc048f790e0369fc5efe0c72066b3a219138fca8cd39475d03d004edf49f5",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C9-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C9-LAB-75.jpg",
+      "sha256": "1660e5f2bfbd1810bcf96dacfedb337881982ce5ff23c99ee1669b46cdbb173f",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C9-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C9-LAB-50.jpg",
+      "sha256": "42e36bc0e12d6c73ef032727ada3649d66991465eb46e03dd75ac06afb4ac40a",
+      "width": 50,
+      "height": 50
+    },
+    "popups/C11-LAB-150.png": {
+      "source": "server/public/assets/popups/C11-LAB-150.png",
+      "sha256": "90b166494eb87250c779c3f654a6ff5ae14e2f2100704a29495b11654643a957",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C11-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C11-LAB-75.jpg",
+      "sha256": "5157896495fe0d8c6bc717432ee8120ae6aaa4f50482a7def027dd7bba247754",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C11-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C11-LAB-50.jpg",
+      "sha256": "97851fde5e6759485a63bae90e8ae0e14ef8bbd4cc821915e5a901f405b53b66",
+      "width": 50,
+      "height": 50
+    },
+    "popups/C13-LAB-150.png": {
+      "source": "server/public/assets/popups/C13-LAB-150.png",
+      "sha256": "3e3299ea9f656d41893a0b4f11afbf24dbee8a851692844078534755f1174f79",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C13-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C13-LAB-75.jpg",
+      "sha256": "8d355253004fa7bbf3db0de2dd45ce6ac3cf0aecb356d061c3679a21e2d2747c",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C13-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C13-LAB-50.jpg",
+      "sha256": "81e478badfa32b7b4b5c58c23e8ba52a5270ded26abbfbd5c2f9798bf932c51e",
+      "width": 50,
+      "height": 50
+    },
+    "popups/C14-LAB-150.png": {
+      "source": "server/public/assets/popups/C14-LAB-150.png",
+      "sha256": "aeffc5a0d595b088977c94b475f2edb832a0490e1b7635f271f43cce42f8fc8b",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C14-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C14-LAB-75.jpg",
+      "sha256": "d83781916b60ccb0e8ae9726152579cc7e041793f43d1ef62a5cdee362769c8d",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C14-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C14-LAB-50.jpg",
+      "sha256": "63842c89e822d2d353f2552ce7e0c9e8eb2ca7d7948becf4c20f3683a817ae7c",
+      "width": 50,
+      "height": 50
+    },
+    "popups/C12-LAB-150.png": {
+      "source": "server/public/assets/popups/C12-LAB-150.png",
+      "sha256": "b88664e2d88f49e26be431d5503288cd33ff0fb196921995d0ce701cb00c8e47",
+      "width": 150,
+      "height": 150
+    },
+    "popups/C12-LAB-75.jpg": {
+      "source": "server/public/assets/popups/C12-LAB-75.jpg",
+      "sha256": "9d4e83610799ce3497aac34264e8a36ac26a864167aeef7a28bc98de533cabf4",
+      "width": 75,
+      "height": 75
+    },
+    "popups/C12-LAB-50.jpg": {
+      "source": "server/public/assets/popups/C12-LAB-50.jpg",
+      "sha256": "417ecac3282762c753e893f06f50e6b389e7b12943704ec2924fc514776ccbaf",
+      "width": 50,
+      "height": 50
+    }
+  },
+  "policy": "Every referenced image is an unchanged original asset. Source display placements and fonts are evidence for native layout; Unreal rendering remains unverified.",
+  "engineRenderingVerified": false
+}

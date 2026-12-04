@@ -1,0 +1,5746 @@
+{
+  "schema": 1,
+  "catalogKey": "infernoBuildings",
+  "originalBuildingCount": 135,
+  "sourceDefinitionCount": 135,
+  "terrain": {
+    "texture": "derived/inferno/terrain/lava_blended_tile.png",
+    "pixelWidth": 1000,
+    "pixelHeight": 500,
+    "source": "client/scripts/MAPBG.as:MakeTile",
+    "sourceSamples": [
+      "source_client/images/2169_inferno_lava1_inferno_lava1.jpg",
+      "source_client/images/2171_inferno_lava2_inferno_lava2.jpg",
+      "source_client/images/2170_inferno_lava3_inferno_lava3.jpg",
+      "source_client/images/2165_inferno_lava4_inferno_lava4.jpg"
+    ],
+    "seed": 0,
+    "sampleWidth": 200,
+    "sampleHeight": 100,
+    "octaves": 2,
+    "stitch": true,
+    "fractalNoise": false,
+    "maskSeed": "seed+1+layer",
+    "alphaGradientChannelIndex": 1,
+    "pixelMatchStatus": "Original source recipe port; not pixel-verified against Flash Player.",
+    "borderPolicy": "Repeat the same original terrain through the outer map border; retain camera bounds."
+  },
+  "resources": {
+    "bones": {
+      "texture": "derived/inferno/ui/resource_bones.png",
+      "pixelWidth": 148,
+      "pixelHeight": 56,
+      "symbol": 683,
+      "icon": {
+        "texture": "source_client/shapes/682.png",
+        "pixelWidth": 40,
+        "pixelHeight": 54
+      },
+      "background": {
+        "texture": "source_client/shapes/680.png",
+        "pixelWidth": 136,
+        "pixelHeight": 34
+      },
+      "sourceIconOffset": [
+        -9.75,
+        -10.05
+      ],
+      "registrationOffset": [
+        11,
+        11
+      ],
+      "valuePosition": [
+        40,
+        23
+      ],
+      "sourceTrace": "UI_TOP_CLIP709 frame7 ibuild -> mc701 -> mcR1..4 -> symbols683/686/689/692"
+    },
+    "coal": {
+      "texture": "derived/inferno/ui/resource_coal.png",
+      "pixelWidth": 148,
+      "pixelHeight": 56,
+      "symbol": 686,
+      "icon": {
+        "texture": "source_client/shapes/685.png",
+        "pixelWidth": 41,
+        "pixelHeight": 39
+      },
+      "background": {
+        "texture": "source_client/shapes/680.png",
+        "pixelWidth": 136,
+        "pixelHeight": 34
+      },
+      "sourceIconOffset": [
+        -10.9,
+        -5
+      ],
+      "registrationOffset": [
+        11,
+        11
+      ],
+      "valuePosition": [
+        40,
+        23
+      ],
+      "sourceTrace": "UI_TOP_CLIP709 frame7 ibuild -> mc701 -> mcR1..4 -> symbols683/686/689/692"
+    },
+    "sulfur": {
+      "texture": "derived/inferno/ui/resource_sulfur.png",
+      "pixelWidth": 148,
+      "pixelHeight": 56,
+      "symbol": 689,
+      "icon": {
+        "texture": "source_client/shapes/688.png",
+        "pixelWidth": 41,
+        "pixelHeight": 36
+      },
+      "background": {
+        "texture": "source_client/shapes/680.png",
+        "pixelWidth": 136,
+        "pixelHeight": 34
+      },
+      "sourceIconOffset": [
+        -8,
+        -2
+      ],
+      "registrationOffset": [
+        11,
+        11
+      ],
+      "valuePosition": [
+        40,
+        23
+      ],
+      "sourceTrace": "UI_TOP_CLIP709 frame7 ibuild -> mc701 -> mcR1..4 -> symbols683/686/689/692"
+    },
+    "magma": {
+      "texture": "derived/inferno/ui/resource_magma.png",
+      "pixelWidth": 148,
+      "pixelHeight": 56,
+      "symbol": 692,
+      "icon": {
+        "texture": "source_client/shapes/691.png",
+        "pixelWidth": 36,
+        "pixelHeight": 34
+      },
+      "background": {
+        "texture": "source_client/shapes/680.png",
+        "pixelWidth": 136,
+        "pixelHeight": 34
+      },
+      "sourceIconOffset": [
+        -9,
+        0
+      ],
+      "registrationOffset": [
+        11,
+        11
+      ],
+      "valuePosition": [
+        40,
+        23
+      ],
+      "sourceTrace": "UI_TOP_CLIP709 frame7 ibuild -> mc701 -> mcR1..4 -> symbols683/686/689/692"
+    }
+  },
+  "inputs": {
+    "buildings/iboneharvester/shadow.1.v4.jpg": {
+      "source": "server/public/assets/buildings/iboneharvester/shadow.1.v4.jpg",
+      "sha256": "482e84c8c9833917e840b0568b04ea93b0e9e38487cceeeac83af6d8d3be0062",
+      "bytes": 6130,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/iboneharvester/top.1.v2.png": {
+      "source": "server/public/assets/buildings/iboneharvester/top.1.v2.png",
+      "sha256": "9e8305d13382a491c3b3a0c0cdb4ad4817282eb1eb1fd93b847c2a66e7ffb729",
+      "bytes": 13341,
+      "width": 86,
+      "height": 85
+    },
+    "buildings/iboneharvester/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/iboneharvester/anim.1.v2.png",
+      "sha256": "98f3e1c86089c97496be822bb3525a3ff60625ebb1d07666043763e28416c35c",
+      "bytes": 231369,
+      "width": 3055,
+      "height": 80
+    },
+    "buildings/iboneharvester/shadow.1.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/iboneharvester/shadow.1.damaged.v2.jpg",
+      "sha256": "482e84c8c9833917e840b0568b04ea93b0e9e38487cceeeac83af6d8d3be0062",
+      "bytes": 6130,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/iboneharvester/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/iboneharvester/top.1.damaged.v2.png",
+      "sha256": "2811b3c887b6c2bba689220dce8cc5406daeec3d9315cf275cf5e9783c5607bd",
+      "bytes": 15460,
+      "width": 78,
+      "height": 78
+    },
+    "buildings/iboneharvester/shadow.1.destroyed.v4.jpg": {
+      "source": "server/public/assets/buildings/iboneharvester/shadow.1.destroyed.v4.jpg",
+      "sha256": "b298d7075a0e8a8a00370659b01598951ba161476a6370022c3498a2b799de09",
+      "bytes": 5317,
+      "width": 100,
+      "height": 60
+    },
+    "buildings/iboneharvester/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/iboneharvester/top.1.destroyed.v2.png",
+      "sha256": "3851d7bd8bf40507f61dba204093defeb78d4d69f50b1885ca0126f21e0ae04c",
+      "bytes": 12623,
+      "width": 82,
+      "height": 50
+    },
+    "buildings/iboneharvester/shadow.2.jpg": {
+      "source": "server/public/assets/buildings/iboneharvester/shadow.2.jpg",
+      "sha256": "482e84c8c9833917e840b0568b04ea93b0e9e38487cceeeac83af6d8d3be0062",
+      "bytes": 6130,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/iboneharvester/top.2.png": {
+      "source": "server/public/assets/buildings/iboneharvester/top.2.png",
+      "sha256": "e73d8c9b4ed997800fa83dc7a5f80ba7a4e57dea96b5a20f0d1b110c7af30623",
+      "bytes": 4218,
+      "width": 57,
+      "height": 33
+    },
+    "buildings/iboneharvester/anim.2.png": {
+      "source": "server/public/assets/buildings/iboneharvester/anim.2.png",
+      "sha256": "564e46a74b16373634edd97894131b7919b115ed8b8717f7c53d35a0b3e83f42",
+      "bytes": 276825,
+      "width": 4950,
+      "height": 97
+    },
+    "buildings/iboneharvester/Bone_Cruncher_2_Damaged.png": {
+      "source": "server/public/assets/buildings/iboneharvester/Bone_Cruncher_2_Damaged.png",
+      "sha256": "4d7bf2cff05356d19474535b7e08b45a1e585f0738da7410c9f89f4d3a11c471",
+      "bytes": 7699,
+      "width": 85,
+      "height": 88
+    },
+    "buildings/iboneharvester/Bone_Cruncher_2_Destroyed.png": {
+      "source": "server/public/assets/buildings/iboneharvester/Bone_Cruncher_2_Destroyed.png",
+      "sha256": "80b096d18f370069cc627b5b68c8ef2dc2ba025715bb40c67dfa1b3f87df02c3",
+      "bytes": 5525,
+      "width": 96,
+      "height": 58
+    },
+    "buildingbuttons/bone_crusher.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/bone_crusher.v2.jpg",
+      "sha256": "59a3bccfc35ad9b245085b89184d1ab7de67b5a06949dff13f38995e3f431014",
+      "bytes": 6445,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/icoalproducer/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/icoalproducer/shadow.1.jpg",
+      "sha256": "d96a33edb1ba46e03080f18dc8bd5bf47cedd4bfca2076f5e425098d65205404",
+      "bytes": 1395,
+      "width": 100,
+      "height": 60
+    },
+    "buildings/icoalproducer/top.1.v2.png": {
+      "source": "server/public/assets/buildings/icoalproducer/top.1.v2.png",
+      "sha256": "a0c00987f4fb08231c5bd7fa4712daf42222a0812760e641ca952ae3c66ca56e",
+      "bytes": 14563,
+      "width": 63,
+      "height": 85
+    },
+    "buildings/icoalproducer/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/icoalproducer/anim.1.v2.png",
+      "sha256": "ebc1bb7d3fe0cc10ec6016f2ff64c95bd5481c8d83e8a6e4ae639880f38adbc0",
+      "bytes": 17624,
+      "width": 1880,
+      "height": 18
+    },
+    "buildings/icoalproducer/anim.2.v2.png": {
+      "source": "server/public/assets/buildings/icoalproducer/anim.2.v2.png",
+      "sha256": "7efb3e6551103bd743b208c669628de76d6a5caa0cd761e465a76882b778659d",
+      "bytes": 83631,
+      "width": 1833,
+      "height": 63
+    },
+    "buildings/icoalproducer/anim.3.v2.png": {
+      "source": "server/public/assets/buildings/icoalproducer/anim.3.v2.png",
+      "sha256": "df7f9bceb0d6686bd5b763f6a8fd9cacbe8bcde915edbd29c5f7b16da89178ea",
+      "bytes": 8767,
+      "width": 1457,
+      "height": 18
+    },
+    "buildings/icoalproducer/shadow.1.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/icoalproducer/shadow.1.damaged.v2.jpg",
+      "sha256": "0c6f4670faf02c16b0e860c4f451860d50352b9b3aadae35f3c9f0680d00674f",
+      "bytes": 6194,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/icoalproducer/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/icoalproducer/top.1.damaged.v2.png",
+      "sha256": "a8fb6fa712c781f7511d30caf5457add585a8cb49f4ef4ad5923ccf772bf7a82",
+      "bytes": 16704,
+      "width": 69,
+      "height": 93
+    },
+    "buildings/icoalproducer/shadow.1.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/icoalproducer/shadow.1.destroyed.v2.jpg",
+      "sha256": "d976327c3305e812927c954d2a2c82b46a6519faf7ebad22857891488ad20d9f",
+      "bytes": 5610,
+      "width": 120,
+      "height": 75
+    },
+    "buildings/icoalproducer/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/icoalproducer/top.1.destroyed.v2.png",
+      "sha256": "44701ff7be9cce5cce3828e526d3d521221dddaf96904099cad8709af84c4b26",
+      "bytes": 11814,
+      "width": 82,
+      "height": 58
+    },
+    "buildings/icoalproducer/shadow.2.jpg": {
+      "source": "server/public/assets/buildings/icoalproducer/shadow.2.jpg",
+      "sha256": "0c6f4670faf02c16b0e860c4f451860d50352b9b3aadae35f3c9f0680d00674f",
+      "bytes": 6194,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/icoalproducer/top.2.png": {
+      "source": "server/public/assets/buildings/icoalproducer/top.2.png",
+      "sha256": "e09739c2fa9b3cd772e6c72bfee1bf9d5726b724429910da1dadc7eaffe15dc9",
+      "bytes": 722,
+      "width": 15,
+      "height": 33
+    },
+    "buildings/icoalproducer/anim.1.2.png": {
+      "source": "server/public/assets/buildings/icoalproducer/anim.1.2.png",
+      "sha256": "1ea65b3b5a1c38eed9a37882b3b226a6d77ba20ef2590b2ab250f25b393657ab",
+      "bytes": 207248,
+      "width": 3330,
+      "height": 105
+    },
+    "buildings/icoalproducer/shadow.2.damaged.jpg": {
+      "source": "server/public/assets/buildings/icoalproducer/shadow.2.damaged.jpg",
+      "sha256": "0c6f4670faf02c16b0e860c4f451860d50352b9b3aadae35f3c9f0680d00674f",
+      "bytes": 6194,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/icoalproducer/top.2.damaged.png": {
+      "source": "server/public/assets/buildings/icoalproducer/top.2.damaged.png",
+      "sha256": "a2c27fd1a90869ab4d218acabf0f89fc9ab44456f4a8586e79a16e287ca5bf03",
+      "bytes": 11902,
+      "width": 82,
+      "height": 112
+    },
+    "buildings/icoalproducer/shadow.2.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/icoalproducer/shadow.2.destroyed.v2.jpg",
+      "sha256": "d976327c3305e812927c954d2a2c82b46a6519faf7ebad22857891488ad20d9f",
+      "bytes": 5610,
+      "width": 120,
+      "height": 75
+    },
+    "buildings/icoalproducer/top.2.destroyed.png": {
+      "source": "server/public/assets/buildings/icoalproducer/top.2.destroyed.png",
+      "sha256": "2e01d102444e14f6f416c51ae49bb62259c47875db52b1db9ed7d7a1bc3c5248",
+      "bytes": 14226,
+      "width": 102,
+      "height": 66
+    },
+    "buildingbuttons/coal_producer.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/coal_producer.v2.jpg",
+      "sha256": "e9deef7e79292e9ed6254842376b3ec9efa40d976e561961a3d617e298d301e6",
+      "bytes": 6580,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/isulpherproducer/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/isulpherproducer/shadow.1.jpg",
+      "sha256": "9e8bde596488033e89f59e182bf21088b0f59f2d5185fcc04b4e42d2d945462c",
+      "bytes": 5998,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/isulpherproducer/top.1.v2.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/top.1.v2.png",
+      "sha256": "48498a47398f50e20777ad473ef3c072c7dd3466f9cbdef3bd24951765158bdf",
+      "bytes": 8508,
+      "width": 55,
+      "height": 82
+    },
+    "buildings/isulpherproducer/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/anim.1.v2.png",
+      "sha256": "bc762f8b35002a1e1c3864909feba3513f36224a54925682772853b544b4d8c7",
+      "bytes": 28615,
+      "width": 1020,
+      "height": 50
+    },
+    "buildings/isulpherproducer/anim.2.v2.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/anim.2.v2.png",
+      "sha256": "4fe70083d38fda71aea3be0bd60349ea7515754ec1d7dbd97a39a1e5fde8b4d5",
+      "bytes": 45899,
+      "width": 1734,
+      "height": 36
+    },
+    "buildings/isulpherproducer/anim.3.v2.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/anim.3.v2.png",
+      "sha256": "c80ce7b1d8736d13c143d1dbdf9c017317937ec0950fe91cbc53ddbeb73cace5",
+      "bytes": 16259,
+      "width": 1326,
+      "height": 17
+    },
+    "buildings/isulpherproducer/shadow.1.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/isulpherproducer/shadow.1.damaged.v2.jpg",
+      "sha256": "cff4968179c3f68ed68747c81a8e9491fad1f8e15e0fe5b3291833325ba1d68a",
+      "bytes": 6076,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/isulpherproducer/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/top.1.damaged.v2.png",
+      "sha256": "e4c6d57d7f41d075eb6865569dd1c32c99ea20febae61867c2d49d14aebf1ee0",
+      "bytes": 12061,
+      "width": 98,
+      "height": 99
+    },
+    "buildings/isulpherproducer/shadow.1.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/isulpherproducer/shadow.1.destroyed.v2.jpg",
+      "sha256": "b298d7075a0e8a8a00370659b01598951ba161476a6370022c3498a2b799de09",
+      "bytes": 5317,
+      "width": 100,
+      "height": 60
+    },
+    "buildings/isulpherproducer/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/top.1.destroyed.v2.png",
+      "sha256": "2b0f140be99933bc95f298195f7032ff6b1ee3ba4cacfbdacbf416ba21e9ae66",
+      "bytes": 7566,
+      "width": 75,
+      "height": 53
+    },
+    "buildings/isulpherproducer/shadow.2.jpg": {
+      "source": "server/public/assets/buildings/isulpherproducer/shadow.2.jpg",
+      "sha256": "9e8bde596488033e89f59e182bf21088b0f59f2d5185fcc04b4e42d2d945462c",
+      "bytes": 5998,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/isulpherproducer/top.2.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/top.2.png",
+      "sha256": "73e4ac7d1b97a598d35616fff3f522d4cebfb3732ba2aa045e4ef025274c4055",
+      "bytes": 3611,
+      "width": 31,
+      "height": 67
+    },
+    "buildings/isulpherproducer/anim1.2.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/anim1.2.png",
+      "sha256": "dabe6596439645d5ccef7add2308d117f8aeec6040854b8aee2351fedb8ea18f",
+      "bytes": 128902,
+      "width": 2700,
+      "height": 118
+    },
+    "buildings/isulpherproducer/shadow.2.damaged.jpg": {
+      "source": "server/public/assets/buildings/isulpherproducer/shadow.2.damaged.jpg",
+      "sha256": "cff4968179c3f68ed68747c81a8e9491fad1f8e15e0fe5b3291833325ba1d68a",
+      "bytes": 6076,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/isulpherproducer/top.2.damaged.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/top.2.damaged.png",
+      "sha256": "d3a6201be138478b96673311fd0d38b5c5753fec05c9ee0b5cd71d2f04a02f78",
+      "bytes": 12345,
+      "width": 96,
+      "height": 120
+    },
+    "buildings/isulpherproducer/shadow.2.destroyed.jpg": {
+      "source": "server/public/assets/buildings/isulpherproducer/shadow.2.destroyed.jpg",
+      "sha256": "be46ca5ebbf48e185a19441432cc6c3c82447360057fd8cc3fd7f56ac252e2a6",
+      "bytes": 1398,
+      "width": 100,
+      "height": 60
+    },
+    "buildings/isulpherproducer/top.2.destroyed.png": {
+      "source": "server/public/assets/buildings/isulpherproducer/top.2.destroyed.png",
+      "sha256": "578b454aeed830417fc71c0a7b56dd49c7eef837c8f11e71a8abd1c80a097644",
+      "bytes": 8599,
+      "width": 117,
+      "height": 72
+    },
+    "buildingbuttons/sulfur.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/sulfur.v2.jpg",
+      "sha256": "de04e40fa77c76ebb49c55ea64ddb06e7028cd60ba0d04d7555998264be7e4e2",
+      "bytes": 6407,
+      "width": 115,
+      "height": 158
+    },
+    "buildings/imagmaproducer/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/imagmaproducer/shadow.1.v2.jpg",
+      "sha256": "73a5f257808a5b07c2647995d9a79a86060a49e42d5cc885e31489bb51478c9d",
+      "bytes": 6102,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/imagmaproducer/top.1.v2.png": {
+      "source": "server/public/assets/buildings/imagmaproducer/top.1.v2.png",
+      "sha256": "971d289467e4ade47e34e8d521be0c5d179cee982797650518d27bc18d197f71",
+      "bytes": 11561,
+      "width": 73,
+      "height": 66
+    },
+    "buildings/imagmaproducer/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/imagmaproducer/anim.1.v2.png",
+      "sha256": "1c15f94629f08fa9f78e87931d0b3964a6f6ff4c96bc2f898c9829eea6143005",
+      "bytes": 22588,
+      "width": 1225,
+      "height": 31
+    },
+    "buildings/imagmaproducer/anim.2.v2.png": {
+      "source": "server/public/assets/buildings/imagmaproducer/anim.2.v2.png",
+      "sha256": "c0511925c8943c7aeba1ecac725a7ae1fde997eecaef026d8c4f37cd9ae4192a",
+      "bytes": 14145,
+      "width": 1764,
+      "height": 26
+    },
+    "buildings/imagmaproducer/anim.3.v2.png": {
+      "source": "server/public/assets/buildings/imagmaproducer/anim.3.v2.png",
+      "sha256": "966cf3f1684d90fb15ad1b7bf7a2cc9f7cbd760b20893bd05f891065cbd89796",
+      "bytes": 57048,
+      "width": 1666,
+      "height": 58
+    },
+    "buildings/imagmaproducer/shadow.1.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/imagmaproducer/shadow.1.damaged.v2.jpg",
+      "sha256": "73a5f257808a5b07c2647995d9a79a86060a49e42d5cc885e31489bb51478c9d",
+      "bytes": 6102,
+      "width": 100,
+      "height": 80
+    },
+    "buildings/imagmaproducer/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/imagmaproducer/top.1.damaged.v2.png",
+      "sha256": "713985199b411236a55fc7a6e4be1e7ec64ec32bef9424d4f8798f44deb4480b",
+      "bytes": 16733,
+      "width": 81,
+      "height": 90
+    },
+    "buildings/imagmaproducer/shadow.1.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/imagmaproducer/shadow.1.destroyed.v2.jpg",
+      "sha256": "82239ff587bf1cc3d73555af06e7adde4b31f1c3bbb60688d05c13ad6518202f",
+      "bytes": 5372,
+      "width": 100,
+      "height": 60
+    },
+    "buildings/imagmaproducer/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/imagmaproducer/top.1.destroyed.v2.png",
+      "sha256": "254f08161d01b8b9a1013839a6a7de6559c11033ef918349a5b191ed81f37aa0",
+      "bytes": 10255,
+      "width": 78,
+      "height": 55
+    },
+    "buildingbuttons/magma_producer.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/magma_producer.v2.jpg",
+      "sha256": "c464c245f6d454327db9d482a96bb3168f5f78bdb56237c0b99fd278e058171a",
+      "bytes": 6434,
+      "width": 115,
+      "height": 157
+    },
+    "buildingbuttons/5.jpg": {
+      "source": "server/public/assets/buildingbuttons/5.jpg",
+      "sha256": "545aea70f997511b122f0658a9187c2521a83627b59b4562cf4f311e906fce6e",
+      "bytes": 3887,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/istoragesilo/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/istoragesilo/shadow.1.v2.jpg",
+      "sha256": "75e9e87c6ca858f2fe6ff4d125a2d4f85aaba9ae656c0cd114319099d3a124b2",
+      "bytes": 1525,
+      "width": 100,
+      "height": 50
+    },
+    "buildings/istoragesilo/top.1.v2.png": {
+      "source": "server/public/assets/buildings/istoragesilo/top.1.v2.png",
+      "sha256": "20d1bf1b7f646a190297d2b94c4c9e7fa1ff07e4d2a0c54e788685db0b602492",
+      "bytes": 17882,
+      "width": 92,
+      "height": 112
+    },
+    "buildings/istoragesilo/shadow.1.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/istoragesilo/shadow.1.damaged.v2.jpg",
+      "sha256": "75e9e87c6ca858f2fe6ff4d125a2d4f85aaba9ae656c0cd114319099d3a124b2",
+      "bytes": 1525,
+      "width": 100,
+      "height": 50
+    },
+    "buildings/istoragesilo/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/istoragesilo/top.1.damaged.v2.png",
+      "sha256": "af44954c824731732dd6323bc088ab1d2d233c02fdcf0c471b5b0e63823e4267",
+      "bytes": 17313,
+      "width": 92,
+      "height": 115
+    },
+    "buildings/istoragesilo/shadow.1.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/istoragesilo/shadow.1.destroyed.v2.jpg",
+      "sha256": "4b1dbefc5a0c497cf0091e666d994a6f286eea7a42cdef0dc848f81cdbf86acb",
+      "bytes": 5566,
+      "width": 100,
+      "height": 50
+    },
+    "buildings/istoragesilo/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/istoragesilo/top.1.destroyed.v2.png",
+      "sha256": "80aee906706c0b5eb9a7f3df8bc8e7d9dd9f6fc08804e07bc6f11d434baee22d",
+      "bytes": 13894,
+      "width": 105,
+      "height": 74
+    },
+    "buildingbuttons/sillo.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/sillo.v2.jpg",
+      "sha256": "f91ef23167ed921bc4cad6f9b90875cfc936489001da7dc9343e11186bd0ba15",
+      "bytes": 12803,
+      "width": 119,
+      "height": 159
+    },
+    "buildings/imonsterlab/top.1.v2.png": {
+      "source": "server/public/assets/buildings/imonsterlab/top.1.v2.png",
+      "sha256": "103aa6b96fd23fcc269089fdafb38ac21df83f1ade098ee4f86968ea71ada5a6",
+      "bytes": 14845,
+      "width": 114,
+      "height": 76
+    },
+    "buildings/imonsterlab/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/imonsterlab/anim.1.v2.png",
+      "sha256": "dbddbdecb8a6b1aa9de0b2c9d1d7cde4e6a3321272610d7b3ae5509bd804dee4",
+      "bytes": 187123,
+      "width": 5504,
+      "height": 88
+    },
+    "buildingbuttons/monster_locker.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/monster_locker.v2.jpg",
+      "sha256": "8b515d761e1b8fc98c80eed7ab439c77177d79cbb9da79102b707d6e3711f485",
+      "bytes": 7189,
+      "width": 116,
+      "height": 157
+    },
+    "buildingbuttons/9.jpg": {
+      "source": "server/public/assets/buildingbuttons/9.jpg",
+      "sha256": "8d4b830bf5c92589ad788d62abf55e964e6de082e311bbe6634ffd8f8c9f2989",
+      "bytes": 5052,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/10.jpg": {
+      "source": "server/public/assets/buildingbuttons/10.jpg",
+      "sha256": "94cbfc7e23ba7610cc10b3050a4e596b0618c9059a716b8e25ec7c52d4dfcdc3",
+      "bytes": 6327,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/11.jpg": {
+      "source": "server/public/assets/buildingbuttons/11.jpg",
+      "sha256": "b1939ccc13708d8ac32c453ef8a1e27acd3685efdc4de222a0fca6eb559361d5",
+      "bytes": 5536,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/12.jpg": {
+      "source": "server/public/assets/buildingbuttons/12.jpg",
+      "sha256": "692421227c081eac1fa70f8ffeb3c4f376829cb5798b335e666ecc03b7681e47",
+      "bytes": 6301,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/ihatchery/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/ihatchery/shadow.1.v2.jpg",
+      "sha256": "c744ccb4bf5e43ae7a42326d3756b84fbbc737f85aaf3c66398adbaf5fff18e0",
+      "bytes": 5431,
+      "width": 150,
+      "height": 60
+    },
+    "buildings/ihatchery/top.1.v2.png": {
+      "source": "server/public/assets/buildings/ihatchery/top.1.v2.png",
+      "sha256": "831af7aa23250b9cc16aa6aada2673e03c346e92d437b6ce67d0e91ea4566b76",
+      "bytes": 16749,
+      "width": 125,
+      "height": 109
+    },
+    "buildings/ihatchery/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/ihatchery/anim.1.v2.png",
+      "sha256": "094e79c3b34c61a8bc60c3702c246700ddb2d6da38789a626d7605b68719ab4e",
+      "bytes": 61678,
+      "width": 1650,
+      "height": 78
+    },
+    "buildings/ihatchery/anim.2.v2.png": {
+      "source": "server/public/assets/buildings/ihatchery/anim.2.v2.png",
+      "sha256": "860900e33a75b1584d32aad12c5410c50f27b5ed9d87e3a5b5ddd79cd2799be0",
+      "bytes": 15570,
+      "width": 1350,
+      "height": 31
+    },
+    "buildings/ihatchery/shadow.1.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/ihatchery/shadow.1.damaged.v2.jpg",
+      "sha256": "c744ccb4bf5e43ae7a42326d3756b84fbbc737f85aaf3c66398adbaf5fff18e0",
+      "bytes": 5431,
+      "width": 150,
+      "height": 60
+    },
+    "buildings/ihatchery/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/ihatchery/top.1.damaged.v2.png",
+      "sha256": "6198fb0c897c70727bc39dc9806a5532e499b55a1eca3564ad866623b88162a9",
+      "bytes": 21279,
+      "width": 106,
+      "height": 102
+    },
+    "buildings/ihatchery/shadow.1.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/ihatchery/shadow.1.destroyed.v2.jpg",
+      "sha256": "3d7c397d2a1594912714cfc1ad92d904967b8e4bfb6ab60d1999f18ab30f5257",
+      "bytes": 5588,
+      "width": 150,
+      "height": 60
+    },
+    "buildings/ihatchery/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/ihatchery/top.1.destroyed.v2.png",
+      "sha256": "e8636d55c90db1d3e1baab81b202aacb8f8fd4068562f5374349975c9f05b55e",
+      "bytes": 12938,
+      "width": 88,
+      "height": 58
+    },
+    "buildingbuttons/hatchery.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/hatchery.v2.jpg",
+      "sha256": "3a98f0847166547edfa33d41d2a37bd03f3de4572e5ef97f3df17b2162199089",
+      "bytes": 6467,
+      "width": 117,
+      "height": 158
+    },
+    "buildings/itownhall/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/itownhall/shadow.1.v2.jpg",
+      "sha256": "9c4af3e363586e0e132d1a25359c814805f24e9f8d58ae443b03824b08d9c9cd",
+      "bytes": 5918,
+      "width": 175,
+      "height": 115
+    },
+    "buildings/itownhall/top.1.v2.png": {
+      "source": "server/public/assets/buildings/itownhall/top.1.v2.png",
+      "sha256": "0985aa6dbab56b47e4f0f2f0ef639daa2d6ab6cde0a6e0a8406613bba0eac6a0",
+      "bytes": 31564,
+      "width": 119,
+      "height": 152
+    },
+    "buildings/itownhall/shadow.1.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/itownhall/shadow.1.damaged.v2.jpg",
+      "sha256": "023239a4a7dea70a3cbabeff461105368d4ac8921250cd0e412f18949e784f04",
+      "bytes": 6144,
+      "width": 175,
+      "height": 125
+    },
+    "buildings/itownhall/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/itownhall/top.1.damaged.v2.png",
+      "sha256": "e61f1eb4846f74f04aecdb716a1ee1aa4226ca3b0db7dcc393a648b18f20f224",
+      "bytes": 36059,
+      "width": 126,
+      "height": 154
+    },
+    "buildings/itownhall/shadow.1.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/itownhall/shadow.1.destroyed.v2.jpg",
+      "sha256": "96e02a2630a5be09fe94ecda5c4ab8cf840dd82feb18b8217b5ab0d612391df4",
+      "bytes": 5766,
+      "width": 175,
+      "height": 125
+    },
+    "buildings/itownhall/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/itownhall/top.1.destroyed.v2.png",
+      "sha256": "452dd422bb8204c58ec544902d6bd9cd2c7acbd0e33a1ff07f15d60947311d00",
+      "bytes": 26448,
+      "width": 123,
+      "height": 100
+    },
+    "buildings/itownhall/shadow.2.v2.jpg": {
+      "source": "server/public/assets/buildings/itownhall/shadow.2.v2.jpg",
+      "sha256": "b97b1e182ea9352215eb391828eb67f4c99b42994734ba288758914efc10e8b6",
+      "bytes": 6328,
+      "width": 175,
+      "height": 132
+    },
+    "buildings/itownhall/top.2.v2.png": {
+      "source": "server/public/assets/buildings/itownhall/top.2.v2.png",
+      "sha256": "4771f9aa258a19ff51b7baac94924f662c86cc59681defe15dc299615a47de3e",
+      "bytes": 33031,
+      "width": 117,
+      "height": 157
+    },
+    "buildings/itownhall/shadow.2.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/itownhall/shadow.2.damaged.v2.jpg",
+      "sha256": "2a0ac1d29d802233570d946a4ba7de39f986833a71bff4433bf113296956767d",
+      "bytes": 6369,
+      "width": 175,
+      "height": 132
+    },
+    "buildings/itownhall/top.2.damaged.v2.png": {
+      "source": "server/public/assets/buildings/itownhall/top.2.damaged.v2.png",
+      "sha256": "9d49a0ef2024e440100e0b261210a81081ac2abbd7adcb1d1c9b338d8a017f9c",
+      "bytes": 34152,
+      "width": 117,
+      "height": 159
+    },
+    "buildings/itownhall/shadow.2.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/itownhall/shadow.2.destroyed.v2.jpg",
+      "sha256": "2bfc51d514eabffd83ba1868ae88176be98383e61964cc3ca86a8a053495898d",
+      "bytes": 6176,
+      "width": 175,
+      "height": 132
+    },
+    "buildings/itownhall/top.2.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/itownhall/top.2.destroyed.v2.png",
+      "sha256": "a5d06f88e858dd5ddc6ebce4e2b7258c704827ad6638d48aa6ee1918771dbf70",
+      "bytes": 24005,
+      "width": 121,
+      "height": 103
+    },
+    "buildings/itownhall/shadow.3.v2.jpg": {
+      "source": "server/public/assets/buildings/itownhall/shadow.3.v2.jpg",
+      "sha256": "da0d77dc4c18cfea343b45093d79188ecfc66974f894d0b9b12d76203273b564",
+      "bytes": 2347,
+      "width": 214,
+      "height": 113
+    },
+    "buildings/itownhall/top.3.v2.png": {
+      "source": "server/public/assets/buildings/itownhall/top.3.v2.png",
+      "sha256": "75e0f28db8b193528aef030c76bed5499c015d59eb0bbe1b2274bb2c6895763d",
+      "bytes": 36249,
+      "width": 117,
+      "height": 172
+    },
+    "buildings/itownhall/shadow.3.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/itownhall/shadow.3.damaged.v2.jpg",
+      "sha256": "bfd8610dd21ec828f1eb94a25c3d1fa60d73f458e22cfe20b54b6bb31075f50d",
+      "bytes": 6183,
+      "width": 175,
+      "height": 139
+    },
+    "buildings/itownhall/top.3.damaged.v2.png": {
+      "source": "server/public/assets/buildings/itownhall/top.3.damaged.v2.png",
+      "sha256": "01ac29cea9da04d480bec83f24f53022b3d41d43daf041e13f56855e61ff3e42",
+      "bytes": 39539,
+      "width": 134,
+      "height": 168
+    },
+    "buildings/itownhall/shadow.3.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/itownhall/shadow.3.destroyed.v2.jpg",
+      "sha256": "b3390ad7fb4d6ff0793aee6f0e49f2a0a05ee9c635a29144ddc9c52c86526335",
+      "bytes": 5881,
+      "width": 175,
+      "height": 139
+    },
+    "buildings/itownhall/top.3.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/itownhall/top.3.destroyed.v2.png",
+      "sha256": "6d815cba670b5d924909f0ed6bf324222935f785726b19f1cf0dcd0fcc7a3a94",
+      "bytes": 33362,
+      "width": 141,
+      "height": 127
+    },
+    "buildingbuttons/14.1.jpg": {
+      "source": "server/public/assets/buildingbuttons/14.1.jpg",
+      "sha256": "020e7fd1bd65c80f23ae7ace953b52b10f438eac055c8f282a158e55bb337f25",
+      "bytes": 7598,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/15.jpg": {
+      "source": "server/public/assets/buildingbuttons/15.jpg",
+      "sha256": "c5e6d5ce3ec0fb7caf43826705b57988434161087e7f6689940789a5835629d7",
+      "bytes": 5155,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/16.jpg": {
+      "source": "server/public/assets/buildingbuttons/16.jpg",
+      "sha256": "212a6eee857c212dea357f3bdc898d8f4f27d07109601959ceefdb90982aa2e0",
+      "bytes": 5594,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/iwalls/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/iwalls/shadow.1.v2.jpg",
+      "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6",
+      "bytes": 564,
+      "width": 63,
+      "height": 35
+    },
+    "buildings/iwalls/top.1.v2.png": {
+      "source": "server/public/assets/buildings/iwalls/top.1.v2.png",
+      "sha256": "e00df44e560f8078980e6fc563a431e9b5d51e803972b3b64c31dd0330a47fb6",
+      "bytes": 4972,
+      "width": 48,
+      "height": 35
+    },
+    "buildings/iwalls/shadow.1.damaged.v2.jpg": {
+      "source": "server/public/assets/buildings/iwalls/shadow.1.damaged.v2.jpg",
+      "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6",
+      "bytes": 564,
+      "width": 63,
+      "height": 35
+    },
+    "buildings/iwalls/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/iwalls/top.1.damaged.v2.png",
+      "sha256": "fecf166dd0c31b096ba9fe2e3f25faa45b2d610337dbe025f825c96e613f0f70",
+      "bytes": 4735,
+      "width": 48,
+      "height": 35
+    },
+    "buildings/iwalls/shadow.1.destroyed.v2.jpg": {
+      "source": "server/public/assets/buildings/iwalls/shadow.1.destroyed.v2.jpg",
+      "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6",
+      "bytes": 564,
+      "width": 63,
+      "height": 35
+    },
+    "buildings/iwalls/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/iwalls/top.1.destroyed.v2.png",
+      "sha256": "77c3706c33c7c9ffbf674537aa568ed962989f3b55947b206e8e9612a76637b3",
+      "bytes": 4119,
+      "width": 48,
+      "height": 35
+    },
+    "buildings/iwalls/shadow.2.v2.jpg": {
+      "source": "server/public/assets/buildings/iwalls/shadow.2.v2.jpg",
+      "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6",
+      "bytes": 564,
+      "width": 63,
+      "height": 35
+    },
+    "buildings/iwalls/top.2.v2.png": {
+      "source": "server/public/assets/buildings/iwalls/top.2.v2.png",
+      "sha256": "ffd104a05d12a0ab0bb1f311dd5a09dfe16f15235f4ade2858363c31670bfde1",
+      "bytes": 3824,
+      "width": 40,
+      "height": 31
+    },
+    "buildings/iwalls/top.2.damaged.v2.png": {
+      "source": "server/public/assets/buildings/iwalls/top.2.damaged.v2.png",
+      "sha256": "2b191c6a78339669922ab88d52f5fabbf4a827002f393951c62b54858b193888",
+      "bytes": 3832,
+      "width": 40,
+      "height": 31
+    },
+    "buildings/iwalls/top.2.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/iwalls/top.2.destroyed.v2.png",
+      "sha256": "99bf5f55d4c6738108fee0cd4d2ae656b6dfc1cdfc81d958f82d86d539c92d70",
+      "bytes": 3560,
+      "width": 40,
+      "height": 31
+    },
+    "buildings/iwalls/shadow.3.v2.jpg": {
+      "source": "server/public/assets/buildings/iwalls/shadow.3.v2.jpg",
+      "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6",
+      "bytes": 564,
+      "width": 63,
+      "height": 35
+    },
+    "buildings/iwalls/top.3.v2.png": {
+      "source": "server/public/assets/buildings/iwalls/top.3.v2.png",
+      "sha256": "17f67a93a416f218f73df5569385b2ff1267f9718cf09bf0553497ce5dab92c8",
+      "bytes": 4899,
+      "width": 42,
+      "height": 47
+    },
+    "buildings/iwalls/top.3.damaged.v2.png": {
+      "source": "server/public/assets/buildings/iwalls/top.3.damaged.v2.png",
+      "sha256": "26653e9028f8a7d6aa67d931bbc1c1bc1a999443e6fcb1061931fe576c4af792",
+      "bytes": 5277,
+      "width": 42,
+      "height": 47
+    },
+    "buildings/iwalls/top.3.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/iwalls/top.3.destroyed.v2.png",
+      "sha256": "a8ae651276e31d4b59fa7e1be2d41ff85e3e304186c56d2510137fa5a0a69ebf",
+      "bytes": 3562,
+      "width": 41,
+      "height": 28
+    },
+    "buildingbuttons/coal_wall.v3.jpg": {
+      "source": "server/public/assets/buildingbuttons/coal_wall.v3.jpg",
+      "sha256": "57b16dcd7b86734603c271e05aca222fc9274ace5b6797d859d3fd59d44eebdd",
+      "bytes": 10529,
+      "width": 119,
+      "height": 159
+    },
+    "buildingbuttons/18.jpg": {
+      "source": "server/public/assets/buildingbuttons/18.jpg",
+      "sha256": "12accd75234df48ff20e9d02452a6b29005bf8334353daf2e05e99f3202aac24",
+      "bytes": 3326,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/19.jpg": {
+      "source": "server/public/assets/buildingbuttons/19.jpg",
+      "sha256": "012f9a06ee1d034118668c0dcb37367b59192b3ba4e3e983105796434a28a67d",
+      "bytes": 5264,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/icannontower/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/icannontower/shadow.1.v2.jpg",
+      "sha256": "100d7c0caf11501a4701b3e9f89322fd549905985aaf7a3338601f125b307a91",
+      "bytes": 1806,
+      "width": 142,
+      "height": 70
+    },
+    "buildings/icannontower/top.1.v2.png": {
+      "source": "server/public/assets/buildings/icannontower/top.1.v2.png",
+      "sha256": "7847f95aec96b9903c41664175ec40a7200aadf2b8c49159922f366119abf836",
+      "bytes": 8383,
+      "width": 76,
+      "height": 48
+    },
+    "buildings/icannontower/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/icannontower/anim.1.v2.png",
+      "sha256": "b5825d66d694eaad587913eee41dd67507878e39cc662d6bd6eaabfeef4a0dca",
+      "bytes": 67438,
+      "width": 2220,
+      "height": 64
+    },
+    "buildings/icannontower/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/icannontower/top.1.damaged.v2.png",
+      "sha256": "ad63833181d28bced4fcab3d8d1e33b268ab8f12a741d742c8db6d1768c7ee93",
+      "bytes": 9495,
+      "width": 80,
+      "height": 48
+    },
+    "buildings/icannontower/anim.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/icannontower/anim.1.damaged.v2.png",
+      "sha256": "60146b7cfc8e3814be1c86d5f43050d5c89d3bc046dc6d25e2c5b82c79be5d0a",
+      "bytes": 69028,
+      "width": 2220,
+      "height": 64
+    },
+    "buildings/icannontower/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/icannontower/top.1.destroyed.v2.png",
+      "sha256": "59f6489fd8887093d1b5fd88dcecf962dd893229b549c16615387e4e4850630d",
+      "bytes": 21965,
+      "width": 100,
+      "height": 69
+    },
+    "buildingbuttons/20.jpg": {
+      "source": "server/public/assets/buildingbuttons/20.jpg",
+      "sha256": "d45ceae5e99666980a98a72e8332cbfc13b4e04dba7a25dd65f13d9d1b45b2d1",
+      "bytes": 4809,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/isnipertower/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/isnipertower/shadow.1.v2.jpg",
+      "sha256": "41e2735eba8d32642e4493f11eeda3e5d778cfa6073433199a26d49645ea1653",
+      "bytes": 5739,
+      "width": 150,
+      "height": 80
+    },
+    "buildings/isnipertower/top.1.v2.png": {
+      "source": "server/public/assets/buildings/isnipertower/top.1.v2.png",
+      "sha256": "c11920833d78bba581a266f69bbd4e96d97722432aa7ad2634822066e511bd06",
+      "bytes": 12214,
+      "width": 66,
+      "height": 60
+    },
+    "buildings/isnipertower/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/isnipertower/anim.1.v2.png",
+      "sha256": "2009d2329e6d8ed27b94c299065057260d2748ddd52343da3da9096984299f68",
+      "bytes": 87080,
+      "width": 2550,
+      "height": 81
+    },
+    "buildings/isnipertower/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/isnipertower/top.1.damaged.v2.png",
+      "sha256": "4db0046f30f70d4e20e62a33cd0aa842db163b3b395ea1d4ab4a8c9639a7da0a",
+      "bytes": 13305,
+      "width": 85,
+      "height": 59
+    },
+    "buildings/isnipertower/anim.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/isnipertower/anim.1.damaged.v2.png",
+      "sha256": "6fd7329bccdb73637dc917b44da41df4ad4c832d60bec5ffc267ceee6cda67ae",
+      "bytes": 89912,
+      "width": 2550,
+      "height": 81
+    },
+    "buildings/isnipertower/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/isnipertower/top.1.destroyed.v2.png",
+      "sha256": "d64b4bf5fa8f9b21f9ec69434092ab833741587ac490722a201356089cbfdeb7",
+      "bytes": 11416,
+      "width": 96,
+      "height": 64
+    },
+    "buildingbuttons/sniper_tower.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/sniper_tower.v2.jpg",
+      "sha256": "ea146a3dcb37ff56120e518e6a498099a0497ea740acf7276e3223b078903bba",
+      "bytes": 6175,
+      "width": 118,
+      "height": 157
+    },
+    "buildings/bunker/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/bunker/shadow.1.jpg",
+      "sha256": "f7f0ef1efc68afd942dbef71d538665ac196bd4eb7c18faa0520e035afd108b4",
+      "bytes": 1122,
+      "width": 138,
+      "height": 75
+    },
+    "buildings/bunker/anim.1.png": {
+      "source": "server/public/assets/buildings/bunker/anim.1.png",
+      "sha256": "dc1e26a58bb8aa9e710048f7b876dc593fa6f589ff0074eb3085a7c95acb64ba",
+      "bytes": 48743,
+      "width": 1350,
+      "height": 83
+    },
+    "buildings/bunker/shadow.1.destroyed.jpg": {
+      "source": "server/public/assets/buildings/bunker/shadow.1.destroyed.jpg",
+      "sha256": "d6b236b2dfc3d99e4a8febe4fdb1827b33a541bcf4729f7c7cfb20f42434d1b2",
+      "bytes": 1201,
+      "width": 130,
+      "height": 74
+    },
+    "buildings/bunker/top.1.damaged.png": {
+      "source": "server/public/assets/buildings/bunker/top.1.damaged.png",
+      "sha256": "d3099a685db43f0c3c7f4b0d2e75bfffc95506247980225eadd7a8113554f361",
+      "bytes": 8466,
+      "width": 87,
+      "height": 76
+    },
+    "buildings/bunker/top.1.destroyed.png": {
+      "source": "server/public/assets/buildings/bunker/top.1.destroyed.png",
+      "sha256": "44da821b694ec24ff831278c47c0e905908ed5bf1d2602449defc372abd60275",
+      "bytes": 8166,
+      "width": 91,
+      "height": 71
+    },
+    "buildingbuttons/22.jpg": {
+      "source": "server/public/assets/buildingbuttons/22.jpg",
+      "sha256": "0ca9e62ae14e314373bc7b77aa53d2c42e21c4b828b1fe8310b74ade60bc3ff2",
+      "bytes": 5687,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/23.jpg": {
+      "source": "server/public/assets/buildingbuttons/23.jpg",
+      "sha256": "b0039f98eb260ccf2709e3923ec86cbddf6ca405dcb1ca7c0667fd3b13fa83f9",
+      "bytes": 6665,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/booby_trap.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/booby_trap.v2.jpg",
+      "sha256": "c1b39aea757b477010cee0052440071fdcfbf4addabeec3d52ed2f1cb8c723ca",
+      "bytes": 3747,
+      "width": 119,
+      "height": 159
+    },
+    "buildingbuttons/25.jpg": {
+      "source": "server/public/assets/buildingbuttons/25.jpg",
+      "sha256": "a46687b1277abebd044a8a6c9803acad2586460fd2b597b453c2dc08598aeea6",
+      "bytes": 6991,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/iacademy/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/iacademy/shadow.1.jpg",
+      "sha256": "6fd406721d30e3e6fb5f335026bfc646671a28702158e5dca9f8ab8890d1c335",
+      "bytes": 6003,
+      "width": 175,
+      "height": 139
+    },
+    "buildings/iacademy/top.1.png": {
+      "source": "server/public/assets/buildings/iacademy/top.1.png",
+      "sha256": "98ca1be2af835d819c67fc9ccba4591cb1acb9fd667c5b2d7f6790c7a1d44a82",
+      "bytes": 19053,
+      "width": 102,
+      "height": 113
+    },
+    "buildings/iacademy/top.1.damaged.png": {
+      "source": "server/public/assets/buildings/iacademy/top.1.damaged.png",
+      "sha256": "1b8c15eb4508cb4ea20ec882cf2ba6f1f45b58b88a7befe38b9dbfbc6b077928",
+      "bytes": 11163,
+      "width": 102,
+      "height": 114
+    },
+    "buildings/iacademy/top.1.destroyed.png": {
+      "source": "server/public/assets/buildings/iacademy/top.1.destroyed.png",
+      "sha256": "f696b29ab80a114754115ba5e9ba430598183c2a244aab0d05296682daf3cc19",
+      "bytes": 11494,
+      "width": 117,
+      "height": 76
+    },
+    "buildings/iacademy/shadow.2.jpg": {
+      "source": "server/public/assets/buildings/iacademy/shadow.2.jpg",
+      "sha256": "8d0092a44f9e1d34f9e322141365b680e32b699533b904d10f4dd8fe74a42555",
+      "bytes": 6664,
+      "width": 175,
+      "height": 139
+    },
+    "buildings/iacademy/top.2.png": {
+      "source": "server/public/assets/buildings/iacademy/top.2.png",
+      "sha256": "0d54814a4e3ca056fe40fb311db8f2488b50dd65c769a063285c5ffbc83d2206",
+      "bytes": 28565,
+      "width": 114,
+      "height": 158
+    },
+    "buildings/iacademy/top.2.damaged.png": {
+      "source": "server/public/assets/buildings/iacademy/top.2.damaged.png",
+      "sha256": "9ca2f16321c2e7a9ec39d4c47f1267e1d260095db1450594a219215073c63faa",
+      "bytes": 15839,
+      "width": 121,
+      "height": 154
+    },
+    "buildings/iacademy/top.2.destroyed.png": {
+      "source": "server/public/assets/buildings/iacademy/top.2.destroyed.png",
+      "sha256": "faee66e7d23fc0384b8a79e38c07f0f1c0983aa1e3f43589c8835f7f3a682c5c",
+      "bytes": 14452,
+      "width": 142,
+      "height": 120
+    },
+    "buildingbuttons/inferno_monster_academy.jpg": {
+      "source": "server/public/assets/buildingbuttons/inferno_monster_academy.jpg",
+      "sha256": "7814587ebd2e6d6ef4a4fd72f771ab051dac83d5dac9d3c5092a3c115c4fb829",
+      "bytes": 5820,
+      "width": 119,
+      "height": 159
+    },
+    "buildingbuttons/28.jpg": {
+      "source": "server/public/assets/buildingbuttons/28.jpg",
+      "sha256": "bd6679883a3554ebbe6fa02c31a23b5e34e0886ec251221aeba1062ae49add2c",
+      "bytes": 4982,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/29.jpg": {
+      "source": "server/public/assets/buildingbuttons/29.jpg",
+      "sha256": "1cdd28331a8c7440abf69551a1253a162861a3c85c3cdb28660b338150059f5e",
+      "bytes": 5050,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/30.jpg": {
+      "source": "server/public/assets/buildingbuttons/30.jpg",
+      "sha256": "cfe828fa108be54b4c0123a3cbf7f93172aefbb70b3d387225973e2c74558aad",
+      "bytes": 4893,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/31.jpg": {
+      "source": "server/public/assets/buildingbuttons/31.jpg",
+      "sha256": "4dc4260bc67abb4a6416877f3e529eac98ba892dee526a55fdd2025edbc35118",
+      "bytes": 4865,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/32.jpg": {
+      "source": "server/public/assets/buildingbuttons/32.jpg",
+      "sha256": "4b183d782b24c1fd3c9569582f5e7cd80ab3124296cb79ea3aa29ae88b5788ae",
+      "bytes": 4860,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/33.jpg": {
+      "source": "server/public/assets/buildingbuttons/33.jpg",
+      "sha256": "694d34178094b716055d29edad4f747cc75849fc27f1c891cc618eb054e31c06",
+      "bytes": 4779,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/34.jpg": {
+      "source": "server/public/assets/buildingbuttons/34.jpg",
+      "sha256": "25fefc7fdd7eebf272b289f781df9a2d74a15f5ca27ac4e3cae70b82b36e686b",
+      "bytes": 4767,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/35.jpg": {
+      "source": "server/public/assets/buildingbuttons/35.jpg",
+      "sha256": "481f04fa9af23fb800e27ba91294270ce977398750323a00c4ec1a2717e69454",
+      "bytes": 4751,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/36.jpg": {
+      "source": "server/public/assets/buildingbuttons/36.jpg",
+      "sha256": "7f43190bad26410b6ed66532f62a5b5b270c13b0ecd9cd49ed78259d0f82ec51",
+      "bytes": 4942,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/37.jpg": {
+      "source": "server/public/assets/buildingbuttons/37.jpg",
+      "sha256": "d8aba90f1c2e23a28fd4b8cde8c67682ca801c0811c90d8efa20945b37ef3b53",
+      "bytes": 4939,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/38.jpg": {
+      "source": "server/public/assets/buildingbuttons/38.jpg",
+      "sha256": "78e3fd48cda9db947a9fcec1ee745f67df8d3ce4c1d81624453e35d5b39453ce",
+      "bytes": 4890,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/39.jpg": {
+      "source": "server/public/assets/buildingbuttons/39.jpg",
+      "sha256": "9908b87aa2bacb95082d6086f7f2ee41209bb0f5534c80c5ed39854bc45a0b6b",
+      "bytes": 5084,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/40.jpg": {
+      "source": "server/public/assets/buildingbuttons/40.jpg",
+      "sha256": "c5dcee2a6e368399e9f314243ecb564d088ae0472348a197c972952cb80be697",
+      "bytes": 4790,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/41.jpg": {
+      "source": "server/public/assets/buildingbuttons/41.jpg",
+      "sha256": "51acd811f16ae58253d2a1f505f8d747df1e0bc7edcb9b3cf63621e7fd5e1f07",
+      "bytes": 5027,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/42.jpg": {
+      "source": "server/public/assets/buildingbuttons/42.jpg",
+      "sha256": "bf7f047ff8b3a23f4ebb1f4e85b315f7773e6d74d5d57b2b8d13c68018fd86e9",
+      "bytes": 4954,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/43.jpg": {
+      "source": "server/public/assets/buildingbuttons/43.jpg",
+      "sha256": "2cd781d9041d5fcaa1c203e5c2634ee5194c0eda8178121fe50662ad5e4dda02",
+      "bytes": 4923,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/44.jpg": {
+      "source": "server/public/assets/buildingbuttons/44.jpg",
+      "sha256": "18192536ce23961c95a1dcff58df23d3b1433011178bcc71db0a7bccbeaafc27",
+      "bytes": 5050,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/45.jpg": {
+      "source": "server/public/assets/buildingbuttons/45.jpg",
+      "sha256": "4146ac54ab460d971b012639c28222ff5b0725fc346ff7164ceef8b4733a6a05",
+      "bytes": 4880,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/46.jpg": {
+      "source": "server/public/assets/buildingbuttons/46.jpg",
+      "sha256": "171ab0971df52cc05b0b83a80bb5abff05f97213381ee42ac462fefea5b2729d",
+      "bytes": 4841,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/47.jpg": {
+      "source": "server/public/assets/buildingbuttons/47.jpg",
+      "sha256": "d123852e15ac38301ad7e693574d52eb5ee8692f3c6ae5b28c973432f80e5692",
+      "bytes": 4788,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/48.jpg": {
+      "source": "server/public/assets/buildingbuttons/48.jpg",
+      "sha256": "3bf9b1ad1863c9c6f44018b9d90de9ebbd1fc1678a83960bf691c346f07e7dc4",
+      "bytes": 4978,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/49.jpg": {
+      "source": "server/public/assets/buildingbuttons/49.jpg",
+      "sha256": "a9663e2ff348b29668969bdb8cf45921b162c0058a75ad6549664ae6c2e81cc9",
+      "bytes": 4626,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/50.jpg": {
+      "source": "server/public/assets/buildingbuttons/50.jpg",
+      "sha256": "6846d0d7fc2a80b2376c89c74f961269cd2f785510cbf5ac4fcc71596f1f2d37",
+      "bytes": 4839,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/51.jpg": {
+      "source": "server/public/assets/buildingbuttons/51.jpg",
+      "sha256": "db2928f46e0509bbe55b81e42112189148e875700055b4af532eab47407fd40d",
+      "bytes": 10020,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/55.jpg": {
+      "source": "server/public/assets/buildingbuttons/55.jpg",
+      "sha256": "7cbc17acdbe04741634693cfa48aa7031fb56f9cf3ea69c57d58d7b352d36039",
+      "bytes": 4647,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/56.jpg": {
+      "source": "server/public/assets/buildingbuttons/56.jpg",
+      "sha256": "3dc9c5da2ca93577a49da4f81e2d8b677157fdc985a48375534144ac053f83db",
+      "bytes": 5271,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/57.jpg": {
+      "source": "server/public/assets/buildingbuttons/57.jpg",
+      "sha256": "a570c57971da8ca6ca42c2ef2ee577d3d7be6eba42b21acf6ba046fb12f62bd4",
+      "bytes": 5390,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/58.jpg": {
+      "source": "server/public/assets/buildingbuttons/58.jpg",
+      "sha256": "042c25831b05a5b1e64cf6cd4065e434d8dc29271dc90db36902883251f2126b",
+      "bytes": 2507,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/59.jpg": {
+      "source": "server/public/assets/buildingbuttons/59.jpg",
+      "sha256": "3ee19c904859649ca7b1e465fa8c22bce3b2bee873c1a26d9626168edcb63c7c",
+      "bytes": 1557,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/60.jpg": {
+      "source": "server/public/assets/buildingbuttons/60.jpg",
+      "sha256": "f5ee5a95e0cf82f3a03153c887f95e537e3ea8b83ce846dd1f22eaad0a2b3d92",
+      "bytes": 4924,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/61.jpg": {
+      "source": "server/public/assets/buildingbuttons/61.jpg",
+      "sha256": "e49b6dab83d6ca3129a6161312c81f47ce2de104668e270107682fed8ff4bf21",
+      "bytes": 4954,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/62.jpg": {
+      "source": "server/public/assets/buildingbuttons/62.jpg",
+      "sha256": "f719acb617822bf48a831e60cdcec856f685a490b899f3b97b9c4ab29e489cc5",
+      "bytes": 4793,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/63.jpg": {
+      "source": "server/public/assets/buildingbuttons/63.jpg",
+      "sha256": "8eea15699257d177b9e65de30ca84bc6fc64ee778b0348d176a083ae02ed9329",
+      "bytes": 5382,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/64.jpg": {
+      "source": "server/public/assets/buildingbuttons/64.jpg",
+      "sha256": "cdca9f21d059c0160f0994470c0aa2e2bd421613122caf4b8f9684f4257d1178",
+      "bytes": 5780,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/65.jpg": {
+      "source": "server/public/assets/buildingbuttons/65.jpg",
+      "sha256": "0fc1ee8cbdb13b4e5d4bd302cfdd63058943f5a7f5e2b06128ecf5b25a91cf82",
+      "bytes": 4802,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/66.jpg": {
+      "source": "server/public/assets/buildingbuttons/66.jpg",
+      "sha256": "4cbba032818139febc34104e9d746ab30cabbe824fa5344d865f7353557c77be",
+      "bytes": 4838,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/67.jpg": {
+      "source": "server/public/assets/buildingbuttons/67.jpg",
+      "sha256": "4b9c67ffb4471f5250b8968fe5b2fa2053628aa8bf6f87d2da37c05f5260b44b",
+      "bytes": 1410,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/68.jpg": {
+      "source": "server/public/assets/buildingbuttons/68.jpg",
+      "sha256": "ab0b1ff936bbef79909a04fb7c7718ff1bac81015e7ce163c7d12425109c8454",
+      "bytes": 8194,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/69.jpg": {
+      "source": "server/public/assets/buildingbuttons/69.jpg",
+      "sha256": "088581c2f364fbfb99a3002349d78bbe63364c3c7e6eb377d98c9d024b2d6a4f",
+      "bytes": 3356,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/70.jpg": {
+      "source": "server/public/assets/buildingbuttons/70.jpg",
+      "sha256": "54649a532c3450f618a270481f25f444dd9c4ec55b8bbf109f85426db897bd58",
+      "bytes": 2076,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/71.jpg": {
+      "source": "server/public/assets/buildingbuttons/71.jpg",
+      "sha256": "945f6507be8bd1989311c63a41ebffb6c416cd30a923068675729f21dc3f4b71",
+      "bytes": 4664,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/72.jpg": {
+      "source": "server/public/assets/buildingbuttons/72.jpg",
+      "sha256": "7b6e2cb94b04cdfe10402073c9803ba064601cfb0f20f4f0aaff8f3bbed32d64",
+      "bytes": 4392,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/73.jpg": {
+      "source": "server/public/assets/buildingbuttons/73.jpg",
+      "sha256": "37877f9a910aff289b54aceffb9caf9e967694b1c6e02d202bab9441348392b1",
+      "bytes": 4865,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/74.jpg": {
+      "source": "server/public/assets/buildingbuttons/74.jpg",
+      "sha256": "685d9a859264acdb73f9bd7213492b81c19d8e9251a4ac4032b05ccf02b244e2",
+      "bytes": 4608,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/75.jpg": {
+      "source": "server/public/assets/buildingbuttons/75.jpg",
+      "sha256": "993add4fa92b11b328708c2d77286046f3a08ee034b3f29be8a6732eb4115e86",
+      "bytes": 4645,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/76.jpg": {
+      "source": "server/public/assets/buildingbuttons/76.jpg",
+      "sha256": "d8318910d60f88f62ce0274e91a98cabf13d66172f623176e333629691b9a9ed",
+      "bytes": 4675,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/77.jpg": {
+      "source": "server/public/assets/buildingbuttons/77.jpg",
+      "sha256": "ac93f32cdb0dbaa3f2d73edd6bd0155f5da30eda27081aa5a73960c14d24cb62",
+      "bytes": 4513,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/78.jpg": {
+      "source": "server/public/assets/buildingbuttons/78.jpg",
+      "sha256": "7012ee48c00f5d27963eacef315a8726c7d2e1a229665611c29777d17b7db634",
+      "bytes": 4882,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/79.jpg": {
+      "source": "server/public/assets/buildingbuttons/79.jpg",
+      "sha256": "8a0d54319a3d8fffbb0ab23746dcd07db4798d33cf591c1864bd5ec96bf16e2a",
+      "bytes": 5122,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/80.jpg": {
+      "source": "server/public/assets/buildingbuttons/80.jpg",
+      "sha256": "466b8e6d479b62f9a50e38b9e2b302b9d14979b032749719bcf7f489aa31e853",
+      "bytes": 4933,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/81.jpg": {
+      "source": "server/public/assets/buildingbuttons/81.jpg",
+      "sha256": "485099683ae796489989c36e8e64fe84a09bca201ec2ce5930193a6a71b40eaa",
+      "bytes": 4539,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/82.jpg": {
+      "source": "server/public/assets/buildingbuttons/82.jpg",
+      "sha256": "53d391b08e5b3cc905b733f45cf4f404c6d47e7798fc3ca3aece58c004170f9e",
+      "bytes": 4802,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/83.jpg": {
+      "source": "server/public/assets/buildingbuttons/83.jpg",
+      "sha256": "9b87b83acbf7bec184dd0895a7d1f522bf43bae5deb9115b6b27314fa9686e92",
+      "bytes": 4643,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/84.jpg": {
+      "source": "server/public/assets/buildingbuttons/84.jpg",
+      "sha256": "85ab598c30212b99a6d6a851cc21ad95c15c932f345d3069b79dea2614ce0186",
+      "bytes": 4470,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/85.jpg": {
+      "source": "server/public/assets/buildingbuttons/85.jpg",
+      "sha256": "eaaf55554c1f614df39cc7ba167fbb7883b9634c4db51767bdb3e755641f2651",
+      "bytes": 4780,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/86.jpg": {
+      "source": "server/public/assets/buildingbuttons/86.jpg",
+      "sha256": "d695fdb55ced344e5473e34682f4ec062fbf5998065d91323c9e8ffe64ef9c09",
+      "bytes": 6328,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/87.jpg": {
+      "source": "server/public/assets/buildingbuttons/87.jpg",
+      "sha256": "bffb442d132c1ac591a9e9f826b342131014110a6a73464bc17bc9e582d14bc4",
+      "bytes": 6438,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/88.jpg": {
+      "source": "server/public/assets/buildingbuttons/88.jpg",
+      "sha256": "59f2c42cdf35480783f80c61abd05308dc0cc253912d59889b97eb7320671e41",
+      "bytes": 4954,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/89.jpg": {
+      "source": "server/public/assets/buildingbuttons/89.jpg",
+      "sha256": "f3ff956745463fab5b01416363091e1d1617c2ee3ca1be3587c4be2166dd1fc4",
+      "bytes": 6948,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/90.jpg": {
+      "source": "server/public/assets/buildingbuttons/90.jpg",
+      "sha256": "eb5bf4ff8f51365ccd456c2e934bd0472e29b0b244c13eeff26b30103d232bce",
+      "bytes": 5770,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/91.jpg": {
+      "source": "server/public/assets/buildingbuttons/91.jpg",
+      "sha256": "b810c8e6be4be4ca0c86a2ab83ad669d03d059912c6a0e510a457ed3399fee85",
+      "bytes": 5128,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/92.jpg": {
+      "source": "server/public/assets/buildingbuttons/92.jpg",
+      "sha256": "d50f790781a67ecc6c790d3cecb8eac433c46215c95a3e2843bdae48d8522b38",
+      "bytes": 5260,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/93.jpg": {
+      "source": "server/public/assets/buildingbuttons/93.jpg",
+      "sha256": "1f2e9ee7af2906b588666f9ce7521bcc79cd688a7935c759363b3e2ee0703bcb",
+      "bytes": 5048,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/94.jpg": {
+      "source": "server/public/assets/buildingbuttons/94.jpg",
+      "sha256": "07d888911d078c936dbc3b5a23276bbaeff49c6e5b7f29f007bc5f30e599b23c",
+      "bytes": 4929,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/95.jpg": {
+      "source": "server/public/assets/buildingbuttons/95.jpg",
+      "sha256": "55a4f6613c2faee7e234c97f43d9b0551d21a8ddbae19c47f5411646b9ae1900",
+      "bytes": 5073,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/96.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/96.v2.jpg",
+      "sha256": "7bf64a009d1da321400d059df25304522b61568df3144a3fa71375a93c90ba8e",
+      "bytes": 6306,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/97.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/97.v2.jpg",
+      "sha256": "11eb1772bc4c1484a857e02dd6059df8d37455b353e25a7e4a6dd990a158233d",
+      "bytes": 6352,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/98.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/98.v2.jpg",
+      "sha256": "96dedb709683e5cc3f6369b59689868f97ade1b1617ff940577fdc21f6151795",
+      "bytes": 6905,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/99.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/99.v2.jpg",
+      "sha256": "2d45901b335d101face5dd1d0c6074535f316e7f85793d6680a8e93490acd2e3",
+      "bytes": 10241,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/100.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/100.v2.jpg",
+      "sha256": "06eac497ab8c1c43cffc831dd76966f6ebb619c45c34a2154adca23173f5d88b",
+      "bytes": 12958,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/101.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/101.v2.jpg",
+      "sha256": "709ce6321e6065ef60bbaebd4b4ee373cef781133ad96a5e4975c6b494546d24",
+      "bytes": 10466,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/102.jpg": {
+      "source": "server/public/assets/buildingbuttons/102.jpg",
+      "sha256": "e34ba2ed8940ee3501d34e361de7b3f739bfc289a7a476b1205dc00e29225d77",
+      "bytes": 8814,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/103.jpg": {
+      "source": "server/public/assets/buildingbuttons/103.jpg",
+      "sha256": "f137decc9134c49d938f54f7483c559e783b8e5c545d64e6641e4e407ff5d527",
+      "bytes": 8284,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/104.jpg": {
+      "source": "server/public/assets/buildingbuttons/104.jpg",
+      "sha256": "84a47b3facd7381d3ef29c73e75a6c8f81078507e7321ba56b30ce1072771231",
+      "bytes": 8630,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/105.jpg": {
+      "source": "server/public/assets/buildingbuttons/105.jpg",
+      "sha256": "90771f4e56f9ae9e01bb9f420d1479c031b2729ab653c14f0530a57099b6fb47",
+      "bytes": 7235,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/106.jpg": {
+      "source": "server/public/assets/buildingbuttons/106.jpg",
+      "sha256": "f03fbc84d22673aea1241997ba01063bd3468b0c93763b3b430593ac72391ae8",
+      "bytes": 11759,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/107.jpg": {
+      "source": "server/public/assets/buildingbuttons/107.jpg",
+      "sha256": "94eb91fb9c295930c314d168c63404255cab87537d86b955e8eb7780a2d8b961",
+      "bytes": 4386,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/108.jpg": {
+      "source": "server/public/assets/buildingbuttons/108.jpg",
+      "sha256": "b0af7c65df09d6844c3417173629239df47e9911f73e8b068c00be04b4db1628",
+      "bytes": 6180,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/109.jpg": {
+      "source": "server/public/assets/buildingbuttons/109.jpg",
+      "sha256": "a66ceb6d3e284a02d6a2d276b520406e836ba15c7674af7d24b96e7b63491831",
+      "bytes": 6176,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/110.jpg": {
+      "source": "server/public/assets/buildingbuttons/110.jpg",
+      "sha256": "e68fb153e17ed650c9f6c6bf189101f37ccd4fbf84c18c1dd36b91d60ca65161",
+      "bytes": 3448,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/111.jpg": {
+      "source": "server/public/assets/buildingbuttons/111.jpg",
+      "sha256": "cbb13ea0a12db61cbcb557314a624c7d3ea056114610aaca58c2a2db1bfa2c75",
+      "bytes": 2429,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/112.jpg": {
+      "source": "server/public/assets/buildingbuttons/112.jpg",
+      "sha256": "0cfe6cc2b70a682c299835cd82d782e2a751e05b954a69db40ce69e0a4a33066",
+      "bytes": 5402,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/radiotower/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/radiotower/shadow.1.jpg",
+      "sha256": "f262f801f0d293ee9dcf92f1f0dd552c3d1eb73e0cfb6830d63bdd629dca988e",
+      "bytes": 2235,
+      "width": 132,
+      "height": 59
+    },
+    "buildings/radiotower/top.1.png": {
+      "source": "server/public/assets/buildings/radiotower/top.1.png",
+      "sha256": "b1018249ca1ae81a78c0ec8fe05cc3495312ea01345572a18ae80c8d77acb2ce",
+      "bytes": 8345,
+      "width": 81,
+      "height": 141
+    },
+    "buildings/radiotower/shadow.1.damaged.jpg": {
+      "source": "server/public/assets/buildings/radiotower/shadow.1.damaged.jpg",
+      "sha256": "c24e45f415095817468af7d841594b9494f49c5538821d6be593c3118f40180e",
+      "bytes": 2235,
+      "width": 132,
+      "height": 59
+    },
+    "buildings/radiotower/top.1.damaged.png": {
+      "source": "server/public/assets/buildings/radiotower/top.1.damaged.png",
+      "sha256": "cae66372f427aee9d7af6167c764e0ddc06b348e3615c1a25215dc6450c07b82",
+      "bytes": 9036,
+      "width": 81,
+      "height": 144
+    },
+    "buildingbuttons/113.jpg": {
+      "source": "server/public/assets/buildingbuttons/113.jpg",
+      "sha256": "5935e8cd349fab8ae26dcbbe92d2ec084ad363852c71624a65d0eab88da85e7d",
+      "bytes": 5157,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/114.jpg": {
+      "source": "server/public/assets/buildingbuttons/114.jpg",
+      "sha256": "864f10af9ff64f76a69564ab56222db440106a2d368b05c6d19b0e2ec89e2a9c",
+      "bytes": 3884,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/115.jpg": {
+      "source": "server/public/assets/buildingbuttons/115.jpg",
+      "sha256": "d9ad4e137828f801bd1e7b936e2f230e4bb022c873506b32b592a2f8854747cb",
+      "bytes": 6930,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/116.jpg": {
+      "source": "server/public/assets/buildingbuttons/116.jpg",
+      "sha256": "4425d6c1d9f5ce2e1fc7c22162a29083ce3378ec7f88eaebdf6a7bd2c2eba8c4",
+      "bytes": 39492,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/118.jpg": {
+      "source": "server/public/assets/buildingbuttons/118.jpg",
+      "sha256": "42e48aa4c08586c2b7f7562b649049c95e48b435a56ad9a92bb3a08eb32b67f8",
+      "bytes": 35267,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/champchamber/shadow.3.jpg": {
+      "source": "server/public/assets/buildings/champchamber/shadow.3.jpg",
+      "sha256": "736b757b39a36bd6bb676bd92a64c4369c2c0886ae20e295e053137c431df94d",
+      "bytes": 1780,
+      "width": 194,
+      "height": 72
+    },
+    "buildings/champchamber/top.3.png": {
+      "source": "server/public/assets/buildings/champchamber/top.3.png",
+      "sha256": "67e5180776798d6b14e5d31a638b61295afc38840771f4ea38bfa09260f28190",
+      "bytes": 30807,
+      "width": 132,
+      "height": 144
+    },
+    "buildings/champchamber/top.3.damaged.png": {
+      "source": "server/public/assets/buildings/champchamber/top.3.damaged.png",
+      "sha256": "87128a0ebeca1934e416bcc6f8ae0f091b13c12478f839d3ab4adbf17d1fce46",
+      "bytes": 28397,
+      "width": 155,
+      "height": 135
+    },
+    "buildingbuttons/119.jpg": {
+      "source": "server/public/assets/buildingbuttons/119.jpg",
+      "sha256": "fabeaabe755fb5e558bb6378a6467ccaacb19bc5b078114fab1f33df1f11904a",
+      "bytes": 10759,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/120.jpg": {
+      "source": "server/public/assets/buildingbuttons/120.jpg",
+      "sha256": "1cd59e6b69a3cd70c3a6728695d021e7a09f78e4014364587fc9419eb0e34ee4",
+      "bytes": 37805,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/iportal/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/iportal/shadow.1.v2.jpg",
+      "sha256": "c2b4f43639ba0482f49a68650130cb81043006f5694456d8241247a2d81fbc7b",
+      "bytes": 1773,
+      "width": 161,
+      "height": 71
+    },
+    "buildings/iportal/top.1.v2.png": {
+      "source": "server/public/assets/buildings/iportal/top.1.v2.png",
+      "sha256": "6e27b4e15ae5dace4219f33bcc11e379f56165a522c43eca0fc107cf849fbdad",
+      "bytes": 26397,
+      "width": 216,
+      "height": 135
+    },
+    "buildings/iportal/shadow.2.v2.jpg": {
+      "source": "server/public/assets/buildings/iportal/shadow.2.v2.jpg",
+      "sha256": "a0065b362857ad8380c246cb7d06b8eec8cb7eddd71b4ca3fc6e9befb4fb68f5",
+      "bytes": 2502,
+      "width": 212,
+      "height": 79
+    },
+    "buildings/iportal/top.2.v2.png": {
+      "source": "server/public/assets/buildings/iportal/top.2.v2.png",
+      "sha256": "0e68bee91314555b873aa7984416b9206b28f1fd31a676a6f5be22befd51c3c8",
+      "bytes": 52108,
+      "width": 266,
+      "height": 170
+    },
+    "buildings/iportal/shadow.3.v2.jpg": {
+      "source": "server/public/assets/buildings/iportal/shadow.3.v2.jpg",
+      "sha256": "50992ad705c76669f12c2ae41ef5e7e8c9b8b0a08531cb2a32f0549f6b0d3da0",
+      "bytes": 2815,
+      "width": 285,
+      "height": 103
+    },
+    "buildings/iportal/top.3.v2.png": {
+      "source": "server/public/assets/buildings/iportal/top.3.v2.png",
+      "sha256": "90865030931ec8655dce7a52efe0d132a880fc6ed5cdeef7942b19ac427cd7de",
+      "bytes": 64875,
+      "width": 280,
+      "height": 205
+    },
+    "buildings/iportal/shadow.4.v2.jpg": {
+      "source": "server/public/assets/buildings/iportal/shadow.4.v2.jpg",
+      "sha256": "3e3fcaf0e47277c397614e11d9bba9d5f093cbbf9b42184ae8aab06ad6070e82",
+      "bytes": 3225,
+      "width": 308,
+      "height": 131
+    },
+    "buildings/iportal/top.4.v2.png": {
+      "source": "server/public/assets/buildings/iportal/top.4.v2.png",
+      "sha256": "f24f06887c39277300c780eeb206772a4b92739e09f2ab063aab9813182b18e3",
+      "bytes": 87791,
+      "width": 342,
+      "height": 257
+    },
+    "buildings/ihousingbunker/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/ihousingbunker/shadow.1.jpg",
+      "sha256": "60cb2397ef626aa99c577e579f8286501787a9ee2eb634913e53fa0194a736aa",
+      "bytes": 3108,
+      "width": 250,
+      "height": 130
+    },
+    "buildings/ihousingbunker/top.1.v2.png": {
+      "source": "server/public/assets/buildings/ihousingbunker/top.1.v2.png",
+      "sha256": "297ee5a2bdfa32a4127df610b326fd85c95e28bb2e1f77d9641edd2d1483f48f",
+      "bytes": 36127,
+      "width": 221,
+      "height": 189
+    },
+    "buildings/ihousingbunker/shadow.1.damaged.jpg": {
+      "source": "server/public/assets/buildings/ihousingbunker/shadow.1.damaged.jpg",
+      "sha256": "dcd4f81a8beebb0760fc8a66070aa8b95aa1b53a3bb643b25cdadd1f151dd000",
+      "bytes": 7972,
+      "width": 250,
+      "height": 150
+    },
+    "buildings/ihousingbunker/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/ihousingbunker/top.1.damaged.v2.png",
+      "sha256": "1ce3a192873f38aecfed9f0acecacc83d7029c3432da3488a187f1adc27844ed",
+      "bytes": 31807,
+      "width": 220,
+      "height": 179
+    },
+    "buildings/ihousingbunker/shadow.1.destroyed.jpg": {
+      "source": "server/public/assets/buildings/ihousingbunker/shadow.1.destroyed.jpg",
+      "sha256": "f84ff2bfa18b9c5373d07ca566ac3f15251b0493530a393349e71a07759a6711",
+      "bytes": 2448,
+      "width": 212,
+      "height": 119
+    },
+    "buildings/ihousingbunker/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/ihousingbunker/top.1.destroyed.v2.png",
+      "sha256": "3fcfbcc4b8d9e0ce5bc3caecc70f2f76b9c03f62ddfb47e6efa61cb9c39a8fd4",
+      "bytes": 11258,
+      "width": 187,
+      "height": 122
+    },
+    "buildingbuttons/monster_housing.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/monster_housing.v2.jpg",
+      "sha256": "675a5f9ce74e264526baf54785d51149b97d78e9914421e6ab4cc44dadf43837",
+      "bytes": 7554,
+      "width": 117,
+      "height": 157
+    },
+    "buildings/iquaketower/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/iquaketower/shadow.1.v2.jpg",
+      "sha256": "31ff66c1d4e0e9f2504f48e51b028f924b967485a46f55bbfc317a4323f47121",
+      "bytes": 1741,
+      "width": 154,
+      "height": 66
+    },
+    "buildings/iquaketower/anim.1.png": {
+      "source": "server/public/assets/buildings/iquaketower/anim.1.png",
+      "sha256": "82ba5dd8eba664800137bec2bf925fd8d0e1cf6a56d3ba6b52172aa52cbd2a3b",
+      "bytes": 103586,
+      "width": 2475,
+      "height": 132
+    },
+    "buildings/iquaketower/top.1.damaged.png": {
+      "source": "server/public/assets/buildings/iquaketower/top.1.damaged.png",
+      "sha256": "7ce629b0c2ad1dd9945db8e203f9fa21a07be3b5234403fc80fdff93ddfb4b97",
+      "bytes": 20645,
+      "width": 84,
+      "height": 132
+    },
+    "buildings/iquaketower/anim.1.damaged.png": {
+      "source": "server/public/assets/buildings/iquaketower/anim.1.damaged.png",
+      "sha256": "4a4d694517ac54362207d5693ae46d1bba647ac7995f9b52830b03f8fbebc5b3",
+      "bytes": 238818,
+      "width": 2772,
+      "height": 133
+    },
+    "buildings/iquaketower/top.1.destroyed.png": {
+      "source": "server/public/assets/buildings/iquaketower/top.1.destroyed.png",
+      "sha256": "9c03c970f2ff825cb932be251b10062beb6481a5ea15274f7b3e9cc223b75108",
+      "bytes": 18391,
+      "width": 129,
+      "height": 86
+    },
+    "buildingbuttons/quake_tower.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/quake_tower.v2.jpg",
+      "sha256": "ffe561ca721328e002c436e9c8e4f673e2dd0fef7b4483a9408bf87f61abbef2",
+      "bytes": 7317,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/canon_tower.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/canon_tower.v2.jpg",
+      "sha256": "aa8af5d0abf68414bb180fe13c2782a9b7a70ca4e92fcb6e41e22ae2a439b536",
+      "bytes": 6051,
+      "width": 116,
+      "height": 157
+    },
+    "buildingbuttons/131.bb1.jpg": {
+      "source": "server/public/assets/buildingbuttons/131.bb1.jpg",
+      "sha256": "4fee288e4fcb9dd26d3bbf14094ac9dbe5b230b0515c30fa1d397705f95e3b3f",
+      "bytes": 39729,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/imagmatower/shadow.1.v2.jpg": {
+      "source": "server/public/assets/buildings/imagmatower/shadow.1.v2.jpg",
+      "sha256": "a66e039bd6b3fcdd14bed6390f8dd241290d08588e81382b0444251007c0e3b0",
+      "bytes": 1661,
+      "width": 104,
+      "height": 48
+    },
+    "buildings/imagmatower/top.1.v2.png": {
+      "source": "server/public/assets/buildings/imagmatower/top.1.v2.png",
+      "sha256": "a209bbf09e08d61e9f31c019289d1dd72cd8fbe4c393ff57efce017794419576",
+      "bytes": 8510,
+      "width": 71,
+      "height": 62
+    },
+    "buildings/imagmatower/anim.1.v2.png": {
+      "source": "server/public/assets/buildings/imagmatower/anim.1.v2.png",
+      "sha256": "1c08d74b55098e037aed08b276af978dbb26f0ddba3cc9ad576d5cca283df15b",
+      "bytes": 30694,
+      "width": 1674,
+      "height": 42
+    },
+    "buildings/imagmatower/anim.2.v2.png": {
+      "source": "server/public/assets/buildings/imagmatower/anim.2.v2.png",
+      "sha256": "3cf00e713aa161247de1fe9a8db30dd1a9230b7e7b6852407bf219f4951e7673",
+      "bytes": 8223,
+      "width": 1178,
+      "height": 19
+    },
+    "buildings/imagmatower/top.1.damaged.v2.png": {
+      "source": "server/public/assets/buildings/imagmatower/top.1.damaged.v2.png",
+      "sha256": "d931cb3985a65a5e8b0f8f2843714ad2c7e3208714134821329d04187572a546",
+      "bytes": 9982,
+      "width": 71,
+      "height": 59
+    },
+    "buildings/imagmatower/top.1.destroyed.v2.png": {
+      "source": "server/public/assets/buildings/imagmatower/top.1.destroyed.v2.png",
+      "sha256": "04a9553a2b69ffc0b348f9a21adabd37c3bb9ee9dc7b0c2600f64e4889ce29b8",
+      "bytes": 8538,
+      "width": 72,
+      "height": 45
+    },
+    "buildingbuttons/magma_tower.v2.jpg": {
+      "source": "server/public/assets/buildingbuttons/magma_tower.v2.jpg",
+      "sha256": "f3ac59ecab45743b0a50c9e16100da7a4ca7a8526480b04e3a1a75b4952d6fdd",
+      "bytes": 8129,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/siegefactory/top.1.destroyed.png": {
+      "source": "server/public/assets/buildings/siegefactory/top.1.destroyed.png",
+      "sha256": "16511b7cd3550becf8d2b511a673c346c5517948043680f9dc0a25d45f58e2f3",
+      "bytes": 41243,
+      "width": 153,
+      "height": 131
+    },
+    "buildings/siegelab/top.1.destroyed.png": {
+      "source": "server/public/assets/buildings/siegelab/top.1.destroyed.png",
+      "sha256": "212ab173b17c88835ab544e7251f08d9e9e210167ca1e0d3ad37542bdee59cf3",
+      "bytes": 38004,
+      "width": 131,
+      "height": 124
+    },
+    "buildingbuttons/135.jpg": {
+      "source": "server/public/assets/buildingbuttons/135.jpg",
+      "sha256": "7f9afae61a5ceca3a722c27e3ca5753a8f72788e0de5b4610604463aa53cb453",
+      "bytes": 9828,
+      "width": 120,
+      "height": 160
+    },
+    "source_client/images/2169_inferno_lava1_inferno_lava1.jpg": {
+      "source": "client/images/2169_inferno_lava1_inferno_lava1.jpg",
+      "sha256": "c2137dec317c54a6905f698d6bc9da68357865f4d4a281fa9b7377f5b0e9afb2",
+      "bytes": 14484,
+      "width": 200,
+      "height": 100
+    },
+    "source_client/images/2171_inferno_lava2_inferno_lava2.jpg": {
+      "source": "client/images/2171_inferno_lava2_inferno_lava2.jpg",
+      "sha256": "880c87207e55dbe170baa2fea01ad986a87e00510a3dfebfdf512234702885bc",
+      "bytes": 12188,
+      "width": 200,
+      "height": 100
+    },
+    "source_client/images/2170_inferno_lava3_inferno_lava3.jpg": {
+      "source": "client/images/2170_inferno_lava3_inferno_lava3.jpg",
+      "sha256": "c92c956e307b1c769a1aa2911e395ee6387093732d6e9e2ab07440141e75ddd0",
+      "bytes": 12746,
+      "width": 200,
+      "height": 100
+    },
+    "source_client/images/2165_inferno_lava4_inferno_lava4.jpg": {
+      "source": "client/images/2165_inferno_lava4_inferno_lava4.jpg",
+      "sha256": "70ed03f2b6ef5eefa116b741c168ac8916aecc2bf565f53418d305d22ae8f140",
+      "bytes": 15208,
+      "width": 200,
+      "height": 100
+    },
+    "source_client/shapes/680.png": {
+      "source": "client/shapes/680.png",
+      "sha256": "1a77d95ef6658175bd6dc8c8b14a834c57c4f1cfd4de99e0ba8b3f8d62cec4e4",
+      "bytes": 5324,
+      "width": 136,
+      "height": 34
+    },
+    "source_client/shapes/682.png": {
+      "source": "client/shapes/682.png",
+      "sha256": "c5ac36b68bf41194ad640a454d6c7dc220eaa5b340f151dfc6d60d0e30025b01",
+      "bytes": 2922,
+      "width": 40,
+      "height": 54
+    },
+    "source_client/shapes/685.png": {
+      "source": "client/shapes/685.png",
+      "sha256": "d7ae329210b64211c9ee3f86e9473568570460d23e05fe703d6555eee928970d",
+      "bytes": 2432,
+      "width": 41,
+      "height": 39
+    },
+    "source_client/shapes/688.png": {
+      "source": "client/shapes/688.png",
+      "sha256": "969692ce4fb827b693460f545091b6f7c878622f424417d123c66634cd9f2006",
+      "bytes": 3436,
+      "width": 41,
+      "height": 36
+    },
+    "source_client/shapes/691.png": {
+      "source": "client/shapes/691.png",
+      "sha256": "9efb8f7f8cb2c26348d8db31c49cfce9e0d6f4cfb5f37d9728d4419d362046a9",
+      "bytes": 3208,
+      "width": 36,
+      "height": 34
+    }
+  },
+  "sourceFiles": {
+    "client/scripts/INFERNOYARDPROPS.as": {
+      "file": "Original/InfernoArt/client/scripts/INFERNOYARDPROPS.as",
+      "sha256": "d1b0bebcef139ef6da72565cf4ad42dac27e49d6e8811991cb6b711b65afdd6b",
+      "bytes": 316312
+    },
+    "client/scripts/MAPBG.as": {
+      "file": "Original/InfernoArt/client/scripts/MAPBG.as",
+      "sha256": "fa71764398e28b953586035783b046fe02dc4bd42fad94a6d1d57e076a10023e",
+      "bytes": 4883
+    },
+    "client/scripts/MAP.as": {
+      "file": "Original/InfernoArt/client/scripts/MAP.as",
+      "sha256": "3ef8a692b4e7d9d34cdea56e03fb7423677e61adbdd60e8584c586f7898683f2",
+      "bytes": 33775
+    },
+    "client/scripts/UI_TOP.as": {
+      "file": "Original/InfernoArt/client/scripts/UI_TOP.as",
+      "sha256": "b9114617d2387af57e04910e9e39297b858d5c26a2067d1f31a64b4aef881fb1",
+      "bytes": 66001
+    },
+    "client/scripts/BUILDING14.as": {
+      "file": "Original/InfernoArt/client/scripts/BUILDING14.as",
+      "sha256": "3f0e55a09f45f529487f7c68b72247503c29f7b5286be6b3c57bb02caa340f1a",
+      "bytes": 7705
+    },
+    "client/scripts/INFERNOPORTAL.as": {
+      "file": "Original/InfernoArt/client/scripts/INFERNOPORTAL.as",
+      "sha256": "bb1b411a4bec80986f0fd99eb99224c2f70f3715f4b3afae7f34072548cd2285",
+      "bytes": 10561
+    },
+    "client/scripts/INFERNOQUAKETOWER.as": {
+      "file": "Original/InfernoArt/client/scripts/INFERNOQUAKETOWER.as",
+      "sha256": "c0bead7b234019f14d0c0e6fe6bea7e5265ea90a140fca16a4afb9f9dfd3ffc4",
+      "bytes": 12894
+    },
+    "client/scripts/INFERNO_CANNON_TOWER.as": {
+      "file": "Original/InfernoArt/client/scripts/INFERNO_CANNON_TOWER.as",
+      "sha256": "67bd1b741128ece9889b40f4ccf229973969144b23eed50f47c1ed503ae6cf0a",
+      "bytes": 1596
+    },
+    "client/scripts/INFERNO_MAGMA_TOWER.as": {
+      "file": "Original/InfernoArt/client/scripts/INFERNO_MAGMA_TOWER.as",
+      "sha256": "e708a458e266bc9107afe6ccc5d11f56d7977273b6e6aa6354135bc939a1a27a",
+      "bytes": 5327
+    },
+    "client/scripts/QuakeGraphic.as": {
+      "file": "Original/InfernoArt/client/scripts/QuakeGraphic.as",
+      "sha256": "dce1f189b258fb617d2642490885d1807a9e5a38fe0df650e7b97b444d431a73",
+      "bytes": 3273
+    },
+    "client/scripts/SOUNDS.as": {
+      "file": "Original/InfernoArt/client/scripts/SOUNDS.as",
+      "sha256": "dd9ae8cadd97c033294d7982f2e024610eb2e765adc5709183f4413b1bb1ed19",
+      "bytes": 17307
+    },
+    "asconfig.json": {
+      "file": "Original/InfernoArt/asconfig.json",
+      "sha256": "7871c607322cafeedbd93abc51abda6cc022e426e24f8029d54296ecb195c78e",
+      "bytes": 808
+    },
+    "client/scripts/BUILDING1.as": {
+      "file": "Original/InfernoArt/client/scripts/BUILDING1.as",
+      "sha256": "0c2836078383424536321b599d4872adb7da4cf28fbb27431e7e1ed422bb7ac2",
+      "bytes": 1815
+    },
+    "client/scripts/BUILDING2.as": {
+      "file": "Original/InfernoArt/client/scripts/BUILDING2.as",
+      "sha256": "8dada4efe7011e07274174c65b37c682551d24d2f551c6740aae0993eee94d97",
+      "bytes": 1861
+    },
+    "client/scripts/BUILDING3.as": {
+      "file": "Original/InfernoArt/client/scripts/BUILDING3.as",
+      "sha256": "7d5d9d1888f717d49ecb95100b0f25c9b0ccbd0a0e8bda845cfa049474f05169",
+      "bytes": 1740
+    },
+    "client/scripts/BUILDING4.as": {
+      "file": "Original/InfernoArt/client/scripts/BUILDING4.as",
+      "sha256": "66bf3ea57c6155874cd6c2656cc752e0115bad49fafa8f42f744b2a32990d4c7",
+      "bytes": 1850
+    },
+    "client/scripts/BUILDING6.as": {
+      "file": "Original/InfernoArt/client/scripts/BUILDING6.as",
+      "sha256": "2f2276e52adc6a1bfea3f3a3f387c47519ccdbc1df90790c18d5d400228d781d",
+      "bytes": 4004
+    }
+  },
+  "derived": [
+    {
+      "texture": "derived/inferno/buildings/1_art1_normal.png",
+      "sha256": "6d11ec2d1ed1a0e3c58c17be2849b59febea312e31c446457400f5b2c4ea246d",
+      "bytes": 14782,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iboneharvester/shadow.1.v4.jpg",
+          "sourceOffset": [
+            -53,
+            -1
+          ],
+          "rasterOffset": [
+            -53,
+            -1
+          ],
+          "sha256": "482e84c8c9833917e840b0568b04ea93b0e9e38487cceeeac83af6d8d3be0062"
+        },
+        {
+          "texture": "buildings/iboneharvester/top.1.v2.png",
+          "sourceOffset": [
+            -48,
+            -33
+          ],
+          "rasterOffset": [
+            -48,
+            -33
+          ],
+          "sha256": "9e8305d13382a491c3b3a0c0cdb4ad4817282eb1eb1fd93b847c2a66e7ffb729"
+        },
+        {
+          "texture": "buildings/iboneharvester/anim.1.v2.png",
+          "sourceOffset": [
+            -32,
+            -33
+          ],
+          "rasterOffset": [
+            -32,
+            -33
+          ],
+          "sha256": "98f3e1c86089c97496be822bb3525a3ff60625ebb1d07666043763e28416c35c"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/1_art1_damaged.png",
+      "sha256": "4f74a51670b9e0b87c902713cca45656dc7c6a9e4543470ff8b3505fc5496bbc",
+      "bytes": 15355,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iboneharvester/shadow.1.damaged.v2.jpg",
+          "sourceOffset": [
+            -51,
+            -2
+          ],
+          "rasterOffset": [
+            -51,
+            -2
+          ],
+          "sha256": "482e84c8c9833917e840b0568b04ea93b0e9e38487cceeeac83af6d8d3be0062"
+        },
+        {
+          "texture": "buildings/iboneharvester/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -41,
+            -26
+          ],
+          "rasterOffset": [
+            -41,
+            -26
+          ],
+          "sha256": "2811b3c887b6c2bba689220dce8cc5406daeec3d9315cf275cf5e9783c5607bd"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/1_art1_destroyed.png",
+      "sha256": "455b90cc6bff5da18aa40d029a9f88343af92e390f614e9fd234e45dfe55bf8d",
+      "bytes": 10535,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iboneharvester/shadow.1.destroyed.v4.jpg",
+          "sourceOffset": [
+            -46,
+            -2
+          ],
+          "rasterOffset": [
+            -46,
+            -2
+          ],
+          "sha256": "b298d7075a0e8a8a00370659b01598951ba161476a6370022c3498a2b799de09"
+        },
+        {
+          "texture": "buildings/iboneharvester/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -45,
+            0
+          ],
+          "rasterOffset": [
+            -45,
+            0
+          ],
+          "sha256": "3851d7bd8bf40507f61dba204093defeb78d4d69f50b1885ca0126f21e0ae04c"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/1_art1_base.png",
+      "sha256": "97fdd33cbcf5b6774ba4a3a0dc90a4851aec8f41997e00f5620806b5996c08bd",
+      "bytes": 9542,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iboneharvester/shadow.1.v4.jpg",
+          "sourceOffset": [
+            -53,
+            -1
+          ],
+          "rasterOffset": [
+            -53,
+            -1
+          ],
+          "sha256": "482e84c8c9833917e840b0568b04ea93b0e9e38487cceeeac83af6d8d3be0062"
+        },
+        {
+          "texture": "buildings/iboneharvester/top.1.v2.png",
+          "sourceOffset": [
+            -48,
+            -33
+          ],
+          "rasterOffset": [
+            -48,
+            -33
+          ],
+          "sha256": "9e8305d13382a491c3b3a0c0cdb4ad4817282eb1eb1fd93b847c2a66e7ffb729"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/1_art3_normal.png",
+      "sha256": "9208284b1abb996395a3850fec4367d236d658899ec7c326efbaceb5c1e7a7ef",
+      "bytes": 17024,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iboneharvester/shadow.2.jpg",
+          "sourceOffset": [
+            -39,
+            7
+          ],
+          "rasterOffset": [
+            -39,
+            7
+          ],
+          "sha256": "482e84c8c9833917e840b0568b04ea93b0e9e38487cceeeac83af6d8d3be0062"
+        },
+        {
+          "texture": "buildings/iboneharvester/top.2.png",
+          "sourceOffset": [
+            -44,
+            25
+          ],
+          "rasterOffset": [
+            -44,
+            25
+          ],
+          "sha256": "e73d8c9b4ed997800fa83dc7a5f80ba7a4e57dea96b5a20f0d1b110c7af30623"
+        },
+        {
+          "texture": "buildings/iboneharvester/anim.2.png",
+          "sourceOffset": [
+            -44,
+            -38
+          ],
+          "rasterOffset": [
+            -44,
+            -38
+          ],
+          "sha256": "564e46a74b16373634edd97894131b7919b115ed8b8717f7c53d35a0b3e83f42"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/1_art3_damaged.png",
+      "sha256": "e33d54b0c4aee56e65690d2f26b893707ef28c08ed854fe11788e02a34e056f8",
+      "bytes": 9698,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iboneharvester/Bone_Cruncher_2_Damaged.png",
+          "sourceOffset": [
+            -37,
+            -27
+          ],
+          "rasterOffset": [
+            -37,
+            -27
+          ],
+          "sha256": "4d7bf2cff05356d19474535b7e08b45a1e585f0738da7410c9f89f4d3a11c471"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/1_art3_destroyed.png",
+      "sha256": "cdbc6c05dcd13bfad36bdf8a148934bc69944b12ac88b55a1a15c67ed437af1c",
+      "bytes": 7174,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iboneharvester/Bone_Cruncher_2_Destroyed.png",
+          "sourceOffset": [
+            -57,
+            8
+          ],
+          "rasterOffset": [
+            -57,
+            8
+          ],
+          "sha256": "80b096d18f370069cc627b5b68c8ef2dc2ba025715bb40c67dfa1b3f87df02c3"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/1_art3_base.png",
+      "sha256": "165cc87dd54abdfa507d673387eeb9370b8c6dc11a2cb01742ce2166c006ee9c",
+      "bytes": 6558,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iboneharvester/shadow.2.jpg",
+          "sourceOffset": [
+            -39,
+            7
+          ],
+          "rasterOffset": [
+            -39,
+            7
+          ],
+          "sha256": "482e84c8c9833917e840b0568b04ea93b0e9e38487cceeeac83af6d8d3be0062"
+        },
+        {
+          "texture": "buildings/iboneharvester/top.2.png",
+          "sourceOffset": [
+            -44,
+            25
+          ],
+          "rasterOffset": [
+            -44,
+            25
+          ],
+          "sha256": "e73d8c9b4ed997800fa83dc7a5f80ba7a4e57dea96b5a20f0d1b110c7af30623"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/2_art1_normal.png",
+      "sha256": "7d778fd35d587f5420915c971e226cf6d0c75befc69882ba2d45065e8fc80a00",
+      "bytes": 15216,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icoalproducer/shadow.1.jpg",
+          "sourceOffset": [
+            -40,
+            14
+          ],
+          "rasterOffset": [
+            -40,
+            14
+          ],
+          "sha256": "d96a33edb1ba46e03080f18dc8bd5bf47cedd4bfca2076f5e425098d65205404"
+        },
+        {
+          "texture": "buildings/icoalproducer/top.1.v2.png",
+          "sourceOffset": [
+            -32,
+            -40
+          ],
+          "rasterOffset": [
+            -32,
+            -40
+          ],
+          "sha256": "a0c00987f4fb08231c5bd7fa4712daf42222a0812760e641ca952ae3c66ca56e"
+        },
+        {
+          "texture": "buildings/icoalproducer/anim.1.v2.png",
+          "sourceOffset": [
+            -21,
+            -45
+          ],
+          "rasterOffset": [
+            -21,
+            -45
+          ],
+          "sha256": "ebc1bb7d3fe0cc10ec6016f2ff64c95bd5481c8d83e8a6e4ae639880f38adbc0"
+        },
+        {
+          "texture": "buildings/icoalproducer/anim.2.v2.png",
+          "sourceOffset": [
+            -39,
+            -9
+          ],
+          "rasterOffset": [
+            -39,
+            -9
+          ],
+          "sha256": "7efb3e6551103bd743b208c669628de76d6a5caa0cd761e465a76882b778659d"
+        },
+        {
+          "texture": "buildings/icoalproducer/anim.3.v2.png",
+          "sourceOffset": [
+            -3,
+            8.9
+          ],
+          "rasterOffset": [
+            -3,
+            9
+          ],
+          "sha256": "df7f9bceb0d6686bd5b763f6a8fd9cacbe8bcde915edbd29c5f7b16da89178ea"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/2_art1_damaged.png",
+      "sha256": "1ed190b4e6b98dc9518574bf6b502b25a732257c42950bd21ff5b9cea2e297e8",
+      "bytes": 17235,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icoalproducer/shadow.1.damaged.v2.jpg",
+          "sourceOffset": [
+            -64,
+            4
+          ],
+          "rasterOffset": [
+            -64,
+            4
+          ],
+          "sha256": "0c6f4670faf02c16b0e860c4f451860d50352b9b3aadae35f3c9f0680d00674f"
+        },
+        {
+          "texture": "buildings/icoalproducer/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -34,
+            -42
+          ],
+          "rasterOffset": [
+            -34,
+            -42
+          ],
+          "sha256": "a8fb6fa712c781f7511d30caf5457add585a8cb49f4ef4ad5923ccf772bf7a82"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/2_art1_destroyed.png",
+      "sha256": "c98b4dca9fdcb14bf1836587898c061af902f68191a11ad15e020184a4aeda0a",
+      "bytes": 11283,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icoalproducer/shadow.1.destroyed.v2.jpg",
+          "sourceOffset": [
+            -50,
+            -2
+          ],
+          "rasterOffset": [
+            -50,
+            -2
+          ],
+          "sha256": "d976327c3305e812927c954d2a2c82b46a6519faf7ebad22857891488ad20d9f"
+        },
+        {
+          "texture": "buildings/icoalproducer/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -44,
+            -4
+          ],
+          "rasterOffset": [
+            -44,
+            -4
+          ],
+          "sha256": "44701ff7be9cce5cce3828e526d3d521221dddaf96904099cad8709af84c4b26"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/2_art1_base.png",
+      "sha256": "27e5c08cdece7418c5def9ae29958529e87624ee803a3c834b48c75415db2685",
+      "bytes": 10484,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icoalproducer/shadow.1.jpg",
+          "sourceOffset": [
+            -40,
+            14
+          ],
+          "rasterOffset": [
+            -40,
+            14
+          ],
+          "sha256": "d96a33edb1ba46e03080f18dc8bd5bf47cedd4bfca2076f5e425098d65205404"
+        },
+        {
+          "texture": "buildings/icoalproducer/top.1.v2.png",
+          "sourceOffset": [
+            -32,
+            -40
+          ],
+          "rasterOffset": [
+            -32,
+            -40
+          ],
+          "sha256": "a0c00987f4fb08231c5bd7fa4712daf42222a0812760e641ca952ae3c66ca56e"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/2_art3_normal.png",
+      "sha256": "ba134878942e693d9d627171c5f433deccd8ca22ac1c7d9277b81a8fdd9648a4",
+      "bytes": 14224,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icoalproducer/shadow.2.jpg",
+          "sourceOffset": [
+            -42,
+            7
+          ],
+          "rasterOffset": [
+            -42,
+            7
+          ],
+          "sha256": "0c6f4670faf02c16b0e860c4f451860d50352b9b3aadae35f3c9f0680d00674f"
+        },
+        {
+          "texture": "buildings/icoalproducer/top.2.png",
+          "sourceOffset": [
+            -40,
+            -50
+          ],
+          "rasterOffset": [
+            -40,
+            -50
+          ],
+          "sha256": "e09739c2fa9b3cd772e6c72bfee1bf9d5726b724429910da1dadc7eaffe15dc9"
+        },
+        {
+          "texture": "buildings/icoalproducer/anim.1.2.png",
+          "sourceOffset": [
+            -40,
+            -52
+          ],
+          "rasterOffset": [
+            -40,
+            -52
+          ],
+          "sha256": "1ea65b3b5a1c38eed9a37882b3b226a6d77ba20ef2590b2ab250f25b393657ab"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/2_art3_damaged.png",
+      "sha256": "a77a909af45c93497c7b53c890cceb0a4b87af35f46f8d05a55f1e5e4c585f95",
+      "bytes": 16552,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icoalproducer/shadow.2.damaged.jpg",
+          "sourceOffset": [
+            -43,
+            5
+          ],
+          "rasterOffset": [
+            -43,
+            5
+          ],
+          "sha256": "0c6f4670faf02c16b0e860c4f451860d50352b9b3aadae35f3c9f0680d00674f"
+        },
+        {
+          "texture": "buildings/icoalproducer/top.2.damaged.png",
+          "sourceOffset": [
+            -39,
+            -52
+          ],
+          "rasterOffset": [
+            -39,
+            -52
+          ],
+          "sha256": "a2c27fd1a90869ab4d218acabf0f89fc9ab44456f4a8586e79a16e287ca5bf03"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/2_art3_destroyed.png",
+      "sha256": "e97cb7b95d74c56b1a2e9a16c4fc0d5f14681791a3871d402dcb1cdbf0b64639",
+      "bytes": 17034,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icoalproducer/shadow.2.destroyed.v2.jpg",
+          "sourceOffset": [
+            -46,
+            17
+          ],
+          "rasterOffset": [
+            -46,
+            17
+          ],
+          "sha256": "d976327c3305e812927c954d2a2c82b46a6519faf7ebad22857891488ad20d9f"
+        },
+        {
+          "texture": "buildings/icoalproducer/top.2.destroyed.png",
+          "sourceOffset": [
+            -43,
+            -9
+          ],
+          "rasterOffset": [
+            -43,
+            -9
+          ],
+          "sha256": "2e01d102444e14f6f416c51ae49bb62259c47875db52b1db9ed7d7a1bc3c5248"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/2_art3_base.png",
+      "sha256": "2d2ee42b523927a4448a3cfc73ddac1cddf1069ac5f9da7e2c38b2258cb0514a",
+      "bytes": 4854,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icoalproducer/shadow.2.jpg",
+          "sourceOffset": [
+            -42,
+            7
+          ],
+          "rasterOffset": [
+            -42,
+            7
+          ],
+          "sha256": "0c6f4670faf02c16b0e860c4f451860d50352b9b3aadae35f3c9f0680d00674f"
+        },
+        {
+          "texture": "buildings/icoalproducer/top.2.png",
+          "sourceOffset": [
+            -40,
+            -50
+          ],
+          "rasterOffset": [
+            -40,
+            -50
+          ],
+          "sha256": "e09739c2fa9b3cd772e6c72bfee1bf9d5726b724429910da1dadc7eaffe15dc9"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/3_art1_normal.png",
+      "sha256": "9ca313eececa34e27bd646631c9d998d927e2ce98363aed9d6ccddd39f27e46b",
+      "bytes": 12263,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isulpherproducer/shadow.1.jpg",
+          "sourceOffset": [
+            -33,
+            13
+          ],
+          "rasterOffset": [
+            -33,
+            13
+          ],
+          "sha256": "9e8bde596488033e89f59e182bf21088b0f59f2d5185fcc04b4e42d2d945462c"
+        },
+        {
+          "texture": "buildings/isulpherproducer/top.1.v2.png",
+          "sourceOffset": [
+            -24,
+            -41
+          ],
+          "rasterOffset": [
+            -24,
+            -41
+          ],
+          "sha256": "48498a47398f50e20777ad473ef3c072c7dd3466f9cbdef3bd24951765158bdf"
+        },
+        {
+          "texture": "buildings/isulpherproducer/anim.1.v2.png",
+          "sourceOffset": [
+            -35,
+            -4
+          ],
+          "rasterOffset": [
+            -35,
+            -4
+          ],
+          "sha256": "bc762f8b35002a1e1c3864909feba3513f36224a54925682772853b544b4d8c7"
+        },
+        {
+          "texture": "buildings/isulpherproducer/anim.2.v2.png",
+          "sourceOffset": [
+            -20,
+            -58
+          ],
+          "rasterOffset": [
+            -20,
+            -58
+          ],
+          "sha256": "4fe70083d38fda71aea3be0bd60349ea7515754ec1d7dbd97a39a1e5fde8b4d5"
+        },
+        {
+          "texture": "buildings/isulpherproducer/anim.3.v2.png",
+          "sourceOffset": [
+            -11,
+            -14
+          ],
+          "rasterOffset": [
+            -11,
+            -14
+          ],
+          "sha256": "c80ce7b1d8736d13c143d1dbdf9c017317937ec0950fe91cbc53ddbeb73cace5"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/3_art1_damaged.png",
+      "sha256": "699fa364bc7eb1e2090713e397e63e5ee0c7866d580bb7aa7f0bce4a7680908b",
+      "bytes": 13979,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isulpherproducer/shadow.1.damaged.v2.jpg",
+          "sourceOffset": [
+            -49,
+            17
+          ],
+          "rasterOffset": [
+            -49,
+            17
+          ],
+          "sha256": "cff4968179c3f68ed68747c81a8e9491fad1f8e15e0fe5b3291833325ba1d68a"
+        },
+        {
+          "texture": "buildings/isulpherproducer/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -45,
+            -48
+          ],
+          "rasterOffset": [
+            -45,
+            -48
+          ],
+          "sha256": "e4c6d57d7f41d075eb6865569dd1c32c99ea20febae61867c2d49d14aebf1ee0"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/3_art1_destroyed.png",
+      "sha256": "1e1107f7d0de50ffe781ed46ca8a87a608055594cd1cbe6963dd71cfe2c40ec3",
+      "bytes": 7691,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isulpherproducer/shadow.1.destroyed.v2.jpg",
+          "sourceOffset": [
+            -34,
+            15
+          ],
+          "rasterOffset": [
+            -34,
+            15
+          ],
+          "sha256": "b298d7075a0e8a8a00370659b01598951ba161476a6370022c3498a2b799de09"
+        },
+        {
+          "texture": "buildings/isulpherproducer/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -34,
+            4
+          ],
+          "rasterOffset": [
+            -34,
+            4
+          ],
+          "sha256": "2b0f140be99933bc95f298195f7032ff6b1ee3ba4cacfbdacbf416ba21e9ae66"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/3_art1_base.png",
+      "sha256": "fa792f8b9a2324d92b149ca9f0ef00d652ae28926cd2dbfe5369be3782aee91a",
+      "bytes": 8383,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isulpherproducer/shadow.1.jpg",
+          "sourceOffset": [
+            -33,
+            13
+          ],
+          "rasterOffset": [
+            -33,
+            13
+          ],
+          "sha256": "9e8bde596488033e89f59e182bf21088b0f59f2d5185fcc04b4e42d2d945462c"
+        },
+        {
+          "texture": "buildings/isulpherproducer/top.1.v2.png",
+          "sourceOffset": [
+            -24,
+            -41
+          ],
+          "rasterOffset": [
+            -24,
+            -41
+          ],
+          "sha256": "48498a47398f50e20777ad473ef3c072c7dd3466f9cbdef3bd24951765158bdf"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/3_art3_normal.png",
+      "sha256": "fad42bd4c3baa07a9ac8802a9bdaaef17e47859584acd9d2c2c734c33c60d12a",
+      "bytes": 14568,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isulpherproducer/shadow.2.jpg",
+          "sourceOffset": [
+            -25,
+            27
+          ],
+          "rasterOffset": [
+            -25,
+            27
+          ],
+          "sha256": "9e8bde596488033e89f59e182bf21088b0f59f2d5185fcc04b4e42d2d945462c"
+        },
+        {
+          "texture": "buildings/isulpherproducer/top.2.png",
+          "sourceOffset": [
+            0,
+            -15
+          ],
+          "rasterOffset": [
+            0,
+            -15
+          ],
+          "sha256": "73e4ac7d1b97a598d35616fff3f522d4cebfb3732ba2aa045e4ef025274c4055"
+        },
+        {
+          "texture": "buildings/isulpherproducer/anim1.2.png",
+          "sourceOffset": [
+            -36,
+            -60
+          ],
+          "rasterOffset": [
+            -36,
+            -60
+          ],
+          "sha256": "dabe6596439645d5ccef7add2308d117f8aeec6040854b8aee2351fedb8ea18f"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/3_art3_damaged.png",
+      "sha256": "d8bcd7d30652e7a2f1769565a0c9312808e9e0b5ea416a840980180cdb67bef2",
+      "bytes": 17644,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isulpherproducer/shadow.2.damaged.jpg",
+          "sourceOffset": [
+            -28,
+            30
+          ],
+          "rasterOffset": [
+            -28,
+            30
+          ],
+          "sha256": "cff4968179c3f68ed68747c81a8e9491fad1f8e15e0fe5b3291833325ba1d68a"
+        },
+        {
+          "texture": "buildings/isulpherproducer/top.2.damaged.png",
+          "sourceOffset": [
+            -38,
+            -62
+          ],
+          "rasterOffset": [
+            -38,
+            -62
+          ],
+          "sha256": "d3a6201be138478b96673311fd0d38b5c5753fec05c9ee0b5cd71d2f04a02f78"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/3_art3_destroyed.png",
+      "sha256": "0a5e8ccfd503ddbe58a96302171b6a7012f3cdc9df151ed8ebfcdfc6056cf4fc",
+      "bytes": 10992,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isulpherproducer/shadow.2.destroyed.jpg",
+          "sourceOffset": [
+            -42,
+            12
+          ],
+          "rasterOffset": [
+            -42,
+            12
+          ],
+          "sha256": "be46ca5ebbf48e185a19441432cc6c3c82447360057fd8cc3fd7f56ac252e2a6"
+        },
+        {
+          "texture": "buildings/isulpherproducer/top.2.destroyed.png",
+          "sourceOffset": [
+            -45,
+            -6
+          ],
+          "rasterOffset": [
+            -45,
+            -6
+          ],
+          "sha256": "578b454aeed830417fc71c0a7b56dd49c7eef837c8f11e71a8abd1c80a097644"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/3_art3_base.png",
+      "sha256": "89c2dd43b4e0929c97ca3a810466a2b4bd96c38b8f1b6450ec929461c8fd397c",
+      "bytes": 5987,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isulpherproducer/shadow.2.jpg",
+          "sourceOffset": [
+            -25,
+            27
+          ],
+          "rasterOffset": [
+            -25,
+            27
+          ],
+          "sha256": "9e8bde596488033e89f59e182bf21088b0f59f2d5185fcc04b4e42d2d945462c"
+        },
+        {
+          "texture": "buildings/isulpherproducer/top.2.png",
+          "sourceOffset": [
+            0,
+            -15
+          ],
+          "rasterOffset": [
+            0,
+            -15
+          ],
+          "sha256": "73e4ac7d1b97a598d35616fff3f522d4cebfb3732ba2aa045e4ef025274c4055"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/4_art1_normal.png",
+      "sha256": "31adc96fc27e4cd4e7a2a37ba41cabe29a7095b14577f9a578a6d89b90cefa4b",
+      "bytes": 13333,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmaproducer/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -36,
+            4
+          ],
+          "rasterOffset": [
+            -36,
+            4
+          ],
+          "sha256": "73a5f257808a5b07c2647995d9a79a86060a49e42d5cc885e31489bb51478c9d"
+        },
+        {
+          "texture": "buildings/imagmaproducer/top.1.v2.png",
+          "sourceOffset": [
+            -35,
+            -15
+          ],
+          "rasterOffset": [
+            -35,
+            -15
+          ],
+          "sha256": "971d289467e4ade47e34e8d521be0c5d179cee982797650518d27bc18d197f71"
+        },
+        {
+          "texture": "buildings/imagmaproducer/anim.1.v2.png",
+          "sourceOffset": [
+            9.2,
+            12.6
+          ],
+          "rasterOffset": [
+            9,
+            13
+          ],
+          "sha256": "1c15f94629f08fa9f78e87931d0b3964a6f6ff4c96bc2f898c9829eea6143005"
+        },
+        {
+          "texture": "buildings/imagmaproducer/anim.2.v2.png",
+          "sourceOffset": [
+            -32,
+            9
+          ],
+          "rasterOffset": [
+            -32,
+            9
+          ],
+          "sha256": "c0511925c8943c7aeba1ecac725a7ae1fde997eecaef026d8c4f37cd9ae4192a"
+        },
+        {
+          "texture": "buildings/imagmaproducer/anim.3.v2.png",
+          "sourceOffset": [
+            -18,
+            -60
+          ],
+          "rasterOffset": [
+            -18,
+            -60
+          ],
+          "sha256": "966cf3f1684d90fb15ad1b7bf7a2cc9f7cbd760b20893bd05f891065cbd89796"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/4_art1_damaged.png",
+      "sha256": "3794e7a7769dcc34e43108c70af2dd11e886a2b22dd425915646d88f5152d025",
+      "bytes": 16352,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmaproducer/shadow.1.damaged.v2.jpg",
+          "sourceOffset": [
+            -49,
+            2
+          ],
+          "rasterOffset": [
+            -49,
+            2
+          ],
+          "sha256": "73a5f257808a5b07c2647995d9a79a86060a49e42d5cc885e31489bb51478c9d"
+        },
+        {
+          "texture": "buildings/imagmaproducer/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -39,
+            -36
+          ],
+          "rasterOffset": [
+            -39,
+            -36
+          ],
+          "sha256": "713985199b411236a55fc7a6e4be1e7ec64ec32bef9424d4f8798f44deb4480b"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/4_art1_destroyed.png",
+      "sha256": "e19f772bae1eae16b6ce610cc27071e63972ff5ab120daaa9f17868ee422b164",
+      "bytes": 9305,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmaproducer/shadow.1.destroyed.v2.jpg",
+          "sourceOffset": [
+            -41,
+            6
+          ],
+          "rasterOffset": [
+            -41,
+            6
+          ],
+          "sha256": "82239ff587bf1cc3d73555af06e7adde4b31f1c3bbb60688d05c13ad6518202f"
+        },
+        {
+          "texture": "buildings/imagmaproducer/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -37,
+            -2
+          ],
+          "rasterOffset": [
+            -37,
+            -2
+          ],
+          "sha256": "254f08161d01b8b9a1013839a6a7de6559c11033ef918349a5b191ed81f37aa0"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/4_art1_base.png",
+      "sha256": "420c76b0f8cf1190e5a646b9f777b3279784f2458b92d25e775962e588ba92cf",
+      "bytes": 8707,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmaproducer/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -36,
+            4
+          ],
+          "rasterOffset": [
+            -36,
+            4
+          ],
+          "sha256": "73a5f257808a5b07c2647995d9a79a86060a49e42d5cc885e31489bb51478c9d"
+        },
+        {
+          "texture": "buildings/imagmaproducer/top.1.v2.png",
+          "sourceOffset": [
+            -35,
+            -15
+          ],
+          "rasterOffset": [
+            -35,
+            -15
+          ],
+          "sha256": "971d289467e4ade47e34e8d521be0c5d179cee982797650518d27bc18d197f71"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/4_art3_normal.png",
+      "sha256": "31adc96fc27e4cd4e7a2a37ba41cabe29a7095b14577f9a578a6d89b90cefa4b",
+      "bytes": 13333,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmaproducer/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -36,
+            4
+          ],
+          "rasterOffset": [
+            -36,
+            4
+          ],
+          "sha256": "73a5f257808a5b07c2647995d9a79a86060a49e42d5cc885e31489bb51478c9d"
+        },
+        {
+          "texture": "buildings/imagmaproducer/top.1.v2.png",
+          "sourceOffset": [
+            -35,
+            -15
+          ],
+          "rasterOffset": [
+            -35,
+            -15
+          ],
+          "sha256": "971d289467e4ade47e34e8d521be0c5d179cee982797650518d27bc18d197f71"
+        },
+        {
+          "texture": "buildings/imagmaproducer/anim.1.v2.png",
+          "sourceOffset": [
+            9.2,
+            12.6
+          ],
+          "rasterOffset": [
+            9,
+            13
+          ],
+          "sha256": "1c15f94629f08fa9f78e87931d0b3964a6f6ff4c96bc2f898c9829eea6143005"
+        },
+        {
+          "texture": "buildings/imagmaproducer/anim.2.v2.png",
+          "sourceOffset": [
+            -32,
+            9
+          ],
+          "rasterOffset": [
+            -32,
+            9
+          ],
+          "sha256": "c0511925c8943c7aeba1ecac725a7ae1fde997eecaef026d8c4f37cd9ae4192a"
+        },
+        {
+          "texture": "buildings/imagmaproducer/anim.3.v2.png",
+          "sourceOffset": [
+            -18,
+            -60
+          ],
+          "rasterOffset": [
+            -18,
+            -60
+          ],
+          "sha256": "966cf3f1684d90fb15ad1b7bf7a2cc9f7cbd760b20893bd05f891065cbd89796"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/4_art3_damaged.png",
+      "sha256": "3794e7a7769dcc34e43108c70af2dd11e886a2b22dd425915646d88f5152d025",
+      "bytes": 16352,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmaproducer/shadow.1.damaged.v2.jpg",
+          "sourceOffset": [
+            -49,
+            2
+          ],
+          "rasterOffset": [
+            -49,
+            2
+          ],
+          "sha256": "73a5f257808a5b07c2647995d9a79a86060a49e42d5cc885e31489bb51478c9d"
+        },
+        {
+          "texture": "buildings/imagmaproducer/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -39,
+            -36
+          ],
+          "rasterOffset": [
+            -39,
+            -36
+          ],
+          "sha256": "713985199b411236a55fc7a6e4be1e7ec64ec32bef9424d4f8798f44deb4480b"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/4_art3_destroyed.png",
+      "sha256": "e19f772bae1eae16b6ce610cc27071e63972ff5ab120daaa9f17868ee422b164",
+      "bytes": 9305,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmaproducer/shadow.1.destroyed.v2.jpg",
+          "sourceOffset": [
+            -41,
+            6
+          ],
+          "rasterOffset": [
+            -41,
+            6
+          ],
+          "sha256": "82239ff587bf1cc3d73555af06e7adde4b31f1c3bbb60688d05c13ad6518202f"
+        },
+        {
+          "texture": "buildings/imagmaproducer/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -37,
+            -2
+          ],
+          "rasterOffset": [
+            -37,
+            -2
+          ],
+          "sha256": "254f08161d01b8b9a1013839a6a7de6559c11033ef918349a5b191ed81f37aa0"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/4_art3_base.png",
+      "sha256": "420c76b0f8cf1190e5a646b9f777b3279784f2458b92d25e775962e588ba92cf",
+      "bytes": 8707,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmaproducer/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -36,
+            4
+          ],
+          "rasterOffset": [
+            -36,
+            4
+          ],
+          "sha256": "73a5f257808a5b07c2647995d9a79a86060a49e42d5cc885e31489bb51478c9d"
+        },
+        {
+          "texture": "buildings/imagmaproducer/top.1.v2.png",
+          "sourceOffset": [
+            -35,
+            -15
+          ],
+          "rasterOffset": [
+            -35,
+            -15
+          ],
+          "sha256": "971d289467e4ade47e34e8d521be0c5d179cee982797650518d27bc18d197f71"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/6_art1_normal.png",
+      "sha256": "faf54bc59bf414e3465fb3f0d19f0e8be9383aea43ce29a26e452903b0a18076",
+      "bytes": 18602,
+      "sourceLayers": [
+        {
+          "texture": "buildings/istoragesilo/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -48,
+            17
+          ],
+          "rasterOffset": [
+            -48,
+            17
+          ],
+          "sha256": "75e9e87c6ca858f2fe6ff4d125a2d4f85aaba9ae656c0cd114319099d3a124b2"
+        },
+        {
+          "texture": "buildings/istoragesilo/top.1.v2.png",
+          "sourceOffset": [
+            -45,
+            -58
+          ],
+          "rasterOffset": [
+            -45,
+            -58
+          ],
+          "sha256": "20d1bf1b7f646a190297d2b94c4c9e7fa1ff07e4d2a0c54e788685db0b602492"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/6_art1_damaged.png",
+      "sha256": "fcae09ddcd61853eb29cecf5313a3a29cd3951acc5fa1c1ed179055e52cccf33",
+      "bytes": 17142,
+      "sourceLayers": [
+        {
+          "texture": "buildings/istoragesilo/shadow.1.damaged.v2.jpg",
+          "sourceOffset": [
+            -47,
+            17
+          ],
+          "rasterOffset": [
+            -47,
+            17
+          ],
+          "sha256": "75e9e87c6ca858f2fe6ff4d125a2d4f85aaba9ae656c0cd114319099d3a124b2"
+        },
+        {
+          "texture": "buildings/istoragesilo/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -47,
+            -56
+          ],
+          "rasterOffset": [
+            -47,
+            -56
+          ],
+          "sha256": "af44954c824731732dd6323bc088ab1d2d233c02fdcf0c471b5b0e63823e4267"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/6_art1_destroyed.png",
+      "sha256": "ad78b44125838b4bbaef5ff496885b0dfbfc06dadb5f420e7b5663bc8f0298f5",
+      "bytes": 13954,
+      "sourceLayers": [
+        {
+          "texture": "buildings/istoragesilo/shadow.1.destroyed.v2.jpg",
+          "sourceOffset": [
+            -54,
+            12
+          ],
+          "rasterOffset": [
+            -54,
+            12
+          ],
+          "sha256": "4b1dbefc5a0c497cf0091e666d994a6f286eea7a42cdef0dc848f81cdbf86acb"
+        },
+        {
+          "texture": "buildings/istoragesilo/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -54,
+            -14
+          ],
+          "rasterOffset": [
+            -54,
+            -14
+          ],
+          "sha256": "80aee906706c0b5eb9a7f3df8bc8e7d9dd9f6fc08804e07bc6f11d434baee22d"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/8_art1_normal.png",
+      "sha256": "104974dba9abfb3efb711330676919e423b31c41250e9b66f1291b428e672822",
+      "bytes": 15716,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imonsterlab/top.1.v2.png",
+          "sourceOffset": [
+            -56,
+            8
+          ],
+          "rasterOffset": [
+            -56,
+            8
+          ],
+          "sha256": "103aa6b96fd23fcc269089fdafb38ac21df83f1ade098ee4f86968ea71ada5a6"
+        },
+        {
+          "texture": "buildings/imonsterlab/anim.1.v2.png",
+          "sourceOffset": [
+            -42,
+            -41
+          ],
+          "rasterOffset": [
+            -42,
+            -41
+          ],
+          "sha256": "dbddbdecb8a6b1aa9de0b2c9d1d7cde4e6a3321272610d7b3ae5509bd804dee4"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/13_art1_normal.png",
+      "sha256": "ebf4e9aaf75756cd9ed0075ad13d73ab3f82787cf51ba35f99076f7cff48d4c6",
+      "bytes": 19386,
+      "sourceLayers": [
+        {
+          "texture": "buildings/ihatchery/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -77,
+            15
+          ],
+          "rasterOffset": [
+            -77,
+            15
+          ],
+          "sha256": "c744ccb4bf5e43ae7a42326d3756b84fbbc737f85aaf3c66398adbaf5fff18e0"
+        },
+        {
+          "texture": "buildings/ihatchery/top.1.v2.png",
+          "sourceOffset": [
+            -55,
+            -28
+          ],
+          "rasterOffset": [
+            -55,
+            -28
+          ],
+          "sha256": "831af7aa23250b9cc16aa6aada2673e03c346e92d437b6ce67d0e91ea4566b76"
+        },
+        {
+          "texture": "buildings/ihatchery/anim.1.v2.png",
+          "sourceOffset": [
+            -48,
+            -45
+          ],
+          "rasterOffset": [
+            -48,
+            -45
+          ],
+          "sha256": "094e79c3b34c61a8bc60c3702c246700ddb2d6da38789a626d7605b68719ab4e"
+        },
+        {
+          "texture": "buildings/ihatchery/anim.2.v2.png",
+          "sourceOffset": [
+            4,
+            13.5
+          ],
+          "rasterOffset": [
+            4,
+            14
+          ],
+          "sha256": "860900e33a75b1584d32aad12c5410c50f27b5ed9d87e3a5b5ddd79cd2799be0"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/13_art1_damaged.png",
+      "sha256": "61565d43b4814a1f13a482e522a04262b380a8c0286c4be75c7f9d23d91927a3",
+      "bytes": 20308,
+      "sourceLayers": [
+        {
+          "texture": "buildings/ihatchery/shadow.1.damaged.v2.jpg",
+          "sourceOffset": [
+            -75,
+            16
+          ],
+          "rasterOffset": [
+            -75,
+            16
+          ],
+          "sha256": "c744ccb4bf5e43ae7a42326d3756b84fbbc737f85aaf3c66398adbaf5fff18e0"
+        },
+        {
+          "texture": "buildings/ihatchery/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -50,
+            -22
+          ],
+          "rasterOffset": [
+            -50,
+            -22
+          ],
+          "sha256": "6198fb0c897c70727bc39dc9806a5532e499b55a1eca3564ad866623b88162a9"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/13_art1_destroyed.png",
+      "sha256": "86bb1082977f0bc95c88c35e0b81b07eee9d485ebea7cf844cbefaced4fe53db",
+      "bytes": 12118,
+      "sourceLayers": [
+        {
+          "texture": "buildings/ihatchery/shadow.1.destroyed.v2.jpg",
+          "sourceOffset": [
+            -58,
+            18
+          ],
+          "rasterOffset": [
+            -58,
+            18
+          ],
+          "sha256": "3d7c397d2a1594912714cfc1ad92d904967b8e4bfb6ab60d1999f18ab30f5257"
+        },
+        {
+          "texture": "buildings/ihatchery/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -40,
+            13
+          ],
+          "rasterOffset": [
+            -40,
+            13
+          ],
+          "sha256": "e8636d55c90db1d3e1baab81b202aacb8f8fd4068562f5374349975c9f05b55e"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/14_art1_normal.png",
+      "sha256": "fb0c51b43be3c39aef85294f46e4e2db955c70d73ba2f6dac084be5b6c2fdff8",
+      "bytes": 31290,
+      "sourceLayers": [
+        {
+          "texture": "buildings/itownhall/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -65,
+            49
+          ],
+          "rasterOffset": [
+            -65,
+            49
+          ],
+          "sha256": "9c4af3e363586e0e132d1a25359c814805f24e9f8d58ae443b03824b08d9c9cd"
+        },
+        {
+          "texture": "buildings/itownhall/top.1.v2.png",
+          "sourceOffset": [
+            -52,
+            -31
+          ],
+          "rasterOffset": [
+            -52,
+            -31
+          ],
+          "sha256": "0985aa6dbab56b47e4f0f2f0ef639daa2d6ab6cde0a6e0a8406613bba0eac6a0"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/14_art1_damaged.png",
+      "sha256": "f9585d16015ce673f5ffa6993069b91e6585a1b631325d644bed2620a3cc7a4c",
+      "bytes": 35215,
+      "sourceLayers": [
+        {
+          "texture": "buildings/itownhall/shadow.1.damaged.v2.jpg",
+          "sourceOffset": [
+            -65,
+            47
+          ],
+          "rasterOffset": [
+            -65,
+            47
+          ],
+          "sha256": "023239a4a7dea70a3cbabeff461105368d4ac8921250cd0e412f18949e784f04"
+        },
+        {
+          "texture": "buildings/itownhall/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -56,
+            -33
+          ],
+          "rasterOffset": [
+            -56,
+            -33
+          ],
+          "sha256": "e61f1eb4846f74f04aecdb716a1ee1aa4226ca3b0db7dcc393a648b18f20f224"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/14_art1_destroyed.png",
+      "sha256": "d7e83e8941d7bc56b482751b0dbb9e77ee65fca193070bd9f6aff39d6730a7bc",
+      "bytes": 25311,
+      "sourceLayers": [
+        {
+          "texture": "buildings/itownhall/shadow.1.destroyed.v2.jpg",
+          "sourceOffset": [
+            -68,
+            43
+          ],
+          "rasterOffset": [
+            -68,
+            43
+          ],
+          "sha256": "96e02a2630a5be09fe94ecda5c4ab8cf840dd82feb18b8217b5ab0d612391df4"
+        },
+        {
+          "texture": "buildings/itownhall/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -63,
+            10
+          ],
+          "rasterOffset": [
+            -63,
+            10
+          ],
+          "sha256": "452dd422bb8204c58ec544902d6bd9cd2c7acbd0e33a1ff07f15d60947311d00"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/14_art2_normal.png",
+      "sha256": "c85370afb3b87e18998dcb681e73b995532a4d25dcff24d38e1144de52b20ca5",
+      "bytes": 33225,
+      "sourceLayers": [
+        {
+          "texture": "buildings/itownhall/shadow.2.v2.jpg",
+          "sourceOffset": [
+            -70,
+            35
+          ],
+          "rasterOffset": [
+            -70,
+            35
+          ],
+          "sha256": "b97b1e182ea9352215eb391828eb67f4c99b42994734ba288758914efc10e8b6"
+        },
+        {
+          "texture": "buildings/itownhall/top.2.v2.png",
+          "sourceOffset": [
+            -50,
+            -46
+          ],
+          "rasterOffset": [
+            -50,
+            -46
+          ],
+          "sha256": "4771f9aa258a19ff51b7baac94924f662c86cc59681defe15dc299615a47de3e"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/14_art2_damaged.png",
+      "sha256": "168c03735b684bfab8cabc9d078aa795ffc966a5c4dd468a12e200d9c96f1b99",
+      "bytes": 34217,
+      "sourceLayers": [
+        {
+          "texture": "buildings/itownhall/shadow.2.damaged.v2.jpg",
+          "sourceOffset": [
+            -59,
+            44
+          ],
+          "rasterOffset": [
+            -59,
+            44
+          ],
+          "sha256": "2a0ac1d29d802233570d946a4ba7de39f986833a71bff4433bf113296956767d"
+        },
+        {
+          "texture": "buildings/itownhall/top.2.damaged.v2.png",
+          "sourceOffset": [
+            -49,
+            -46
+          ],
+          "rasterOffset": [
+            -49,
+            -46
+          ],
+          "sha256": "9d49a0ef2024e440100e0b261210a81081ac2abbd7adcb1d1c9b338d8a017f9c"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/14_art2_destroyed.png",
+      "sha256": "30b5fc5d47dd648015e8d34ea5e1af262e791f1a119cb1f7fa9f19825636006c",
+      "bytes": 24352,
+      "sourceLayers": [
+        {
+          "texture": "buildings/itownhall/shadow.2.destroyed.v2.jpg",
+          "sourceOffset": [
+            -76,
+            33
+          ],
+          "rasterOffset": [
+            -76,
+            33
+          ],
+          "sha256": "2bfc51d514eabffd83ba1868ae88176be98383e61964cc3ca86a8a053495898d"
+        },
+        {
+          "texture": "buildings/itownhall/top.2.destroyed.v2.png",
+          "sourceOffset": [
+            -52,
+            5
+          ],
+          "rasterOffset": [
+            -52,
+            5
+          ],
+          "sha256": "a5d06f88e858dd5ddc6ebce4e2b7258c704827ad6638d48aa6ee1918771dbf70"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/14_art3_normal.png",
+      "sha256": "87ce4cf700c76dc0bd138383749d418dc641d0738906358d5ac3c0776f46b554",
+      "bytes": 37564,
+      "sourceLayers": [
+        {
+          "texture": "buildings/itownhall/shadow.3.v2.jpg",
+          "sourceOffset": [
+            -74,
+            35
+          ],
+          "rasterOffset": [
+            -74,
+            35
+          ],
+          "sha256": "da0d77dc4c18cfea343b45093d79188ecfc66974f894d0b9b12d76203273b564"
+        },
+        {
+          "texture": "buildings/itownhall/top.3.v2.png",
+          "sourceOffset": [
+            -51,
+            -57
+          ],
+          "rasterOffset": [
+            -51,
+            -57
+          ],
+          "sha256": "75e0f28db8b193528aef030c76bed5499c015d59eb0bbe1b2274bb2c6895763d"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/14_art3_damaged.png",
+      "sha256": "717e2d9d0024a14e9a4a474aa6ec9ebaf5d1d3b985ef9d8c2cbd3322c33c5ba5",
+      "bytes": 38765,
+      "sourceLayers": [
+        {
+          "texture": "buildings/itownhall/shadow.3.damaged.v2.jpg",
+          "sourceOffset": [
+            -73,
+            33
+          ],
+          "rasterOffset": [
+            -73,
+            33
+          ],
+          "sha256": "bfd8610dd21ec828f1eb94a25c3d1fa60d73f458e22cfe20b54b6bb31075f50d"
+        },
+        {
+          "texture": "buildings/itownhall/top.3.damaged.v2.png",
+          "sourceOffset": [
+            -56,
+            -55
+          ],
+          "rasterOffset": [
+            -56,
+            -55
+          ],
+          "sha256": "01ac29cea9da04d480bec83f24f53022b3d41d43daf041e13f56855e61ff3e42"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/14_art3_destroyed.png",
+      "sha256": "0bf8cc587b07e83ffd2be56f874302b1a56505523301d6a27a1d7efd93f27e4f",
+      "bytes": 30915,
+      "sourceLayers": [
+        {
+          "texture": "buildings/itownhall/shadow.3.destroyed.v2.jpg",
+          "sourceOffset": [
+            -75,
+            29
+          ],
+          "rasterOffset": [
+            -75,
+            29
+          ],
+          "sha256": "b3390ad7fb4d6ff0793aee6f0e49f2a0a05ee9c635a29144ddc9c52c86526335"
+        },
+        {
+          "texture": "buildings/itownhall/top.3.destroyed.v2.png",
+          "sourceOffset": [
+            -62,
+            -12
+          ],
+          "rasterOffset": [
+            -62,
+            -12
+          ],
+          "sha256": "6d815cba670b5d924909f0ed6bf324222935f785726b19f1cf0dcd0fcc7a3a94"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/17_art1_normal.png",
+      "sha256": "36d589aa3d2315640093d3e75f94447ec47ce2ae1f81c6629487211f68c60ccf",
+      "bytes": 4608,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iwalls/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -20,
+            0.8
+          ],
+          "rasterOffset": [
+            -20,
+            1
+          ],
+          "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6"
+        },
+        {
+          "texture": "buildings/iwalls/top.1.v2.png",
+          "sourceOffset": [
+            -24,
+            -5
+          ],
+          "rasterOffset": [
+            -24,
+            -5
+          ],
+          "sha256": "e00df44e560f8078980e6fc563a431e9b5d51e803972b3b64c31dd0330a47fb6"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/17_art1_damaged.png",
+      "sha256": "fb884c71309e43d781b713e4b85a77fce364ec4d76162e7a8125757243000677",
+      "bytes": 4482,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iwalls/shadow.1.damaged.v2.jpg",
+          "sourceOffset": [
+            -20,
+            0.8
+          ],
+          "rasterOffset": [
+            -20,
+            1
+          ],
+          "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6"
+        },
+        {
+          "texture": "buildings/iwalls/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -24,
+            -5
+          ],
+          "rasterOffset": [
+            -24,
+            -5
+          ],
+          "sha256": "fecf166dd0c31b096ba9fe2e3f25faa45b2d610337dbe025f825c96e613f0f70"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/17_art1_destroyed.png",
+      "sha256": "c0c0fe51867d4fc98f43a8aa2ec1bda90e2e8b8c40035e27b884461f7652a21c",
+      "bytes": 4068,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iwalls/shadow.1.destroyed.v2.jpg",
+          "sourceOffset": [
+            -20,
+            0.8
+          ],
+          "rasterOffset": [
+            -20,
+            1
+          ],
+          "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6"
+        },
+        {
+          "texture": "buildings/iwalls/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -24,
+            -5
+          ],
+          "rasterOffset": [
+            -24,
+            -5
+          ],
+          "sha256": "77c3706c33c7c9ffbf674537aa568ed962989f3b55947b206e8e9612a76637b3"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/17_art2_normal.png",
+      "sha256": "e7edfb9a6ab0d95859c87a357827574a3d305da20c47027f8b44ab762d9b6394",
+      "bytes": 3859,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iwalls/shadow.2.v2.jpg",
+          "sourceOffset": [
+            -20,
+            -0.9
+          ],
+          "rasterOffset": [
+            -20,
+            -1
+          ],
+          "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6"
+        },
+        {
+          "texture": "buildings/iwalls/top.2.v2.png",
+          "sourceOffset": [
+            -20,
+            -9
+          ],
+          "rasterOffset": [
+            -20,
+            -9
+          ],
+          "sha256": "ffd104a05d12a0ab0bb1f311dd5a09dfe16f15235f4ade2858363c31670bfde1"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/17_art2_damaged.png",
+      "sha256": "89be384fe470c497ccbdfb4901c6f7165c85d31479df9d5e540f7cd1b0d8f3a2",
+      "bytes": 3698,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iwalls/shadow.2.v2.jpg",
+          "sourceOffset": [
+            -20,
+            -0.9
+          ],
+          "rasterOffset": [
+            -20,
+            -1
+          ],
+          "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6"
+        },
+        {
+          "texture": "buildings/iwalls/top.2.damaged.v2.png",
+          "sourceOffset": [
+            -20,
+            -9
+          ],
+          "rasterOffset": [
+            -20,
+            -9
+          ],
+          "sha256": "2b191c6a78339669922ab88d52f5fabbf4a827002f393951c62b54858b193888"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/17_art2_destroyed.png",
+      "sha256": "1e53ea19ad176bb0665e714c012ecf1feb91833b0812fe43d1f310c83ec864d7",
+      "bytes": 3317,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iwalls/shadow.2.v2.jpg",
+          "sourceOffset": [
+            -20,
+            -0.9
+          ],
+          "rasterOffset": [
+            -20,
+            -1
+          ],
+          "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6"
+        },
+        {
+          "texture": "buildings/iwalls/top.2.destroyed.v2.png",
+          "sourceOffset": [
+            -20,
+            -9
+          ],
+          "rasterOffset": [
+            -20,
+            -9
+          ],
+          "sha256": "99bf5f55d4c6738108fee0cd4d2ae656b6dfc1cdfc81d958f82d86d539c92d70"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/17_art3_normal.png",
+      "sha256": "c6608816f78c7a260579742adc3e00d4f7d3e77a6f408583980670492c76cab4",
+      "bytes": 5130,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iwalls/shadow.3.v2.jpg",
+          "sourceOffset": [
+            -20,
+            -1
+          ],
+          "rasterOffset": [
+            -20,
+            -1
+          ],
+          "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6"
+        },
+        {
+          "texture": "buildings/iwalls/top.3.v2.png",
+          "sourceOffset": [
+            -20,
+            -27
+          ],
+          "rasterOffset": [
+            -20,
+            -27
+          ],
+          "sha256": "17f67a93a416f218f73df5569385b2ff1267f9718cf09bf0553497ce5dab92c8"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/17_art3_damaged.png",
+      "sha256": "6e641739c426555b2ca09c3b2135c8bfc1aa9575e2e838b92254495907c7e3f1",
+      "bytes": 5722,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iwalls/shadow.3.v2.jpg",
+          "sourceOffset": [
+            -20,
+            -1
+          ],
+          "rasterOffset": [
+            -20,
+            -1
+          ],
+          "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6"
+        },
+        {
+          "texture": "buildings/iwalls/top.3.damaged.v2.png",
+          "sourceOffset": [
+            -20,
+            -27
+          ],
+          "rasterOffset": [
+            -20,
+            -27
+          ],
+          "sha256": "26653e9028f8a7d6aa67d931bbc1c1bc1a999443e6fcb1061931fe576c4af792"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/17_art3_destroyed.png",
+      "sha256": "bf31567ee29c0b5e99e38308fceb5c4afce98345e887af9964b927e6ecdd883d",
+      "bytes": 3652,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iwalls/shadow.3.v2.jpg",
+          "sourceOffset": [
+            -20,
+            -1
+          ],
+          "rasterOffset": [
+            -20,
+            -1
+          ],
+          "sha256": "700acd7e4c7c59197480deb99e145323b58d7e1634c063dca26bc55f06babff6"
+        },
+        {
+          "texture": "buildings/iwalls/top.3.destroyed.v2.png",
+          "sourceOffset": [
+            -18,
+            -8
+          ],
+          "rasterOffset": [
+            -18,
+            -8
+          ],
+          "sha256": "a8ae651276e31d4b59fa7e1be2d41ff85e3e304186c56d2510137fa5a0a69ebf"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/20_art1_normal.png",
+      "sha256": "90f5cf0b34dc97f4e837e8fe20f5d30effb2cd8df7bf533c8f70284f48784204",
+      "bytes": 12543,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icannontower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -48,
+            11
+          ],
+          "rasterOffset": [
+            -48,
+            11
+          ],
+          "sha256": "100d7c0caf11501a4701b3e9f89322fd549905985aaf7a3338601f125b307a91"
+        },
+        {
+          "texture": "buildings/icannontower/top.1.v2.png",
+          "sourceOffset": [
+            -38,
+            11
+          ],
+          "rasterOffset": [
+            -38,
+            11
+          ],
+          "sha256": "7847f95aec96b9903c41664175ec40a7200aadf2b8c49159922f366119abf836"
+        },
+        {
+          "texture": "buildings/icannontower/anim.1.v2.png",
+          "sourceOffset": [
+            -38,
+            -53
+          ],
+          "rasterOffset": [
+            -38,
+            -53
+          ],
+          "sha256": "b5825d66d694eaad587913eee41dd67507878e39cc662d6bd6eaabfeef4a0dca"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/20_art1_damaged.png",
+      "sha256": "ee2e590593ab7e7c5e1e64c469303eeb22e9f8e0bcfc0fcc4dad78250582a7ad",
+      "bytes": 13221,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icannontower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -48,
+            11
+          ],
+          "rasterOffset": [
+            -48,
+            11
+          ],
+          "sha256": "100d7c0caf11501a4701b3e9f89322fd549905985aaf7a3338601f125b307a91"
+        },
+        {
+          "texture": "buildings/icannontower/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -38,
+            11
+          ],
+          "rasterOffset": [
+            -38,
+            11
+          ],
+          "sha256": "ad63833181d28bced4fcab3d8d1e33b268ab8f12a741d742c8db6d1768c7ee93"
+        },
+        {
+          "texture": "buildings/icannontower/anim.1.damaged.v2.png",
+          "sourceOffset": [
+            -38,
+            -53
+          ],
+          "rasterOffset": [
+            -38,
+            -53
+          ],
+          "sha256": "60146b7cfc8e3814be1c86d5f43050d5c89d3bc046dc6d25e2c5b82c79be5d0a"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/20_art1_destroyed.png",
+      "sha256": "2896ab717d14df9e687ca9a96a37b77bc85e8ee9bbb1b92b7673ff6b18527fcb",
+      "bytes": 17015,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icannontower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -55,
+            8
+          ],
+          "rasterOffset": [
+            -55,
+            8
+          ],
+          "sha256": "100d7c0caf11501a4701b3e9f89322fd549905985aaf7a3338601f125b307a91"
+        },
+        {
+          "texture": "buildings/icannontower/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -57,
+            -18
+          ],
+          "rasterOffset": [
+            -57,
+            -18
+          ],
+          "sha256": "59f6489fd8887093d1b5fd88dcecf962dd893229b549c16615387e4e4850630d"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/21_art1_normal.png",
+      "sha256": "73560894e32d5e62ea455f81343b42f3344988e398fb47036c6431e47f696975",
+      "bytes": 20334,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isnipertower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -50,
+            12
+          ],
+          "rasterOffset": [
+            -50,
+            12
+          ],
+          "sha256": "41e2735eba8d32642e4493f11eeda3e5d778cfa6073433199a26d49645ea1653"
+        },
+        {
+          "texture": "buildings/isnipertower/top.1.v2.png",
+          "sourceOffset": [
+            -35,
+            -5
+          ],
+          "rasterOffset": [
+            -35,
+            -5
+          ],
+          "sha256": "c11920833d78bba581a266f69bbd4e96d97722432aa7ad2634822066e511bd06"
+        },
+        {
+          "texture": "buildings/isnipertower/anim.1.v2.png",
+          "sourceOffset": [
+            -56,
+            -86
+          ],
+          "rasterOffset": [
+            -56,
+            -86
+          ],
+          "sha256": "2009d2329e6d8ed27b94c299065057260d2748ddd52343da3da9096984299f68"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/21_art1_damaged.png",
+      "sha256": "9e7ae2c8fe1c808b5246c268e0e8a350ed5368f0602f2363c2ae5447d4f941b8",
+      "bytes": 21185,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isnipertower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -50,
+            9
+          ],
+          "rasterOffset": [
+            -50,
+            9
+          ],
+          "sha256": "41e2735eba8d32642e4493f11eeda3e5d778cfa6073433199a26d49645ea1653"
+        },
+        {
+          "texture": "buildings/isnipertower/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -40,
+            -9
+          ],
+          "rasterOffset": [
+            -40,
+            -9
+          ],
+          "sha256": "4db0046f30f70d4e20e62a33cd0aa842db163b3b395ea1d4ab4a8c9639a7da0a"
+        },
+        {
+          "texture": "buildings/isnipertower/anim.1.damaged.v2.png",
+          "sourceOffset": [
+            -52,
+            -90
+          ],
+          "rasterOffset": [
+            -52,
+            -90
+          ],
+          "sha256": "6fd7329bccdb73637dc917b44da41df4ad4c832d60bec5ffc267ceee6cda67ae"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/21_art1_destroyed.png",
+      "sha256": "9be78353e005861a114cc1263f65428812c2670750c2c85520987995120de924",
+      "bytes": 12304,
+      "sourceLayers": [
+        {
+          "texture": "buildings/isnipertower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -54,
+            2
+          ],
+          "rasterOffset": [
+            -54,
+            2
+          ],
+          "sha256": "41e2735eba8d32642e4493f11eeda3e5d778cfa6073433199a26d49645ea1653"
+        },
+        {
+          "texture": "buildings/isnipertower/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -43,
+            -8
+          ],
+          "rasterOffset": [
+            -43,
+            -8
+          ],
+          "sha256": "d64b4bf5fa8f9b21f9ec69434092ab833741587ac490722a201356089cbfdeb7"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/22_art1_normal.png",
+      "sha256": "6f65b62a118d91b36d6ac48dfa42fc9615e0a1e8f684ff7c7a9a54d8d5dd3fb9",
+      "bytes": 11600,
+      "sourceLayers": [
+        {
+          "texture": "buildings/bunker/shadow.1.jpg",
+          "sourceOffset": [
+            -66,
+            10
+          ],
+          "rasterOffset": [
+            -66,
+            10
+          ],
+          "sha256": "f7f0ef1efc68afd942dbef71d538665ac196bd4eb7c18faa0520e035afd108b4"
+        },
+        {
+          "texture": "buildings/bunker/anim.1.png",
+          "sourceOffset": [
+            -46,
+            -15
+          ],
+          "rasterOffset": [
+            -46,
+            -15
+          ],
+          "sha256": "dc1e26a58bb8aa9e710048f7b876dc593fa6f589ff0074eb3085a7c95acb64ba"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/22_art1_damaged.png",
+      "sha256": "076abf4c3e9715afcb7298ac3d939e5eef659f91777bb48b42151033ae61b8bc",
+      "bytes": 11481,
+      "sourceLayers": [
+        {
+          "texture": "buildings/bunker/shadow.1.destroyed.jpg",
+          "sourceOffset": [
+            -61,
+            14
+          ],
+          "rasterOffset": [
+            -61,
+            14
+          ],
+          "sha256": "d6b236b2dfc3d99e4a8febe4fdb1827b33a541bcf4729f7c7cfb20f42434d1b2"
+        },
+        {
+          "texture": "buildings/bunker/top.1.damaged.png",
+          "sourceOffset": [
+            -45,
+            -8
+          ],
+          "rasterOffset": [
+            -45,
+            -8
+          ],
+          "sha256": "d3099a685db43f0c3c7f4b0d2e75bfffc95506247980225eadd7a8113554f361"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/22_art1_destroyed.png",
+      "sha256": "710500f3299eb55e7161bd82169c8dec7f8c25adfc1d8c598b002906c446acc4",
+      "bytes": 6970,
+      "sourceLayers": [
+        {
+          "texture": "buildings/bunker/top.1.destroyed.png",
+          "sourceOffset": [
+            -50,
+            4
+          ],
+          "rasterOffset": [
+            -50,
+            4
+          ],
+          "sha256": "44da821b694ec24ff831278c47c0e905908ed5bf1d2602449defc372abd60275"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/26_art1_normal.png",
+      "sha256": "fc848a6680c7994ecdc1f1e2eb47a0a971ddd748f88146706672e194de2b7808",
+      "bytes": 19688,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iacademy/shadow.1.jpg",
+          "sourceOffset": [
+            -50,
+            -30
+          ],
+          "rasterOffset": [
+            -50,
+            -30
+          ],
+          "sha256": "6fd406721d30e3e6fb5f335026bfc646671a28702158e5dca9f8ab8890d1c335"
+        },
+        {
+          "texture": "buildings/iacademy/top.1.png",
+          "sourceOffset": [
+            -50,
+            -55
+          ],
+          "rasterOffset": [
+            -50,
+            -55
+          ],
+          "sha256": "98ca1be2af835d819c67fc9ccba4591cb1acb9fd667c5b2d7f6790c7a1d44a82"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/26_art1_damaged.png",
+      "sha256": "44bcc8afa07f71c8b5d523e57c511d76ff4d0e9870aca08a6b300aadad278179",
+      "bytes": 11737,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iacademy/top.1.damaged.png",
+          "sourceOffset": [
+            -48,
+            -21
+          ],
+          "rasterOffset": [
+            -48,
+            -21
+          ],
+          "sha256": "1b8c15eb4508cb4ea20ec882cf2ba6f1f45b58b88a7befe38b9dbfbc6b077928"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/26_art1_destroyed.png",
+      "sha256": "955f256dc6c5849485adec4c04f28f8d30c4aa1fe75f2069bcd34e15e9643697",
+      "bytes": 12255,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iacademy/top.1.destroyed.png",
+          "sourceOffset": [
+            -59,
+            -21
+          ],
+          "rasterOffset": [
+            -59,
+            -21
+          ],
+          "sha256": "f696b29ab80a114754115ba5e9ba430598183c2a244aab0d05296682daf3cc19"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/26_art2_normal.png",
+      "sha256": "52ea41a8bb6e278b3ece36df0eb61a413cf862b2bf6e002a30df42710f4a9e8f",
+      "bytes": 28882,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iacademy/shadow.2.jpg",
+          "sourceOffset": [
+            -61,
+            -30
+          ],
+          "rasterOffset": [
+            -61,
+            -30
+          ],
+          "sha256": "8d0092a44f9e1d34f9e322141365b680e32b699533b904d10f4dd8fe74a42555"
+        },
+        {
+          "texture": "buildings/iacademy/top.2.png",
+          "sourceOffset": [
+            -56,
+            -95
+          ],
+          "rasterOffset": [
+            -56,
+            -95
+          ],
+          "sha256": "0d54814a4e3ca056fe40fb311db8f2488b50dd65c769a063285c5ffbc83d2206"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/26_art2_damaged.png",
+      "sha256": "26427f9759d05e90f52a9406534ee5d3723fc5abfbe412aa827531899ea79d6d",
+      "bytes": 17071,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iacademy/top.2.damaged.png",
+          "sourceOffset": [
+            -56,
+            -91
+          ],
+          "rasterOffset": [
+            -56,
+            -91
+          ],
+          "sha256": "9ca2f16321c2e7a9ec39d4c47f1267e1d260095db1450594a219215073c63faa"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/26_art2_destroyed.png",
+      "sha256": "a6ae316b7a573f40aae503fa7afb0f5b7f1fb9cf2cdcaf5c83975ae306073957",
+      "bytes": 15793,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iacademy/top.2.destroyed.png",
+          "sourceOffset": [
+            -59,
+            -76
+          ],
+          "rasterOffset": [
+            -59,
+            -76
+          ],
+          "sha256": "faee66e7d23fc0384b8a79e38c07f0f1c0983aa1e3f43589c8835f7f3a682c5c"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/113_art1_normal.png",
+      "sha256": "9522aef033681e3753e4a509ab68ac4521d3a137d5291f8e9aff872214f563b5",
+      "bytes": 13147,
+      "sourceLayers": [
+        {
+          "texture": "buildings/radiotower/shadow.1.jpg",
+          "sourceOffset": [
+            -44,
+            7
+          ],
+          "rasterOffset": [
+            -44,
+            7
+          ],
+          "sha256": "f262f801f0d293ee9dcf92f1f0dd552c3d1eb73e0cfb6830d63bdd629dca988e"
+        },
+        {
+          "texture": "buildings/radiotower/top.1.png",
+          "sourceOffset": [
+            -40,
+            -80
+          ],
+          "rasterOffset": [
+            -40,
+            -80
+          ],
+          "sha256": "b1018249ca1ae81a78c0ec8fe05cc3495312ea01345572a18ae80c8d77acb2ce"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/113_art1_damaged.png",
+      "sha256": "68e0369411a42f0391bd157e4fed177474a042d88d23da93edc6253646bd55e9",
+      "bytes": 13681,
+      "sourceLayers": [
+        {
+          "texture": "buildings/radiotower/shadow.1.damaged.jpg",
+          "sourceOffset": [
+            -44,
+            7
+          ],
+          "rasterOffset": [
+            -44,
+            7
+          ],
+          "sha256": "c24e45f415095817468af7d841594b9494f49c5538821d6be593c3118f40180e"
+        },
+        {
+          "texture": "buildings/radiotower/top.1.damaged.png",
+          "sourceOffset": [
+            -40,
+            -83
+          ],
+          "rasterOffset": [
+            -40,
+            -83
+          ],
+          "sha256": "cae66372f427aee9d7af6167c764e0ddc06b348e3615c1a25215dc6450c07b82"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/119_art1_normal.png",
+      "sha256": "8ff541bfc70f95f1b9b38730b232b977bff31ef7aa6df537bde3e3c7c1de8016",
+      "bytes": 28760,
+      "sourceLayers": [
+        {
+          "texture": "buildings/champchamber/shadow.3.jpg",
+          "sourceOffset": [
+            -66,
+            10
+          ],
+          "rasterOffset": [
+            -66,
+            10
+          ],
+          "sha256": "736b757b39a36bd6bb676bd92a64c4369c2c0886ae20e295e053137c431df94d"
+        },
+        {
+          "texture": "buildings/champchamber/top.3.png",
+          "sourceOffset": [
+            -66,
+            -62
+          ],
+          "rasterOffset": [
+            -66,
+            -62
+          ],
+          "sha256": "67e5180776798d6b14e5d31a638b61295afc38840771f4ea38bfa09260f28190"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/119_art1_damaged.png",
+      "sha256": "e63ace908b261e42913777a01fd907927d0b651f8b61fff511066a925f376686",
+      "bytes": 26549,
+      "sourceLayers": [
+        {
+          "texture": "buildings/champchamber/shadow.3.jpg",
+          "sourceOffset": [
+            -66,
+            4
+          ],
+          "rasterOffset": [
+            -66,
+            4
+          ],
+          "sha256": "736b757b39a36bd6bb676bd92a64c4369c2c0886ae20e295e053137c431df94d"
+        },
+        {
+          "texture": "buildings/champchamber/top.3.damaged.png",
+          "sourceOffset": [
+            -66,
+            -54
+          ],
+          "rasterOffset": [
+            -66,
+            -54
+          ],
+          "sha256": "87128a0ebeca1934e416bcc6f8ae0f091b13c12478f839d3ab4adbf17d1fce46"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/119_art1_destroyed.png",
+      "sha256": "5aff6845423654249209d792b8115b8ddd5b0830097ae36f06abd20660f99849",
+      "bytes": 28228,
+      "sourceLayers": [
+        {
+          "texture": "buildings/champchamber/shadow.3.jpg",
+          "sourceOffset": [
+            -67,
+            14
+          ],
+          "rasterOffset": [
+            -67,
+            14
+          ],
+          "sha256": "736b757b39a36bd6bb676bd92a64c4369c2c0886ae20e295e053137c431df94d"
+        },
+        {
+          "texture": "buildings/champchamber/top.3.png",
+          "sourceOffset": [
+            -73,
+            -32
+          ],
+          "rasterOffset": [
+            -73,
+            -32
+          ],
+          "sha256": "67e5180776798d6b14e5d31a638b61295afc38840771f4ea38bfa09260f28190"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/127_art1_normal.png",
+      "sha256": "c366bc1053de7aa098e6aa09107390ee9a9ed376272c04f7b6d82fd05d684c07",
+      "bytes": 24003,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iportal/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -43,
+            47
+          ],
+          "rasterOffset": [
+            -43,
+            47
+          ],
+          "sha256": "c2b4f43639ba0482f49a68650130cb81043006f5694456d8241247a2d81fbc7b"
+        },
+        {
+          "texture": "buildings/iportal/top.1.v2.png",
+          "sourceOffset": [
+            -85,
+            -5
+          ],
+          "rasterOffset": [
+            -85,
+            -5
+          ],
+          "sha256": "6e27b4e15ae5dace4219f33bcc11e379f56165a522c43eca0fc107cf849fbdad"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/127_art2_normal.png",
+      "sha256": "492aa79272711cfa170964760e9bf637cc4ff55c3cfd3e2663a3297d92224884",
+      "bytes": 48145,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iportal/shadow.2.v2.jpg",
+          "sourceOffset": [
+            -87,
+            52
+          ],
+          "rasterOffset": [
+            -87,
+            52
+          ],
+          "sha256": "a0065b362857ad8380c246cb7d06b8eec8cb7eddd71b4ca3fc6e9befb4fb68f5"
+        },
+        {
+          "texture": "buildings/iportal/top.2.v2.png",
+          "sourceOffset": [
+            -105,
+            -29
+          ],
+          "rasterOffset": [
+            -105,
+            -29
+          ],
+          "sha256": "0e68bee91314555b873aa7984416b9206b28f1fd31a676a6f5be22befd51c3c8"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/127_art3_normal.png",
+      "sha256": "80a29e830080b4eda6309cc50da4c4bbb3321cba092d7314207ddd53b36d389b",
+      "bytes": 62533,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iportal/shadow.3.v2.jpg",
+          "sourceOffset": [
+            -110,
+            47
+          ],
+          "rasterOffset": [
+            -110,
+            47
+          ],
+          "sha256": "50992ad705c76669f12c2ae41ef5e7e8c9b8b0a08531cb2a32f0549f6b0d3da0"
+        },
+        {
+          "texture": "buildings/iportal/top.3.v2.png",
+          "sourceOffset": [
+            -136,
+            -64
+          ],
+          "rasterOffset": [
+            -136,
+            -64
+          ],
+          "sha256": "90865030931ec8655dce7a52efe0d132a880fc6ed5cdeef7942b19ac427cd7de"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/127_art4_normal.png",
+      "sha256": "9123eb80ea533195d17b836a9a77fe1b6f5a5a28bb92b79d2f9c2a74d067e608",
+      "bytes": 84373,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iportal/shadow.4.v2.jpg",
+          "sourceOffset": [
+            -140,
+            11
+          ],
+          "rasterOffset": [
+            -140,
+            11
+          ],
+          "sha256": "3e3fcaf0e47277c397614e11d9bba9d5f093cbbf9b42184ae8aab06ad6070e82"
+        },
+        {
+          "texture": "buildings/iportal/top.4.v2.png",
+          "sourceOffset": [
+            -140,
+            -114
+          ],
+          "rasterOffset": [
+            -140,
+            -114
+          ],
+          "sha256": "f24f06887c39277300c780eeb206772a4b92739e09f2ab063aab9813182b18e3"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/128_art1_normal.png",
+      "sha256": "10e61491a3cc0110cf7e3a5c4181fe635e214153a82401ac193ea029b23879d0",
+      "bytes": 42063,
+      "sourceLayers": [
+        {
+          "texture": "buildings/ihousingbunker/shadow.1.jpg",
+          "sourceOffset": [
+            -118,
+            26
+          ],
+          "rasterOffset": [
+            -118,
+            26
+          ],
+          "sha256": "60cb2397ef626aa99c577e579f8286501787a9ee2eb634913e53fa0194a736aa"
+        },
+        {
+          "texture": "buildings/ihousingbunker/top.1.v2.png",
+          "sourceOffset": [
+            -110,
+            -49
+          ],
+          "rasterOffset": [
+            -110,
+            -49
+          ],
+          "sha256": "297ee5a2bdfa32a4127df610b326fd85c95e28bb2e1f77d9641edd2d1483f48f"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/128_art1_damaged.png",
+      "sha256": "f8dd1c3539c3c5d12b20c57582454bbab33aa79255db09868f7fa054273ce5f9",
+      "bytes": 42547,
+      "sourceLayers": [
+        {
+          "texture": "buildings/ihousingbunker/shadow.1.damaged.jpg",
+          "sourceOffset": [
+            -117,
+            30
+          ],
+          "rasterOffset": [
+            -117,
+            30
+          ],
+          "sha256": "dcd4f81a8beebb0760fc8a66070aa8b95aa1b53a3bb643b25cdadd1f151dd000"
+        },
+        {
+          "texture": "buildings/ihousingbunker/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -106,
+            -39
+          ],
+          "rasterOffset": [
+            -106,
+            -39
+          ],
+          "sha256": "1ce3a192873f38aecfed9f0acecacc83d7029c3432da3488a187f1adc27844ed"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/128_art1_destroyed.png",
+      "sha256": "971b3237b10a4138c7f5fd6faf89b75a984d0c7bcf86085118122f679d6ca3f6",
+      "bytes": 13902,
+      "sourceLayers": [
+        {
+          "texture": "buildings/ihousingbunker/shadow.1.destroyed.jpg",
+          "sourceOffset": [
+            -96,
+            8
+          ],
+          "rasterOffset": [
+            -96,
+            8
+          ],
+          "sha256": "f84ff2bfa18b9c5373d07ca566ac3f15251b0493530a393349e71a07759a6711"
+        },
+        {
+          "texture": "buildings/ihousingbunker/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -73,
+            10
+          ],
+          "rasterOffset": [
+            -73,
+            10
+          ],
+          "sha256": "3fcfbcc4b8d9e0ce5bc3caecc70f2f76b9c03f62ddfb47e6efa61cb9c39a8fd4"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/129_art1_normal.png",
+      "sha256": "b29a7962834e28a8cc844467dd20961215e165e0f3a82559722e04ac8a59cc0a",
+      "bytes": 14961,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iquaketower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -37,
+            17
+          ],
+          "rasterOffset": [
+            -37,
+            17
+          ],
+          "sha256": "31ff66c1d4e0e9f2504f48e51b028f924b967485a46f55bbfc317a4323f47121"
+        },
+        {
+          "texture": "buildings/iquaketower/anim.1.png",
+          "sourceOffset": [
+            -37,
+            -75
+          ],
+          "rasterOffset": [
+            -37,
+            -75
+          ],
+          "sha256": "82ba5dd8eba664800137bec2bf925fd8d0e1cf6a56d3ba6b52172aa52cbd2a3b"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/129_art1_damaged.png",
+      "sha256": "c4bac1673e0e9c3c7e518b42d74519518936499cb668d9f2a39fe5cc93dba203",
+      "bytes": 19528,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iquaketower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -40,
+            16
+          ],
+          "rasterOffset": [
+            -40,
+            16
+          ],
+          "sha256": "31ff66c1d4e0e9f2504f48e51b028f924b967485a46f55bbfc317a4323f47121"
+        },
+        {
+          "texture": "buildings/iquaketower/top.1.damaged.png",
+          "sourceOffset": [
+            -40,
+            -75
+          ],
+          "rasterOffset": [
+            -40,
+            -75
+          ],
+          "sha256": "7ce629b0c2ad1dd9945db8e203f9fa21a07be3b5234403fc80fdff93ddfb4b97"
+        },
+        {
+          "texture": "buildings/iquaketower/anim.1.damaged.png",
+          "sourceOffset": [
+            -40,
+            -75
+          ],
+          "rasterOffset": [
+            -40,
+            -75
+          ],
+          "sha256": "4a4d694517ac54362207d5693ae46d1bba647ac7995f9b52830b03f8fbebc5b3"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/129_art1_destroyed.png",
+      "sha256": "ef6d5452770ea782367867ce3062b5f08642fbaff5c103bee68128b65ee70d00",
+      "bytes": 16430,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iquaketower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -44,
+            10
+          ],
+          "rasterOffset": [
+            -44,
+            10
+          ],
+          "sha256": "31ff66c1d4e0e9f2504f48e51b028f924b967485a46f55bbfc317a4323f47121"
+        },
+        {
+          "texture": "buildings/iquaketower/top.1.destroyed.png",
+          "sourceOffset": [
+            -42,
+            -8
+          ],
+          "rasterOffset": [
+            -42,
+            -8
+          ],
+          "sha256": "9c03c970f2ff825cb932be251b10062beb6481a5ea15274f7b3e9cc223b75108"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/129_art1_base.png",
+      "sha256": "7d65d8fd81375f63221cb76438f0f596e4c1865f1c615329005288554847ce93",
+      "bytes": 4113,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iquaketower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -37,
+            17
+          ],
+          "rasterOffset": [
+            -37,
+            17
+          ],
+          "sha256": "31ff66c1d4e0e9f2504f48e51b028f924b967485a46f55bbfc317a4323f47121"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/129_art1_damaged_base.png",
+      "sha256": "8f72c0ed602901a6b3c7827872ea709308d96543864f485f76ef4682b2472e68",
+      "bytes": 19299,
+      "sourceLayers": [
+        {
+          "texture": "buildings/iquaketower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -40,
+            16
+          ],
+          "rasterOffset": [
+            -40,
+            16
+          ],
+          "sha256": "31ff66c1d4e0e9f2504f48e51b028f924b967485a46f55bbfc317a4323f47121"
+        },
+        {
+          "texture": "buildings/iquaketower/top.1.damaged.png",
+          "sourceOffset": [
+            -40,
+            -75
+          ],
+          "rasterOffset": [
+            -40,
+            -75
+          ],
+          "sha256": "7ce629b0c2ad1dd9945db8e203f9fa21a07be3b5234403fc80fdff93ddfb4b97"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/130_art1_normal.png",
+      "sha256": "90f5cf0b34dc97f4e837e8fe20f5d30effb2cd8df7bf533c8f70284f48784204",
+      "bytes": 12543,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icannontower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -48,
+            11
+          ],
+          "rasterOffset": [
+            -48,
+            11
+          ],
+          "sha256": "100d7c0caf11501a4701b3e9f89322fd549905985aaf7a3338601f125b307a91"
+        },
+        {
+          "texture": "buildings/icannontower/top.1.v2.png",
+          "sourceOffset": [
+            -38,
+            11
+          ],
+          "rasterOffset": [
+            -38,
+            11
+          ],
+          "sha256": "7847f95aec96b9903c41664175ec40a7200aadf2b8c49159922f366119abf836"
+        },
+        {
+          "texture": "buildings/icannontower/anim.1.v2.png",
+          "sourceOffset": [
+            -38,
+            -53
+          ],
+          "rasterOffset": [
+            -38,
+            -53
+          ],
+          "sha256": "b5825d66d694eaad587913eee41dd67507878e39cc662d6bd6eaabfeef4a0dca"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/130_art1_damaged.png",
+      "sha256": "ee2e590593ab7e7c5e1e64c469303eeb22e9f8e0bcfc0fcc4dad78250582a7ad",
+      "bytes": 13221,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icannontower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -48,
+            11
+          ],
+          "rasterOffset": [
+            -48,
+            11
+          ],
+          "sha256": "100d7c0caf11501a4701b3e9f89322fd549905985aaf7a3338601f125b307a91"
+        },
+        {
+          "texture": "buildings/icannontower/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -38,
+            11
+          ],
+          "rasterOffset": [
+            -38,
+            11
+          ],
+          "sha256": "ad63833181d28bced4fcab3d8d1e33b268ab8f12a741d742c8db6d1768c7ee93"
+        },
+        {
+          "texture": "buildings/icannontower/anim.1.damaged.v2.png",
+          "sourceOffset": [
+            -38,
+            -53
+          ],
+          "rasterOffset": [
+            -38,
+            -53
+          ],
+          "sha256": "60146b7cfc8e3814be1c86d5f43050d5c89d3bc046dc6d25e2c5b82c79be5d0a"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/130_art1_destroyed.png",
+      "sha256": "ab09906c064a125d34ad3e5004a223298d5101ecca426009c503b5e3aa6c7cf0",
+      "bytes": 15472,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icannontower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -48,
+            11
+          ],
+          "rasterOffset": [
+            -48,
+            11
+          ],
+          "sha256": "100d7c0caf11501a4701b3e9f89322fd549905985aaf7a3338601f125b307a91"
+        },
+        {
+          "texture": "buildings/icannontower/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -38,
+            11
+          ],
+          "rasterOffset": [
+            -38,
+            11
+          ],
+          "sha256": "59f6489fd8887093d1b5fd88dcecf962dd893229b549c16615387e4e4850630d"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/130_art1_base.png",
+      "sha256": "b4adef9ad1c344fd51c0a4f34e7840181dd34c9a85f73cdb09e4abe6bbe91bfe",
+      "bytes": 8285,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icannontower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -48,
+            11
+          ],
+          "rasterOffset": [
+            -48,
+            11
+          ],
+          "sha256": "100d7c0caf11501a4701b3e9f89322fd549905985aaf7a3338601f125b307a91"
+        },
+        {
+          "texture": "buildings/icannontower/top.1.v2.png",
+          "sourceOffset": [
+            -38,
+            11
+          ],
+          "rasterOffset": [
+            -38,
+            11
+          ],
+          "sha256": "7847f95aec96b9903c41664175ec40a7200aadf2b8c49159922f366119abf836"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/130_art1_damaged_base.png",
+      "sha256": "4896b62bb75f81015a2ef29471b029fad4dd59c4efc8825add6dbda6a6627cc4",
+      "bytes": 8854,
+      "sourceLayers": [
+        {
+          "texture": "buildings/icannontower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -48,
+            11
+          ],
+          "rasterOffset": [
+            -48,
+            11
+          ],
+          "sha256": "100d7c0caf11501a4701b3e9f89322fd549905985aaf7a3338601f125b307a91"
+        },
+        {
+          "texture": "buildings/icannontower/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -38,
+            11
+          ],
+          "rasterOffset": [
+            -38,
+            11
+          ],
+          "sha256": "ad63833181d28bced4fcab3d8d1e33b268ab8f12a741d742c8db6d1768c7ee93"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/132_art1_normal.png",
+      "sha256": "a3dbff22c164a1e3dc84d6eb1e6125c465f06686915eb0c3d1a0e1fcffb4e65e",
+      "bytes": 10564,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmatower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -31,
+            10
+          ],
+          "rasterOffset": [
+            -31,
+            10
+          ],
+          "sha256": "a66e039bd6b3fcdd14bed6390f8dd241290d08588e81382b0444251007c0e3b0"
+        },
+        {
+          "texture": "buildings/imagmatower/top.1.v2.png",
+          "sourceOffset": [
+            -34,
+            -9
+          ],
+          "rasterOffset": [
+            -34,
+            -9
+          ],
+          "sha256": "a209bbf09e08d61e9f31c019289d1dd72cd8fbe4c393ff57efce017794419576"
+        },
+        {
+          "texture": "buildings/imagmatower/anim.1.v2.png",
+          "sourceOffset": [
+            -26,
+            -50
+          ],
+          "rasterOffset": [
+            -26,
+            -50
+          ],
+          "sha256": "1c08d74b55098e037aed08b276af978dbb26f0ddba3cc9ad576d5cca283df15b"
+        },
+        {
+          "texture": "buildings/imagmatower/anim.2.v2.png",
+          "sourceOffset": [
+            -17,
+            26
+          ],
+          "rasterOffset": [
+            -17,
+            26
+          ],
+          "sha256": "3cf00e713aa161247de1fe9a8db30dd1a9230b7e7b6852407bf219f4951e7673"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/132_art1_damaged.png",
+      "sha256": "c2e248b6fbff80aebe91450d56b0ff97275061d1b013871435da5e88f5d81a37",
+      "bytes": 8785,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmatower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -38,
+            16
+          ],
+          "rasterOffset": [
+            -38,
+            16
+          ],
+          "sha256": "a66e039bd6b3fcdd14bed6390f8dd241290d08588e81382b0444251007c0e3b0"
+        },
+        {
+          "texture": "buildings/imagmatower/top.1.damaged.v2.png",
+          "sourceOffset": [
+            -38,
+            -4
+          ],
+          "rasterOffset": [
+            -38,
+            -4
+          ],
+          "sha256": "d931cb3985a65a5e8b0f8f2843714ad2c7e3208714134821329d04187572a546"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/132_art1_destroyed.png",
+      "sha256": "ffd57cda2a1a2ea7e0130e61dabdf296c765e8d0a16efd0ecf3b5a3ad3b09822",
+      "bytes": 5446,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmatower/top.1.destroyed.v2.png",
+          "sourceOffset": [
+            -36,
+            6
+          ],
+          "rasterOffset": [
+            -36,
+            6
+          ],
+          "sha256": "04a9553a2b69ffc0b348f9a21adabd37c3bb9ee9dc7b0c2600f64e4889ce29b8"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/132_art1_base.png",
+      "sha256": "6bb670e7d22200e903617bc28aa344450ae46580f42f31d304105f317e7f36c2",
+      "bytes": 7732,
+      "sourceLayers": [
+        {
+          "texture": "buildings/imagmatower/shadow.1.v2.jpg",
+          "sourceOffset": [
+            -31,
+            10
+          ],
+          "rasterOffset": [
+            -31,
+            10
+          ],
+          "sha256": "a66e039bd6b3fcdd14bed6390f8dd241290d08588e81382b0444251007c0e3b0"
+        },
+        {
+          "texture": "buildings/imagmatower/top.1.v2.png",
+          "sourceOffset": [
+            -34,
+            -9
+          ],
+          "rasterOffset": [
+            -34,
+            -9
+          ],
+          "sha256": "a209bbf09e08d61e9f31c019289d1dd72cd8fbe4c393ff57efce017794419576"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; animation omitted."
+    },
+    {
+      "texture": "derived/inferno/buildings/133_art1_destroyed.png",
+      "sha256": "db0543bad24b5583c23f26dfbfe3543ccf54a26e76319da1e5f3224838347fad",
+      "bytes": 35105,
+      "sourceLayers": [
+        {
+          "texture": "buildings/siegefactory/top.1.destroyed.png",
+          "sourceOffset": [
+            -75,
+            -48
+          ],
+          "rasterOffset": [
+            -75,
+            -48
+          ],
+          "sha256": "16511b7cd3550becf8d2b511a673c346c5517948043680f9dc0a25d45f58e2f3"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/buildings/134_art1_destroyed.png",
+      "sha256": "e6481615bdf42d91263123832165b7274dcee1c70ee2bca0adf2f54daf294cfb",
+      "bytes": 32849,
+      "sourceLayers": [
+        {
+          "texture": "buildings/siegelab/top.1.destroyed.png",
+          "sourceOffset": [
+            -68,
+            -47
+          ],
+          "rasterOffset": [
+            -68,
+            -47
+          ],
+          "sha256": "212ab173b17c88835ab544e7251f08d9e9e210167ca1e0d3ad37542bdee59cf3"
+        }
+      ],
+      "pixelMethod": "Original source scale and offsets; shadow multiply converted to alpha; first animation pose for construction preview."
+    },
+    {
+      "texture": "derived/inferno/terrain/lava_blended_tile.png",
+      "sha256": "b59a253d0796464dc409e68703ff65bd4514b1fc5d8ed94922ff9e6ea0c43f51",
+      "bytes": 990392,
+      "sourceLayers": [
+        "source_client/images/2169_inferno_lava1_inferno_lava1.jpg",
+        "source_client/images/2171_inferno_lava2_inferno_lava2.jpg",
+        "source_client/images/2170_inferno_lava3_inferno_lava3.jpg",
+        "source_client/images/2165_inferno_lava4_inferno_lava4.jpg"
+      ],
+      "pixelMethod": "MAPBG.MakeTile lava recipe: four original embedded swatches, stitched two-octave alpha masks, seed0."
+    },
+    {
+      "texture": "derived/inferno/ui/resource_bones.png",
+      "sha256": "55cbc8ab854b1a6ce2dc50ac1dbfc029ede49fbee96fef125aa77e9c440bda71",
+      "bytes": 8177,
+      "sourceLayers": [
+        "source_client/shapes/680.png",
+        "source_client/shapes/682.png"
+      ],
+      "pixelMethod": "Original Inferno HUD background680 plus source icon at its authored local offset, rounded to raster pixels."
+    },
+    {
+      "texture": "derived/inferno/ui/resource_coal.png",
+      "sha256": "c7d3a6e693ab3f1597717672fa8246b004bdcfb07b2059c3b55304838d0dcdf1",
+      "bytes": 7279,
+      "sourceLayers": [
+        "source_client/shapes/680.png",
+        "source_client/shapes/685.png"
+      ],
+      "pixelMethod": "Original Inferno HUD background680 plus source icon at its authored local offset, rounded to raster pixels."
+    },
+    {
+      "texture": "derived/inferno/ui/resource_sulfur.png",
+      "sha256": "9ac98d0d2fc2d9b985d5ee51550e756bd4cf4031a9f58e5a523dba6b7f7569f9",
+      "bytes": 7670,
+      "sourceLayers": [
+        "source_client/shapes/680.png",
+        "source_client/shapes/688.png"
+      ],
+      "pixelMethod": "Original Inferno HUD background680 plus source icon at its authored local offset, rounded to raster pixels."
+    },
+    {
+      "texture": "derived/inferno/ui/resource_magma.png",
+      "sha256": "0a311b8ee8c65387abcea548628a1046716abd9dd912915a93de82889b45b863",
+      "bytes": 7683,
+      "sourceLayers": [
+        "source_client/shapes/680.png",
+        "source_client/shapes/691.png"
+      ],
+      "pixelMethod": "Original Inferno HUD background680 plus source icon at its authored local offset, rounded to raster pixels."
+    }
+  ],
+  "sourceFilenameAliases": {
+    "buildings/iboneharvester/top.2.damaged.png": "buildings/iboneharvester/Bone_Cruncher_2_Damaged.png",
+    "buildings/iboneharvester/top.2.destroyed.png": "buildings/iboneharvester/Bone_Cruncher_2_Destroyed.png",
+    "buildings/icoalproducer/shadow.2.destroyed.jpg": "buildings/icoalproducer/shadow.2.destroyed.v2.jpg",
+    "buildings/iportal/shadow.v2.4.jpg": "buildings/iportal/shadow.4.v2.jpg"
+  },
+  "missingOriginalFiles": [
+    "buildings/decorations/statue-eiffeltower/shadow.jpg",
+    "buildings/decorations/statue-eiffeltower/top.png",
+    "buildings/imagmatower/anim.1.damaged.v2.png",
+    "buildings/imagmatower/anim.2.damaged.v2.png",
+    "buildings/imonsterlab/top.1.damaged.v2.png",
+    "buildings/imonsterlab/top.1.destroyed.v2.png",
+    "buildings/radiotower/shadow.destroyed.jpg",
+    "buildings/radiotower/top.destroyed.png",
+    "buildings/siegefactory/anim.1.png",
+    "buildings/siegefactory/top.1.damaged.png",
+    "buildings/siegefactory/top.1.png",
+    "buildings/siegelab/anim.1.png",
+    "buildings/siegelab/top.1.damaged.png",
+    "buildings/siegelab/top.1.png"
+  ],
+  "originalPixelsModified": false,
+  "engineRenderingVerified": false,
+  "nativePresentation": {
+    "quake": {
+      "sourceDisplay": "33 frames sampled from host sourceTick and animationFrame; copy-before-increment preserved.",
+      "sourceRipple": "QuakeGraphic: three ellipses, core#6666CC .3px alpha.5, width4*range height2*range over1s Quad.easeOut.",
+      "glow": "Native translucent20px #3390CA underlay approximates the source Flash GlowFilter; not pixel verified.",
+      "maximumLocalRipples": 4
+    },
+    "turrets": "Original independent strips, up to32 source directions; unavailable final direction cells hold nearest authored frame.",
+    "damagedMagma": "Missing authored damaged strips use the supplied static damaged composite; no intact overlay or fabricated texture.",
+    "compound": "Original128 has no door animation; dispatched defenders use their original monster frames."
+  },
+  "nativeInternalResourceKeys": {
+    "twigs": "bones",
+    "pebbles": "coal",
+    "putty": "sulfur",
+    "goo": "magma"
+  },
+  "scope": "Separate original Inferno visual definitions. Presence here does not activate unsupported building mechanics; the host runtime owns the playable allowlist."
+}

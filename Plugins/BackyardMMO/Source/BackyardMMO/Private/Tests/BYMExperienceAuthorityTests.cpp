@@ -141,7 +141,17 @@ namespace BYMExperienceAuthorityTests
         TestEqual(TEXT("Town Hall reaches its next completed level"), Number(Building(Yard(Simulation), 14), TEXT("level")), 2.);
         TestEqual(TEXT("Upgrade awards floor(previous level 10 source seconds /3), independent of speed settings"), Earned(Simulation), 3.);
         FObject Build = MakeShared<FJsonObject>(); Build->SetNumberField(TEXT("type"), 1); Build->SetNumberField(TEXT("x"), 1); Build->SetNumberField(TEXT("y"), 30);
-        if (!TestTrue(TEXT("The new attained Town Hall level allows a second Twig Snapper"), Accepted(Simulation.Execute(Owner, TEXT("build"), Encode(Build))))) return false;
+        // Initial mushrooms use a fresh seed and may occupy the preferred
+        // terrain-collar plot. Find one clear plot through the actual host
+        // command; rejected placements spend nothing and create no identities.
+        FString BuildResult = Simulation.Execute(Owner, TEXT("build"), Encode(Build));
+        for (int32 Y = 1; Y < Settings.Settings->YardCells && !Accepted(BuildResult); ++Y)
+            for (int32 X = 1; X < Settings.Settings->YardCells && !Accepted(BuildResult); ++X)
+            {
+                Build->SetNumberField(TEXT("x"), X); Build->SetNumberField(TEXT("y"), Y);
+                BuildResult = Simulation.Execute(Owner, TEXT("build"), Encode(Build));
+            }
+        if (!TestTrue(TEXT("The new attained Town Hall level allows a second Twig Snapper on a clear plot: ") + BuildResult, Accepted(BuildResult))) return false;
         TestEqual(TEXT("An unfinished purchase adds no XP"), Earned(Simulation), 3.);
         const FObject PendingYard = Yard(Simulation);
         for (const auto& Value : Array(PendingYard, TEXT("buildings")))

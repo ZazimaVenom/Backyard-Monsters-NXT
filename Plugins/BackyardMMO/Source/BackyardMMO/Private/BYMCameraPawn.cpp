@@ -75,7 +75,7 @@ void ABYMCameraPawn::SetupPlayerInputComponent(UInputComponent* Input)
 }
 void ABYMCameraPawn::ResetCamera()
 {
-    if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&PC->bWorldMapOpen){ClampCamera();return;}
+    if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&(PC->bWorldMapOpen||(PC->bHostAdminOpen||PC->bChampionNameOpen))){ClampCamera();return;}
     const auto* S=GetDefault<UBYMSettings>();
     KnownCells=Board.IsValid()?Board->GetGridCells():FMath::Clamp(S->YardCells,40,100);
     KnownCellUnits=Board.IsValid()?Board->GetCellSize():S->CellSize;
@@ -85,25 +85,25 @@ void ABYMCameraPawn::ResetCamera()
     Camera->OrthoWidth=FMath::Clamp(S->CameraWidth,1000.f,20000.f);
     ClampCamera();
 }
-void ABYMCameraPawn::ZoomIn(){if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&PC->bWorldMapOpen)return;Camera->OrthoWidth=FMath::Max(1000.f,Camera->OrthoWidth*.88f);ClampCamera();}
-void ABYMCameraPawn::ZoomOut(){if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&PC->bWorldMapOpen)return;Camera->OrthoWidth=FMath::Min(15000.f,Camera->OrthoWidth/ .88f);ClampCamera();}
+void ABYMCameraPawn::ZoomIn(){if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&(PC->bWorldMapOpen||(PC->bHostAdminOpen||PC->bChampionNameOpen)))return;Camera->OrthoWidth=FMath::Max(1000.f,Camera->OrthoWidth*.88f);ClampCamera();}
+void ABYMCameraPawn::ZoomOut(){if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&(PC->bWorldMapOpen||(PC->bHostAdminOpen||PC->bChampionNameOpen)))return;Camera->OrthoWidth=FMath::Min(15000.f,Camera->OrthoWidth/ .88f);ClampCamera();}
 bool ABYMCameraPawn::FocusOnWorker(const FString& WorkerId)
 {
-    if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&PC->bWorldMapOpen)return false;
+    if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&(PC->bWorldMapOpen||(PC->bHostAdminOpen||PC->bChampionNameOpen)))return false;
     FVector Position;
     if(!Board.IsValid()||!Board->GetWorkerFocusPosition(WorkerId,Position))return false;
     bDragging=false;SetActorLocation(Position);ClampCamera();return true;
 }
 void ABYMCameraPawn::BeginDrag()
 {
-    if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&PC->bWorldMapOpen)return;
+    if(const auto* PC=Cast<ABYMPlayerController>(GetController());PC&&(PC->bWorldMapOpen||(PC->bHostAdminOpen||PC->bChampionNameOpen)))return;
     if(auto* PC=Cast<APlayerController>(GetController())) {float X=0,Y=0;bDragging=PC->GetMousePosition(X,Y);LastPointer=FVector2D(X,Y);}
 }
 void ABYMCameraPawn::EndDrag(){bDragging=false;}
-void ABYMCameraPawn::CancelTool(){if(auto* PC=Cast<ABYMPlayerController>(GetController()))PC->PlacementMode.Empty();}
+void ABYMCameraPawn::CancelTool(){if(auto* PC=Cast<ABYMPlayerController>(GetController());PC&&!(PC->bHostAdminOpen||PC->bChampionNameOpen))PC->CancelPlacement();}
 bool ABYMCameraPawn::PointerToCell(int32& X,int32& Y) const
 {
-    const auto* PC=Cast<ABYMPlayerController>(GetController()); if(!PC||PC->bPointerOverGameUI||PC->bWorldMapOpen) return false;
+    const auto* PC=Cast<ABYMPlayerController>(GetController()); if(!PC||PC->bPointerOverGameUI||PC->bWorldMapOpen||(PC->bHostAdminOpen||PC->bChampionNameOpen)) return false;
     FVector Hit;
     if(!PointerOnBoardPlane(PC,Board.Get(),Hit)) return false;
     const auto* S=GetDefault<UBYMSettings>();
@@ -117,7 +117,17 @@ bool ABYMCameraPawn::PointerToCell(int32& X,int32& Y) const
 void ABYMCameraPawn::ClickBoard()
 {
     auto* PC=Cast<ABYMPlayerController>(GetController());
-    if(!PC||!PC->bAuthenticated||PC->bPointerOverGameUI||PC->bWorldMapOpen) return;
+    if(!PC||!PC->bAuthenticated||PC->bPointerOverGameUI||PC->bWorldMapOpen||(PC->bHostAdminOpen||PC->bChampionNameOpen)) return;
+    if(PC->IsChaosDeploymentSelected()&&Board.IsValid())
+    {
+        FVector Hit;if(PointerOnBoardPlane(PC,Board.Get(),Hit))PC->HandleChaosTargetClick(Board->WorldToGrid(Hit));
+        return;
+    }
+    if(PC->IsCatapultTargeting()&&Board.IsValid())
+    {
+        FVector Hit;if(PointerOnBoardPlane(PC,Board.Get(),Hit))PC->HandleCatapultTargetClick(Board->WorldToGrid(Hit));
+        return;
+    }
     if(PC->PlacementMode.IsEmpty()&&Board.IsValid())
     {
         FVector Hit;
@@ -206,7 +216,7 @@ void ABYMCameraPawn::Tick(float DeltaSeconds)
     if(!PC->bAuthenticated){ClampCamera();return;}
     // The map is a separate navigation surface. Keep terrain clamping active,
     // but do not pan/zoom or move the yard preview behind its modal window.
-    if(PC->bWorldMapOpen){bDragging=false;ClampCamera();if(Board.IsValid())Board->ClearHover();return;}
+    if(PC->bWorldMapOpen||(PC->bHostAdminOpen||PC->bChampionNameOpen)){bDragging=false;ClampCamera();if(Board.IsValid())Board->ClearHover();return;}
     if(Board.IsValid()&&(KnownCells!=Board->GetGridCells()||!FMath::IsNearlyEqual(KnownCellUnits,Board->GetCellSize())))ResetCamera();
     FVector Move=FVector::ZeroVector;
     if(PC->IsInputKeyDown(EKeys::A)||PC->IsInputKeyDown(EKeys::Left))Move.X-=1;
@@ -228,6 +238,28 @@ void ABYMCameraPawn::Tick(float DeltaSeconds)
     ClampCamera();
     if(Board.IsValid())
     {
+        if(PC->IsChaosDeploymentSelected())
+        {
+            FVector Hit;
+            if(!PC->bPointerOverGameUI&&!PC->bWorldMapOpen&&!(PC->bHostAdminOpen||PC->bChampionNameOpen)&&PointerOnBoardPlane(PC,Board.Get(),Hit))
+            {
+                const FVector2D Point=Board->WorldToGrid(Hit);
+                Board->SetChaosTargetPreview(Point,PC->ChaosTargetRadius()*20.,PC->CanTargetChaos(Point));
+            }
+            else Board->ClearHover();
+            return;
+        }
+        if(PC->IsCatapultTargeting())
+        {
+            FVector Hit;
+            if(!PC->bPointerOverGameUI&&!PC->bWorldMapOpen&&!(PC->bHostAdminOpen||PC->bChampionNameOpen)&&PointerOnBoardPlane(PC,Board.Get(),Hit))
+            {
+                const FVector2D Point=Board->WorldToGrid(Hit);
+                Board->SetCatapultTargetPreview(Point,static_cast<float>(PC->CatapultTargetRadius()),PC->CanTargetCatapult(Point));
+            }
+            else Board->ClearHover();
+            return;
+        }
         int32 X,Y;
         if(!PC->PlacementMode.IsEmpty()&&PointerToCell(X,Y))
         {
@@ -236,12 +268,13 @@ void ABYMCameraPawn::Tick(float DeltaSeconds)
             else if(PC->PlacementMode==TEXT("move")) Size=Board->GetExistingFootprint(PC->SelectedBuilding);
             // Deployment permits the outermost cells and destroyed buildings;
             // construction has a separate inset and occupied-footprint policy.
-            const bool bValid=PC->PlacementMode==TEXT("deploy")?Board->CanDeployPreview(X,Y,PC->SelectedMonsterCount)
+            const bool bChampionDeployment=PC->IsChampionDeploymentSelected();
+            const bool bValid=bChampionDeployment?Board->CanDeployPreview(X,Y,1):PC->PlacementMode==TEXT("deploy")?Board->CanDeployPreview(X,Y,PC->SelectedMonsterCount)
                 :Board->CanPlacePreview(X,Y,Size,PC->PlacementMode==TEXT("move")?PC->SelectedBuilding:FString());
             Board->SetHoveredCell(X,Y,Size,bValid,
                 PC->PlacementMode==TEXT("build")||PC->PlacementMode==TEXT("decorate")?PC->SelectedBuildingType:0,
                 PC->PlacementMode==TEXT("move")?PC->SelectedBuilding:FString(),
-                PC->PlacementMode==TEXT("deploy"));
+                PC->PlacementMode==TEXT("deploy")||bChampionDeployment);
         }
         else Board->ClearHover();
     }

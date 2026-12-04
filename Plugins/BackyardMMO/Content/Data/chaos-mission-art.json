@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "resourceDomain": "surface",
+  "missions": [
+    {
+      "id": "SW4",
+      "iconTexture": "missionicon/icon_siegeweapon_decoy.v2.png",
+      "imageTexture": "popups/siege_icon_decoy.png",
+      "requestedIcon": "missionicon/icon_siegeweapon_decoy.v2.png",
+      "requestedImage": "popups/siegeweapon_decoy.jpg",
+      "iconFallback": false,
+      "imageFallback": true,
+      "fallbackEvidence": "Original full-size siege_icon weapon portrait; named quest JPG absent from supplied original source."
+    },
+    {
+      "id": "SW5",
+      "iconTexture": "missionicon/icon_siegeweapon_vacuum.v2.png",
+      "imageTexture": "popups/siege_icon_vacuum.png",
+      "requestedIcon": "missionicon/icon_siegeweapon_vacuum.v2.png",
+      "requestedImage": "popups/siegeweapon_vacuum.jpg",
+      "iconFallback": false,
+      "imageFallback": true,
+      "fallbackEvidence": "Original full-size siege_icon weapon portrait; named quest JPG absent from supplied original source."
+    },
+    {
+      "id": "SW6",
+      "iconTexture": "missionicon/icon_siegeweapon_jars.v2.png",
+      "imageTexture": "popups/siege_icon_jars.png",
+      "requestedIcon": "missionicon/icon_siegeweapon_jars.v2.png",
+      "requestedImage": "popups/siegeweapon_jars.jpg",
+      "iconFallback": false,
+      "imageFallback": true,
+      "fallbackEvidence": "Original full-size siege_icon weapon portrait; named quest JPG absent from supplied original source."
+    },
+    {
+      "id": "SW7",
+      "iconTexture": "missionicon/icon_siegeweapon_decoy.v2.png",
+      "imageTexture": "popups/siege_icon_decoy.png",
+      "requestedIcon": "missionicon/icon_siegeweapon_decoy.v2.png",
+      "requestedImage": "popups/siegeweapon_decoy.jpg",
+      "iconFallback": false,
+      "imageFallback": true,
+      "fallbackEvidence": "Original full-size siege_icon weapon portrait; named quest JPG absent from supplied original source."
+    },
+    {
+      "id": "SW8",
+      "iconTexture": "missionicon/icon_siegeweapon_vacuum.v2.png",
+      "imageTexture": "popups/siege_icon_vacuum.png",
+      "requestedIcon": "missionicon/icon_siegeweapon_vacuum.v2.png",
+      "requestedImage": "popups/siegeweapon_vacuum.jpg",
+      "iconFallback": false,
+      "imageFallback": true,
+      "fallbackEvidence": "Original full-size siege_icon weapon portrait; named quest JPG absent from supplied original source."
+    },
+    {
+      "id": "SW9",
+      "iconTexture": "missionicon/icon_siegeweapon_jars.v2.png",
+      "imageTexture": "popups/siege_icon_jars.png",
+      "requestedIcon": "missionicon/icon_siegeweapon_jars.v2.png",
+      "requestedImage": "popups/siegeweapon_jars.jpg",
+      "iconFallback": false,
+      "imageFallback": true,
+      "fallbackEvidence": "Original full-size siege_icon weapon portrait; named quest JPG absent from supplied original source."
+    },
+    {
+      "id": "SW10",
+      "iconTexture": "missionicon/icon_siegeweapon_decoy.v2.png",
+      "imageTexture": "popups/siege_icon_decoy.png",
+      "requestedIcon": "missionicon/icon_siegeweapon_decoy.v2.png",
+      "requestedImage": "popups/siegeweapon_decoy.jpg",
+      "iconFallback": false,
+      "imageFallback": true,
+      "fallbackEvidence": "Original full-size siege_icon weapon portrait; named quest JPG absent from supplied original source."
+    },
+    {
+      "id": "SW11",
+      "iconTexture": "missionicon/icon_siegeweapon_vacuum.v2.png",
+      "imageTexture": "popups/siege_icon_vacuum.png",
+      "requestedIcon": "missionicon/icon_siegeweapon_vacuum.v2.png",
+      "requestedImage": "popups/siegeweapon_vacuum.jpg",
+      "iconFallback": false,
+      "imageFallback": true,
+      "fallbackEvidence": "Original full-size siege_icon weapon portrait; named quest JPG absent from supplied original source."
+    },
+    {
+      "id": "SW12",
+      "iconTexture": "missionicon/icon_siegeweapon_jars.v2.png",
+      "imageTexture": "popups/siege_icon_jars.png",
+      "requestedIcon": "missionicon/icon_siegeweapon_jars.v2.png",
+      "requestedImage": "popups/siegeweapon_jars.jpg",
+      "iconFallback": false,
+      "imageFallback": true,
+      "fallbackEvidence": "Original full-size siege_icon weapon portrait; named quest JPG absent from supplied original source."
+    }
+  ],
+  "inputs": {
+    "missionicon/icon_siegeweapon_decoy.v2.png": {
+      "sha256": "fbd88607583413690aa4c2bb959015349552ad44ebc8eba4509155f686baac2d",
+      "width": 40,
+      "height": 32
+    },
+    "popups/siege_icon_decoy.png": {
+      "sha256": "ee0cf66e0fabee9083a489cf2a404b983f9b00360c4d96e206811009193b46be",
+      "width": 150,
+      "height": 150
+    },
+    "missionicon/icon_siegeweapon_vacuum.v2.png": {
+      "sha256": "80f1d1ff5153fddb9e755cee922756505be75a0c25ad1b016bf9f5af216bd424",
+      "width": 40,
+      "height": 32
+    },
+    "popups/siege_icon_vacuum.png": {
+      "sha256": "e7605f0243f6fcbe7cce0748fa2432f3e3ae00d6d031a928f785555807da3bec",
+      "width": 150,
+      "height": 150
+    },
+    "missionicon/icon_siegeweapon_jars.v2.png": {
+      "sha256": "d8dd447152c57ae434087be7865c4bc34dd1a813d8a24093a549d3ac48092a0b",
+      "width": 40,
+      "height": 32
+    },
+    "popups/siege_icon_jars.png": {
+      "sha256": "4c278a15aeedd6acea414c6053086e634de62f88c2679f7dc7b19d0915fd6fc3",
+      "width": 120,
+      "height": 120
+    }
+  },
+  "originalPixelsModified": false,
+  "engineRenderingVerified": false
+}

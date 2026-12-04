@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "assertions": 1365,
+  "zones": [
+    "UTC",
+    "Australia/Sydney",
+    "America/New_York",
+    "Europe/London",
+    "Asia/Kathmandu"
+  ],
+  "scope": "Actual production C++ calendar; local civil boundaries, DST, leap dates, disabled/invalid settings. Not an Unreal build.",
+  "inputs": {
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMEventCalendar.h": "9e54c57563d1b1ba7a7c5a73265a0d1e4ec9ed097f0373bd011d1e8b423c883f",
+    "Tools/OfflineValidation/check_event_calendar.py": "08d2aa1e9f204dec2dc662eee3af729d4161e4a96cc71f0aec5d909125439405"
+  }
+}

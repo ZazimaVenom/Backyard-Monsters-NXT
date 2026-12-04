@@ -1,0 +1,226 @@
+{
+  "version": "0.3.9",
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "check_admin_controller",
+      "exit_code": 0,
+      "seconds": 12.76
+    },
+    {
+      "check": "check_admin_ui",
+      "exit_code": 0,
+      "seconds": 5.13
+    },
+    {
+      "check": "check_automation_overloads",
+      "exit_code": 0,
+      "seconds": 0.65,
+      "rerun_after_railgun_test_fixture_correction": true
+    },
+    {
+      "check": "check_beginner_discovery",
+      "exit_code": 0,
+      "seconds": 40.89,
+      "rerun_after_discovery_adapter_update": true
+    },
+    {
+      "check": "check_camera_bounds",
+      "exit_code": 0,
+      "seconds": 0.31
+    },
+    {
+      "check": "check_carnage_ui",
+      "exit_code": 0,
+      "seconds": 19.0
+    },
+    {
+      "check": "check_catapult_discovery",
+      "exit_code": 0,
+      "seconds": 43.41,
+      "rerun_after_discovery_adapter_update": true
+    },
+    {
+      "check": "check_catapult_presentation",
+      "exit_code": 0,
+      "seconds": 2.27
+    },
+    {
+      "check": "check_champion_controller",
+      "exit_code": 0,
+      "seconds": 20.66
+    },
+    {
+      "check": "check_champion_presentation",
+      "exit_code": 0,
+      "seconds": 111.05
+    },
+    {
+      "check": "check_champion_ui",
+      "exit_code": 0,
+      "seconds": 48.87
+    },
+    {
+      "check": "check_chaos_mission_ui",
+      "exit_code": 0,
+      "seconds": 11.81
+    },
+    {
+      "check": "check_chaos_presentation",
+      "exit_code": 0,
+      "seconds": 14.61
+    },
+    {
+      "check": "check_chaos_ui",
+      "exit_code": 0,
+      "seconds": 10.04
+    },
+    {
+      "check": "check_compile_fix_0361_format",
+      "exit_code": 0,
+      "seconds": 0.64
+    },
+    {
+      "check": "check_compile_fix_0361_names",
+      "exit_code": 0,
+      "seconds": 14.33
+    },
+    {
+      "check": "check_compile_fix_0361_ui",
+      "exit_code": 0,
+      "seconds": 1.55
+    },
+    {
+      "check": "check_construction_discovery",
+      "exit_code": 0,
+      "seconds": 39.82,
+      "rerun_after_discovery_adapter_update": true
+    },
+    {
+      "check": "check_event_calendar",
+      "exit_code": 0,
+      "seconds": 1.58
+    },
+    {
+      "check": "check_host_admin_backend",
+      "exit_code": 0,
+      "seconds": 37.74
+    },
+    {
+      "check": "check_inferno_map_ui",
+      "exit_code": 0,
+      "seconds": 18.72
+    },
+    {
+      "check": "check_inferno_monster_presentation",
+      "exit_code": 0,
+      "seconds": 11.06
+    },
+    {
+      "check": "check_lab_discovery",
+      "exit_code": 0,
+      "seconds": 50.77,
+      "rerun_after_discovery_adapter_update": true
+    },
+    {
+      "check": "check_lab_presentation",
+      "exit_code": 0,
+      "seconds": 3.36
+    },
+    {
+      "check": "check_menu_exit",
+      "exit_code": 0,
+      "seconds": 0.66
+    },
+    {
+      "check": "check_mission_discovery",
+      "exit_code": 0,
+      "seconds": 45.95,
+      "rerun_after_discovery_adapter_update": true
+    },
+    {
+      "check": "check_module_dependencies",
+      "exit_code": 0,
+      "seconds": 0.95,
+      "rerun_after_railgun_test_fixture_correction": true
+    },
+    {
+      "check": "check_network_controller",
+      "exit_code": 0,
+      "seconds": 3.04
+    },
+    {
+      "check": "check_network_transport",
+      "exit_code": 0,
+      "seconds": 169.61
+    },
+    {
+      "check": "check_packaging_contracts",
+      "exit_code": 0,
+      "seconds": 0.82
+    },
+    {
+      "check": "check_planner_discovery",
+      "exit_code": 0,
+      "seconds": 43.29,
+      "rerun_after_discovery_adapter_update": true
+    },
+    {
+      "check": "check_railgun_discovery",
+      "exit_code": 0,
+      "seconds": 59.53,
+      "rerun_after_discovery_adapter_update": true
+    },
+    {
+      "check": "check_railgun_presentation",
+      "exit_code": 0,
+      "seconds": 9.51
+    },
+    {
+      "check": "check_store_controller",
+      "exit_code": 0,
+      "seconds": 23.17
+    },
+    {
+      "check": "check_store_discovery",
+      "exit_code": 0,
+      "seconds": 55.2,
+      "rerun_after_discovery_adapter_update": true
+    },
+    {
+      "check": "check_trap_discovery",
+      "exit_code": 0,
+      "seconds": 49.3,
+      "rerun_after_discovery_adapter_update": true
+    },
+    {
+      "check": "check_trap_presentation",
+      "exit_code": 0,
+      "seconds": 5.59
+    },
+    {
+      "check": "check_v038_native_ui",
+      "exit_code": 0,
+      "seconds": 16.85
+    },
+    {
+      "check": "full_runtime",
+      "exit_code": 0,
+      "test_bodies": 426,
+      "assertions": 289434
+    },
+    {
+      "check": "preparation",
+      "exit_code": 0,
+      "seconds": 16.2,
+      "rerun_after_railgun_test_fixture_correction": true
+    },
+    {
+      "check": "source",
+      "exit_code": 0,
+      "seconds": 0.75,
+      "rerun_after_railgun_test_fixture_correction": true
+    }
+  ],
+  "scope": "Portable source, production simulation and explicit Unreal adapters; no native Unreal build or rendering."
+}

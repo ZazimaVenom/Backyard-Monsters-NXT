@@ -423,11 +423,20 @@ def prepare_combat(source: Path, assets: Path, data: Path, buildings: list, mons
             monster['presentation']['hover'] = {'source': CREEP_SOURCE + ':tickState',
                 'amplitudePixels': 10, 'angularSpeedRadiansPerSecond': timing['simulationHz'] / 50,
                 'sourceExpression': '_altitude=max-sin(frame/50)*5; graphicY=-altitude-36+sin(frame/50)*5'}
-        projectile = {'C14': 'fireball', 'C15': 'healball', 'C16': 'healball', 'IC7': 'fireball'}.get(monster['id'])
+        if monster['id'] == 'IC5':
+            monster['presentation']['hover']['baseOffsetPixels'] = -40
+        projectile = {'C14': 'fireball', 'C15': 'healball', 'C16': 'healball', 'IC7': 'magma'}.get(monster['id'])
         if projectile:
             monster['projectileKey'] = projectile
             monster['projectileSource'] = 'client/scripts/com/monsters/monsters/creeps/rebalance/' + {
                 'C14': 'Teratornv2', 'C15': 'Zafreetiv2', 'C16': 'Vorgv2', 'IC7': 'Sabnoxv2'}[monster['id']] + '.as:rangedAttack'
+            if monster['id'] == 'IC7':
+                monster['projectileSource'] = 'client/scripts/com/monsters/monsters/creeps/inferno/Sabnox.as:rangedAttack TYPE_MAGMA'
+            if monster['id'] in ('C15', 'C16'):
+                name = 'Zafreeti' if monster['id'] == 'C15' else 'Vorg'
+                monster['projectileSource'] = (
+                    f'client/scripts/com/monsters/monsters/creeps/{name}.as:rangedAttack; '
+                    'client/scripts/FIREBALLS.as:Spawn2 nonpositive damage selects frame2')
     cache = {}
     for building in buildings:
         footprint = normalized_footprint(building)

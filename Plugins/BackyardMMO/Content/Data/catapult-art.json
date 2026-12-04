@@ -1,0 +1,1666 @@
+{
+  "schema": 1,
+  "buildingType": 51,
+  "bombs": [
+    {
+      "id": "tw0",
+      "portrait": "bombbuttons/twigs1.png",
+      "sourcePosition": [
+        359.6,
+        42.65
+      ]
+    },
+    {
+      "id": "tw1",
+      "portrait": "bombbuttons/twigs2.png",
+      "sourcePosition": [
+        288.1,
+        42.65
+      ]
+    },
+    {
+      "id": "tw2",
+      "portrait": "bombbuttons/twigs3.png",
+      "sourcePosition": [
+        210.8,
+        42.65
+      ]
+    },
+    {
+      "id": "pb0",
+      "portrait": "bombbuttons/pebbles1.png",
+      "sourcePosition": [
+        359.6,
+        140.15
+      ]
+    },
+    {
+      "id": "pb1",
+      "portrait": "bombbuttons/pebbles2.png",
+      "sourcePosition": [
+        288.1,
+        140.15
+      ]
+    },
+    {
+      "id": "pb2",
+      "portrait": "bombbuttons/pebbles3.png",
+      "sourcePosition": [
+        210.8,
+        140.15
+      ]
+    },
+    {
+      "id": "pb3",
+      "portrait": "bombbuttons/pebbles4.png",
+      "sourcePosition": [
+        134.6,
+        140.15
+      ]
+    },
+    {
+      "id": "pu0",
+      "portrait": "bombbuttons/putty1.png",
+      "sourcePosition": [
+        359.6,
+        236.15
+      ]
+    },
+    {
+      "id": "pu1",
+      "portrait": "bombbuttons/putty2.png",
+      "sourcePosition": [
+        288.1,
+        236.15
+      ]
+    },
+    {
+      "id": "pu2",
+      "portrait": "bombbuttons/putty3.png",
+      "sourcePosition": [
+        210.8,
+        236.15
+      ]
+    },
+    {
+      "id": "pu3",
+      "portrait": "bombbuttons/putty4.png",
+      "sourcePosition": [
+        134.6,
+        236.15
+      ]
+    }
+  ],
+  "ui": {
+    "selectionFrame": {
+      "texture": "source_client/shapes/1733.png",
+      "pixelWidth": 100,
+      "pixelHeight": 100,
+      "shape": 1733,
+      "bounds": [
+        0.0,
+        99.0,
+        0.0,
+        99.0
+      ]
+    },
+    "popupBackground": {
+      "texture": "source_client/shapes/1736.png",
+      "pixelWidth": 332,
+      "pixelHeight": 130,
+      "shape": 1736,
+      "bounds": [
+        -13.9,
+        317.95,
+        12.0,
+        141.0
+      ]
+    },
+    "popupOutline": {
+      "texture": "source_client/shapes/1738.png",
+      "pixelWidth": 305,
+      "pixelHeight": 289,
+      "shape": 1738,
+      "bounds": [
+        123.15,
+        427.75,
+        16.05,
+        304.45
+      ]
+    },
+    "itemFrame": {
+      "texture": "source_client/shapes/1739.png",
+      "pixelWidth": 63,
+      "pixelHeight": 63,
+      "shape": 1739,
+      "bounds": [
+        -1.0,
+        61.0,
+        -1.0,
+        61.0
+      ]
+    },
+    "itemLabelBackground": {
+      "texture": "source_client/shapes/1740.png",
+      "pixelWidth": 63,
+      "pixelHeight": 18,
+      "shape": 1740,
+      "bounds": [
+        -1.0,
+        61.0,
+        9.0,
+        26.0
+      ]
+    },
+    "imagePlaceholder": {
+      "texture": "source_client/shapes/59.png",
+      "pixelWidth": 21,
+      "pixelHeight": 21,
+      "shape": 59,
+      "bounds": [
+        0.0,
+        20.0,
+        0.0,
+        20.0
+      ]
+    },
+    "sourcePopupPlacements": {
+      "1": {
+        "id": 1737,
+        "matrix": [
+          0.990692138671875,
+          0.0,
+          0.0,
+          2.36370849609375,
+          118.6,
+          -20.45
+        ],
+        "name": "_bg"
+      },
+      "3": {
+        "id": 1738,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "4": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          359.6,
+          42.65
+        ],
+        "name": "tw0"
+      },
+      "7": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          210.8,
+          42.65
+        ],
+        "name": "tw2"
+      },
+      "10": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          359.6,
+          140.15
+        ],
+        "name": "pb0"
+      },
+      "13": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          359.6,
+          236.15
+        ],
+        "name": "pu0"
+      },
+      "16": {
+        "id": 1744,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          318.1,
+          22.65
+        ],
+        "name": "tTitleTwig"
+      },
+      "17": {
+        "id": 1745,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          320.6,
+          123.1
+        ],
+        "name": "tTitlePebble"
+      },
+      "18": {
+        "id": 1746,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          300.6,
+          219.1
+        ],
+        "name": "tTitlePutty"
+      },
+      "19": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          288.1,
+          42.65
+        ],
+        "name": "tw1"
+      },
+      "22": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          288.1,
+          140.15
+        ],
+        "name": "pb1"
+      },
+      "25": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          210.8,
+          140.15
+        ],
+        "name": "pb2"
+      },
+      "28": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          134.6,
+          140.15
+        ],
+        "name": "pb3"
+      },
+      "31": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          288.1,
+          236.15
+        ],
+        "name": "pu1"
+      },
+      "34": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          210.8,
+          236.15
+        ],
+        "name": "pu2"
+      },
+      "37": {
+        "id": 1743,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          134.6,
+          236.15
+        ],
+        "name": "pu3"
+      }
+    },
+    "sourceItemPlacements": {
+      "1": {
+        "id": 1739,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "2": {
+        "id": 1742,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          35.0
+        ],
+        "name": "_txtMC"
+      }
+    },
+    "sourcePopupWrapperPlacements": {
+      "1": {
+        "id": 1735,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -348.0,
+          52.0
+        ],
+        "name": "_imageContainer"
+      },
+      "6": {
+        "id": 1747,
+        "matrix": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          -364.5,
+          63.3
+        ],
+        "name": "_mc"
+      }
+    },
+    "sourceFonts": {
+      "1741": {
+        "bounds": [
+          -2.0,
+          58.0,
+          -2.0,
+          13.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 9.0,
+        "colorRGBA": [
+          39,
+          49,
+          55,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Verdana\" size=\"9\" color=\"#273137\" letterSpacing=\"0.000000\" kerning=\"1\"><b>Large</b></font></p>"
+      },
+      "1734": {
+        "bounds": [
+          -2.0,
+          67.35,
+          -2.0,
+          16.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": false,
+          "Multiline": false,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": false,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 31,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          20
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Groboldov\" size=\"12\" color=\"#ffffff\" letterSpacing=\"0.000000\" kerning=\"1\"><b>CATAPULT</b></font></p>"
+      },
+      "1744": {
+        "bounds": [
+          -2.0,
+          102.4,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 1,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"right\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;Twig Missiles</b></font></p>"
+      },
+      "1745": {
+        "bounds": [
+          -2.0,
+          100.4,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 1,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"right\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;Pebble Bombs</b></font></p>"
+      },
+      "1746": {
+        "bounds": [
+          -2.0,
+          119.9,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 1,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"right\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;Putty Rage</b></font></p>"
+      }
+    },
+    "sourcePortraitSize": [
+      60,
+      60
+    ],
+    "sourceBombPositions": {
+      "tw0": [
+        359.6,
+        42.65
+      ],
+      "tw2": [
+        210.8,
+        42.65
+      ],
+      "pb0": [
+        359.6,
+        140.15
+      ],
+      "pu0": [
+        359.6,
+        236.15
+      ],
+      "tw1": [
+        288.1,
+        42.65
+      ],
+      "pb1": [
+        288.1,
+        140.15
+      ],
+      "pb2": [
+        210.8,
+        140.15
+      ],
+      "pb3": [
+        134.6,
+        140.15
+      ],
+      "pu1": [
+        288.1,
+        236.15
+      ],
+      "pu2": [
+        210.8,
+        236.15
+      ],
+      "pu3": [
+        134.6,
+        236.15
+      ]
+    },
+    "sourceOrderDirection": "right to left",
+    "sourceDisabledOpacity": 0.5,
+    "sourceTooltipOffset": [
+      44,
+      29
+    ]
+  },
+  "effects": {
+    "twigs": {
+      "texture": "effects/twigs.png",
+      "pixelWidth": 240,
+      "pixelHeight": 60,
+      "frameWidth": 24,
+      "frameHeight": 30,
+      "columns": 10,
+      "rows": 2,
+      "variants": 5,
+      "animationFrames": 1,
+      "rowStride": 30,
+      "sourceOffset": [
+        -12,
+        -15
+      ],
+      "flightRow": 0,
+      "impactRow": 1,
+      "note": "The original sheet has ten columns, but active code chooses only variants 0 through 4."
+    },
+    "pebble": {
+      "texture": "effects/pebble.png",
+      "pixelWidth": 486,
+      "pixelHeight": 17,
+      "frameWidth": 27,
+      "frameHeight": 17,
+      "columns": 18,
+      "rows": 1,
+      "variants": 18,
+      "animationFrames": 1,
+      "rowStride": 17,
+      "sourceOffset": [
+        -40,
+        -42
+      ]
+    },
+    "pebblehit": {
+      "texture": "effects/pebblehit.png",
+      "pixelWidth": 1600,
+      "pixelHeight": 340,
+      "frameWidth": 80,
+      "frameHeight": 85,
+      "columns": 20,
+      "rows": 4,
+      "variants": 4,
+      "animationFrames": 20,
+      "rowStride": 85,
+      "sourceOffset": [
+        -40,
+        -50
+      ]
+    },
+    "putty": {
+      "texture": "effects/putty.png",
+      "pixelWidth": 1215,
+      "pixelHeight": 208,
+      "frameWidth": 81,
+      "frameHeight": 52,
+      "columns": 15,
+      "rows": 4,
+      "variants": 4,
+      "animationFrames": 14,
+      "rowStride": 52,
+      "sourceOffset": [
+        -40,
+        -26
+      ],
+      "sourceRowStride": 81,
+      "correctedRowStride": 52,
+      "correction": "Original ResourceBombParticle.Hit/Anim multiplies row by 81, but the unchanged 1215x208 image has four 52-pixel rows. Native playback uses 52 to avoid crossing sprites and reading outside the sheet. The source animates 14 of 15 columns."
+    }
+  },
+  "sounds": {
+    "twigs": {
+      "sourceId": "twigbomb",
+      "original": "sounds/attacksounds/sound_twigbomb.mp3",
+      "playback": "sounds/attacksounds/sound_twigbomb.wav",
+      "sha256Original": "b6c7bed92699a7fd21c054bdc75279422255e6f1edeb8fa12ab57c4ffa056f0b",
+      "sha256Playback": "00d5cd3797a9c20c902831ea2eb1ec10b94dfbedb26347bcc089da6a76156427",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleWidth": 2,
+      "frames": 332928,
+      "policy": "Retained original MP3 plus existing PCM WAV conversion; no audio bytes written by Catapult preparation."
+    },
+    "pebbles": {
+      "sourceId": "pebblebomb",
+      "original": "sounds/attacksounds/sound_pebblebomb.mp3",
+      "playback": "sounds/attacksounds/sound_pebblebomb.wav",
+      "sha256Original": "08dc866f36092a63412591d5b5b06e68611dba635d0e6f43b00f2c32ad21ffe3",
+      "sha256Playback": "77c46121255f05f11ecf97a2b778d2096291f3737d9391434714df4ac6709980",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleWidth": 2,
+      "frames": 366336,
+      "policy": "Retained original MP3 plus existing PCM WAV conversion; no audio bytes written by Catapult preparation."
+    },
+    "putty": {
+      "sourceId": "puttybomb",
+      "original": "sounds/attacksounds/sound_puttybomb.mp3",
+      "playback": "sounds/attacksounds/sound_puttybomb.wav",
+      "sha256Original": "1910c0bff088f0181f3c93d907ee445dec7664c763ebee3daf98aa8653dffa22",
+      "sha256Playback": "5d031cc2f3dbe04f5043c1611c1cc31e378407e096488bd232ac9ee597e4e757",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleWidth": 2,
+      "frames": 358272,
+      "policy": "Retained original MP3 plus existing PCM WAV conversion; no audio bytes written by Catapult preparation."
+    }
+  },
+  "sourceTrace": {
+    "symbols": {
+      "CATAPULTITEM_view": 1743,
+      "popup_catapult_mc": 1747,
+      "CATAPULTPOPUP_view": 1748
+    },
+    "sprites": {
+      "60": {
+        "frames": [
+          {
+            "1": {
+              "id": 59,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1742": {
+        "frames": [
+          {
+            "1": {
+              "id": 1740,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 1741,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                2.0,
+                12.0
+              ],
+              "name": "_tA"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1743": {
+        "frames": [
+          {
+            "1": {
+              "id": 1739,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 1742,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                35.0
+              ],
+              "name": "_txtMC"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1735": {
+        "frames": [
+          {
+            "1": {
+              "id": 1733,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "2": {
+              "id": 60,
+              "matrix": [
+                1.000335693359375,
+                0.0,
+                0.0,
+                1.000335693359375,
+                20.55,
+                9.0
+              ],
+              "name": "_image"
+            },
+            "4": {
+              "id": 1734,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                17.65,
+                78.45
+              ],
+              "name": "txtName"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1737": {
+        "frames": [
+          {
+            "1": {
+              "id": 1736,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1747": {
+        "frames": [
+          {
+            "1": {
+              "id": 1737,
+              "matrix": [
+                0.990692138671875,
+                0.0,
+                0.0,
+                2.36370849609375,
+                118.6,
+                -20.45
+              ],
+              "name": "_bg"
+            },
+            "3": {
+              "id": 1738,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            "4": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                359.6,
+                42.65
+              ],
+              "name": "tw0"
+            },
+            "7": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                210.8,
+                42.65
+              ],
+              "name": "tw2"
+            },
+            "10": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                359.6,
+                140.15
+              ],
+              "name": "pb0"
+            },
+            "13": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                359.6,
+                236.15
+              ],
+              "name": "pu0"
+            },
+            "16": {
+              "id": 1744,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                318.1,
+                22.65
+              ],
+              "name": "tTitleTwig"
+            },
+            "17": {
+              "id": 1745,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                320.6,
+                123.1
+              ],
+              "name": "tTitlePebble"
+            },
+            "18": {
+              "id": 1746,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                300.6,
+                219.1
+              ],
+              "name": "tTitlePutty"
+            },
+            "19": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                288.1,
+                42.65
+              ],
+              "name": "tw1"
+            },
+            "22": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                288.1,
+                140.15
+              ],
+              "name": "pb1"
+            },
+            "25": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                210.8,
+                140.15
+              ],
+              "name": "pb2"
+            },
+            "28": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                134.6,
+                140.15
+              ],
+              "name": "pb3"
+            },
+            "31": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                288.1,
+                236.15
+              ],
+              "name": "pu1"
+            },
+            "34": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                210.8,
+                236.15
+              ],
+              "name": "pu2"
+            },
+            "37": {
+              "id": 1743,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                134.6,
+                236.15
+              ],
+              "name": "pu3"
+            }
+          }
+        ],
+        "labels": {}
+      },
+      "1748": {
+        "frames": [
+          {
+            "1": {
+              "id": 1735,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -348.0,
+                52.0
+              ],
+              "name": "_imageContainer"
+            },
+            "6": {
+              "id": 1747,
+              "matrix": [
+                1.0,
+                0.0,
+                0.0,
+                1.0,
+                -364.5,
+                63.3
+              ],
+              "name": "_mc"
+            }
+          }
+        ],
+        "labels": {}
+      }
+    },
+    "shapes": {
+      "59": {
+        "bounds": [
+          0.0,
+          20.0,
+          0.0,
+          20.0
+        ]
+      },
+      "1739": {
+        "bounds": [
+          -1.0,
+          61.0,
+          -1.0,
+          61.0
+        ]
+      },
+      "1740": {
+        "bounds": [
+          -1.0,
+          61.0,
+          9.0,
+          26.0
+        ]
+      },
+      "1733": {
+        "bounds": [
+          0.0,
+          99.0,
+          0.0,
+          99.0
+        ]
+      },
+      "1736": {
+        "bounds": [
+          -13.9,
+          317.95,
+          12.0,
+          141.0
+        ]
+      },
+      "1738": {
+        "bounds": [
+          123.15,
+          427.75,
+          16.05,
+          304.45
+        ]
+      }
+    },
+    "text": {
+      "1741": {
+        "bounds": [
+          -2.0,
+          58.0,
+          -2.0,
+          13.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 9.0,
+        "colorRGBA": [
+          39,
+          49,
+          55,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Verdana\" size=\"9\" color=\"#273137\" letterSpacing=\"0.000000\" kerning=\"1\"><b>Large</b></font></p>"
+      },
+      "1734": {
+        "bounds": [
+          -2.0,
+          67.35,
+          -2.0,
+          16.0
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": false,
+          "Multiline": false,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": false,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 31,
+        "fontPixels": 12.0,
+        "colorRGBA": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "align": 2,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          20
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"center\"><font face=\"Groboldov\" size=\"12\" color=\"#ffffff\" letterSpacing=\"0.000000\" kerning=\"1\"><b>CATAPULT</b></font></p>"
+      },
+      "1744": {
+        "bounds": [
+          -2.0,
+          102.4,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 1,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"right\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;Twig Missiles</b></font></p>"
+      },
+      "1745": {
+        "bounds": [
+          -2.0,
+          100.4,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 1,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"right\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;Pebble Bombs</b></font></p>"
+      },
+      "1746": {
+        "bounds": [
+          -2.0,
+          119.9,
+          -2.0,
+          15.35
+        ],
+        "flags": {
+          "HasText": true,
+          "WordWrap": true,
+          "Multiline": true,
+          "Password": false,
+          "ReadOnly": true,
+          "HasTextColor": true,
+          "HasMaxLength": false,
+          "HasFont": true,
+          "HasFontClass": false,
+          "AutoSize": false,
+          "HasLayout": true,
+          "NoSelect": true,
+          "Border": false,
+          "WasStatic": false,
+          "HTML": true,
+          "UseOutlines": true
+        },
+        "fontId": 36,
+        "fontPixels": 11.0,
+        "colorRGBA": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "align": 1,
+        "marginsIndentLeadingTwips": [
+          0,
+          0,
+          0,
+          40
+        ],
+        "variableName": "",
+        "authoredText": "<p align=\"right\"><font face=\"Verdana\" size=\"11\" color=\"#000000\" letterSpacing=\"0.000000\" kerning=\"1\"><b>&gt;Putty Rage</b></font></p>"
+      }
+    }
+  },
+  "sourceFiles": {
+    "client/scripts/com/monsters/effects/ResourceBombs.as": {
+      "file": "Original/Catapult/client/scripts/com/monsters/effects/ResourceBombs.as",
+      "sha256": "4000771527017b23cea7e3b2a12549bfcf9f241a8a34f3413dfe07edc7861809",
+      "bytes": 16164
+    },
+    "client/scripts/com/monsters/effects/ResourceBomb.as": {
+      "file": "Original/Catapult/client/scripts/com/monsters/effects/ResourceBomb.as",
+      "sha256": "f7bd208b32e20d554a6aa7dabcd35a5537407ac9a6e82715b88891f34302d196",
+      "bytes": 8432
+    },
+    "client/scripts/com/monsters/effects/ResourceBombParticle.as": {
+      "file": "Original/Catapult/client/scripts/com/monsters/effects/ResourceBombParticle.as",
+      "sha256": "40c416b3911a614ab9915f0f15cc3f84de3ef7ab14790c67ea56ed4b58368de1",
+      "bytes": 12351
+    },
+    "client/scripts/com/monsters/monsters/components/abilities/Enrage.as": {
+      "file": "Original/Catapult/client/scripts/com/monsters/monsters/components/abilities/Enrage.as",
+      "sha256": "8b6d29ac4f0b1255dea74ed00846a096552f2958eba659f3e954ba4f5ba8c004",
+      "bytes": 2538
+    },
+    "client/scripts/com/monsters/monsters/components/abilities/TemporaryComponent.as": {
+      "file": "Original/Catapult/client/scripts/com/monsters/monsters/components/abilities/TemporaryComponent.as",
+      "sha256": "a72aaa85a4dcc561d1e78402e9febcd31093a99d6613d2bc8425476f6e42967a",
+      "bytes": 1787
+    },
+    "client/scripts/com/monsters/monsters/components/modifiers/ArmorPropertyModifier.as": {
+      "file": "Original/Catapult/client/scripts/com/monsters/monsters/components/modifiers/ArmorPropertyModifier.as",
+      "sha256": "2db8cfbde4c77ca27d8a207870c940f8fb2945c5795fb9ee03b10f67fdd1c303",
+      "bytes": 986
+    },
+    "client/scripts/BUILDING51.as": {
+      "file": "Original/Catapult/client/scripts/BUILDING51.as",
+      "sha256": "f3c85a04a036e90562bb6fcfc082ae1b7e73b8bd5bd3e96849cddcc9b9202faf",
+      "bytes": 4819
+    },
+    "client/scripts/CATAPULTPOPUP.as": {
+      "file": "Original/Catapult/client/scripts/CATAPULTPOPUP.as",
+      "sha256": "8c43e7e4193ff5be88db5fe08459b31656c1bc5ac52599f26f91dfb7e9a898b1",
+      "bytes": 9009
+    },
+    "client/scripts/CATAPULTPOPUP_view.as": {
+      "file": "Original/Catapult/client/scripts/CATAPULTPOPUP_view.as",
+      "sha256": "249e47028874dd70fad4b1bc114a7578f75d682062e8d5a07edaa6f78ef19986",
+      "bytes": 405
+    },
+    "client/scripts/CATAPULTITEM.as": {
+      "file": "Original/Catapult/client/scripts/CATAPULTITEM.as",
+      "sha256": "50b4465355ed2b6ff463f973bd8b115fd411baa18af295f1305accb8d8e9db07",
+      "bytes": 4664
+    },
+    "client/scripts/CATAPULTITEM_view.as": {
+      "file": "Original/Catapult/client/scripts/CATAPULTITEM_view.as",
+      "sha256": "e9adbd5fb1571f42c93f4ea3a4bcc2b002c07ae74e43415daaedb159d22e5b2a",
+      "bytes": 317
+    },
+    "client/scripts/popup_catapult_mc.as": {
+      "file": "Original/Catapult/client/scripts/popup_catapult_mc.as",
+      "sha256": "a03f63ea726492f7fd15010c912a2bdb0af8a005b0ef554e321779d6412fca98",
+      "bytes": 978
+    },
+    "client/scripts/changeCatapultBtn.as": {
+      "file": "Original/Catapult/client/scripts/changeCatapultBtn.as",
+      "sha256": "adddf26a4d90bd80f57202dc496f72f174602d571aeb71fe1b13e750af21666f",
+      "bytes": 240
+    },
+    "client/scripts/_assets/assets.swf": {
+      "file": "Original/Store/client/scripts/_assets/assets.swf",
+      "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+      "bytes": 2242443,
+      "retained": "Existing shared original reference; not duplicated under Original/Catapult."
+    },
+    "server/public/gamestage/assets/english.json": {
+      "file": "Original/Missions/server/public/gamestage/assets/english.json",
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6",
+      "bytes": 338078,
+      "retained": "Existing shared original reference; not duplicated under Original/Catapult."
+    },
+    "client/scripts/YARD_PROPS.as": {
+      "file": "Original/MapRoom3/client/scripts/YARD_PROPS.as",
+      "sha256": "53a68b85c398be7d1410cc48b2843ae2fb9a712072c8c88a34caec309b99b894",
+      "bytes": 375554,
+      "retained": "Existing shared original reference; not duplicated under Original/Catapult."
+    },
+    "client/scripts/BFOUNDATION.as": {
+      "file": "Original/MapRoom3/client/scripts/BFOUNDATION.as",
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b",
+      "bytes": 165031,
+      "retained": "Existing shared original reference; not duplicated under Original/Catapult."
+    },
+    "client/scripts/ResourceOutpost.as": {
+      "file": "Original/MapRoom3/client/scripts/ResourceOutpost.as",
+      "sha256": "7c4d11fa4135b69cb5617bbca97e8fc3da7f99a54c9132400ca607cfb89585c6",
+      "bytes": 1578,
+      "retained": "Existing shared original reference; not duplicated under Original/Catapult."
+    }
+  },
+  "inputs": {
+    "source_client/shapes/1733.png": {
+      "source": "client/shapes/1733.png",
+      "sha256": "e4572a3f02a31061446e25f1f696869f8400ab3a4446eb29206ebf14b0ba346e",
+      "width": 100,
+      "height": 100
+    },
+    "source_client/shapes/1736.png": {
+      "source": "client/shapes/1736.png",
+      "sha256": "7315f3c3d2a3a0e6a5cee34284dcbad8855db08bb2e061719b96ec5ff7689998",
+      "width": 332,
+      "height": 130
+    },
+    "source_client/shapes/1738.png": {
+      "source": "client/shapes/1738.png",
+      "sha256": "03f9de37705ca1090af6aba935866e91a5664ea68bfe5d662b64dd09dba17e35",
+      "width": 305,
+      "height": 289
+    },
+    "source_client/shapes/1739.png": {
+      "source": "client/shapes/1739.png",
+      "sha256": "57f3fbe20fa6caa9162894151f998b71901db390d0e034c02ec32597d6d0e65d",
+      "width": 63,
+      "height": 63
+    },
+    "source_client/shapes/1740.png": {
+      "source": "client/shapes/1740.png",
+      "sha256": "5bdabda56c61eb6694951772f8e838cdb8d47aeec4dc617de9f58fea4c2ec1f5",
+      "width": 63,
+      "height": 18
+    },
+    "source_client/shapes/59.png": {
+      "source": "client/shapes/59.png",
+      "sha256": "c4cc22b7ade362758c0f7daab9963f1401448fe69c952ff4795fbe945cdf9cdf",
+      "width": 21,
+      "height": 21
+    },
+    "bombbuttons/twigs1.png": {
+      "source": "server/public/assets/bombbuttons/twigs1.png",
+      "sha256": "0cc154d6f72061624c05e33d2d6bd800ddb66483aca44a1698b3ce8dc6ea72cc",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/twigs2.png": {
+      "source": "server/public/assets/bombbuttons/twigs2.png",
+      "sha256": "7433698c29ab07fd7cb52e216be251b3d3fec16f276b3814b3477deae73df917",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/twigs3.png": {
+      "source": "server/public/assets/bombbuttons/twigs3.png",
+      "sha256": "2b50368af144c1b5584fedcdb4b6814301ab042e7aac678ba94e956e6bdd6a22",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/pebbles1.png": {
+      "source": "server/public/assets/bombbuttons/pebbles1.png",
+      "sha256": "76a738a7e4bb37c705e8251e88ff25d8329aa71f6a6cd67d6150fc73c39e72d9",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/pebbles2.png": {
+      "source": "server/public/assets/bombbuttons/pebbles2.png",
+      "sha256": "805c1813955e5a98e8b39177be92d46a3e61798315aacfd6358ed8b53ee900a2",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/pebbles3.png": {
+      "source": "server/public/assets/bombbuttons/pebbles3.png",
+      "sha256": "21f59ca71b92224f074385df26c5a06bbb504ac6e0145cf313b0262fb4572aad",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/pebbles4.png": {
+      "source": "server/public/assets/bombbuttons/pebbles4.png",
+      "sha256": "368d7e811f1a235ee4867d27d0d6677c0a869d7132a9a94e2b875eab45bc4bcb",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/putty1.png": {
+      "source": "server/public/assets/bombbuttons/putty1.png",
+      "sha256": "d8e4ebbceb3b307e6de9d0d968892f70ab9e733f48149b90f5fe010f7a421bc3",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/putty2.png": {
+      "source": "server/public/assets/bombbuttons/putty2.png",
+      "sha256": "1058f7056fd87f3b0e16281bd4adc02b0c95400bfb8081bb66524932f1ea1287",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/putty3.png": {
+      "source": "server/public/assets/bombbuttons/putty3.png",
+      "sha256": "6c82f9e2562f607b3595d5c36d80266379ccfbd3ab1d4f59d7051829e35dd745",
+      "width": 60,
+      "height": 60
+    },
+    "bombbuttons/putty4.png": {
+      "source": "server/public/assets/bombbuttons/putty4.png",
+      "sha256": "daac162646a0e6cc7ccba62014d669e2e8d4f5a7a08f10c81cc815b11dbdfdde",
+      "width": 60,
+      "height": 60
+    },
+    "effects/twigs.png": {
+      "source": "server/public/assets/effects/twigs.png",
+      "sha256": "ce3b672e1179ed790f8feb43f239a01974258691e3400f60ee968a82ab1d89e1",
+      "width": 240,
+      "height": 60
+    },
+    "effects/pebble.png": {
+      "source": "server/public/assets/effects/pebble.png",
+      "sha256": "2de195b1a76072fd2e6d1adda6db8c3e3c73340f315492528aa93f8f1a3212e2",
+      "width": 486,
+      "height": 17
+    },
+    "effects/pebblehit.png": {
+      "source": "server/public/assets/effects/pebblehit.png",
+      "sha256": "5c90f06eb44a1341bd3dd6a05e6cb1ad1853c5ca1dbc1240c1b9b78de895eb81",
+      "width": 1600,
+      "height": 340
+    },
+    "effects/putty.png": {
+      "source": "server/public/assets/effects/putty.png",
+      "sha256": "3b1b72dc98c061ed748d40a18494f86d0f5aa6f0bb4ce767c009ab95cdd5029a",
+      "width": 1215,
+      "height": 208
+    }
+  },
+  "policy": "Every image and MP3 is an unchanged supplied original asset. Existing WAV files are playback conversions. SWF shapes, placements and text are extracted evidence; no placeholder art is invented.",
+  "originalPixelsModified": false,
+  "engineRenderingVerified": false
+}

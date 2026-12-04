@@ -37,7 +37,7 @@ Schemas 1, 2 and 3 remain readable. Their absolute `readyAt` job deadline is con
 
 `readyAt` remains a compatibility/display field, derived from the independent states. It is not the authority for new construction, upgrading or repair. Job identity prevents a delayed confirmation from cancelling a replacement job, and repeating a completed cancellation cannot repeat a refund. Cancellation rechecks ownership, current state, battle restrictions and wallet capacity on the host.
 
-A migrated paid Hatchery queue must be cancelled through its existing refund flow before removing unfinished Hatchery construction. This preserves paid entries instead of orphaning them. Generic completed-building recycling remains deferred until its original Housing, Locker, Academy and other building-specific side effects are implemented. The two work-cancellation commands are not a general sell command.
+A migrated paid Hatchery queue must be cancelled through its existing refund flow before removing unfinished Hatchery construction. This preserves paid entries instead of orphaning them. Completed-building recycling was added in 0.3.8 with its own original Housing, Locker, Academy and other building-specific side effects; see [BUILDING_RECYCLING.md](BUILDING_RECYCLING.md). The two work-cancellation commands remain separate from that completed-building action.
 
 ## Native UI contract
 

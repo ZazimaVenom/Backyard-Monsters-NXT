@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "buildingType": 10,
+  "variant": "original-old-planner",
+  "ui": {
+    "title": "YARD PLANNER",
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out",
+    "showRanges": "Show Tower Ranges",
+    "hideRanges": "Hide Tower Ranges",
+    "expand": "Expand Yard",
+    "building": "[BUILDING] - Can't be moved.",
+    "upgrading": "[UPGRADING] - Can't be moved.",
+    "fortifying": "[FORTIFYING] - Can't be moved",
+    "buildingLevel": "Level #v1# #v2#",
+    "mushroom": "Mushroom",
+    "continue": "Continue",
+    "zoomSteps": [
+      0.3,
+      0.75,
+      1.2
+    ],
+    "defaultZoom": 0.3,
+    "sourceWindow": {
+      "x": 35,
+      "y": 65,
+      "width": 565,
+      "height": 425
+    },
+    "tutorial": [
+      "<b>Welcome to the Yard Planner.</b><br>This building gives you a birds eye view of your Yard and makes it quick and easy to move buildings around. ",
+      "<b>To look around:</b><br>Just click and drag the map. You can zoom in and out using the buttons at the top. If you want to move small things like wall blocks it is best to zoom in a little first. ",
+      "<b>To move a building:</b><br>Click on a building to pick it up, then click again to put it down. You can click and drag to move around while you are holding a building. ",
+      "If you want to see which areas of your yard are protected from attackers, just turn on the tower ranges. <br> The red circles around each tower show the area they cover. ",
+      "<b>Here's a tip:</b>Try and make sure your towers protect each other by making their range circles cover each other. <br>Have fun re-designing your Yard! "
+    ]
+  },
+  "sourceLabelKeys": {
+    "title": "planner_title",
+    "zoomIn": "planner_zoomin_btn",
+    "zoomOut": "planner_zoomout_btn",
+    "showRanges": "planner_showranges_btn",
+    "hideRanges": "planner_hideranges_btn",
+    "expand": "planner_expand_btn",
+    "building": "planner_bdgbuilding",
+    "upgrading": "planner_bdgupgrading",
+    "fortifying": "planner_bdgfortifying",
+    "buildingLevel": "planner_bdglevel",
+    "mushroom": "planner_mushroom",
+    "continue": "btn_continue"
+  },
+  "sourceMoveSnapPixels": 5,
+  "sourcePanSnapPixels": 10,
+  "sourcePixelsPerGridCell": 20,
+  "sourceRangeDiameter": "building._range * 2",
+  "sourceBuildingFrame": "type == 17 ? 200 + level : type",
+  "sourceSelection": "PLANNER._useOldPlanner defaults true; yp_version 1 selects this planner; version 2 is a different later planner.",
+  "runtimeAuthority": "Prepared presentation metadata only. The host independently validates building access, movement and expansion."
+}

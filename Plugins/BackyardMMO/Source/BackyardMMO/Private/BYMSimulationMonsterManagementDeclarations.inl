@@ -1,0 +1,13 @@
+const FBuilding* ControlCenter(const FYard& Y) const;
+const FBuilding* Juicer(const FYard& Y) const;
+FString ControlCenterReason(const FYard& Y) const;
+FString JuicerReason(const FYard& Y) const;
+int32 ControlCenterSpace(const FYard& Y, const FString& Type) const;
+void ActivateControlCenter(FYard& Y);
+FObject ControlCenterJSON(const FYard& Y) const;
+FObject JuicerJSON(const FYard& Y) const;
+FObject ControlCenterFinish(const FYard& Y, TMap<FString, int32>& Entries) const;
+FString ExecuteMonsterManagement(FYard& Y, const FString& Op, const FObject& P);
+void AdvanceJuicer(FYard& Y, double At);
+void WriteMonsterManagement(const FYard& Y, const FObject& O, bool bSave, bool bPrivate) const;
+bool ReadMonsterManagement(FYard& Y, const FObject& O, FString& Error);

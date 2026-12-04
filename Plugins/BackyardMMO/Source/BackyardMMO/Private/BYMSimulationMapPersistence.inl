@@ -37,6 +37,15 @@ FObject FBYMSimulation::FImpl::SaveMap() const
             Original = CreateMapSite(Cell, *SourceTemplate);
             for (const FBuilding& B : Original.Buildings) OriginalBuildings.Add(B.Id, &B);
             Site->SetStringField(TEXT("buildingEncoding"), TEXT("source-delta-v1"));
+            // A missing ordinary source structure is corruption, but a trap
+            // is deliberately consumed by its blast. Persist those removals
+            // explicitly so reconstructing the authored template cannot
+            // supply a fresh trap after a save/reload or cache recreation.
+            FArray RemovedTraps;
+            for (const FBuilding& B : Original.Buildings)
+                if ((B.Type == 24 || B.Type == 117) && !FindBuilding(*Yard, B.Id))
+                    RemovedTraps.Add(MakeShared<FJsonValueString>(B.Id));
+            if (!RemovedTraps.IsEmpty()) Site->SetArrayField(TEXT("removedTraps"), RemovedTraps);
         }
         for (const FBuilding& B : Yard->Buildings)
         {
@@ -236,12 +245,31 @@ bool FBYMSimulation::FImpl::LoadMap(const FObject& Saved, FString& Error)
         if (!Item->TryGetArrayField(TEXT("buildings"), Structures) || !Structures
             || (bDelta ? Structures->Num() > Yard.Buildings.Num() : Structures->Num() != Yard.Buildings.Num()))
             return Fail(TEXT("territory structures differ from original template"));
+        TSet<FString> RemovedTraps;
+        if (Item->HasField(TEXT("removedTraps")))
+        {
+            const FArray* Removed = nullptr;
+            if (!bDelta || !Item->TryGetArrayField(TEXT("removedTraps"), Removed) || !Removed
+                || Removed->Num() > Yard.Buildings.Num()) return Fail(TEXT("invalid consumed territory traps"));
+            for (const auto& RemovedValue : *Removed)
+            {
+                if (!RemovedValue || RemovedValue->Type != EJson::String)
+                    return Fail(TEXT("invalid consumed territory trap identity"));
+                const FString Id = RemovedValue->AsString();
+                if (Id.IsEmpty() || RemovedTraps.Contains(Id)) return Fail(TEXT("invalid or duplicate consumed territory trap"));
+                const FBuilding* Trap = FindBuilding(Yard, Id);
+                if (!Trap || (Trap->Type != 24 && Trap->Type != 117))
+                    return Fail(TEXT("consumed territory trap is not an original trap"));
+                RemovedTraps.Add(Id);
+            }
+        }
         TSet<FString> SeenBuildings, MovedBuildings;
         for (const auto& BuildingValue : *Structures)
         {
             const FObject BuildingObject = BuildingValue && BuildingValue->Type == EJson::Object ? BuildingValue->AsObject() : FObject();
             const FString BuildingId = Str(BuildingObject, TEXT("id")); FBuilding* B = FindBuilding(Yard, BuildingId);
-            if (!B || SeenBuildings.Contains(BuildingId)) return Fail(TEXT("duplicate or unknown territory building"));
+            if (!B || SeenBuildings.Contains(BuildingId) || RemovedTraps.Contains(BuildingId))
+                return Fail(TEXT("duplicate, consumed or unknown territory building"));
             const double OriginalX = B->X, OriginalY = B->Y; const FLevel* L = Stats(*B);
             if (!L || !BYMMapState::Position(BuildingObject, TEXT("x"), YardMinX(Yard), YardMinX(Yard) + YardWidth(Yard), B->X)
                 || !BYMMapState::Position(BuildingObject, TEXT("y"), YardMinY(Yard), YardMinY(Yard) + YardHeight(Yard), B->Y)
@@ -277,6 +305,11 @@ bool FBYMSimulation::FImpl::LoadMap(const FObject& Saved, FString& Error)
             }
             SeenBuildings.Add(BuildingId);
         }
+        // The old full-row format can contain HP-zero traps. Original
+        // BFOUNDATION.Setup treats those as fired; never make them free
+        // repair targets or resurrect them into an armed source trap.
+        Yard.Buildings.RemoveAll([&](const FBuilding& B)
+        { return RemovedTraps.Contains(B.Id) || ((B.Type == 24 || B.Type == 117) && B.HP <= 0); });
         // Original authored layouts intentionally contain quarter-cell
         // positions and overlapping footprint boxes. Preserve them exactly.
         // A player-authored move must pass the same authoritative placement

@@ -1,0 +1,2244 @@
+{
+  "schema": 1,
+  "missions": [
+    {
+      "id": "U1",
+      "order": 4,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "blvl": 2
+      },
+      "rewards": {
+        "twigs": 4000,
+        "pebbles": 4600,
+        "putty": 500,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Next Level",
+      "description": "Upgrade any building to Level 2",
+      "hint": "You can speed up upgrades.",
+      "questicon": "cat_construction.png",
+      "questimage": "nextlevel.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 191,
+        "localizationKeys": {
+          "name": "q_u1_name",
+          "description": "q_u1_description",
+          "hint": "q_u1_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "T1",
+      "order": 5,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b21lvl": 1
+      },
+      "rewards": {
+        "twigs": 2000,
+        "pebbles": 2000,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Sniper Tower",
+      "description": "Build a Sniper Tower",
+      "hint": "The Sniper Tower can be found in the Building Manager under the 'Defensive' tab.",
+      "questicon": "icon_sniper.png",
+      "questimage": "building-sniper.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 206,
+        "localizationKeys": {
+          "name": "q_t1_name",
+          "description": "q_t1_description",
+          "hint": "q_t1_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "CR3",
+      "order": 7,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b15lvl": 1
+      },
+      "rewards": {
+        "twigs": 2000,
+        "pebbles": 2000,
+        "putty": 2000,
+        "goo": 2000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Home Sweet Home",
+      "description": "Build Monster Housing",
+      "hint": "Monster Housing can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_housing.png",
+      "questimage": "building-housing.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 236,
+        "localizationKeys": {
+          "name": "q_cr3_name",
+          "description": "q_cr3_description",
+          "hint": "q_cr3_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C18",
+      "order": 8,
+      "group": 2,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b5lvl": 1
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 1000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Flinger",
+      "description": "Build a Flinger",
+      "hint": "The Flinger can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_flinger.png",
+      "questimage": "building-flinger.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 251,
+        "localizationKeys": {
+          "name": "q_c18_name",
+          "description": "q_c18_description",
+          "hint": "q_c18_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C17",
+      "order": 9,
+      "group": 2,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b11lvl": 1
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 1000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Monster Maps",
+      "description": "Build a Map Room",
+      "hint": "The Map Room can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_maproom.png",
+      "questimage": "building-map.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 266,
+        "localizationKeys": {
+          "name": "q_c17_name",
+          "description": "q_c17_description",
+          "hint": "q_c17_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "WM1",
+      "order": 10,
+      "group": 2,
+      "tribeIndex": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "destroy_tribe1": 1
+      },
+      "rewards": {
+        "twigs": 6500,
+        "pebbles": 6500,
+        "putty": 500,
+        "goo": 1500,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Junior Destroyer",
+      "description": "Take down a Legionnaire Tribe's Town Hall.",
+      "hint": "Keen military tacticians, they are well-known for their unwavering valor in battle.",
+      "questicon": "icon_tribe_legonnaire.png",
+      "questimage": "tribe_legionnaire.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 281,
+        "localizationKeys": {
+          "name": "q_wm1_name",
+          "description": "q_wm1_description",
+          "hint": "q_wm1_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "CR2",
+      "order": 11,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b13lvl": 1
+      },
+      "rewards": {
+        "twigs": 1000,
+        "pebbles": 1000,
+        "putty": 0,
+        "goo": 1000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Start Hatching",
+      "description": "Build a Hatchery",
+      "hint": "The Hatchery can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_hatchery.png",
+      "questimage": "building-hatchery.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 296,
+        "localizationKeys": {
+          "name": "q_cr2_name",
+          "description": "q_cr2_description",
+          "hint": "q_cr2_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C3",
+      "order": 12,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b1lvl": 2,
+        "b2lvl": 2,
+        "b3lvl": 2,
+        "b4lvl": 2
+      },
+      "rewards": {
+        "twigs": 8000,
+        "pebbles": 8000,
+        "putty": 8000,
+        "goo": 8000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Next Level II",
+      "description": "Upgrade one of each resource building to level 2",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_nextlevel.png",
+      "questimage": "nextlevel2.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 369,
+        "localizationKeys": {
+          "name": "q_c3_name",
+          "description": "q_c3_description",
+          "hint": "q_c3_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "M1",
+      "order": 13,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "mushroomspicked": 5
+      },
+      "rewards": {
+        "twigs": 1000,
+        "pebbles": 1000,
+        "putty": 500,
+        "goo": 500,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Mushroom Soup",
+      "description": "Pick 5 Mushrooms.<br>You've picked #mushroomspicked#/5",
+      "hint": "Mushrooms grow back, so be sure to check your yard every day.",
+      "questicon": "icon_mushroomsoup.png",
+      "questimage": "mushroomsoup.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 338,
+        "localizationKeys": {
+          "name": "q_m1_name",
+          "description": "q_m1_description",
+          "hint": "q_m1_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "T2",
+      "order": 14,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b20lvl": 1
+      },
+      "rewards": {
+        "twigs": 2000,
+        "pebbles": 2000,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Cannon Tower",
+      "description": "Build a Cannon Tower",
+      "hint": "The Cannon Tower can be found in the Building Manager under the 'Defensive' tab.",
+      "questicon": "icon_cannon.png",
+      "questimage": "building-cannon.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 404,
+        "localizationKeys": {
+          "name": "q_t2_name",
+          "description": "q_t2_description",
+          "hint": "q_t2_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "S1",
+      "order": 15,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b6lvl": 1
+      },
+      "rewards": {
+        "twigs": 2000,
+        "pebbles": 2000,
+        "putty": 1000,
+        "goo": 1000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Storage Silo",
+      "description": "Build a Storage Silo",
+      "hint": "The Storage Silo be found in the Building Manager under the 'Resources' tab.",
+      "questicon": "icon_storage.png",
+      "questimage": "building-storage.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 323,
+        "localizationKeys": {
+          "name": "q_s1_name",
+          "description": "q_s1_description",
+          "hint": "q_s1_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C13",
+      "order": 16,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b14lvl": 2
+      },
+      "rewards": {
+        "twigs": 4000,
+        "pebbles": 4000,
+        "putty": 0,
+        "goo": 500,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Town Hall Level 2",
+      "description": "Upgrade your Town Hall to Level 2",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_TH-L2.png",
+      "questimage": "building-townhall.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 389,
+        "localizationKeys": {
+          "name": "q_c13_name",
+          "description": "q_c13_description",
+          "hint": "q_c13_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "WM2",
+      "order": 18,
+      "group": 2,
+      "tribeIndex": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "destroy_tribe2": 1
+      },
+      "rewards": {
+        "twigs": 10000,
+        "pebbles": 10000,
+        "putty": 10000,
+        "goo": 10000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Novice Destroyer",
+      "description": "Take down a Kozu Tribe's Town Hall",
+      "hint": "The Kozu utilize masonry to construct master mazes to defend their bases.",
+      "questicon": "icon_tribe_kozu.png",
+      "questimage": "tribe_kozu.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 880,
+        "localizationKeys": {
+          "name": "q_wm2_name",
+          "description": "q_wm2_description",
+          "hint": "q_wm2_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "CR1",
+      "order": 19,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C13"
+      ],
+      "rules": {
+        "b8lvl": 1
+      },
+      "rewards": {
+        "twigs": 1000,
+        "pebbles": 1000,
+        "putty": 5000,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Monster Locker",
+      "description": "Build a Monster Locker",
+      "hint": "The Monster Locker can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_monsterlocker.png",
+      "questimage": "building-monsterlocker.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 353,
+        "localizationKeys": {
+          "name": "q_cr1_name",
+          "description": "q_cr1_description",
+          "hint": "q_cr1_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "UC2",
+      "order": 20,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "CR1"
+      ],
+      "rules": {
+        "UNLOCK": "C2"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C2",
+        "monsterCount": 10
+      },
+      "name": "Unlock Octo-ooze",
+      "description": "Unlock Octo-ooze in the Monster Locker.",
+      "hint": "Unlock Octo-ooze's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C2.png",
+      "questimage": "monster2.v2.png",
+      "creatureId": "C2",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1161,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Octo-ooze"
+        }
+      }
+    },
+    {
+      "id": "UC3",
+      "order": 21,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "UC2"
+      ],
+      "rules": {
+        "UNLOCK": "C3"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C3",
+        "monsterCount": 10
+      },
+      "name": "Unlock Bolt",
+      "description": "Unlock Bolt in the Monster Locker.",
+      "hint": "Unlock Bolt's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C3.png",
+      "questimage": "monster3.v2.png",
+      "creatureId": "C3",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1180,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Bolt"
+        }
+      }
+    },
+    {
+      "id": "UC4",
+      "order": 22,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "UC3"
+      ],
+      "rules": {
+        "UNLOCK": "C4"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C4",
+        "monsterCount": 10
+      },
+      "name": "Unlock Fink",
+      "description": "Unlock Fink in the Monster Locker.",
+      "hint": "Unlock Fink's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C4.png",
+      "questimage": "monster4.v2.png",
+      "creatureId": "C4",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1199,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Fink"
+        }
+      }
+    },
+    {
+      "id": "C9",
+      "order": 23,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b1lvl": 3
+      },
+      "rewards": {
+        "twigs": 20000,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Level 3 Twig Snapper",
+      "description": "Upgrade your Twig Snapper to Level 3",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_B1-L3.png",
+      "questimage": "building-twig-L3.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 434,
+        "localizationKeys": {
+          "name": "q_c9_name",
+          "description": "q_c9_description",
+          "hint": "q_c9_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C10",
+      "order": 24,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b2lvl": 3
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 10000,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Level 3 Pebble Shiner",
+      "description": "Upgrade your Pebble Shiner to Level 3",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_B2-L3.png",
+      "questimage": "building-pebbles-L3.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 449,
+        "localizationKeys": {
+          "name": "q_c10_name",
+          "description": "q_c10_description",
+          "hint": "q_c10_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C11",
+      "order": 25,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b3lvl": 3
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 2500,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Level 3 Putty Squisher",
+      "description": "Upgrade your Putty Squisher to Level 3",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_B3-L3.png",
+      "questimage": "building-putty-L3.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 464,
+        "localizationKeys": {
+          "name": "q_c11_name",
+          "description": "q_c11_description",
+          "hint": "q_c11_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C12",
+      "order": 26,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b4lvl": 3
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 2000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Level 3 Goo Factory",
+      "description": "Upgrade your Goo Factory to Level 3",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_B4-L3.png",
+      "questimage": "building-goo-L3.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 479,
+        "localizationKeys": {
+          "name": "q_c12_name",
+          "description": "q_c12_description",
+          "hint": "q_c12_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "S2",
+      "order": 27,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "S1"
+      ],
+      "rules": {
+        "b6lvl": 2
+      },
+      "rewards": {
+        "twigs": 4000,
+        "pebbles": 4000,
+        "putty": 2000,
+        "goo": 2000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Storage Silo Level 2",
+      "description": "Upgrade your Storage Silo to Level 2",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_storage.png",
+      "questimage": "building-storage.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 494,
+        "localizationKeys": {
+          "name": "q_s2_name",
+          "description": "q_s2_description",
+          "hint": "q_s2_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "BK1",
+      "order": 28,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "singleclickbank": 1000
+      },
+      "rewards": {
+        "twigs": 1000,
+        "pebbles": 1000,
+        "putty": 1000,
+        "goo": 1000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Resource Gatherer",
+      "description": "Bank 1,000 resources with a single click.",
+      "hint": "Upgrade your harvesters to hold more resources and upgrade your Storage Silos for more capacity.",
+      "questicon": "icon_gatherer.png",
+      "questimage": "gatherer.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 817,
+        "localizationKeys": {
+          "name": "q_bk1_name",
+          "description": "q_bk1_description",
+          "hint": "q_bk1_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C4",
+      "order": 29,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C9"
+      ],
+      "rules": {
+        "b1lvl": 4
+      },
+      "rewards": {
+        "twigs": 20000,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Level 4 Twig Snapper",
+      "description": "Upgrade your Twig Snapper to Level 4",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_B1-L3.png",
+      "questimage": "building-twig-L3.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 510,
+        "localizationKeys": {
+          "name": "q_c4_name",
+          "description": "q_c4_description",
+          "hint": "q_c4_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C5",
+      "order": 30,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C10"
+      ],
+      "rules": {
+        "b2lvl": 4
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 20000,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Level 4 Pebble Shiner",
+      "description": "Upgrade your Pebble Shiner to Level 4",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_B2-L3.png",
+      "questimage": "building-pebbles-L3.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 542,
+        "localizationKeys": {
+          "name": "q_c5_name",
+          "description": "q_c5_description",
+          "hint": "q_c5_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C6",
+      "order": 31,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C11"
+      ],
+      "rules": {
+        "b3lvl": 4
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 10000,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Level 4 Putty Squisher",
+      "description": "Upgrade your Putty Squisher to Level 4",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_B3-L3.png",
+      "questimage": "building-putty-L3.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 558,
+        "localizationKeys": {
+          "name": "q_c6_name",
+          "description": "q_c6_description",
+          "hint": "q_c6_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C7",
+      "order": 32,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C12"
+      ],
+      "rules": {
+        "b4lvl": 4
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 10000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Level 4 Goo Factory",
+      "description": "Upgrade your Goo Factory to Level 4",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_B4-L3.png",
+      "questimage": "building-goo-L3.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 574,
+        "localizationKeys": {
+          "name": "q_c7_name",
+          "description": "q_c7_description",
+          "hint": "q_c7_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "WM3",
+      "order": 33,
+      "group": 2,
+      "tribeIndex": 2,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "destroy_tribe3": 1
+      },
+      "rewards": {
+        "twigs": 20000,
+        "pebbles": 20000,
+        "putty": 20000,
+        "goo": 20000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Savage Destroyer",
+      "description": "Take down an Abunakki Tribe's Town Hall.",
+      "hint": "Known for their savagery, the Abunakki wear the bones of their enemies as jewelry.",
+      "questicon": "icon_tribe_abunakki.png",
+      "questimage": "tribe_abunakki.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 895,
+        "localizationKeys": {
+          "name": "q_wm3_name",
+          "description": "q_wm3_description",
+          "hint": "q_wm3_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "S3",
+      "order": 34,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "S2"
+      ],
+      "rules": {
+        "b6lvl": 3
+      },
+      "rewards": {
+        "twigs": 8000,
+        "pebbles": 8000,
+        "putty": 4000,
+        "goo": 4000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Storage Silo Level 3",
+      "description": "Upgrade your Storage Silo to Level 3",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_storage.png",
+      "questimage": "building-storage.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 606,
+        "localizationKeys": {
+          "name": "q_s3_name",
+          "description": "q_s3_description",
+          "hint": "q_s3_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C14",
+      "order": 35,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C13"
+      ],
+      "rules": {
+        "b14lvl": 3
+      },
+      "rewards": {
+        "twigs": 5000,
+        "pebbles": 5000,
+        "putty": 2500,
+        "goo": 2500,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Town Hall Level 3",
+      "description": "Upgrade your Town Hall to Level 3",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_TH-L3.png",
+      "questimage": "building-townhall-L3.v4.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 590,
+        "localizationKeys": {
+          "name": "q_c14_name",
+          "description": "q_c14_description",
+          "hint": "q_c14_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C51",
+      "order": 36,
+      "group": 2,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b51lvl": 1
+      },
+      "rewards": {
+        "twigs": 20000,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Catapult",
+      "description": "Build a Catapult",
+      "hint": "The Catapult can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_catapult.png",
+      "questimage": "building-catapult.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 308,
+        "localizationKeys": {
+          "name": "q_c51_name",
+          "description": "q_c51_description",
+          "hint": "q_c51_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "S4",
+      "order": 37,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "S3"
+      ],
+      "rules": {
+        "b6lvl": 4
+      },
+      "rewards": {
+        "twigs": 16000,
+        "pebbles": 16000,
+        "putty": 8000,
+        "goo": 8000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Storage Silo Level 4",
+      "description": "Upgrade your Storage Silo to Level 4",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_storage.png",
+      "questimage": "building-storage.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 640,
+        "localizationKeys": {
+          "name": "q_s4_name",
+          "description": "q_s4_description",
+          "hint": "q_s4_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "S5",
+      "order": 38,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "S4"
+      ],
+      "rules": {
+        "b6lvl": 5
+      },
+      "rewards": {
+        "twigs": 32000,
+        "pebbles": 32000,
+        "putty": 16000,
+        "goo": 16000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Storage Silo Level 5",
+      "description": "Upgrade your Storage Silo to Level 5",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_storage.png",
+      "questimage": "building-storage.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 674,
+        "localizationKeys": {
+          "name": "q_s5_name",
+          "description": "q_s5_description",
+          "hint": "q_s5_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "UC5",
+      "order": 39,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C14"
+      ],
+      "rules": {
+        "UNLOCK": "C5"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C5",
+        "monsterCount": 2
+      },
+      "name": "Unlock Eye-ra",
+      "description": "Unlock Eye-ra in the Monster Locker.",
+      "hint": "Unlock Eye-ra's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C5.png",
+      "questimage": "monster5.v2.png",
+      "creatureId": "C5",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1218,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Eye-ra"
+        }
+      }
+    },
+    {
+      "id": "UC6",
+      "order": 40,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "UC5"
+      ],
+      "rules": {
+        "UNLOCK": "C6"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C6",
+        "monsterCount": 15
+      },
+      "name": "Unlock Ichi",
+      "description": "Unlock Ichi in the Monster Locker.",
+      "hint": "Unlock Ichi's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C6.png",
+      "questimage": "monster6.v2.png",
+      "creatureId": "C6",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1237,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Ichi"
+        }
+      }
+    },
+    {
+      "id": "UC7",
+      "order": 41,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "UC6"
+      ],
+      "rules": {
+        "UNLOCK": "C7"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C7",
+        "monsterCount": 15
+      },
+      "name": "Unlock Bandito",
+      "description": "Unlock Bandito in the Monster Locker.",
+      "hint": "Unlock Bandito's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C7.png",
+      "questimage": "monster7.v2.png",
+      "creatureId": "C7",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1256,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Bandito"
+        }
+      }
+    },
+    {
+      "id": "UC8",
+      "order": 42,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "UC7"
+      ],
+      "rules": {
+        "UNLOCK": "C8"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C8",
+        "monsterCount": 15
+      },
+      "name": "Unlock Fang",
+      "description": "Unlock Fang in the Monster Locker.",
+      "hint": "Unlock Fang's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C8.png",
+      "questimage": "monster8.v2.png",
+      "creatureId": "C8",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1275,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Fang"
+        }
+      }
+    },
+    {
+      "id": "BK2",
+      "order": 43,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "BK1"
+      ],
+      "rules": {
+        "singleclickbank": 20000
+      },
+      "rewards": {
+        "twigs": 2000,
+        "pebbles": 2000,
+        "putty": 2000,
+        "goo": 2000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Resource Collector",
+      "description": "Bank 20,000 resources with a single click.",
+      "hint": "Upgrade your harvesters to hold more resources and upgrade your Storage Silos for more capacity.",
+      "questicon": "icon_trenchcoat.png",
+      "questimage": "trenchcoat.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 832,
+        "localizationKeys": {
+          "name": "q_bk2_name",
+          "description": "q_bk2_description",
+          "hint": "q_bk2_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "BL1",
+      "order": 44,
+      "group": 4,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "monstersblended": 10
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 1000,
+        "goo": 1000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Monster Juice",
+      "description": "Blend 10 monsters.<br>You've blended #monstersblended#/10 so far.",
+      "hint": "The Monster Juicer can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_monsterjuice.png",
+      "questimage": "monsterjuice.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 754,
+        "localizationKeys": {
+          "name": "q_bl1_name",
+          "description": "q_bl1_description",
+          "hint": "q_bl1_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C15",
+      "order": 45,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C14"
+      ],
+      "rules": {
+        "b14lvl": 4
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C9",
+        "monsterCount": 20
+      },
+      "name": "Town Hall Level 4",
+      "description": "Upgrade your Town Hall to Level 4",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_TH-L4.png",
+      "questimage": "building-townhall-L4.v2.png",
+      "creatureId": "C9",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 622,
+        "localizationKeys": {
+          "name": "q_c15_name",
+          "description": "q_c15_description",
+          "hint": "q_c15_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "T3",
+      "order": 46,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "b25lvl": 1
+      },
+      "rewards": {
+        "twigs": 10000,
+        "pebbles": 10000,
+        "putty": 10000,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Tesla Tower",
+      "description": "Build a Tesla Tower",
+      "hint": "The Tesla Tower can be found in the Building Manager under the 'Defensive' tab.",
+      "questicon": "icon_tesla.png",
+      "questimage": "building-tesla.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 419,
+        "localizationKeys": {
+          "name": "q_t3_name",
+          "description": "q_t3_description",
+          "hint": "q_t3_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "UC9",
+      "order": 47,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C15"
+      ],
+      "rules": {
+        "UNLOCK": "C9"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C9",
+        "monsterCount": 20
+      },
+      "name": "Unlock Brain",
+      "description": "Unlock Brain in the Monster Locker.",
+      "hint": "Unlock Brain's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C9.png",
+      "questimage": "monster9.v2.png",
+      "creatureId": "C9",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1294,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Brain"
+        }
+      }
+    },
+    {
+      "id": "UC10",
+      "order": 48,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "UC9"
+      ],
+      "rules": {
+        "UNLOCK": "C10"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C10",
+        "monsterCount": 20
+      },
+      "name": "Unlock Crabatron",
+      "description": "Unlock Crabatron in the Monster Locker.",
+      "hint": "Unlock Crabatron's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C10.png",
+      "questimage": "monster10.v2.png",
+      "creatureId": "C10",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1313,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Crabatron"
+        }
+      }
+    },
+    {
+      "id": "UC11",
+      "order": 49,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "UC10"
+      ],
+      "rules": {
+        "UNLOCK": "C11"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C11",
+        "monsterCount": 5
+      },
+      "name": "Unlock Project X",
+      "description": "Unlock Project X in the Monster Locker.",
+      "hint": "Unlock Project X's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C11.png",
+      "questimage": "monster11.v2.png",
+      "creatureId": "C11",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1332,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Project X"
+        }
+      }
+    },
+    {
+      "id": "WM4",
+      "order": 50,
+      "group": 2,
+      "tribeIndex": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [],
+      "rules": {
+        "destroy_tribe4": 1
+      },
+      "rewards": {
+        "twigs": 40000,
+        "pebbles": 40000,
+        "putty": 40000,
+        "goo": 40000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Dread Destroyer",
+      "description": "Take down a Dreadnaut Tribe's Town Hall.",
+      "hint": "Utilize advanced technology and science to build superior weaponry.",
+      "questicon": "icon_tribe_deadnaut.png",
+      "questimage": "tribe_dreadnaut.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 910,
+        "localizationKeys": {
+          "name": "q_wm4_name",
+          "description": "q_wm4_description",
+          "hint": "q_wm4_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "C16",
+      "order": 51,
+      "group": 0,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "C14"
+      ],
+      "rules": {
+        "b14lvl": 5
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C14",
+        "monsterCount": 5
+      },
+      "name": "Town Hall Level 5",
+      "description": "Upgrade your Town Hall to Level 5",
+      "hint": "You can speed up upgrades.",
+      "questicon": "icon_TH-L5.png",
+      "questimage": "building-townhall-L5.v2.png",
+      "creatureId": "C14",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 656,
+        "localizationKeys": {
+          "name": "q_c16_name",
+          "description": "q_c16_description",
+          "hint": "q_c16_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "UC13",
+      "order": 55,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "UC11"
+      ],
+      "rules": {
+        "UNLOCK": "C13"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C13",
+        "monsterCount": 5
+      },
+      "name": "Unlock Wormzer",
+      "description": "Unlock Wormzer in the Monster Locker.",
+      "hint": "Unlock Wormzer's in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C13.png",
+      "questimage": "monster13.v2.png",
+      "creatureId": "C13",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1370,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "Wormzer"
+        }
+      }
+    },
+    {
+      "id": "UC12",
+      "order": 56,
+      "group": 1,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "UC13"
+      ],
+      "rules": {
+        "UNLOCK": "C12"
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 0,
+        "goo": 0,
+        "shiny": 0,
+        "monsterType": "C12",
+        "monsterCount": 2
+      },
+      "name": "Unlock D.A.V.E.",
+      "description": "Unlock D.A.V.E. in the Monster Locker.",
+      "hint": "Unlock D.A.V.E.'s in the Monster Locker building. Once unlocked you will be able to produce them in the Hatchery.",
+      "questicon": "icon_C12.png",
+      "questimage": "monster12.v2.png",
+      "creatureId": "C12",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 1351,
+        "localizationKeys": {
+          "name": "q_unlock_name",
+          "description": "q_unlock_description",
+          "hint": "q_unlock_hint"
+        },
+        "keyvars": {
+          "v1": "D.A.V.E."
+        }
+      }
+    },
+    {
+      "id": "BK3",
+      "order": 57,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "BK2"
+      ],
+      "rules": {
+        "singleclickbank": 100000
+      },
+      "rewards": {
+        "twigs": 10000,
+        "pebbles": 10000,
+        "putty": 10000,
+        "goo": 10000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Resource Trader",
+      "description": "Bank 100,000 resources with a single click.",
+      "hint": "Upgrade your harvesters to hold more resources and upgrade your Storage Silos for more capacity.",
+      "questicon": "icon_wallstreet.png",
+      "questimage": "wallstreet.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 848,
+        "localizationKeys": {
+          "name": "q_bk3_name",
+          "description": "q_bk3_description",
+          "hint": "q_bk3_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "BK4",
+      "order": 58,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "BK3"
+      ],
+      "rules": {
+        "singleclickbank": 500000
+      },
+      "rewards": {
+        "twigs": 50000,
+        "pebbles": 50000,
+        "putty": 50000,
+        "goo": 50000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Resource Mogul",
+      "description": "Bank 500,000 resources with a single click.",
+      "hint": "Upgrade your harvesters to hold more resources and upgrade your Storage Silos for more capacity.",
+      "questicon": "icon_mogul.png",
+      "questimage": "mogul.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 864,
+        "localizationKeys": {
+          "name": "q_bk4_name",
+          "description": "q_bk4_description",
+          "hint": "q_bk4_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "BL2",
+      "order": 59,
+      "group": 4,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "BL1"
+      ],
+      "rules": {
+        "monstersblended": 100
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 10000,
+        "goo": 10000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Monster Smoothie",
+      "description": "Blend 100 monsters.<br>You've blended #monstersblended#/100 so far.",
+      "hint": "The Monster Juicer can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_smoothie.png",
+      "questimage": "smoothie.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 769,
+        "localizationKeys": {
+          "name": "q_bl2_name",
+          "description": "q_bl2_description",
+          "hint": "q_bl2_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "BL3",
+      "order": 60,
+      "group": 4,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "BL2"
+      ],
+      "rules": {
+        "monstersblended": 1000
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 100000,
+        "goo": 100000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Monster Milkshake",
+      "description": "Blend 1000 monsters.<br>You've blended #monstersblended#/1000 so far.",
+      "hint": "The Monster Juicer can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_monstershake.png",
+      "questimage": "monstershake.v2.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 785,
+        "localizationKeys": {
+          "name": "q_bl3_name",
+          "description": "q_bl3_description",
+          "hint": "q_bl3_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "BL4",
+      "order": 61,
+      "group": 4,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "BL3"
+      ],
+      "rules": {
+        "monstersblended": 5000
+      },
+      "rewards": {
+        "twigs": 0,
+        "pebbles": 0,
+        "putty": 1000000,
+        "goo": 1000000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Monster Margarita",
+      "description": "Blend 5000 monsters.<br>You've blended #monstersblended#/5000 so far.",
+      "hint": "The Monster Juicer can be found in the Building Manager under the 'Buildings' button.",
+      "questicon": "icon_magarita.png",
+      "questimage": "margarita.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 801,
+        "localizationKeys": {
+          "name": "q_bl4_name",
+          "description": "q_bl4_description",
+          "hint": "q_bl4_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "M4",
+      "order": 62,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "M1"
+      ],
+      "rules": {
+        "goldmushroomspicked": 5
+      },
+      "rewards": {
+        "twigs": 1000,
+        "pebbles": 1000,
+        "putty": 500,
+        "goo": 500,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Golden Mushroom Booty",
+      "description": "Pick 5 Golden Mushrooms.<br>You've picked #goldmushroomspicked#/5",
+      "hint": "Golden Mushrooms contain Shiny!",
+      "questicon": "icon_mushroombooty.png",
+      "questimage": "mushroombooty.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 526,
+        "localizationKeys": {
+          "name": "q_m4_name",
+          "description": "q_m4_description",
+          "hint": "q_m4_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "M2",
+      "order": 63,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "M1"
+      ],
+      "rules": {
+        "mushroomspicked": 100
+      },
+      "rewards": {
+        "twigs": 5000,
+        "pebbles": 5000,
+        "putty": 5000,
+        "goo": 5000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Mushroom Pizza",
+      "description": "Pick 100 Mushrooms.<br>You've picked #mushroomspicked#/100",
+      "hint": "Mushrooms grow back, so be sure to check your yard every day.",
+      "questicon": "icon_mushroompizza.png",
+      "questimage": "mushroompizza.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 690,
+        "localizationKeys": {
+          "name": "q_m2_name",
+          "description": "q_m2_description",
+          "hint": "q_m2_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "M5",
+      "order": 64,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "M4"
+      ],
+      "rules": {
+        "goldmushroomspicked": 20
+      },
+      "rewards": {
+        "twigs": 5000,
+        "pebbles": 5000,
+        "putty": 5000,
+        "goo": 5000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Golden Mushroom Bling",
+      "description": "Pick 20 Golden Mushrooms.<br>You've picked #goldmushroomspicked#/20",
+      "hint": "Golden Mushrooms contain Shiny!",
+      "questicon": "icon_mushroombling.png",
+      "questimage": "mushroombling.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 706,
+        "localizationKeys": {
+          "name": "q_m5_name",
+          "description": "q_m5_description",
+          "hint": "q_m5_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "M6",
+      "order": 65,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "M5"
+      ],
+      "rules": {
+        "goldmushroomspicked": 50
+      },
+      "rewards": {
+        "twigs": 50000,
+        "pebbles": 50000,
+        "putty": 50000,
+        "goo": 50000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Golden Mushroom Jackpot",
+      "description": "Pick 50 Golden Mushrooms.<br>You've picked #goldmushroomspicked#/50",
+      "hint": "Golden Mushrooms contain Shiny!",
+      "questicon": "icon_slotmachine.png",
+      "questimage": "slotmachine.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 722,
+        "localizationKeys": {
+          "name": "q_m6_name",
+          "description": "q_m6_description",
+          "hint": "q_m6_hint"
+        },
+        "keyvars": {}
+      }
+    },
+    {
+      "id": "M3",
+      "order": 66,
+      "group": 3,
+      "priority": 0,
+      "list": true,
+      "prereq": [
+        "M2"
+      ],
+      "rules": {
+        "mushroomspicked": 200
+      },
+      "rewards": {
+        "twigs": 10000,
+        "pebbles": 10000,
+        "putty": 20000,
+        "goo": 20000,
+        "shiny": 0,
+        "monsterType": "",
+        "monsterCount": 0
+      },
+      "name": "Mushroom Burger",
+      "description": "Pick 200 Mushrooms.<br>You've picked #mushroomspicked#/200",
+      "hint": "Mushrooms grow back, so be sure to check your yard every day.",
+      "questicon": "icon_burger.png",
+      "questimage": "burger.png",
+      "creatureId": "",
+      "source": {
+        "file": "client/scripts/QUESTS.as",
+        "line": 738,
+        "localizationKeys": {
+          "name": "q_m3_name",
+          "description": "q_m3_description",
+          "hint": "q_m3_hint"
+        },
+        "keyvars": {}
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": 0,
+      "name": "Construction",
+      "localizationKey": "q_construction"
+    },
+    {
+      "id": 1,
+      "name": "Monsters",
+      "localizationKey": "q_monsters"
+    },
+    {
+      "id": 2,
+      "name": "Attacking",
+      "localizationKey": "q_attacking"
+    },
+    {
+      "id": 3,
+      "name": "Good",
+      "localizationKey": "q_good"
+    },
+    {
+      "id": 4,
+      "name": "Evil",
+      "localizationKey": "q_evil"
+    }
+  ],
+  "ui": {
+    "title": "QUESTS",
+    "visibleSlots": 4,
+    "pendingLimit": 10,
+    "pinnedLimit": 1,
+    "rowHeight": 32,
+    "rowPadding": 2,
+    "width": 380,
+    "height": 208,
+    "completed": "Completed: Click \"Collect\"",
+    "hint": "Hint:",
+    "collect": "Collect",
+    "reward": "Reward:",
+    "noHousing": "You do not have enough space in Housing for any of the monsters in this Quest reward.  Do you wish to continue?",
+    "partialHousing": "You only have enough space in Housing for #v1# of the monsters in this Quest reward.  Do you wish to continue?"
+  },
+  "rewardSemantics": {
+    "resourceStorageCapBypassed": true,
+    "xpFormula": "ceil((sum(nominal resource rewards) + nominal monster count * current researched Goo cost) / 50)",
+    "partialMonsterClaimRequiresConfirmation": true,
+    "partialMonsterClaimConsumesEntireReward": true,
+    "partialMonsterXpUsesNominalCount": true
+  }
+}

@@ -1,5 +1,15 @@
 # Independent source review
 
+## Current review — 0.2.3
+
+The Missions review checked actual source rules and current core/UI/controller paths: latched readiness, claimed prerequisites, over-cap resource rewards, nominal XP, explicit partial loss, locked bonus-stock proof, owner privacy and dispatch-time Juicer counters. Review corrected shared-JSON-key conversions, hidden dock input geometry and effective gifted-monster display levels. The final source review found no additional concrete blocker. Executed integration and regression results are recorded in `VALIDATION.md`; this was not an Unreal compile or visual review.
+
+## Retained review — 0.2.2, 2 December 2026
+
+The current management/healing review is recorded in `REVIEW_0_2_2.md`. It covers authoritative commands, queues, source prices, saved journeys/projectiles, native UI contracts, original assets and bounded presentation/network fields. Findings were corrected before the frozen full regression run. See `VALIDATION.md` for executed checks and explicit native-engine limitations.
+
+## Retained earlier review
+
 Reviewed 27 November 2026. This review covers the submitted C++ source, its cross-module JSON contracts, editor setup code, source catalogs and asset manifests. **Unreal Engine was unavailable: no UHT/UBT compilation, editor launch, asset import, cook, packaged session or multiplayer load test was performed.** A source review cannot establish that this is a working or production-ready game.
 
 The project remains the initial core-loop implementation described in `STATUS.md`. The preserved 140 building catalog records and 28 monster catalog records do not imply implementation of all original systems. See `ORIGINAL_GAME_AUDIT.md` for source mechanics, deviations and the larger parity acceptance matrix.

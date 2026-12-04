@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "source": "Supplied backyard-monsters-refitted Flash source",
+  "sources": [
+    {
+      "source": "client/scripts/BFOUNDATION.as",
+      "preserved": "Original/BuildingAnimation/BFOUNDATION.as",
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b"
+    },
+    {
+      "source": "client/scripts/BASE.as",
+      "preserved": "Original/Champions/client/scripts/BASE.as",
+      "sha256": "12b017340b09f671e29aa7140ab9b32a2cda894f63f3fb568c1da6352d03bd2f"
+    },
+    {
+      "source": "client/scripts/BUILDINGINFO.as",
+      "preserved": "Original/BUILDINGINFO.as",
+      "sha256": "c73f3b4806d9ab445fff2186a1f378d76b9ae417a050bf201431a8edd62b1d9b"
+    },
+    {
+      "source": "client/scripts/BUILDING15.as",
+      "preserved": "Original/BuildingAnimation/BUILDING15.as",
+      "sha256": "8cbe7065145fa0fe9776bb41b7e7e793b2ab3e122636eb37c0e621df44bb065b"
+    },
+    {
+      "source": "client/scripts/HOUSINGBUNKER.as",
+      "preserved": "Original/Inferno/client/scripts/HOUSINGBUNKER.as",
+      "sha256": "bd3edf898ed8f08f93dc59e4dd4cf4b936afba779b3e5c4b2a2cfc92f859bf35"
+    },
+    {
+      "source": "client/scripts/HOUSING.as",
+      "preserved": "Original/HOUSING.as",
+      "sha256": "f692407f3d07167adc105f0b8ef233285ec3c0a5d6c8c62183dc9576308e1cd3"
+    },
+    {
+      "source": "client/scripts/BUILDING5.as",
+      "preserved": "Original/BuildingRecycling/client/scripts/BUILDING5.as",
+      "sha256": "93695acf097b2b954ee1302936c926082e00a5a739da29f2142d4f88114954fa"
+    },
+    {
+      "source": "client/scripts/BUILDING8.as",
+      "preserved": "Original/BUILDING8.as",
+      "sha256": "30864f41cd336c83ee0c158d62f0ca5373954780f8bfbf244d8b940321c88e2c"
+    },
+    {
+      "source": "client/scripts/CREATURELOCKER.as",
+      "preserved": "Original/CREATURELOCKER.as",
+      "sha256": "06bf63980fd38d931d4630ded77b5e5d136772b3d6495c17ab21a70928975371"
+    },
+    {
+      "source": "client/scripts/BUILDING26.as",
+      "preserved": "Original/BUILDING26.as",
+      "sha256": "915301ed452c704186a112d3f201a3c25e3c467fc4dede082ecfb7bb71211cc5"
+    },
+    {
+      "source": "client/scripts/MONSTERLAB.as",
+      "preserved": "Original/Lab/client/scripts/MONSTERLAB.as",
+      "sha256": "9ed1a65a100f5091f2d43470e95f395bd2bb6eb4d0f636491f3dd3614ca954cf"
+    },
+    {
+      "source": "client/scripts/com/monsters/siege/SiegeFactory.as",
+      "preserved": "Original/Chaos/client/scripts/com/monsters/siege/SiegeFactory.as",
+      "sha256": "365e8a22d5339caac1950442deabdcd309be41f6aeca51751c188c968a5a2578"
+    },
+    {
+      "source": "client/scripts/com/monsters/siege/SiegeLab.as",
+      "preserved": "Original/Chaos/client/scripts/com/monsters/siege/SiegeLab.as",
+      "sha256": "9f9300f739f883446ace54ec87a6d2acb219651ec0fa374c9777f4368d33192a"
+    },
+    {
+      "source": "client/scripts/CHAMPIONCAGE.as",
+      "preserved": "Original/Champions/client/scripts/CHAMPIONCAGE.as",
+      "sha256": "30bcf84e240cecca60dedcb45e039e94533e1605341d90afe74c4a63ec48bb5f"
+    },
+    {
+      "source": "client/scripts/CHAMPIONCHAMBER.as",
+      "preserved": "Original/Champions/client/scripts/CHAMPIONCHAMBER.as",
+      "sha256": "c7e7590aa752d68a27c901ece64144559f97f2cd35c0bbc7b03fbedb3e948edc"
+    },
+    {
+      "source": "client/scripts/BUILDING13.as",
+      "preserved": "Original/BuildingAnimation/BUILDING13.as",
+      "sha256": "3740086ebfe3211345fe20e8c2b9b07d4149971c3e94eb9d026b1de129177631"
+    },
+    {
+      "source": "client/scripts/BUILDING16.as",
+      "preserved": "Original/MonsterManagement/BUILDING16.as",
+      "sha256": "7194fee5f1e09770b933f1e8e178e6bf7982ee028719976ae0d4a60c1ef7f328"
+    },
+    {
+      "source": "client/scripts/HatcheryBase.as",
+      "preserved": "Original/HatcheryBase.as",
+      "sha256": "9bb8c788dae16a2b0d0c7ac361aa8691f599284e73bd00a3caa22777b55d4f9a"
+    },
+    {
+      "source": "client/scripts/YARD_PROPS.as",
+      "preserved": "Original/Bunker/YARD_PROPS.as",
+      "sha256": "53a68b85c398be7d1410cc48b2843ae2fb9a712072c8c88a34caec309b99b894"
+    },
+    {
+      "source": "client/scripts/BUILDING22.as",
+      "preserved": "Original/Bunker/BUILDING22.as",
+      "sha256": "c40cc79f246fdbb2fc719c3bcb127155d9ff8bb5af1f31667aa7d2890571eb44"
+    },
+    {
+      "source": "client/scripts/QUEUE.as",
+      "preserved": "Original/Inferno/client/scripts/QUEUE.as",
+      "sha256": "c538aec4d9ffc1fbccbe31aea0d5e04367434c59c436d5302970009d2fa30586"
+    },
+    {
+      "source": "client/scripts/BUILDING11.as",
+      "preserved": "Original/MapRoom3/client/scripts/BUILDING11.as",
+      "sha256": "cac0a9e47027864a3a6742584784883515545be5cce04127c7e6a1821cd4e2cd"
+    }
+  ],
+  "rule_audit": "Docs/BUILDING_RECYCLING.md",
+  "native_adaptations": [
+    "Server-owned typed exact outcome quote",
+    "Bounded producer-loss consent includes ongoing production",
+    "Current count-based army model retained",
+    "Map Room departure and captured-site special recycling excluded"
+  ],
+  "original_pixels_modified": false
+}

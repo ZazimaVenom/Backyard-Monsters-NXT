@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "buildingType": 51,
+  "bombs": [
+    {
+      "id": "tw0",
+      "used": false,
+      "group": 0,
+      "particles": 200,
+      "name": "Small",
+      "description": "",
+      "radius": 200,
+      "damage": 2200,
+      "cost": 10000,
+      "resource": 1,
+      "image": "bombbuttons/twigs1.png",
+      "col": 0,
+      "dropTarget": 2,
+      "catapultLevel": 1,
+      "sourceLabelKeys": {
+        "name": "bomb_tw0_name",
+        "description": ""
+      }
+    },
+    {
+      "id": "tw1",
+      "used": false,
+      "group": 0,
+      "particles": 200,
+      "name": "Medium",
+      "description": "",
+      "radius": 200,
+      "damage": 7000,
+      "cost": 100000,
+      "resource": 1,
+      "image": "bombbuttons/twigs2.png",
+      "col": 1,
+      "dropTarget": 2,
+      "catapultLevel": 1,
+      "sourceLabelKeys": {
+        "name": "bomb_tw1_name",
+        "description": ""
+      }
+    },
+    {
+      "id": "tw2",
+      "used": false,
+      "group": 0,
+      "particles": 200,
+      "name": "Large",
+      "description": "",
+      "radius": 200,
+      "damage": 50000,
+      "cost": 5000000,
+      "resource": 1,
+      "image": "bombbuttons/twigs3.png",
+      "col": 2,
+      "dropTarget": 2,
+      "catapultLevel": 1,
+      "sourceLabelKeys": {
+        "name": "bomb_tw2_name",
+        "description": ""
+      }
+    },
+    {
+      "id": "pb0",
+      "used": false,
+      "group": 1,
+      "particles": 200,
+      "name": "Small",
+      "description": "",
+      "radius": 200,
+      "damage": 2400,
+      "cost": 10000,
+      "resource": 2,
+      "image": "bombbuttons/pebbles1.png",
+      "col": 0,
+      "dropTarget": 2,
+      "catapultLevel": 2,
+      "sourceLabelKeys": {
+        "name": "bomb_pb0_name",
+        "description": ""
+      }
+    },
+    {
+      "id": "pb1",
+      "used": false,
+      "group": 1,
+      "particles": 200,
+      "name": "Medium",
+      "description": "",
+      "radius": 300,
+      "damage": 9000,
+      "cost": 100000,
+      "resource": 2,
+      "image": "bombbuttons/pebbles2.png",
+      "col": 1,
+      "dropTarget": 2,
+      "catapultLevel": 2,
+      "sourceLabelKeys": {
+        "name": "bomb_pb1_name",
+        "description": ""
+      }
+    },
+    {
+      "id": "pb2",
+      "used": false,
+      "group": 1,
+      "particles": 200,
+      "name": "Large",
+      "description": "",
+      "radius": 350,
+      "damage": 30000,
+      "cost": 2000000,
+      "resource": 2,
+      "image": "bombbuttons/pebbles3.png",
+      "col": 2,
+      "dropTarget": 2,
+      "catapultLevel": 2,
+      "sourceLabelKeys": {
+        "name": "bomb_pb2_name",
+        "description": ""
+      }
+    },
+    {
+      "id": "pb3",
+      "used": false,
+      "group": 1,
+      "particles": 200,
+      "name": "Huge",
+      "description": "",
+      "radius": 400,
+      "damage": 75000,
+      "cost": 10000000,
+      "resource": 2,
+      "image": "bombbuttons/pebbles4.png",
+      "col": 3,
+      "dropTarget": 2,
+      "catapultLevel": 2,
+      "sourceLabelKeys": {
+        "name": "bomb_pb3_name",
+        "description": ""
+      }
+    },
+    {
+      "id": "pu0",
+      "used": false,
+      "group": 2,
+      "particles": 25,
+      "name": "Small",
+      "description": "Enrages your monsters. <b>Speed: </b>#v1#<br><b>Armor: </b>#v2#<br><b>Time: </b>#v3# seconds",
+      "damageMult": 0.2,
+      "radius": 150,
+      "damage": 0,
+      "speed": 1.2,
+      "speedlength": 10,
+      "cost": 10000,
+      "resource": 3,
+      "image": "bombbuttons/putty1.png",
+      "col": 0,
+      "dropTarget": 3,
+      "catapultLevel": 3,
+      "sourceLabelKeys": {
+        "name": "bomb_pu0_name",
+        "description": "bomb_pu_description"
+      }
+    },
+    {
+      "id": "pu1",
+      "used": false,
+      "group": 2,
+      "particles": 37,
+      "name": "Medium",
+      "description": "Enrages your monsters. <b>Speed: </b>#v1#<br><b>Armor: </b>#v2#<br><b>Time: </b>#v3# seconds",
+      "damageMult": 0.4,
+      "radius": 150,
+      "damage": 0,
+      "speed": 1.4,
+      "speedlength": 15,
+      "cost": 100000,
+      "resource": 3,
+      "image": "bombbuttons/putty2.png",
+      "col": 1,
+      "dropTarget": 3,
+      "catapultLevel": 3,
+      "sourceLabelKeys": {
+        "name": "bomb_pu1_name",
+        "description": "bomb_pu_description"
+      }
+    },
+    {
+      "id": "pu2",
+      "used": false,
+      "group": 2,
+      "particles": 43,
+      "name": "Large",
+      "description": "Enrages your monsters. <b>Speed: </b>#v1#<br><b>Armor: </b>#v2#<br><b>Time: </b>#v3# seconds",
+      "damageMult": 0.7,
+      "radius": 300,
+      "damage": 0,
+      "speed": 1.8,
+      "speedlength": 30,
+      "cost": 5000000,
+      "resource": 3,
+      "image": "bombbuttons/putty3.png",
+      "col": 2,
+      "dropTarget": 3,
+      "catapultLevel": 3,
+      "sourceLabelKeys": {
+        "name": "bomb_pu2_name",
+        "description": "bomb_pu_description"
+      }
+    },
+    {
+      "id": "pu3",
+      "used": false,
+      "group": 2,
+      "particles": 50,
+      "name": "Huge",
+      "description": "Enrages your monsters. <b>Speed: </b>#v1#<br><b>Armor: </b>#v2#<br><b>Time: </b>#v3# seconds",
+      "damageMult": 0.9,
+      "radius": 500,
+      "damage": 0,
+      "speed": 2,
+      "speedlength": 40,
+      "cost": 10000000,
+      "resource": 3,
+      "image": "bombbuttons/putty4.png",
+      "col": 3,
+      "dropTarget": 3,
+      "catapultLevel": 3,
+      "sourceLabelKeys": {
+        "name": "bomb_pu3_name",
+        "description": "bomb_pu_description"
+      }
+    }
+  ],
+  "ui": {
+    "twigs": "Twig Missile",
+    "pebbles": "Pebble Bomb",
+    "putty": "Putty Rage",
+    "twigsHeading": "Twig Missiles",
+    "pebblesHeading": "Pebble Bombs",
+    "puttyHeading": "Putty Rage",
+    "fire": "Fire!",
+    "millionShort": "M",
+    "millionLong": "Million",
+    "targetBuildings": "Select target buildings",
+    "targetMonsters": "Select target monsters",
+    "requiredLevel": "Requires a level #v1# Catapult",
+    "insufficientResources": "Not enough #v1#",
+    "cost": "<b>Cost:</b>#v1# #v2#",
+    "puttyDescription": "Enrages your monsters. <b>Speed: </b>#v1#<br><b>Armor: </b>#v2#<br><b>Time: </b>#v3# seconds",
+    "title": "Catapult",
+    "cancel": "Cancel"
+  },
+  "sourceLabelKeys": {
+    "twigs": "bomb_tw_name",
+    "pebbles": "bomb_pb_name",
+    "putty": "bomb_pu_name",
+    "twigsHeading": "bomb_tw_name_pl",
+    "pebblesHeading": "bomb_pb_name_pl",
+    "puttyHeading": "bomb_pu_name",
+    "fire": "bomb_fire_btn",
+    "millionShort": "bomb_million_short",
+    "millionLong": "bomb_million_long",
+    "targetBuildings": "bomb_target_buildings",
+    "targetMonsters": "bomb_target_monsters",
+    "requiredLevel": "bomb_catapult_level",
+    "insufficientResources": "bomb_need_resources",
+    "cost": "bomb_cost_resources",
+    "puttyDescription": "bomb_pu_description"
+  },
+  "combatRules": {
+    "maxUsesPerResourceFamilyPerInvasion": 1,
+    "armDelaySeconds": 1,
+    "resources": {
+      "1": "twigs",
+      "2": "pebbles",
+      "3": "putty"
+    },
+    "sourceRadiusFieldIsDiameter": true,
+    "sourcePixelsPerNativeCell": 20,
+    "particleCountDamageDivisionTruncatesToInteger": true,
+    "wallDamageMultiplier": 0.06,
+    "towerDamageMultiplier": 0.9,
+    "siloDamageMultipliedByLevel": true,
+    "immuneBuildingTypes": [
+      114,
+      139
+    ],
+    "untargetableBuildingsRejectDamage": true,
+    "immuneBuildingClasses": [
+      "trap",
+      "decoration",
+      "enemy",
+      "immovable"
+    ],
+    "puttyMovementMultiplier": "speed",
+    "puttyAttackIntervalDivisor": "speed",
+    "puttyIncomingDamageReduction": "damageMult",
+    "puttyDurationSeconds": "speedlength",
+    "puttyDoesNotStackOrRefreshExistingPutty": true,
+    "buildingLevel4UsesStage3ArtAndUnlocks": true,
+    "sourceUIArmorCorrection": "The source tooltip displays 1-damageMult, but the active ArmorPropertyModifier adds damageMult as damage reduction. Native tooltips display the executable 20/40/70/90 percent reductions.",
+    "sourceFalloffNote": "ResourceBomb.dist is never assigned, so original per-building falloff is constant 1. Preserve per-particle integer truncation and building-class modifiers."
+  }
+}

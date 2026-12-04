@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "traps": [
+    {
+      "buildingType": 24,
+      "intact": {
+        "texture": "buildings/boobytrap/top.1.png",
+        "pixelWidth": 29,
+        "pixelHeight": 17
+      },
+      "spent": {
+        "texture": "buildings/boobytrap/top.1.destroyed.png",
+        "pixelWidth": 29,
+        "pixelHeight": 16
+      },
+      "shadow": {
+        "texture": "buildings/boobytrap/shadow.1.jpg",
+        "pixelWidth": 28,
+        "pixelHeight": 14
+      },
+      "menu": {
+        "texture": "buildingbuttons/24.jpg",
+        "pixelWidth": 120,
+        "pixelHeight": 160
+      },
+      "thumbnail": {
+        "texture": "buildingthumbs/24.png",
+        "pixelWidth": 40,
+        "pixelHeight": 40
+      }
+    },
+    {
+      "buildingType": 117,
+      "intact": {
+        "texture": "buildings/heavytrap/top.1.png",
+        "pixelWidth": 32,
+        "pixelHeight": 22
+      },
+      "spent": {
+        "texture": "buildings/heavytrap/top.1.destroyed.png",
+        "pixelWidth": 32,
+        "pixelHeight": 22
+      },
+      "shadow": {
+        "texture": "buildings/heavytrap/shadow.1.jpg",
+        "pixelWidth": 42,
+        "pixelHeight": 22
+      },
+      "menu": {
+        "texture": "buildingbuttons/117.jpg",
+        "pixelWidth": 120,
+        "pixelHeight": 160
+      }
+    }
+  ],
+  "scorch": {
+    "texture": "source_client/images/1820_ParticleScorch1_ParticleScorch1.png",
+    "pixelWidth": 200,
+    "pixelHeight": 100,
+    "sourceClass": "ParticleScorch1",
+    "sourceAnchorOffset": [
+      0,
+      5
+    ],
+    "sourceDefaultDimensions": [
+      200,
+      100
+    ],
+    "policy": "Retained original scorch bitmap; native renderer may use a bounded local decal/plane. No invented explosion atlas."
+  },
+  "sound": {
+    "sourceId": "trap",
+    "original": "sounds/attacksounds/sound_trap.mp3",
+    "playback": "sounds/attacksounds/sound_trap.wav",
+    "sha256Original": "c820d2a4d81d2f7393b073225b82928e416ce3dbb3f2f369383efd04fe5d4c4d",
+    "sha256Playback": "102b3c5d31aca0f0f3a8bffe9a922b13d75bb8191864439c75c0486f094d3ede",
+    "channels": 1,
+    "sampleRate": 44100,
+    "sampleWidth": 2,
+    "frames": 134784
+  },
+  "inputs": {
+    "buildings/boobytrap/top.1.png": {
+      "source": "server/public/assets/buildings/boobytrap/top.1.png",
+      "sha256": "0830f0cda5fb55ccb9334cd686608b40e19a4d851f44c095dd21284545f6dae5",
+      "bytes": 693,
+      "width": 29,
+      "height": 17
+    },
+    "buildings/boobytrap/top.1.destroyed.png": {
+      "source": "server/public/assets/buildings/boobytrap/top.1.destroyed.png",
+      "sha256": "2f690798b171d17a094d8777ed2a4512af90e89739f1a2cdcf232e601473f503",
+      "bytes": 534,
+      "width": 29,
+      "height": 16
+    },
+    "buildings/boobytrap/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/boobytrap/shadow.1.jpg",
+      "sha256": "cbcbec13a5a84dc51485e5a148642eac2836a445bd73923494a7132ee1812dff",
+      "bytes": 1337,
+      "width": 28,
+      "height": 14
+    },
+    "buildingbuttons/24.jpg": {
+      "source": "server/public/assets/buildingbuttons/24.jpg",
+      "sha256": "1d4e94a3c6b5b7461dcf2ccec8550b842d57b5ea2ee7a5deff5e7f105f2231b0",
+      "bytes": 1515,
+      "width": 120,
+      "height": 160
+    },
+    "buildingthumbs/24.png": {
+      "source": "server/public/assets/buildingthumbs/24.png",
+      "sha256": "faf3e3b8fa07ec0393722e8df16dd5b68ee5b77015e17a4c6c5653cdf93ca445",
+      "bytes": 3184,
+      "width": 40,
+      "height": 40
+    },
+    "buildings/heavytrap/top.1.png": {
+      "source": "server/public/assets/buildings/heavytrap/top.1.png",
+      "sha256": "e2a91d9f9ad6f171c21411d0ab4b33f3aed1b925560e41c1245b0ce9fe6f8a9a",
+      "bytes": 2416,
+      "width": 32,
+      "height": 22
+    },
+    "buildings/heavytrap/top.1.destroyed.png": {
+      "source": "server/public/assets/buildings/heavytrap/top.1.destroyed.png",
+      "sha256": "f6f53543b63aa4822fbf6289d16b84f83cbb2ec8976b0043f142b66e9a2375b4",
+      "bytes": 2177,
+      "width": 32,
+      "height": 22
+    },
+    "buildings/heavytrap/shadow.1.jpg": {
+      "source": "server/public/assets/buildings/heavytrap/shadow.1.jpg",
+      "sha256": "8e6f781f41c0b35fc9ecb3e5319ee3f59a4899742fff8040f12813e48d7c8ede",
+      "bytes": 1353,
+      "width": 42,
+      "height": 22
+    },
+    "buildingbuttons/117.jpg": {
+      "source": "server/public/assets/buildingbuttons/117.jpg",
+      "sha256": "45602faff47f24b5a508471bb9b3c5cd1026425410fad0189ec4f209ceac9b08",
+      "bytes": 1854,
+      "width": 120,
+      "height": 160
+    },
+    "source_client/images/1820_ParticleScorch1_ParticleScorch1.png": {
+      "source": "client/images/1820_ParticleScorch1_ParticleScorch1.png",
+      "sha256": "4d652ce2b33ce0ae7c865172f5f840ac8db58fb6f7779c91ab53d32221e2ea44",
+      "bytes": 12421,
+      "width": 200,
+      "height": 100
+    }
+  },
+  "sourceFiles": {
+    "client/scripts/BTRAP.as": {
+      "file": "Original/Traps/client/scripts/BTRAP.as",
+      "sha256": "7ed430f0d312ded9a3970d12e8d77319f6e6f56adc6c3e433e3a3e53a1c136eb",
+      "bytes": 5661
+    },
+    "client/scripts/BHEAVYTRAP.as": {
+      "file": "Original/Traps/client/scripts/BHEAVYTRAP.as",
+      "sha256": "d35e275ce171d91d859e3114488ee8080b38d6be44b82d7ea7d0960e8b396525",
+      "bytes": 4999
+    },
+    "client/scripts/BUILDING24.as": {
+      "file": "Original/Traps/client/scripts/BUILDING24.as",
+      "sha256": "e8ed3f7645ccaef35961902d36b6dea209a0b91ee861cfed1323c597941fbfa4",
+      "bytes": 284
+    },
+    "client/scripts/BUILDING117.as": {
+      "file": "Original/Traps/client/scripts/BUILDING117.as",
+      "sha256": "dd04dc09bd7e3d3ca62218e1f417a7185bf222120b88abdafa8288110e042026",
+      "bytes": 522
+    },
+    "client/scripts/ParticleScorch1.as": {
+      "file": "Original/Traps/client/scripts/ParticleScorch1.as",
+      "sha256": "b45b5cd89f7f94a783d836b7a1e2f300b7e0c54ada9094a31fa1dd91f3560d16",
+      "bytes": 325
+    },
+    "client/scripts/com/monsters/monsters/components/abilities/BlinkOnAttack.as": {
+      "file": "Original/Traps/client/scripts/com/monsters/monsters/components/abilities/BlinkOnAttack.as",
+      "sha256": "0135e52abc0aa73107418855b000202daf79a514a0c7f3b78f390fe5170481cf",
+      "bytes": 4452
+    },
+    "client/scripts/com/monsters/baseBuffs/buffs/AllianceArmamentBuff.as": {
+      "file": "Original/Traps/client/scripts/com/monsters/baseBuffs/buffs/AllianceArmamentBuff.as",
+      "sha256": "18c585ef7e4ea13cab27e860799b09817b07deff99232a1e68d8d5224804c64a",
+      "bytes": 3511
+    },
+    "client/scripts/YARD_PROPS.as": {
+      "file": "Original/MapRoom3/client/scripts/YARD_PROPS.as",
+      "sha256": "53a68b85c398be7d1410cc48b2843ae2fb9a712072c8c88a34caec309b99b894",
+      "bytes": 375554,
+      "shared": true
+    },
+    "server/public/gamestage/assets/english.json": {
+      "file": "Original/Missions/server/public/gamestage/assets/english.json",
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6",
+      "bytes": 338078,
+      "shared": true
+    },
+    "client/scripts/BFOUNDATION.as": {
+      "file": "Original/MapRoom3/client/scripts/BFOUNDATION.as",
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b",
+      "bytes": 165031,
+      "shared": true
+    },
+    "client/scripts/BASE.as": {
+      "file": "Original/MapRoom3/client/scripts/BASE.as",
+      "sha256": "12b017340b09f671e29aa7140ab9b32a2cda894f63f3fb568c1da6352d03bd2f",
+      "bytes": 271598,
+      "shared": true
+    },
+    "client/scripts/Targeting.as": {
+      "file": "Original/MapRoom3/client/scripts/Targeting.as",
+      "sha256": "57e59eb7aa0fbc85d14e6aaef18bc7579f5d25044d740974e07c72691179132c",
+      "bytes": 16424,
+      "shared": true
+    },
+    "client/scripts/GLOBAL.as": {
+      "file": "Original/Combat/GLOBAL.as",
+      "sha256": "4e4c3fe3cedaf0239eb150ac64ee6e72371f2562155a545210fdeee575cba1a4",
+      "bytes": 89645,
+      "shared": true
+    },
+    "client/scripts/GRID.as": {
+      "file": "Original/MapRoom3/client/scripts/GRID.as",
+      "sha256": "9001f7bbc8e0080cf2f46d6a21bec316bc655bf28d69db274e76b4acd7ee8983",
+      "bytes": 6001,
+      "shared": true
+    },
+    "client/scripts/EFFECTS.as": {
+      "file": "Original/Combat/EFFECTS.as",
+      "sha256": "de3c5cfb2ab23c823f3f46eae0fd3d4a4e80c205ce6098a47fbd251a30bfe3c2",
+      "bytes": 11246,
+      "shared": true
+    },
+    "client/scripts/com/monsters/pathing/PATHING.as": {
+      "file": "Original/MapRoom3/client/scripts/com/monsters/pathing/PATHING.as",
+      "sha256": "d23752c71edae421f9f1efafcaccfbb60da5ae7d2072b55fd90e530ffe7193bd",
+      "bytes": 34262,
+      "shared": true
+    },
+    "client/scripts/com/monsters/monsters/MonsterBase.as": {
+      "file": "Original/Combat/com/monsters/monsters/MonsterBase.as",
+      "sha256": "f8bd10187026024407b1ebd020102a9b9ac9f75612bedc427dbbc568359047e5",
+      "bytes": 52480,
+      "shared": true
+    },
+    "client/scripts/com/monsters/GameObject.as": {
+      "file": "Original/LabCombat/client/scripts/com/monsters/GameObject.as",
+      "sha256": "3bc115928b262872d96cae652ba856dc13af6a146df90fdf864bfcdc1943ed94",
+      "bytes": 10781,
+      "shared": true
+    },
+    "client/scripts/com/monsters/monsters/components/abilities/Invisibility.as": {
+      "file": "Original/LabCombat/client/scripts/com/monsters/monsters/components/abilities/Invisibility.as",
+      "sha256": "9943a0aabbcc592e1b74deb945905ea0f2ebbc74f8a2764d6fba86ae5c55dfb5",
+      "bytes": 1841,
+      "shared": true
+    },
+    "client/scripts/com/monsters/monsters/components/abilities/Blink.as": {
+      "file": "Original/LabCombat/client/scripts/com/monsters/monsters/components/abilities/Blink.as",
+      "sha256": "04a53731bdf63dde899826dd773a0d015927f0656297076b49fece1aacd3d5d5",
+      "bytes": 3421,
+      "shared": true
+    },
+    "client/scripts/com/monsters/effects/ResourceBomb.as": {
+      "file": "Original/Catapult/client/scripts/com/monsters/effects/ResourceBomb.as",
+      "sha256": "f7bd208b32e20d554a6aa7dabcd35a5537407ac9a6e82715b88891f34302d196",
+      "bytes": 8432,
+      "shared": true
+    },
+    "client/scripts/com/monsters/baseBuffs/buffs/TowerDamageBuff.as": {
+      "file": "Original/MapRoom3/client/scripts/com/monsters/baseBuffs/buffs/TowerDamageBuff.as",
+      "sha256": "ac229fa4d9d5abc9f94da609d779a3e8bf2849f06e7af9ac86513497459d65da",
+      "bytes": 1666,
+      "shared": true
+    }
+  },
+  "originalPixelsModified": false,
+  "engineRenderingVerified": false,
+  "policy": "Original image/MP3 bytes retained unchanged. PCM WAV is the existing source playback conversion; no media is generated by this tool."
+}

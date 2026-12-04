@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "building": 116,
+  "sourceLayers": [
+    {
+      "texture": "buildings/monsterlab/shadow.1.jpg",
+      "sha256": "f6201adfc75d2a39b5978b6333c42c40f0af5818fef771a4bc45033dd6222a79"
+    },
+    {
+      "texture": "buildings/monsterlab/top.1.v2.png",
+      "sha256": "763b7877671a584e3dc13be435c6bd0ee3f165f6d7c6282a4e9587dda9154486"
+    },
+    {
+      "texture": "buildings/monsterlab/anim.1.png",
+      "sha256": "346a6ecf5edf6b4258c6e0c7b06960a97c210416c7c79cc69e7b25ee55427031"
+    },
+    {
+      "texture": "buildings/monsterlab/anim.2.png",
+      "sha256": "359562a0864974f0716deb6343baabcb533955eebeace66d2e73550fc76ad5a9"
+    },
+    {
+      "texture": "buildings/monsterlab/anim.3.png",
+      "sha256": "15d325bbbb0348bfb0c66171edc9082545bf5b54a92170bdda4a144771dcdd1b"
+    }
+  ],
+  "independentCycles": [
+    32,
+    5,
+    5
+  ],
+  "derived": [
+    "derived/buildings/lab/116_base.png",
+    "derived/effects/lab/venom.png"
+  ],
+  "originalsRewritten": false,
+  "pixelMethod": "Unscaled original RGBA layers; grayscale multiply shadow encoded as alpha."
+}

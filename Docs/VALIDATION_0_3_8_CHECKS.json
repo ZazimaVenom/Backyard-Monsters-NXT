@@ -1,0 +1,196 @@
+{
+  "version": "0.3.8",
+  "checks": [
+    {
+      "check": "check_admin_controller",
+      "exit_code": 0,
+      "seconds": 13.84
+    },
+    {
+      "check": "check_admin_ui",
+      "exit_code": 0,
+      "seconds": 6.09
+    },
+    {
+      "check": "check_automation_overloads",
+      "exit_code": 0,
+      "seconds": 0.63
+    },
+    {
+      "check": "check_beginner_discovery",
+      "exit_code": 0,
+      "seconds": 44.78
+    },
+    {
+      "check": "check_camera_bounds",
+      "exit_code": 0,
+      "seconds": 0.43
+    },
+    {
+      "check": "check_catapult_discovery",
+      "exit_code": 0,
+      "seconds": 43.4
+    },
+    {
+      "check": "check_catapult_presentation",
+      "exit_code": 0,
+      "seconds": 2.16
+    },
+    {
+      "check": "check_champion_controller",
+      "exit_code": 0,
+      "seconds": 16.45
+    },
+    {
+      "check": "check_champion_presentation",
+      "exit_code": 0,
+      "seconds": 108.46
+    },
+    {
+      "check": "check_champion_ui",
+      "exit_code": 0,
+      "seconds": 47.86
+    },
+    {
+      "check": "check_chaos_presentation",
+      "exit_code": 0,
+      "seconds": 15.56
+    },
+    {
+      "check": "check_chaos_ui",
+      "exit_code": 0,
+      "seconds": 9.78
+    },
+    {
+      "check": "check_compile_fix_0361_format",
+      "exit_code": 0,
+      "seconds": 0.71
+    },
+    {
+      "check": "check_compile_fix_0361_names",
+      "exit_code": 0,
+      "seconds": 11.03
+    },
+    {
+      "check": "check_compile_fix_0361_ui",
+      "exit_code": 0,
+      "seconds": 1.05
+    },
+    {
+      "check": "check_construction_discovery",
+      "exit_code": 0,
+      "seconds": 37.76
+    },
+    {
+      "check": "check_host_admin_backend",
+      "exit_code": 0,
+      "seconds": 35.11
+    },
+    {
+      "check": "check_inferno_map_ui",
+      "exit_code": 0,
+      "seconds": 17.42
+    },
+    {
+      "check": "check_inferno_monster_presentation",
+      "exit_code": 0,
+      "seconds": 9.94
+    },
+    {
+      "check": "check_lab_discovery",
+      "exit_code": 0,
+      "seconds": 51.18
+    },
+    {
+      "check": "check_lab_presentation",
+      "exit_code": 0,
+      "seconds": 3.04
+    },
+    {
+      "check": "check_menu_exit",
+      "exit_code": 0,
+      "seconds": 0.7
+    },
+    {
+      "check": "check_mission_discovery",
+      "exit_code": 0,
+      "seconds": 47.13
+    },
+    {
+      "check": "check_module_dependencies",
+      "exit_code": 0,
+      "seconds": 0.85
+    },
+    {
+      "check": "check_network_controller",
+      "exit_code": 0,
+      "seconds": 3.82
+    },
+    {
+      "check": "check_network_transport",
+      "exit_code": 0,
+      "seconds": 152.09
+    },
+    {
+      "check": "check_packaging_contracts",
+      "exit_code": 0,
+      "seconds": 1.01
+    },
+    {
+      "check": "check_planner_discovery",
+      "exit_code": 0,
+      "seconds": 46.13
+    },
+    {
+      "check": "check_railgun_discovery",
+      "exit_code": 0,
+      "seconds": 66.95
+    },
+    {
+      "check": "check_railgun_presentation",
+      "exit_code": 0,
+      "seconds": 8.58
+    },
+    {
+      "check": "check_store_controller",
+      "exit_code": 0,
+      "seconds": 25.27
+    },
+    {
+      "check": "check_store_discovery",
+      "exit_code": 0,
+      "seconds": 58.39
+    },
+    {
+      "check": "check_trap_discovery",
+      "exit_code": 0,
+      "seconds": 50.18
+    },
+    {
+      "check": "check_trap_presentation",
+      "exit_code": 0,
+      "seconds": 6.05
+    },
+    {
+      "check": "check_v038_native_ui",
+      "exit_code": 0,
+      "seconds": 18.37
+    },
+    {
+      "check": "full-runtime",
+      "exit_code": 0,
+      "seconds": 1921.29
+    },
+    {
+      "check": "preparation",
+      "exit_code": 0,
+      "seconds": 17.23
+    },
+    {
+      "check": "source",
+      "exit_code": 0,
+      "seconds": 0.68
+    }
+  ],
+  "native_unreal_executed": false
+}

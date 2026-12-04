@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "bands": [
+    {
+      "firstTemplate": 214,
+      "maximumLevel": 10
+    },
+    {
+      "firstTemplate": 221,
+      "maximumLevel": 20
+    },
+    {
+      "firstTemplate": 228,
+      "maximumLevel": 56
+    }
+  ],
+  "levelPattern": [
+    -2,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    3
+  ],
+  "respawnSeconds": 3600,
+  "respawnStrictlyAfter": true,
+  "wildSlots": [
+    [
+      350,
+      320
+    ],
+    [
+      170,
+      610
+    ],
+    [
+      670,
+      540
+    ],
+    [
+      145,
+      890
+    ],
+    [
+      570,
+      1000
+    ],
+    [
+      1060,
+      340
+    ],
+    [
+      1400,
+      1000
+    ],
+    [
+      1100,
+      600
+    ],
+    [
+      1500,
+      580
+    ],
+    [
+      1220,
+      800
+    ]
+  ],
+  "mapWidth": 1600,
+  "mapHeight": 1200,
+  "playerPosition": [
+    740,
+    200
+  ],
+  "neighbourRules": {
+    "NEIGHBOUR_LEVEL_RANGE": 10,
+    "ATTACK_LEVEL_GAP": 7,
+    "WORLD_ATTACK_LEVEL_GAP": 11,
+    "ATTACK_LEVEL_EXEMPT_FROM": 40,
+    "NEIGHBOUR_TARGET": 40,
+    "NEIGHBOUR_SOFT_CAP": 50,
+    "MAX_CLIENT_NEIGHBOURS": 180,
+    "MAX_FRIEND_NEIGHBOURS": 10,
+    "NEIGHBOUR_INACTIVE_DAYS": 30,
+    "NEIGHBOUR_REFRESH_HOURS": 24,
+    "DAILY_ATTACK_LIMIT": 10,
+    "ATTACK_LIMIT_EXCLUSION_DAYS": 14,
+    "REVENGE_WINDOW_DAYS": 14
+  },
+  "capturable": false,
+  "templatesFrom": "inferno-rules.json:postDescentTemplates",
+  "provenance": [
+    {
+      "path": "server/src/services/maproom/inferno/createInfernoTribes.ts",
+      "sha256": "8198f4367fc9cd88e7847d1be5788ff8bca56c437946c69d38295436bedb9612"
+    },
+    {
+      "path": "server/src/services/maproom/inferno/scaledInfernoTribes.ts",
+      "sha256": "d7d374ac5ac2fd35d1f8f33cab655a6dcc4c11b433025d58b432fc34e375f375"
+    },
+    {
+      "path": "server/src/enums/Tribes.ts",
+      "sha256": "d74d328c9047f3a5fc8bb759bdb9ca888a60f6e8a3804faeee4a3172de16622c"
+    },
+    {
+      "path": "server/src/config/NeighbourConfig.ts",
+      "sha256": "67871a38a9faa8178ca840e8ec68db7a8fa59397cbc89e2a43b193bb9de24009"
+    },
+    {
+      "path": "server/src/controllers/base/load/modes/infernoModeAttack.ts",
+      "sha256": "1af41aa87e09102f476b77ecb34833014201e1e102b7766bb516963901aae43a"
+    },
+    {
+      "path": "server/src/controllers/base/load/modes/infernoModeView.ts",
+      "sha256": "2582fede484e1a8ad29534b323919627306764f081d0a9cf2f6c9434ecbc4662"
+    },
+    {
+      "path": "server/src/controllers/base/load/modes/infernoModeBuild.ts",
+      "sha256": "94131632e3e0bcc9ca1689d9b1fd654701b58ce87dabf49a6d35644877d8297e"
+    },
+    {
+      "path": "server/src/services/maproom/attackPermission.ts",
+      "sha256": "601348fe95485f371e540d0f245282dac25c3a56624a446c512b174896cdaee8"
+    },
+    {
+      "path": "server/src/services/maproom/neighbours/refreshNeighbours.ts",
+      "sha256": "004f866eccba21dc0950a69a1fd181fb4f62dfbc23266d53480bf9e945973d2b"
+    },
+    {
+      "path": "server/src/services/maproom/neighbours/findNeighbours.ts",
+      "sha256": "00f707eecae3660409c69f8cfff5d1f22df177af6326e7beff74bc69fa0be3a9"
+    },
+    {
+      "path": "server/src/services/maproom/attackHistory.ts",
+      "sha256": "88a75132be0dd5d7247a2df3ad2f0617614d6fcf5bf9644e8778f7d9981b0956"
+    },
+    {
+      "path": "server/src/controllers/maproom/getNeighbours.ts",
+      "sha256": "b67bba0895feb24e5b851800378dcba2f599286b52c04f0d2bc43f96106dfeaa"
+    },
+    {
+      "path": "server/src/services/maproom/neighbours/neighbours.ts",
+      "sha256": "08f132b1cb5e4dde7c91c4c5d8345068d70617bd81e7f5021b490a0584bbe9c4"
+    },
+    {
+      "path": "client/scripts/com/monsters/maproom_inferno/PlayerLayer.as",
+      "sha256": "cb89e9e0c5ef0612096363a05789201ab8ad7f575ffc8bcc47a5180d9605a110"
+    },
+    {
+      "path": "client/scripts/com/monsters/maproom_inferno/PlayerHandler.as",
+      "sha256": "4947645e3d3ea3465414debc152f8469f33044dc0375f924db2fe71c3283b0b5"
+    },
+    {
+      "path": "client/scripts/com/monsters/maproom_inferno/Obstruction.as",
+      "sha256": "0923f660de396b4919115df0cbe565bae27ac73dc8c09b18c3049b39a250ce6f"
+    },
+    {
+      "path": "client/scripts/com/monsters/maproom_inferno/views/MapView.as",
+      "sha256": "e17594b1f3ef8fa9d7144988c087404b40549f25c7c37ef6936b153baf6acee0"
+    },
+    {
+      "path": "client/scripts/com/monsters/maproom_inferno/views/ListView.as",
+      "sha256": "7d893f5300680f1000050dbf3fb43ddcfdd692eb370d38bcd5b5683c997d607f"
+    },
+    {
+      "path": "client/scripts/ATTACK.as",
+      "sha256": "e5ae032de30dcc76491a356c51ac7cde98e1f596d10c700cbe14487995c1b3a6"
+    },
+    {
+      "path": "client/scripts/BSTORAGE.as",
+      "sha256": "8d467015803e6182ad07627f3b843c0bdbda6f7e98c3888bc283e0ab396a880a"
+    },
+    {
+      "path": "client/scripts/BRESOURCE.as",
+      "sha256": "a22dd023743b779a24a630f11b112a1a5b942b52a775d166d99819c746b6d489"
+    },
+    {
+      "path": "client/scripts/BFOUNDATION.as",
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b"
+    }
+  ],
+  "adaptations": [
+    "Native host validates every raid, personal camp generation and resource transfer.",
+    "The existing NXT one-hour configurable protection replaces the supplied server damage-dependent 36-hour policy.",
+    "Existing NXT host-and-play online invasion policy is retained; concurrent engagement is blocked.",
+    "Per-account RP is shared; wild camps never award PvP RP. Inferno protection and resources remain per yard.",
+    "Sparse personal camp damage is retained across level-band changes to prevent regeneration by changing level.",
+    "Only one idle personal camp is materialized per owner; map entries do not replicate full yards.",
+    "Existing unlocked accounts register once with a fresh 30-day activity window; only actual interaction, online presence or active bot participation renews it.",
+    "Actual credited Inferno loot earns experience once at battle settlement; storage overflow never grants phantom loot experience."
+  ]
+}

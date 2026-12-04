@@ -74,7 +74,7 @@ bool FBYMSimulation::FImpl::TickMapStronghold(FBattle& Battle, FYard& Yard, FBui
     {
         const FVector2D Origin = BYMMapCombat::EmitterOrigin(Building, Index, Building.HP < Level->HP);
         auto IsTargetable = [&](const FTroop& Troop)
-        { return Troop.HP > 0 && Monsters.Contains(Troop.Type); };
+        { return LabTargetable(Troop) && Monsters.Contains(Troop.Type); };
         FTroop* Target = Battle.Troops.FindByPredicate([&](const FTroop& Troop)
         { return Troop.Id == State.Targets[Index] && IsTargetable(Troop); });
         // GuardTowerTesla.tick only replaces a missing/dead/untargetable
@@ -99,7 +99,7 @@ bool FBYMSimulation::FImpl::TickMapStronghold(FBattle& Battle, FYard& Yard, FBui
         // applies that amount directly. Unlike ordinary tower Fire methods,
         // its emitters do not attenuate damage when the building loses HP.
         const double ShotDamage = std::trunc(FMath::Max(0., Level->Damage * MapTowerBonus(Battle))) * DamageMultiplier();
-        const double AppliedDamage = FMath::Min(Target->HP, ShotDamage);
+        const double AppliedDamage = FMath::Min(Target->HP, CatapultDamage(*Target, ShotDamage, Battle.SimulatedAt));
         FDefenseVisual& Visual = Battle.DefenseVisuals.FindOrAdd(Building.Id);
         Visual.Target = Target->Id;
         Visual.Facing = (Target->Position - Origin).GetSafeNormal();
@@ -148,7 +148,7 @@ bool FBYMSimulation::FImpl::ReadMapCombat(FBattle& Battle, const FObject& Saved,
     // battle. An explicitly present malformed field must never be ignored.
     if (!Saved->HasField(TEXT("mapTowerEmitters"))) return true;
     const FObject Towers = Child(Saved, TEXT("mapTowerEmitters"));
-    const FYard* Yard = Yards.Find(Battle.Defender);
+    const FYard* Yard = FindYard(Battle.Defender);
     if (!Towers.IsValid() || Towers->Values.Num() > 1000 || !Yard)
         return Fail(TEXT("invalid Stronghold emitter table"));
     TMap<FString, FMapTowerState> Loaded;

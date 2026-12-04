@@ -8,8 +8,13 @@ TArray<int32> MapTerrain;
 TSet<FString> OnlinePlayers, MapDirtySites;
 TArray<FString> MapSiteCacheOrder;
 bool bMapReady = false;
+#if WITH_DEV_AUTOMATION_TESTS
+FString MapRulesOverrideForAutomation;
+#endif
 bool MapParticipant(const FString& Id) const { const FMapPlayer* P = MapPlayers.Find(Id); return P && P->bEntered; }
-int32 TrainingScale(const FYard& Y) const { return MapParticipant(Y.Id) ? 3 : 1; }
+// CREATURELOCKER scales the account's whole roster after MR3 entry, including
+// its Inferno monsters. The secondary yard is not itself a map participant.
+int32 TrainingScale(const FYard& Y) const { return MapParticipant(Y.bInferno && !Y.OwnerId.IsEmpty() ? Y.OwnerId : Y.Id) ? 3 : 1; }
 bool LoadMapRules(FString& Error);
 bool LoadMap(const FObject& Saved, FString& Error);
 FObject SaveMap() const;

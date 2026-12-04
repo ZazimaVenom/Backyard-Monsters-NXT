@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "balthazarShadow": {
+    "texture": "monsters/flyingshadow.png",
+    "pixelWidth": 31,
+    "pixelHeight": 20,
+    "size": [
+      31,
+      20
+    ],
+    "centerOffset": [
+      5.5,
+      20
+    ],
+    "source": "CreepBase shadowMC(-21,-16); SpriteData FUBAR(26,36)-pivot(15,10) + halfsize(15.5,10)"
+  },
+  "digParticles": {
+    "texture": "derived/inferno/effects/dig_particles.png",
+    "pixelWidth": 24,
+    "pixelHeight": 6,
+    "frameWidth": 8,
+    "frameHeight": 6,
+    "columns": 3,
+    "rows": 1,
+    "frames": 3,
+    "fps": 40,
+    "loop": true,
+    "pivotX": 5,
+    "pivotY": 5.1,
+    "sourceScale": 1,
+    "source": "ParticlesObject_CLIP2563 -> mcDot2562; EFFECTS.Dig/Burrow"
+  },
+  "spurtzBurn": {
+    "variants": [
+      {
+        "texture": "derived/inferno/effects/spurtz_burn_0.png",
+        "pixelWidth": 80,
+        "pixelHeight": 40
+      },
+      {
+        "texture": "derived/inferno/effects/spurtz_burn_1.png",
+        "pixelWidth": 80,
+        "pixelHeight": 40
+      },
+      {
+        "texture": "derived/inferno/effects/spurtz_burn_2.png",
+        "pixelWidth": 80,
+        "pixelHeight": 40
+      }
+    ],
+    "sourceChoiceFrames": [
+      -1,
+      0,
+      1,
+      2
+    ],
+    "sourceSize": [
+      80,
+      40
+    ],
+    "source": "Spurtz.deathSplat -> EFFECTS.Burn; -80 crop intentionally blank; ground mark retained locally within bounded yard cache."
+  },
+  "magma": {
+    "texture": "derived/effects/original/fireball.png",
+    "source": "FIREBALL constructor TYPE_MAGMA",
+    "sourceGlow": {
+      "color": 16748544,
+      "alpha": 1,
+      "blurX": 12,
+      "blurY": 12,
+      "strength": 6,
+      "quality": 1
+    },
+    "note": "Same original FIREBALL_CLIP pixels as ordinary fireball; native glow parity is separately documented."
+  },
+  "sourceFiles": {
+    "client/scripts/com/monsters/maproom_inferno/PushPin.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/maproom_inferno/PushPin.as",
+      "sha256": "7e063d792fe92207994fbcec5785f78643f2184bc5ff32bd8fff4bf976eba1be",
+      "bytes": 2316
+    },
+    "client/scripts/com/monsters/maproom_inferno/PlayerBase.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/maproom_inferno/PlayerBase.as",
+      "sha256": "c8402e1e338c841879501aaa466947743da9eff16fcbc019ba0ed588089214e5",
+      "bytes": 2719
+    },
+    "client/scripts/com/monsters/maproom_inferno/ForeignBase.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/maproom_inferno/ForeignBase.as",
+      "sha256": "80a58c61abf4d0c1642e591907b7b4745560d24d5bbdc43b1bab80dc2e758109",
+      "bytes": 7503
+    },
+    "client/scripts/com/monsters/maproom_inferno/WildMonsterBase.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/maproom_inferno/WildMonsterBase.as",
+      "sha256": "08815d06e2fc686cf083d4a42329f1794feafcdd93b35810f96bfdfeadaf9427",
+      "bytes": 7022
+    },
+    "client/scripts/com/monsters/maproom_inferno/MiniMap.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/maproom_inferno/MiniMap.as",
+      "sha256": "628266cd4ce1a7a8f9faeeb73c71afc316ac1ffc4e0c150545c41820969c3b8a",
+      "bytes": 8837
+    },
+    "client/scripts/com/monsters/maproom_inferno/PlayerLayer.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/maproom_inferno/PlayerLayer.as",
+      "sha256": "cb89e9e0c5ef0612096363a05789201ab8ad7f575ffc8bcc47a5180d9605a110",
+      "bytes": 16749
+    },
+    "client/scripts/com/monsters/maproom_inferno/views/MapView.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/maproom_inferno/views/MapView.as",
+      "sha256": "e17594b1f3ef8fa9d7144988c087404b40549f25c7c37ef6936b153baf6acee0",
+      "bytes": 12282
+    },
+    "client/scripts/EFFECTS.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/EFFECTS.as",
+      "sha256": "de3c5cfb2ab23c823f3f46eae0fd3d4a4e80c205ce6098a47fbd251a30bfe3c2",
+      "bytes": 11246
+    },
+    "client/scripts/FIREBALL.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/FIREBALL.as",
+      "sha256": "a2cd92f9ea1b51092f407bbe9936ef9779663a10ebafb25ce6bfd6239bd579ff",
+      "bytes": 14077
+    },
+    "client/scripts/SPRITES.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/SPRITES.as",
+      "sha256": "b9f309a94ffddbab922d499e911cdfd872aa70bdb4a6021f87c5ee9af42c1339",
+      "bytes": 20218
+    },
+    "client/scripts/com/monsters/display/SpriteData.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/display/SpriteData.as",
+      "sha256": "0cfcd578b439b9a2b5caf3d2a1904dd8c0f0627cfe1670ce02c39dfb58dee3b5",
+      "bytes": 1228
+    },
+    "client/scripts/com/monsters/monsters/creeps/inferno/Spurtz.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/monsters/creeps/inferno/Spurtz.as",
+      "sha256": "9648fcf43542218154230c0eb0317c25856e9788b3feab565255a8294800ac27",
+      "bytes": 765
+    },
+    "client/scripts/com/monsters/monsters/creeps/inferno/Sabnox.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/monsters/creeps/inferno/Sabnox.as",
+      "sha256": "c6e139bc54b7cb82e12861f300831b5fd96f3a7f5f0d32045ebf50752b07cff4",
+      "bytes": 1346
+    },
+    "client/scripts/com/monsters/monsters/MonsterBase.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/monsters/MonsterBase.as",
+      "sha256": "f8bd10187026024407b1ebd020102a9b9ac9f75612bedc427dbbc568359047e5",
+      "bytes": 52480
+    },
+    "client/scripts/com/monsters/monsters/creeps/CreepBase.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/monsters/creeps/CreepBase.as",
+      "sha256": "9b857d54d541e134d606f7d523fbd418aec4ac06f00f502bf21a108ced1449dc",
+      "bytes": 90786
+    },
+    "client/scripts/com/monsters/effects/particles/Particles.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/effects/particles/Particles.as",
+      "sha256": "cbc369018514d25c4b9317dc93fbaef4ef64250e71f8d46719f57345177854b5",
+      "bytes": 4798
+    },
+    "client/scripts/com/monsters/effects/particles/ParticlesObject.as": {
+      "file": "Original/InfernoFrontierArt/client/scripts/com/monsters/effects/particles/ParticlesObject.as",
+      "sha256": "0c98ede89c530616004160de4463512328ac2de7253914ec5c2de59dc142cb15",
+      "bytes": 2341
+    },
+    "client/scripts/_assets/assets.swf": {
+      "file": "Original/Store/client/scripts/_assets/assets.swf",
+      "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+      "bytes": 2242443,
+      "retained": "Shared original SWF; relevant decoded records included below."
+    }
+  },
+  "engineRenderingVerified": false
+}

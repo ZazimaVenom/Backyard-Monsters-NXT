@@ -43,4 +43,4 @@ Five native `BackyardMMO.Hatchery` tests are included for group capacity/paralle
 
 Map Room modes affect original Housing capacity: `BFOUNDATION.as:831–859` caps Housing at level six and Flinger at level four outside Map Room 3, while `HOUSING.as:67–69` also permits destroyed Housing capacity in Map Room 3. The later v0.2.0 update implements MR3 territory participation, while retaining existing Housing levels 1–10 and count-based army inventories; see `MAP_ROOM.md`. This update does not apply an isolated level-six cap or remove existing monsters; complete mode-specific parity remains deferred. See `BUILDING_LIFECYCLE.md`.
 
-Hatchery Control Center, premium Finish Now/overdrive, Map Room terrain hatching boosts, Inferno incubators and full original training tutorial are separate remaining systems. They are not represented as completed by these queue mechanics.
+The later **0.2.2** update adds the Hatchery Control Center, its shared queue and source-priced Finish Now; see `MONSTER_MANAGEMENT.md`. Overdrive/subscriptions, Map Room terrain hatching boosts, Inferno incubators and the full original training tutorial remain separate systems.

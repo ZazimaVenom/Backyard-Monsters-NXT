@@ -1,0 +1,83 @@
+{
+  "result": "PASS",
+  "assertions": 1923,
+  "subsystem_and_ascii_policy_assertions": 1785,
+  "utf16_policy_assertions": 138,
+  "behavioral_negative_controls": [
+    {
+      "name": "local-controller check",
+      "required_failure": "701: !F.Server.CanUseHostAdmin(&F.Host)"
+    },
+    {
+      "name": "bound reverse connection",
+      "required_failure": "705: !F.Server.CanUseHostAdmin(&F.Host)"
+    },
+    {
+      "name": "ban commit rollback",
+      "required_failure": "724: !F.Server.Accounts.FindChecked(F.Remote.AccountId).bBanned"
+    },
+    {
+      "name": "in-flight ban revalidation",
+      "required_failure": "761: !F.Server.FinishAuthentication(Request.ToSharedRef(),Id,Error)"
+    },
+    {
+      "name": "permission revocation before kick",
+      "required_failure": "726: !F.Server.AccountToConnection.Contains(F.Remote.AccountId)"
+    },
+    {
+      "name": "shutdown save failure",
+      "required_failure": "742: !Succeeded(F.Command(TEXT(\"save\")))"
+    },
+    {
+      "name": "private credential leak",
+      "required_failure": "713: !Payload.Contains(TEXT(\"PRIVATE-HASH-SENTINEL\"))"
+    },
+    {
+      "name": "bounded activity history",
+      "required_failure": "751: F.Server.AdminEvents.Num()==BYMHostAdmin::MaximumEvents"
+    }
+  ],
+  "native_property_negative_controls": 1,
+  "source_contract_checks": 26,
+  "production_subsystem_bodies": 17,
+  "scope": "Actual complete BYMHostAdmin policy/parser (narrow and UTF-16 adapters) and selected actual server subsystem bodies with explicit engine role, roster, time, SaveAccounts/world I/O, and controller close services. No Unreal build, native .sav I/O, actual socket close, native UI or live networking executed.",
+  "output": "1785 actual host-admin assertions passed\n138 UTF-16 policy assertions passed\n",
+  "inputs_changed_during_run": [],
+  "sha256": {
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHostAdmin.cpp": "0fd80b3d7d16671980b189288931afa460ae5d11f0505938435326b6e21d6630",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMPlayerController.cpp": "4f19c43776cc9370573312c9c432b1caff81402c0aaa6f6c266c510f5da8151b",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMServerSubsystem.cpp": "c768a4d969c80c84cde00e5005adf9c465cd0841422cb4aa049473bfbb43d721",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMAccountSaveGame.h": "6b8d31aeeb5ae57819835d61f73b1836217b0e955a09bfdfdbd0ad6c5d56d8b3",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMHostAdmin.h": "7f6f3d2f9907709dd75e5b3e120ed803cb04c8296cae2d5101f9820a966215d3",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMPlayerController.h": "f73e2bc4d4d97e75e453b4f1e8483b9c8b804fdecd0ef6e6567ac394ddef0c31",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMServerSubsystem.h": "9db0e6e3f73b0a424be6b08398037fb3a31975f216b2914bdf1f954ef70a1989",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMSettings.h": "188e30a1e5fe50d26935ca5e75f00376ac296a10a53e97d5110e5e23491b834f",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMSimulation.h": "e69ac9a1981c8ccef418a2943da35382789a5390d42568b0a2d4c69f689a5499",
+    "Tools/OfflineValidation/Adapters/Containers/StringConv.h": "51f1e4129fea54531a722aa41f273525d92f87937354761334a8bdd2e189189c",
+    "Tools/OfflineValidation/Adapters/CoreMinimal.h": "94a4610ab44ddc6112f7c1085fad49c53c3759324e56b7b2c4abc1e6c5a37b0c",
+    "Tools/OfflineValidation/Adapters/Dom/JsonObject.h": "e36fe0b996c44198824726721bf6f752a2f51a3e69d0cd3b48a1f960e9acfb8c",
+    "Tools/OfflineValidation/Adapters/Dom/JsonValue.h": "c4efc681ef394ee92b7202dff536792f240fc0ed0d26b903ef25d770e1626e8f",
+    "Tools/OfflineValidation/Adapters/Interfaces/IPluginManager.h": "d4e5fa810560000e5963a592f558c7085e4da414909f0847ab2e6e4922282bbf",
+    "Tools/OfflineValidation/Adapters/Math/IntRect.h": "b63c9839d435340d2af3b48d6518c5da09d9533518d5bb700bc6f2c8cd04f821",
+    "Tools/OfflineValidation/Adapters/Math/RandomStream.h": "8e771daaef1394cd4855ebbd02d947c55fab83337c610717ed548db1ce827209",
+    "Tools/OfflineValidation/Adapters/Misc/AutomationTest.h": "304f0c502674905c0bedf7126987bba52ea03c2f3e9a44cc62ba5bcead9b3a9b",
+    "Tools/OfflineValidation/Adapters/Misc/Compression.h": "56fe2b0deba1bb981cb2793308be09b40e61a2cd63838928a71c0a721ed86c04",
+    "Tools/OfflineValidation/Adapters/Misc/DateTime.h": "7e9682a72322f946c690e5da9340317078ff7967b406c52bd6931217db13b83d",
+    "Tools/OfflineValidation/Adapters/Misc/FileHelper.h": "f4cdb080b1b2c69a6a98d21e7497f5336ba58350d54b1713a21a38a260a001ce",
+    "Tools/OfflineValidation/Adapters/Misc/Guid.h": "b9ec81bf0a6cc75979ac02599830a1bc0be86497a2aefc3e4f39c5af55fb5f90",
+    "Tools/OfflineValidation/Adapters/Misc/Paths.h": "23b9542536a3aa95758c3581dcc3b3546b8a8e3e49d9af57d6818ceeec83bc8c",
+    "Tools/OfflineValidation/Adapters/Policies/CondensedJsonPrintPolicy.h": "33b8b291fdb4c7d3d493529cee9f263605c5b6eb0e53673f310fd8cc09368ad7",
+    "Tools/OfflineValidation/Adapters/Serialization/JsonReader.h": "33b8b291fdb4c7d3d493529cee9f263605c5b6eb0e53673f310fd8cc09368ad7",
+    "Tools/OfflineValidation/Adapters/Serialization/JsonSerializer.h": "4078368025bef1f7cc644505e7109f87a575a12832f47ff03170d656d85bae37",
+    "Tools/OfflineValidation/Adapters/Serialization/JsonWriter.h": "33b8b291fdb4c7d3d493529cee9f263605c5b6eb0e53673f310fd8cc09368ad7",
+    "Tools/OfflineValidation/Adapters/Templates/Function.h": "77450d1dac6693a597fa3ed0bdfbb12bcd03c63591cdb8f126e8fa5c2020d62b",
+    "Tools/OfflineValidation/HostAdminBackend/auth_tests.inl": "d453c4ab536f04f5697c2a8b120572299f77e4a1ab026d526447222aa001d160",
+    "Tools/OfflineValidation/HostAdminBackend/command_tests.inl": "615550e654979cac246be9e671d78ba1fc34185224b373b876d053d891232f55",
+    "Tools/OfflineValidation/HostAdminBackend/engine_services.h": "98d5797bc31cd77ec89c9eb5fe4a23e6e194041185c65a6d007f7eac766379f9",
+    "Tools/OfflineValidation/HostAdminBackend/grant_tests.inl": "c83169904177913bc0224e418e1b5d33ac1a69b2f7f5d424cb0c79047c4810a1",
+    "Tools/OfflineValidation/HostAdminBackend/policy_tests.inl": "f053095fc2408848a1b91424b9a4e1562cee04f0d0a64a6f0a3ec9d941873d51",
+    "Tools/OfflineValidation/HostAdminBackend/utf16_core.h": "bec74f3eb6f61fb6f7a6a0366bbffbf694ef4e4cf4ebf153e519f7eef16aea2a",
+    "Tools/OfflineValidation/HostAdminBackend/utf16_tests.cpp": "a91247bdf746664cc61a1aecf9e8065ad046208eaa104f704aaade8219e40d58",
+    "Tools/OfflineValidation/check_host_admin_backend.py": "1159c9fc5fd17de9b610aecd12bbb16cbbd09f644cca58ea9ca7ab6af97c03d4"
+  }
+}

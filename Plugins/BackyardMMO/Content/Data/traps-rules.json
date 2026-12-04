@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "sourceSimulationHz": 72,
+  "retargetTicks": 20,
+  "detonationDelayTicks": 1,
+  "sourcePixelsPerNativeCell": 20,
+  "traps": [
+    {
+      "buildingType": 24,
+      "name": "Booby Trap",
+      "description": "Invisible to the enemy until it is too late. Triggered when a Monster steps on it, deals large damage to a small area. Place close to buildings or use walls with gaps to group attackers into a small space.",
+      "damage": 1000,
+      "triggerRadius": 20,
+      "blastRadius": 50,
+      "groundDamageMultiplier": 1,
+      "airDamageMultiplier": 0,
+      "usesModifiableDamageProperty": true,
+      "receivesStrongholdTowerDamageBonus": false,
+      "triggerTypes": [],
+      "sourceInfernoTriggerTypes": [],
+      "cost": {
+        "twigs": 1000,
+        "pebbles": 1000,
+        "putty": 1000,
+        "goo": 0
+      },
+      "recycleRefundFraction": 0.5,
+      "recycleRefund": {
+        "twigs": 500,
+        "pebbles": 500,
+        "putty": 500,
+        "goo": 0
+      },
+      "buildSeconds": 5,
+      "requirements": [
+        [
+          14,
+          1,
+          2
+        ]
+      ],
+      "quantityByTownHall": [
+        0,
+        0,
+        8,
+        15,
+        20,
+        28,
+        35,
+        42,
+        50,
+        60,
+        75
+      ],
+      "sourceNominalSize": 50,
+      "placementPixels": 20,
+      "placementCells": 1,
+      "sourceLabelKeys": {
+        "name": "#b_boobytrap#",
+        "description": "boobytrap_desc"
+      }
+    },
+    {
+      "buildingType": 117,
+      "name": "Heavy Trap",
+      "description": "Invisible to enemies until it's too late, Heavy Traps use a specialized trigger that only fires when the most powerful monsters step on it, but cause splash damage to all nearby units.",
+      "damage": 10000,
+      "triggerRadius": 20,
+      "blastRadius": 90,
+      "groundDamageMultiplier": 1,
+      "airDamageMultiplier": 0.5,
+      "usesModifiableDamageProperty": false,
+      "receivesStrongholdTowerDamageBonus": false,
+      "triggerTypes": [
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "sourceInfernoTriggerTypes": [
+        "IC7",
+        "IC8"
+      ],
+      "cost": {
+        "twigs": 50000,
+        "pebbles": 50000,
+        "putty": 50000,
+        "goo": 0
+      },
+      "recycleRefundFraction": 0.5,
+      "recycleRefund": {
+        "twigs": 25000,
+        "pebbles": 25000,
+        "putty": 25000,
+        "goo": 0
+      },
+      "buildSeconds": 5,
+      "requirements": [
+        [
+          14,
+          1,
+          4
+        ]
+      ],
+      "quantityByTownHall": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        6,
+        8,
+        10,
+        12,
+        15,
+        18
+      ],
+      "sourceNominalSize": 90,
+      "placementPixels": 20,
+      "placementCells": 1,
+      "sourceLabelKeys": {
+        "name": "#b_heavytrap#",
+        "description": "heavytrap_desc"
+      }
+    }
+  ],
+  "combatRules": {
+    "initialScanIsImmediate": true,
+    "rangeUsesStrictIntegerSquaredDistance": true,
+    "falloffFormula": "damage / blastRadius * (blastRadius - sqrt(int(distanceSquared)) * 0.5)",
+    "queryOrigin": "Original building art anchor, transformed from ISO into Cartesian pixels; not placement footprint center.",
+    "groundTargetsIncludeInvisible": true,
+    "allTargetsMustBeAliveAndTargetable": true,
+    "blinkUntargetableIsImmune": true,
+    "burrowAndGroundCloakAreEligible": true,
+    "heavyAirSplashIncludesInvisible": false,
+    "defendingMonstersAreExcluded": true,
+    "heavyTriggerRestrictionDoesNotRestrictSplashVictims": true,
+    "hiddenOutsideOwnerBuildView": true,
+    "spentTrapExportedAsBuilding": false,
+    "spentTrapAutomaticallyRepaired": false,
+    "replacementRequiresPaidConstruction": true,
+    "catapultCanDamageTrap": false,
+    "blocksMonsterPathing": false,
+    "placementBlocksOverlap": true,
+    "contributesToMainBuildingVictoryCount": false,
+    "spentTrapRecycleRefund": false,
+    "recycleRefundClampedToStorage": true,
+    "unfinishedConstructionRefundFraction": 1,
+    "nativeScheduler": "A trap-specific 72Hz fractional accumulator runs inside the existing bounded host combat step. Trap scan/detonation substeps sample current step positions; global movement/contact is not upgraded to 72Hz physics. Private scan and pending detonation phases persist through saves.",
+    "sourceNoVictimEdgeCase": "Explode always reveals and sets health to zero, but the source only sets _fired when a victim is hit. Loading any zero-health building sets _fired. The native host uses one-way consumption for any completed detonation to prevent a free repeat blast after restart.",
+    "sourceModifierScope": "Booby Trap reads damageProperty through the damage getter; Heavy Trap uses raw source damage. TowerDamageBuff enumerates BTOWER, excluding both traps. Alliance Armament modifies BTRAP damageProperty by 1.25, effective only for Booby Trap; alliance systems are not added in this update.",
+    "scope": "Overworld Booby Trap and Heavy Trap. Source Inferno trigger IDs are retained evidence, not a new Inferno mode."
+  }
+}

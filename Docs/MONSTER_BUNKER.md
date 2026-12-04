@@ -69,7 +69,7 @@ References: `CreepBase.as:787–820,1034–1044,1122–1162`; `Targeting.DealLin
 
 Ordinary Bunker destruction removes all undispatched stock. Already dispatched defenders remain active in the battle; the source temporarily keeps only those dispatched counts (`BUILDING22.Destroyed:489–507`). A destroyed Bunker exports no garrison (`Export:683–704`). This prevents a later repair or reload from recreating the monsters that were lost with the building. Living defenders and dispatch state in an ongoing host battle require explicit native save state so a mid-battle reload cannot duplicate a release or casualty.
 
-Map Room 3 instead links individual `CreepInfo` records, applies a health threshold for release, and halves stored creature health on Bunker destruction. That mode, its ordinary-capacity differences, recovery, premium purchases, Juicer rewards, Inferno, Monster Lab anti-air powers and siege decoys remain distinct systems. This update must not claim those systems from the existence of the ordinary Bunker.
+Map Room 3 instead links individual `CreepInfo` records, applies a health threshold for release, and halves stored creature health on Bunker destruction. That mode, its ordinary-capacity differences, recovery, premium purchases, Inferno, Monster Lab anti-air powers and siege decoys remain distinct systems. The later **0.2.2** update adds ordinary Bunker-to-Juicer transfers and arrival-based Goo returns; see `MONSTER_MANAGEMENT.md`.
 
 ## Native implementation and migration
 

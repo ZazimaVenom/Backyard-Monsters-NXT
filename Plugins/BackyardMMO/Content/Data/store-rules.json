@@ -85,6 +85,17 @@
     ],
     "completedWorkBypassesWorkerArrival": true,
     "inventoryException": "Owned SP2/SP3 inventory may be consumed for any remaining time above 300 seconds; normal Shiny purchases require the full reduction duration",
+    "researchJobs": {
+      "lockerBuildingType": 8,
+      "academyBuildingType": 26,
+      "researchDeadlineSecondsRounding": "floor",
+      "lockerFinishDeadlineOffsetSeconds": 0,
+      "academyFinishDeadlineOffsetSeconds": 1,
+      "continuesDuringBuildingDamageOrWork": true,
+      "speedupGrantsXp": false,
+      "purchasedTimeReductionUsesSamePriceCurve": true,
+      "inventoryCouponsImplemented": false
+    },
     "sourceRepairReduction": "ceil(maxHealth / repairTimeRemaining) * reductionSeconds; SP1/SP4 finish repair",
     "boundaryChoice": "Use CalcCost free threshold <=300; the streamlined popup has an inconsistent <300 selector at exactly 300"
   },
@@ -1252,5 +1263,1669 @@
     "recycleReturnsToStorage": true,
     "storagePlacementChargesShiny": false
   },
-  "provenance": "Original/Store/provenance.json"
+  "provenance": "Original/Store/provenance.json",
+  "protectionRules": {
+    "codes": [
+      "PRO1",
+      "PRO2",
+      "PRO3"
+    ],
+    "homeYardOnly": true,
+    "stackFormula": "max(currentProtectionExpiry, now) + purchasedDuration",
+    "productExpiryFormula": "now + purchasedDuration",
+    "sameActiveCodeRebuy": false,
+    "differentCodesStackProtection": true,
+    "removedOnHostileAction": true,
+    "sourceProductExpiryCleanupMissing": true,
+    "serverBoundaryAdaptation": "NXT removes expired purchase records at equality and clears protection purchases when the player breaks protection.",
+    "serverMaximumStackSeconds": 31536000
+  },
+  "combatBoostRules": {
+    "codes": [
+      "MOD",
+      "MDOD",
+      "MSOD",
+      "TOD"
+    ],
+    "homeYardOnlyPurchase": true,
+    "sameActiveCodeRebuy": false,
+    "distinctMonsterEffectsCombine": true,
+    "monsterDamageMultiplier": 1.25,
+    "monsterDamageTakenMultiplier": 0.7,
+    "monsterMoveSpeedMultiplier": 1.5,
+    "monsterAttackDelayDivisor": 1.5,
+    "towerDamageMultiplier": 1.25,
+    "sourceInfoExcludedBuildingTypes": [
+      22
+    ],
+    "supportedTowerBuildingTypes": [
+      20,
+      21,
+      23,
+      25,
+      115,
+      118,
+      129,
+      130,
+      132,
+      136,
+      137
+    ],
+    "nativeExcludedBuildingTypes": [
+      22,
+      24,
+      117,
+      128,
+      138,
+      139,
+      140
+    ],
+    "monsterDefenseFormula": "damageTakenAfterExistingArmor * 0.7",
+    "monsterScope": [
+      "home defenders",
+      "deployed attacking monsters"
+    ],
+    "sourceTowerEffectActivation": "expiresAt >= currentTime",
+    "serverActiveCondition": "expiresAt > currentTime",
+    "sourceGlowColorCombination": "bitwise OR",
+    "sourceGlowBlurPixels": [
+      7,
+      7
+    ],
+    "sourceGlowStrength": 6,
+    "sourceGlowQuality": 1
+  },
+  "builderBoostRules": {
+    "code": "BST",
+    "durationMultiplier": 0.8,
+    "headStartFraction": 0.2,
+    "newJobsOnly": true,
+    "appliesTo": [
+      "construction",
+      "upgrade",
+      "fortification"
+    ],
+    "doesNotApplyTo": [
+      "existing jobs",
+      "repair",
+      "research",
+      "monster training",
+      "mushroom clearing"
+    ],
+    "sameActiveCodeRebuy": false,
+    "sourceDurationRounding": "truncate positive duration * 0.8 to integer seconds",
+    "workerArt": {
+      "texture": "monsters/worker.png",
+      "source": "server/public/assets/monsters/worker.png",
+      "sha256": "8357c61c2da3272555ce219c49aab91f1943cbe7bf560403c25d6f56468efbb4",
+      "bytes": 26637,
+      "textureWidth": 810,
+      "textureHeight": 54,
+      "frameWidth": 27,
+      "frameHeight": 27,
+      "directions": 30,
+      "normalRow": 0,
+      "boostedRow": 1,
+      "temporalAnimation": false,
+      "sourceHudNormalFrame": 1,
+      "sourceHudBoostedFrame": 2,
+      "sourceHudSymbol": "SWC_ALL_fla.workerIcon_433",
+      "sourceHudSymbolId": 133,
+      "hudNormalTexture": "source_client/shapes/130.png",
+      "hudBoostedTexture": "source_client/shapes/132.png",
+      "hudInputs": {
+        "source_client/shapes/130.png": {
+          "source": "client/shapes/130.png",
+          "frame": 1,
+          "depth": 1,
+          "shape": 130,
+          "sha256": "cb8e50e76af70e8c3b7c0e14b7378a6a7479e72ce8155115b6032e28f7a88f76",
+          "bytes": 1143,
+          "width": 28,
+          "height": 28
+        },
+        "source_client/shapes/132.png": {
+          "source": "client/shapes/132.png",
+          "frame": 2,
+          "depth": 1,
+          "shape": 132,
+          "sha256": "9e115a283aa3a85a0ad33e81089e51fd8e442dc0a7989feb745b950d8c08de12",
+          "bytes": 1284,
+          "width": 28,
+          "height": 28
+        }
+      }
+    }
+  },
+  "products": [
+    {
+      "code": "BR11",
+      "texture": "source_client/shapes/381.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 0,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 10,
+        "shape": 381,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "10% extra Twigs.",
+      "description": "Gives you 10% of your Twigs capacity taking your total Twigs to the updated amount.",
+      "nameTemplate": "{quantity} extra Twigs.",
+      "descriptionTemplate": "Gives you 10% of your Twigs capacity taking your total Twigs to {total}.",
+      "noRoomDescription": "You don't have room for 10% more Twigs, build or upgrade Silos.",
+      "resource": 0,
+      "resourceName": "Twigs",
+      "resourceNameKey": "#r_twigs#",
+      "mode": "fraction",
+      "fraction": 0.1
+    },
+    {
+      "code": "BR12",
+      "texture": "source_client/shapes/383.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 1,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 11,
+        "shape": 383,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "50% extra Twigs.",
+      "description": "Gives you 50% of your Twigs capacity taking your total Twigs to the updated amount.",
+      "nameTemplate": "{quantity} extra Twigs.",
+      "descriptionTemplate": "Gives you 50% of your Twigs capacity taking your total Twigs to {total}.",
+      "noRoomDescription": "You don't have room for 50% more Twigs, build or upgrade Silos.",
+      "resource": 0,
+      "resourceName": "Twigs",
+      "resourceNameKey": "#r_twigs#",
+      "mode": "fraction",
+      "fraction": 0.5
+    },
+    {
+      "code": "BR13",
+      "texture": "source_client/shapes/385.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 2,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 12,
+        "shape": 385,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "Fill your Twigs.",
+      "description": "Gives you enough extra Twigs which takes you to 100% capacity.",
+      "nameTemplate": "Fill your Twigs.",
+      "descriptionTemplate": "Gives you {quantity} extra Twigs which takes you to 100% capacity.",
+      "noRoomDescription": "You have all the Twigs you can hold, build or upgrade Silos.",
+      "resource": 0,
+      "resourceName": "Twigs",
+      "resourceNameKey": "#r_twigs#",
+      "mode": "fill",
+      "fraction": null
+    },
+    {
+      "code": "BR21",
+      "texture": "source_client/shapes/387.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 3,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 13,
+        "shape": 387,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "10% extra Pebbles.",
+      "description": "Gives you 10% of your Pebbles capacity taking your total Pebbles to the updated amount.",
+      "nameTemplate": "{quantity} extra Pebbles.",
+      "descriptionTemplate": "Gives you 10% of your Pebbles capacity taking your total Pebbles to {total}.",
+      "noRoomDescription": "You don't have room for 10% more Pebbles, build or upgrade Silos.",
+      "resource": 1,
+      "resourceName": "Pebbles",
+      "resourceNameKey": "#r_pebbles#",
+      "mode": "fraction",
+      "fraction": 0.1
+    },
+    {
+      "code": "BR22",
+      "texture": "source_client/shapes/389.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 4,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 14,
+        "shape": 389,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "50% extra Pebbles.",
+      "description": "Gives you 50% of your Pebbles capacity taking your total Pebbles to the updated amount.",
+      "nameTemplate": "{quantity} extra Pebbles.",
+      "descriptionTemplate": "Gives you 50% of your Pebbles capacity taking your total Pebbles to {total}.",
+      "noRoomDescription": "You don't have room for 50% more Pebbles, build or upgrade Silos.",
+      "resource": 1,
+      "resourceName": "Pebbles",
+      "resourceNameKey": "#r_pebbles#",
+      "mode": "fraction",
+      "fraction": 0.5
+    },
+    {
+      "code": "BR23",
+      "texture": "source_client/shapes/391.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 5,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 15,
+        "shape": 391,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "Fill your Pebbles.",
+      "description": "Gives you enough extra Pebbles which takes you to 100% capacity.",
+      "nameTemplate": "Fill your Pebbles.",
+      "descriptionTemplate": "Gives you {quantity} extra Pebbles which takes you to 100% capacity.",
+      "noRoomDescription": "You have all the Pebbles you can hold, build or upgrade Silos.",
+      "resource": 1,
+      "resourceName": "Pebbles",
+      "resourceNameKey": "#r_pebbles#",
+      "mode": "fill",
+      "fraction": null
+    },
+    {
+      "code": "BR31",
+      "texture": "source_client/shapes/393.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 6,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 16,
+        "shape": 393,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "10% extra Putty.",
+      "description": "Gives you 10% of your Putty capacity taking your total Putty to the updated amount.",
+      "nameTemplate": "{quantity} extra Putty.",
+      "descriptionTemplate": "Gives you 10% of your Putty capacity taking your total Putty to {total}.",
+      "noRoomDescription": "You don't have room for 10% more Putty, build or upgrade Silos.",
+      "resource": 2,
+      "resourceName": "Putty",
+      "resourceNameKey": "#r_putty#",
+      "mode": "fraction",
+      "fraction": 0.1
+    },
+    {
+      "code": "BR32",
+      "texture": "source_client/shapes/395.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 7,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 17,
+        "shape": 395,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "50% extra Putty.",
+      "description": "Gives you 50% of your Putty capacity taking your total Putty to the updated amount.",
+      "nameTemplate": "{quantity} extra Putty.",
+      "descriptionTemplate": "Gives you 50% of your Putty capacity taking your total Putty to {total}.",
+      "noRoomDescription": "You don't have room for 50% more Putty, build or upgrade Silos.",
+      "resource": 2,
+      "resourceName": "Putty",
+      "resourceNameKey": "#r_putty#",
+      "mode": "fraction",
+      "fraction": 0.5
+    },
+    {
+      "code": "BR33",
+      "texture": "source_client/shapes/397.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 8,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 18,
+        "shape": 397,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "Fill your Putty.",
+      "description": "Gives you enough extra Putty which takes you to 100% capacity.",
+      "nameTemplate": "Fill your Putty.",
+      "descriptionTemplate": "Gives you {quantity} extra Putty which takes you to 100% capacity.",
+      "noRoomDescription": "You have all the Putty you can hold, build or upgrade Silos.",
+      "resource": 2,
+      "resourceName": "Putty",
+      "resourceNameKey": "#r_putty#",
+      "mode": "fill",
+      "fraction": null
+    },
+    {
+      "code": "BR41",
+      "texture": "source_client/shapes/399.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 9,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 19,
+        "shape": 399,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "10% extra Goo.",
+      "description": "Gives you 10% of your Goo capacity taking your total Goo to the updated amount.",
+      "nameTemplate": "{quantity} extra Goo.",
+      "descriptionTemplate": "Gives you 10% of your Goo capacity taking your total Goo to {total}.",
+      "noRoomDescription": "You don't have room for 10% more Goo, build or upgrade Silos.",
+      "resource": 3,
+      "resourceName": "Goo",
+      "resourceNameKey": "#r_goo#",
+      "mode": "fraction",
+      "fraction": 0.1
+    },
+    {
+      "code": "BR42",
+      "texture": "source_client/shapes/401.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 10,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 20,
+        "shape": 401,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "50% extra Goo.",
+      "description": "Gives you 50% of your Goo capacity taking your total Goo to the updated amount.",
+      "nameTemplate": "{quantity} extra Goo.",
+      "descriptionTemplate": "Gives you 50% of your Goo capacity taking your total Goo to {total}.",
+      "noRoomDescription": "You don't have room for 50% more Goo, build or upgrade Silos.",
+      "resource": 3,
+      "resourceName": "Goo",
+      "resourceNameKey": "#r_goo#",
+      "mode": "fraction",
+      "fraction": 0.5
+    },
+    {
+      "code": "BR43",
+      "texture": "source_client/shapes/403.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 11,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 21,
+        "shape": 403,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "Fill your Goo.",
+      "description": "Gives you enough extra Goo which takes you to 100% capacity.",
+      "nameTemplate": "Fill your Goo.",
+      "descriptionTemplate": "Gives you {quantity} extra Goo which takes you to 100% capacity.",
+      "noRoomDescription": "You have all the Goo you can hold, build or upgrade Silos.",
+      "resource": 3,
+      "resourceName": "Goo",
+      "resourceNameKey": "#r_goo#",
+      "mode": "fill",
+      "fraction": null
+    },
+    {
+      "code": "HOD",
+      "texture": "source_client/shapes/405.png",
+      "categoryIndex": 2,
+      "category": "Speed-Ups",
+      "order": 6,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 23,
+        "shape": 405,
+        "depth": 2
+      },
+      "kind": "overdrive",
+      "name": "Hatchery Overdrive Stage 1",
+      "description": "Need to rebuild your monster army in a hurry? 4x the speed of all Hatcheries for 1 hour.",
+      "price": 30,
+      "durationSeconds": 3600,
+      "multiplier": 4,
+      "sourceTitleKey": "str_code_hod_title2",
+      "sourceDescriptionKey": "str_code_hod_body2",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 0
+    },
+    {
+      "code": "HOD2",
+      "texture": "source_client/shapes/407.png",
+      "categoryIndex": 2,
+      "category": "Speed-Ups",
+      "order": 7,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 24,
+        "shape": 407,
+        "depth": 2
+      },
+      "kind": "overdrive",
+      "name": "Hatchery Overdrive Stage 2",
+      "description": "6x the speed of all Hatcheries for 1 hour. Does not stack with other overdrives.",
+      "price": 50,
+      "durationSeconds": 3600,
+      "multiplier": 6,
+      "sourceTitleKey": "str_code_hod2_title2",
+      "sourceDescriptionKey": "str_code_hod2_body2",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 1
+    },
+    {
+      "code": "HOD3",
+      "texture": "source_client/shapes/409.png",
+      "categoryIndex": 2,
+      "category": "Speed-Ups",
+      "order": 8,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 25,
+        "shape": 409,
+        "depth": 2
+      },
+      "kind": "overdrive",
+      "name": "Hatchery Overdrive Stage 3",
+      "description": "10x the speed of all Hatcheries for 1 hour. Does not stack with other overdrives.",
+      "price": 100,
+      "durationSeconds": 3600,
+      "multiplier": 10,
+      "sourceTitleKey": "str_code_hod3_title2",
+      "sourceDescriptionKey": "str_code_hod3_body2",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 1
+    },
+    {
+      "code": "POD",
+      "texture": "source_client/shapes/366.png",
+      "categoryIndex": 2,
+      "category": "Speed-Ups",
+      "order": 4,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 40,
+        "shape": 366,
+        "depth": 2
+      },
+      "kind": "production",
+      "name": "Production Overdrive",
+      "description": "Double the production rate of all your harvesters for 12 hours.",
+      "price": 200,
+      "durationSeconds": 43200,
+      "multiplier": 2,
+      "sourceTitleKey": "store_pod_title",
+      "sourceDescriptionKey": "store_pod_desc",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 1
+    },
+    {
+      "code": "FIX",
+      "texture": "source_client/shapes/366.png",
+      "categoryIndex": 2,
+      "category": "Speed-Ups",
+      "order": 5,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 2,
+        "shape": 366,
+        "depth": 2
+      },
+      "kind": "repair",
+      "name": "Repair All Buildings",
+      "description": "Instantly repair the damaged buildings in this yard now (buildings under 5 minutes are still free).",
+      "descriptionTemplate": "Instantly repair the {count} damaged buildings in this yard now (buildings under 5 minutes are still free).",
+      "sourceTitleKey": "str_repairbdgs",
+      "sourceDescriptionKey": "desc_repairbdgs",
+      "sourceIncrementing": 1,
+      "sourceAnalytics": 1
+    },
+    {
+      "code": "PRO1",
+      "texture": "source_client/shapes/411.png",
+      "categoryIndex": 3,
+      "category": "Combat",
+      "order": 0,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 26,
+        "shape": 411,
+        "depth": 2
+      },
+      "kind": "protection",
+      "name": "Daily Protection",
+      "description": "Gives you 24 hours protection in this yard from Player and Wild Monster attacks. Removed if you attack anyone.",
+      "price": 32,
+      "durationSeconds": 86400,
+      "sourceTitleKey": "str_code_pro1_title2",
+      "sourceDescriptionKey": "str_code_pro1_body2",
+      "sourceDescription": "Gives you 24 hours protection in this yard from Player and Wild Monster attacks. Removed if you attack anyone.",
+      "sourceCatalogTitle": "+24 hours protection",
+      "sourceCatalogDescription": "Gives you 24 hours protection. Removed if you attack anyone.",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 0
+    },
+    {
+      "code": "PRO2",
+      "texture": "source_client/shapes/413.png",
+      "categoryIndex": 3,
+      "category": "Combat",
+      "order": 1,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 27,
+        "shape": 413,
+        "depth": 2
+      },
+      "kind": "protection",
+      "name": "Weekly Protection",
+      "description": "Gives you 7 days of protection in this yard from Player and Wild Monster attacks. Removed if you attack anyone.",
+      "price": 250,
+      "durationSeconds": 604800,
+      "sourceTitleKey": "str_code_pro2_title2",
+      "sourceDescriptionKey": "str_code_pro2_body2",
+      "sourceDescription": "Gives you 7 days of protection in this yard from Player and Wild Monster attacks. Removed if you attack anyone.",
+      "sourceCatalogTitle": "Holiday Protection",
+      "sourceCatalogDescription": "Gives you 7 days protection. Removed if you attack anyone.",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 0
+    },
+    {
+      "code": "PRO3",
+      "texture": "source_client/shapes/415.png",
+      "categoryIndex": 3,
+      "category": "Combat",
+      "order": 2,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 28,
+        "shape": 415,
+        "depth": 2
+      },
+      "kind": "protection",
+      "name": "Ultimate Protection",
+      "description": "Gives you 28 days of protection in this yard from Player and Wild Monster attacks. Removed if you attack anyone.",
+      "price": 1100,
+      "durationSeconds": 2419200,
+      "sourceTitleKey": "str_code_pro3_title2",
+      "sourceDescriptionKey": "str_code_pro3_body2",
+      "sourceDescription": "Gives you 28 days of protection in this yard from Player and Wild Monster attacks. Removed if you attack anyone.",
+      "sourceCatalogTitle": "Ultimate Protection",
+      "sourceCatalogDescription": "Gives you 28 days protection. Removed if you attack someone.",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 0
+    },
+    {
+      "code": "MOD",
+      "texture": "source_client/shapes/427.png",
+      "categoryIndex": 3,
+      "category": "Combat",
+      "order": 3,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 34,
+        "shape": 427,
+        "depth": 2
+      },
+      "kind": "combat",
+      "name": "Monster Dust",
+      "description": "CHOMP! This power-up increases the amount of damage your monsters inflict by 25% for 23 hours 30 minutes.",
+      "price": 500,
+      "durationSeconds": 84600,
+      "sourceTitleKey": "str_code_mod_title",
+      "sourceDescriptionKey": "str_code_mod_body",
+      "sourceDescription": "CHOMP! This power-up increases the amount of damage your monsters inflict by 25% for 24 hours. ",
+      "sourceCatalogTitle": "Monster Overdrive",
+      "sourceCatalogDescription": "Increase all your monsters damage by 25% for 1 hour",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 0,
+      "effectType": "monsterDamage",
+      "multiplier": 1.25,
+      "durationTextCorrection": "Actual server storeItems.du is 84600 seconds; active localization says 24 hours and obsolete catalog description says 1h.",
+      "sourceGlowColor": 13421568
+    },
+    {
+      "code": "MDOD",
+      "texture": "source_client/shapes/435.png",
+      "categoryIndex": 3,
+      "category": "Combat",
+      "order": 4,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 38,
+        "shape": 435,
+        "depth": 2
+      },
+      "kind": "combat",
+      "name": "Beast Mode",
+      "description": "Reduces damage inflicted to your monsters by 30% for 24 hours.",
+      "price": 500,
+      "durationSeconds": 86400,
+      "sourceTitleKey": "str_code_mdod_title",
+      "sourceDescriptionKey": "str_code_mdod_body",
+      "sourceDescription": "Reduces damage inflicted to your monsters by 30% for 24 hours.",
+      "sourceCatalogTitle": "Monster Defensive Buff",
+      "sourceCatalogDescription": " ",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 1,
+      "effectType": "monsterDefense",
+      "multiplier": 0.7,
+      "damageTakenMultiplier": 0.7,
+      "sourceGlowColor": 255
+    },
+    {
+      "code": "MSOD",
+      "texture": "source_client/shapes/433.png",
+      "categoryIndex": 3,
+      "category": "Combat",
+      "order": 5,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 37,
+        "shape": 433,
+        "depth": 2
+      },
+      "kind": "combat",
+      "name": "Hyper Speed",
+      "description": "Increases the speed of your monsters by 50% for 24 hours.",
+      "price": 500,
+      "durationSeconds": 86400,
+      "sourceTitleKey": "str_code_msod_title",
+      "sourceDescriptionKey": "str_code_msod_body",
+      "sourceDescription": "Increases the speed of your monsters by 50% for 24 hours.",
+      "sourceCatalogTitle": "Monster Speed Buff",
+      "sourceCatalogDescription": " ",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 1,
+      "effectType": "monsterSpeed",
+      "multiplier": 1.5,
+      "sourceGlowColor": 16711680
+    },
+    {
+      "code": "TOD",
+      "texture": "source_client/shapes/425.png",
+      "categoryIndex": 3,
+      "category": "Combat",
+      "order": 6,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 33,
+        "shape": 425,
+        "depth": 2
+      },
+      "kind": "combat",
+      "name": "Tower Overdrive",
+      "description": "BOOM! This power-up increases the amount of damage your defense towers inflict by 25% for 24 hours.",
+      "price": 600,
+      "durationSeconds": 86400,
+      "sourceTitleKey": "str_code_tod_title",
+      "sourceDescriptionKey": "str_code_tod_body",
+      "sourceDescription": "BOOM! This power-up increases the amount of damage your defense towers inflict by 25% for 24 hours.",
+      "sourceCatalogTitle": "Tower Overdrive",
+      "sourceCatalogDescription": "Increase all your towers damage by 25% for 24 hours",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 0,
+      "effectType": "towerDamage",
+      "multiplier": 1.25
+    },
+    {
+      "code": "BST",
+      "texture": "source_client/shapes/366.png",
+      "categoryIndex": 0,
+      "category": "Construction",
+      "order": 1,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 1,
+        "shape": 366,
+        "depth": 2
+      },
+      "kind": "tools",
+      "name": "Sharper Tools",
+      "description": "Upgrades started while this is active get a 20% head start (and your workers get hats).",
+      "price": 225,
+      "durationSeconds": 604800,
+      "sourceTitleKey": "str_code_bst_title2",
+      "sourceDescriptionKey": "str_code_bst_body2",
+      "sourceDescription": "Upgrades started while this is active get a 20% head start (and your workers get hats).",
+      "sourceCatalogTitle": "Sharper tools",
+      "sourceCatalogDescription": "Upgrades started while this is active get a 20% head start (your workers get yellow hats)",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 0,
+      "effectType": "builderBoost",
+      "multiplier": 0.8,
+      "durationMultiplier": 0.8
+    },
+    {
+      "code": "BR11I",
+      "texture": "source_client/shapes/437.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 0,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 49,
+        "shape": 437,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "10% extra Bone.",
+      "description": "Gives you 10% of your Bone capacity taking your total Bone to the updated amount.",
+      "nameTemplate": "{quantity} extra Bone.",
+      "descriptionTemplate": "Gives you 10% of your Bone capacity taking your total Bone to {total}.",
+      "noRoomDescription": "You don't have room for 10% more Bone, build or upgrade Silos.",
+      "resource": 0,
+      "resourceName": "Bone",
+      "resourceNameKey": "#r_bone#",
+      "mode": "fraction",
+      "fraction": 0.1,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR12I",
+      "texture": "source_client/shapes/439.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 1,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 50,
+        "shape": 439,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "50% extra Bone.",
+      "description": "Gives you 50% of your Bone capacity taking your total Bone to the updated amount.",
+      "nameTemplate": "{quantity} extra Bone.",
+      "descriptionTemplate": "Gives you 50% of your Bone capacity taking your total Bone to {total}.",
+      "noRoomDescription": "You don't have room for 50% more Bone, build or upgrade Silos.",
+      "resource": 0,
+      "resourceName": "Bone",
+      "resourceNameKey": "#r_bone#",
+      "mode": "fraction",
+      "fraction": 0.5,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR13I",
+      "texture": "source_client/shapes/441.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 2,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 51,
+        "shape": 441,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "Fill your Bone.",
+      "description": "Gives you enough extra Bone which takes you to 100% capacity.",
+      "nameTemplate": "Fill your Bone.",
+      "descriptionTemplate": "Gives you {quantity} extra Bone which takes you to 100% capacity.",
+      "noRoomDescription": "You have all the Bone you can hold, build or upgrade Silos.",
+      "resource": 0,
+      "resourceName": "Bone",
+      "resourceNameKey": "#r_bone#",
+      "mode": "fill",
+      "fraction": null,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR21I",
+      "texture": "source_client/shapes/443.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 3,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 52,
+        "shape": 443,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "10% extra Coal.",
+      "description": "Gives you 10% of your Coal capacity taking your total Coal to the updated amount.",
+      "nameTemplate": "{quantity} extra Coal.",
+      "descriptionTemplate": "Gives you 10% of your Coal capacity taking your total Coal to {total}.",
+      "noRoomDescription": "You don't have room for 10% more Coal, build or upgrade Silos.",
+      "resource": 1,
+      "resourceName": "Coal",
+      "resourceNameKey": "#r_coal#",
+      "mode": "fraction",
+      "fraction": 0.1,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR22I",
+      "texture": "source_client/shapes/445.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 4,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 53,
+        "shape": 445,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "50% extra Coal.",
+      "description": "Gives you 50% of your Coal capacity taking your total Coal to the updated amount.",
+      "nameTemplate": "{quantity} extra Coal.",
+      "descriptionTemplate": "Gives you 50% of your Coal capacity taking your total Coal to {total}.",
+      "noRoomDescription": "You don't have room for 50% more Coal, build or upgrade Silos.",
+      "resource": 1,
+      "resourceName": "Coal",
+      "resourceNameKey": "#r_coal#",
+      "mode": "fraction",
+      "fraction": 0.5,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR23I",
+      "texture": "source_client/shapes/447.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 5,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 54,
+        "shape": 447,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "Fill your Coal.",
+      "description": "Gives you enough extra Coal which takes you to 100% capacity.",
+      "nameTemplate": "Fill your Coal.",
+      "descriptionTemplate": "Gives you {quantity} extra Coal which takes you to 100% capacity.",
+      "noRoomDescription": "You have all the Coal you can hold, build or upgrade Silos.",
+      "resource": 1,
+      "resourceName": "Coal",
+      "resourceNameKey": "#r_coal#",
+      "mode": "fill",
+      "fraction": null,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR31I",
+      "texture": "source_client/shapes/449.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 6,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 55,
+        "shape": 449,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "10% extra Sulfur.",
+      "description": "Gives you 10% of your Sulfur capacity taking your total Sulfur to the updated amount.",
+      "nameTemplate": "{quantity} extra Sulfur.",
+      "descriptionTemplate": "Gives you 10% of your Sulfur capacity taking your total Sulfur to {total}.",
+      "noRoomDescription": "You don't have room for 10% more Sulfur, build or upgrade Silos.",
+      "resource": 2,
+      "resourceName": "Sulfur",
+      "resourceNameKey": "#r_sulfur#",
+      "mode": "fraction",
+      "fraction": 0.1,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR32I",
+      "texture": "source_client/shapes/451.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 7,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 56,
+        "shape": 451,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "50% extra Sulfur.",
+      "description": "Gives you 50% of your Sulfur capacity taking your total Sulfur to the updated amount.",
+      "nameTemplate": "{quantity} extra Sulfur.",
+      "descriptionTemplate": "Gives you 50% of your Sulfur capacity taking your total Sulfur to {total}.",
+      "noRoomDescription": "You don't have room for 50% more Sulfur, build or upgrade Silos.",
+      "resource": 2,
+      "resourceName": "Sulfur",
+      "resourceNameKey": "#r_sulfur#",
+      "mode": "fraction",
+      "fraction": 0.5,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR33I",
+      "texture": "source_client/shapes/453.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 8,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 57,
+        "shape": 453,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "Fill your Sulfur.",
+      "description": "Gives you enough extra Sulfur which takes you to 100% capacity.",
+      "nameTemplate": "Fill your Sulfur.",
+      "descriptionTemplate": "Gives you {quantity} extra Sulfur which takes you to 100% capacity.",
+      "noRoomDescription": "You have all the Sulfur you can hold, build or upgrade Silos.",
+      "resource": 2,
+      "resourceName": "Sulfur",
+      "resourceNameKey": "#r_sulfur#",
+      "mode": "fill",
+      "fraction": null,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR41I",
+      "texture": "source_client/shapes/455.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 9,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 58,
+        "shape": 455,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "10% extra Magma.",
+      "description": "Gives you 10% of your Magma capacity taking your total Magma to the updated amount.",
+      "nameTemplate": "{quantity} extra Magma.",
+      "descriptionTemplate": "Gives you 10% of your Magma capacity taking your total Magma to {total}.",
+      "noRoomDescription": "You don't have room for 10% more Magma, build or upgrade Silos.",
+      "resource": 3,
+      "resourceName": "Magma",
+      "resourceNameKey": "#r_magma#",
+      "mode": "fraction",
+      "fraction": 0.1,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR42I",
+      "texture": "source_client/shapes/457.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 10,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 59,
+        "shape": 457,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "50% extra Magma.",
+      "description": "Gives you 50% of your Magma capacity taking your total Magma to the updated amount.",
+      "nameTemplate": "{quantity} extra Magma.",
+      "descriptionTemplate": "Gives you 50% of your Magma capacity taking your total Magma to {total}.",
+      "noRoomDescription": "You don't have room for 50% more Magma, build or upgrade Silos.",
+      "resource": 3,
+      "resourceName": "Magma",
+      "resourceNameKey": "#r_magma#",
+      "mode": "fraction",
+      "fraction": 0.5,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "BR43I",
+      "texture": "source_client/shapes/459.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 11,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 60,
+        "shape": 459,
+        "depth": 2
+      },
+      "kind": "resource",
+      "name": "Fill your Magma.",
+      "description": "Gives you enough extra Magma which takes you to 100% capacity.",
+      "nameTemplate": "Fill your Magma.",
+      "descriptionTemplate": "Gives you {quantity} extra Magma which takes you to 100% capacity.",
+      "noRoomDescription": "You have all the Magma you can hold, build or upgrade Silos.",
+      "resource": 3,
+      "resourceName": "Magma",
+      "resourceNameKey": "#r_magma#",
+      "mode": "fill",
+      "fraction": null,
+      "resourceDomain": "inferno",
+      "requiresInfernoUnlock": true
+    },
+    {
+      "code": "HODI",
+      "texture": "source_client/shapes/461.png",
+      "categoryIndex": 2,
+      "category": "Speed-Ups",
+      "order": 5,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 62,
+        "shape": 461,
+        "depth": 2
+      },
+      "kind": "overdrive",
+      "name": "Incubator Overdrive Stage 1",
+      "description": "4x the speed of all Incubators for 1 hour. Does not stack with other overdrives.",
+      "price": 30,
+      "durationSeconds": 3600,
+      "multiplier": 4,
+      "sourceTitleKey": "str_code_hodi_title2",
+      "sourceDescriptionKey": "str_code_hodi_body2",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 0,
+      "yardDomain": "inferno"
+    },
+    {
+      "code": "HOD2I",
+      "texture": "source_client/shapes/463.png",
+      "categoryIndex": 2,
+      "category": "Speed-Ups",
+      "order": 6,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 63,
+        "shape": 463,
+        "depth": 2
+      },
+      "kind": "overdrive",
+      "name": "Incubator Overdrive Stage 2",
+      "description": "6x the speed of all Incubators for 1 hour. Does not stack with other overdrives.",
+      "price": 50,
+      "durationSeconds": 3600,
+      "multiplier": 6,
+      "sourceTitleKey": "str_code_hod2i_title2",
+      "sourceDescriptionKey": "str_code_hod2i_body2",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 1,
+      "yardDomain": "inferno"
+    },
+    {
+      "code": "HOD3I",
+      "texture": "source_client/shapes/465.png",
+      "categoryIndex": 2,
+      "category": "Speed-Ups",
+      "order": 7,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 64,
+        "shape": 465,
+        "depth": 2
+      },
+      "kind": "overdrive",
+      "name": "Incubator Overdrive Stage 3",
+      "description": "10x the speed of all Incubators for 1 hour. Does not stack with other overdrives.",
+      "price": 100,
+      "durationSeconds": 3600,
+      "multiplier": 10,
+      "sourceTitleKey": "str_code_hod3i_title2",
+      "sourceDescriptionKey": "str_code_hod3i_body2",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 1,
+      "yardDomain": "inferno"
+    },
+    {
+      "code": "TODI",
+      "texture": "source_client/shapes/471.png",
+      "categoryIndex": 3,
+      "category": "Combat",
+      "order": 3,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 72,
+        "shape": 471,
+        "depth": 2
+      },
+      "kind": "combat",
+      "name": "Tower Overdrive",
+      "description": "This power-up increases the amount of damage your defense towers inflict by 25% for 24 hours.",
+      "price": 600,
+      "durationSeconds": 86400,
+      "multiplier": 1.25,
+      "effectType": "towerDamage",
+      "yardDomain": "inferno",
+      "sourceTitleKey": "str_code_tod_title",
+      "sourceDescriptionKey": "todi_body",
+      "sourceIncrementing": 0,
+      "sourceAnalytics": 0
+    },
+    {
+      "code": "ENLI",
+      "texture": "source_client/shapes/379.png",
+      "categoryIndex": 0,
+      "category": "Construction",
+      "order": 0,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 48,
+        "shape": 379,
+        "depth": 2
+      },
+      "kind": "expansion",
+      "name": "More Yardage",
+      "description": "Increase the size of your yard by 10% to make room for more stuff.",
+      "prices": [
+        50,
+        100,
+        150,
+        200,
+        250
+      ],
+      "sourceTitleKey": "str_code_enl_title2",
+      "sourceDescriptionKey": "str_code_enl_body2",
+      "yardDomain": "inferno"
+    },
+    {
+      "code": "BIP",
+      "texture": "source_client/shapes/364.png",
+      "categoryIndex": 1,
+      "category": "Resources",
+      "order": 12,
+      "sourceIcon": {
+        "symbol": 476,
+        "frame": 8,
+        "shape": 364,
+        "depth": 2
+      },
+      "kind": "packing",
+      "name": "Improved Packing Skills",
+      "description": "Improves the capacity of all resources in your main yard by 10%.",
+      "prices": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500
+      ],
+      "sourceTitleKey": "str_code_bip_title",
+      "sourceDescriptionKey": "str_code_bip_body2",
+      "infernoDescription": "Improves the capacity of all resources in your Inferno yard by 10%.",
+      "sourceInfernoDescriptionKey": "str_code_bipi_body2"
+    }
+  ],
+  "infernoStoreRules": {
+    "grouping": [
+      [
+        "ENLI",
+        "BLK2I",
+        "BLK3I"
+      ],
+      [
+        "BR11I",
+        "BR12I",
+        "BR13I",
+        "BR21I",
+        "BR22I",
+        "BR23I",
+        "BR31I",
+        "BR32I",
+        "BR33I",
+        "BR41I",
+        "BR42I",
+        "BR43I",
+        "BIP"
+      ],
+      [
+        "SP1",
+        "SP2",
+        "SP3",
+        "SP4",
+        "FIX",
+        "HODI",
+        "HOD2I",
+        "HOD3I"
+      ],
+      [
+        "PRO1",
+        "PRO2",
+        "PRO3",
+        "TODI"
+      ]
+    ],
+    "resourceCodes": [
+      "BR11I",
+      "BR12I",
+      "BR13I",
+      "BR21I",
+      "BR22I",
+      "BR23I",
+      "BR31I",
+      "BR32I",
+      "BR33I",
+      "BR41I",
+      "BR42I",
+      "BR43I"
+    ],
+    "overdriveCodes": [
+      "HODI",
+      "HOD2I",
+      "HOD3I"
+    ],
+    "resourceNames": [
+      "Bone",
+      "Coal",
+      "Sulfur",
+      "Magma"
+    ],
+    "packingScope": "current owned yard",
+    "expansionMaximum": 5,
+    "resourceBundlesAccessibleFromSurfaceAfterUnlock": true,
+    "excludedMapRoom3Codes": [
+      "EXHI"
+    ]
+  },
+  "resourceBundleRules": {
+    "codes": [
+      "BR11",
+      "BR12",
+      "BR13",
+      "BR21",
+      "BR22",
+      "BR23",
+      "BR31",
+      "BR32",
+      "BR33",
+      "BR41",
+      "BR42",
+      "BR43"
+    ],
+    "resources": [
+      "Twigs",
+      "Pebbles",
+      "Putty",
+      "Goo"
+    ],
+    "fractions": [
+      0.1,
+      0.5
+    ],
+    "fractionAvailability": "current + capacity * fraction < capacity",
+    "fillAvailability": "capacity > current",
+    "fillQuantity": "capacity - current",
+    "priceFormula": "ceil(pow(sqrt(rawQuantity / 2), 0.75))",
+    "grantFormula": "ceil(rawQuantity)",
+    "xpFormula": "ceil(rawQuantity * 0.3)",
+    "priceAndXpUseUnroundedQuantity": true,
+    "homeYardOnly": true
+  },
+  "hatcheryOverdriveRules": {
+    "codes": [
+      "HOD",
+      "HOD2",
+      "HOD3"
+    ],
+    "priority": [
+      "HOD3",
+      "HOD2",
+      "HOD"
+    ],
+    "requiresHatchery": true,
+    "homeYardOnly": true,
+    "stacksMultipliers": false,
+    "sameTierRebuyWhileActive": false,
+    "scope": "all Hatcheries",
+    "sourceExpiredRecordCondition": "expiresAt < currentTime",
+    "sourceEffectCondition": "expiresAt - currentTime != 0",
+    "serverActiveCondition": "expiresAt > currentTime",
+    "boundaryAdaptation": "NXT removes an expired record at equality, where the source effect is already zero"
+  },
+  "productionOverdriveRules": {
+    "code": "POD",
+    "price": 200,
+    "durationSeconds": 43200,
+    "multiplier": 2,
+    "sameActiveRebuy": false,
+    "collectorEffect": "multiply completed batch value; retain production countdown",
+    "collectorCapacityStillApplies": true,
+    "animationMultiplier": 2,
+    "empireIncomeMultiplier": 2,
+    "displayedRateMultiplier": 2,
+    "sourceEffectActivation": "expiresAt > currentTime"
+  },
+  "instantRepairRules": {
+    "code": "FIX",
+    "quoteTargets": "currently repairing buildings",
+    "freeThresholdSeconds": 300,
+    "paidBuildingSurcharge": 10,
+    "priceFormula": "GetTimeCost(sum(repairTime where repairTime > 300)) + paidRepairCount * 10",
+    "purchaseTargets": "every damaged BFOUNDATION",
+    "purchaseEffect": "setHealth(maxHealth); Repaired()",
+    "requiresRepairingBuilding": true,
+    "placeholderPriceIgnored": true
+  },
+  "storeProductArt": {
+    "source": "client/scripts/_assets/assets.swf",
+    "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+    "symbol": "store_icon_CLIP",
+    "method": "Unmodified original exported middle-layer store shapes; native UI supplies its surrounding card.",
+    "inputs": {
+      "source_client/shapes/381.png": {
+        "sha256": "96f37815c353f811dacc2a94251941743559afb37ffe252d3e94c69b0b8492e5",
+        "bytes": 7893,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/381.png"
+      },
+      "source_client/shapes/383.png": {
+        "sha256": "c51bcc742f5454c12b6cd4056d5dbe29a2d62efb115e81f69f14abc310137d1f",
+        "bytes": 10409,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/383.png"
+      },
+      "source_client/shapes/385.png": {
+        "sha256": "1c66a1a74468ba709183a719575bf6e42bb3b56785dbd89a03b06d69251a95b8",
+        "bytes": 13205,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/385.png"
+      },
+      "source_client/shapes/387.png": {
+        "sha256": "0b67d312bed2973997108bbd67a177c4d970aaf67858b856218a64f22eb4cd8b",
+        "bytes": 4415,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/387.png"
+      },
+      "source_client/shapes/389.png": {
+        "sha256": "3b21c68a94cb48f0bd365b39a79778ab34b5b1a8efd4dc9df4ef8128e35d37c4",
+        "bytes": 4811,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/389.png"
+      },
+      "source_client/shapes/391.png": {
+        "sha256": "6d596710b2c7fe69ac946352cf12166e6fe0c93f0aafd02078ec0cd2aaeb7a76",
+        "bytes": 6227,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/391.png"
+      },
+      "source_client/shapes/393.png": {
+        "sha256": "d4eabfc1d4c8d7ca62cf1642c716d7c0700eda651f6d0d5a038f99d16bffec91",
+        "bytes": 7924,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/393.png"
+      },
+      "source_client/shapes/395.png": {
+        "sha256": "19ace78a0f866146b61972cccb6f7b090bfdaab46fc87a53c05fdb0905118498",
+        "bytes": 9380,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/395.png"
+      },
+      "source_client/shapes/397.png": {
+        "sha256": "1fe0738fa09b7b1d0ad35f3169ea83bcfa5f87d0842797c612ff1ba6d94f5df6",
+        "bytes": 11862,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/397.png"
+      },
+      "source_client/shapes/399.png": {
+        "sha256": "85ebd79f84c3a09f85461e750dcab27e8520de4e8a1f6d1567b113ebfa96ab86",
+        "bytes": 8115,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/399.png"
+      },
+      "source_client/shapes/401.png": {
+        "sha256": "7a12718766517922b3a39bec5bcdeac65664601951a71a242aed42d9f038b410",
+        "bytes": 10130,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/401.png"
+      },
+      "source_client/shapes/403.png": {
+        "sha256": "c3c8f23df83c383265b15acae6ac06e705fa29b9c69bad16b9fd2216454b5cfb",
+        "bytes": 13068,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/403.png"
+      },
+      "source_client/shapes/405.png": {
+        "sha256": "9ada71a663ca3d17805ebfa85367a9602eb3694eefc71168c99d7d142e33b17d",
+        "bytes": 15700,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/405.png"
+      },
+      "source_client/shapes/407.png": {
+        "sha256": "f79655e215dfa948ca4f73f9376642c6c257cad909caa434afcb39baec7658fc",
+        "bytes": 15818,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/407.png"
+      },
+      "source_client/shapes/409.png": {
+        "sha256": "f2cdc947b363f2f42d1219f98cdeea046675a251e6903853b033db66a14e9399",
+        "bytes": 15717,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/409.png"
+      },
+      "source_client/shapes/366.png": {
+        "sha256": "ebaebb221c66c20b9708cb9d9e1517a0a6ead5bf937ab30f027a6af427af0dd8",
+        "bytes": 8572,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/366.png"
+      },
+      "source_client/shapes/411.png": {
+        "sha256": "1e274df8f2eabadd43edc2f6a21de8670fa522ea2d8a6616b8ea9f6bde553979",
+        "bytes": 12202,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/411.png"
+      },
+      "source_client/shapes/413.png": {
+        "sha256": "671de4026f63c1c7d31f474357030c2a66a0099679bb646e2c096c14cb9b8e6c",
+        "bytes": 13779,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/413.png"
+      },
+      "source_client/shapes/415.png": {
+        "sha256": "b23eab039ce400c4faf44fdab2dbd5ec266170486d11622385706d8a02a67089",
+        "bytes": 14329,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/415.png"
+      },
+      "source_client/shapes/427.png": {
+        "sha256": "27c9ab020f5684157549d0cb4430240f279689c40b1161506cd7652c074a83a6",
+        "bytes": 15911,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/427.png"
+      },
+      "source_client/shapes/435.png": {
+        "sha256": "0164d725d4c9d3d7e8b0cd45d789a5bed3cfb68c90c09251fb182f5abb3d14f6",
+        "bytes": 15255,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/435.png"
+      },
+      "source_client/shapes/433.png": {
+        "sha256": "5527d2c5e50e6f426abcbb3210742cc5c26d95cbde9ce891661efba9dfdfeaa7",
+        "bytes": 15715,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/433.png"
+      },
+      "source_client/shapes/425.png": {
+        "sha256": "0285d90dc90d0d8b163cdd3e84730898264624c98962ad98aed64b3236ea4ff0",
+        "bytes": 15898,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/425.png"
+      },
+      "source_client/shapes/437.png": {
+        "sha256": "e35def262c03f2ac99aa1036ded7302202768febc42251a1cba0919565b78d93",
+        "bytes": 5878,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/437.png"
+      },
+      "source_client/shapes/439.png": {
+        "sha256": "0906ca105a2d8595f5a8364826e08fcdfae960038210f3dac43b332f082f13a5",
+        "bytes": 7684,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/439.png"
+      },
+      "source_client/shapes/441.png": {
+        "sha256": "ebd076037e1848bda276af0c21aae14003e6a3d145bb99413822df9fc8b8a0d5",
+        "bytes": 9528,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/441.png"
+      },
+      "source_client/shapes/443.png": {
+        "sha256": "04e7a2a6fae468b2db7aaba24a7120ad2d6ecbf69f5110ba3a97e4d0d25f7517",
+        "bytes": 3462,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/443.png"
+      },
+      "source_client/shapes/445.png": {
+        "sha256": "af54055b938d2912dedd84d9eff6effe67cd4a8b4a6a66362d241e6d88981b17",
+        "bytes": 4727,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/445.png"
+      },
+      "source_client/shapes/447.png": {
+        "sha256": "b9cba657c657140eba4e825e7cceb26bd4a0af0998a611326898349afa5f1f57",
+        "bytes": 5307,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/447.png"
+      },
+      "source_client/shapes/449.png": {
+        "sha256": "64f8e68788dbd290a11d573cba1afcfe41f8b3a01e2a44ea56d6549d58cfd319",
+        "bytes": 5389,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/449.png"
+      },
+      "source_client/shapes/451.png": {
+        "sha256": "ebc3410b47427fc583500980f316ca7fd7564afe2e906f8fd11c3b52a1138a1f",
+        "bytes": 8425,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/451.png"
+      },
+      "source_client/shapes/453.png": {
+        "sha256": "a964b7a6e6088a5f52104a269578a5109b4a7430c6fb80ffa6736dcfe17c0c4b",
+        "bytes": 9718,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/453.png"
+      },
+      "source_client/shapes/455.png": {
+        "sha256": "f824d9518c852092590b79d1d1fadd5eb0e73eb9339eb127d025d58097df4956",
+        "bytes": 6463,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/455.png"
+      },
+      "source_client/shapes/457.png": {
+        "sha256": "334c205e736bb2089e5e5b44763492cfc87a366780882e3764a4824872e65a93",
+        "bytes": 10407,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/457.png"
+      },
+      "source_client/shapes/459.png": {
+        "sha256": "1341c730a704f6ebfda76d9f608657927e432f848c643dd8641ca095a484eeb4",
+        "bytes": 13525,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/459.png"
+      },
+      "source_client/shapes/461.png": {
+        "sha256": "ee352ed2080c380b4a88421a345231812682aae8768175e56e12b852c45bbebd",
+        "bytes": 15206,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/461.png"
+      },
+      "source_client/shapes/463.png": {
+        "sha256": "c73f8b2b7fa7ebedeb89b18b4883dd442025dde820ae1a5c96c9c3cdd13d4c37",
+        "bytes": 15321,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/463.png"
+      },
+      "source_client/shapes/465.png": {
+        "sha256": "14d65091ce20045f9877a3c438f365d0a57a979317ce4c8e05e086d6a093a14a",
+        "bytes": 15456,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/465.png"
+      },
+      "source_client/shapes/471.png": {
+        "sha256": "9b0ba9976dd5ac1d5e4760368426b0570c61c4c66e5083521539a81254c7824d",
+        "bytes": 16175,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/471.png"
+      },
+      "source_client/shapes/379.png": {
+        "sha256": "cf547f5b739969a997cf593d47f4593a389785a0640fe5a9607799afa6c627bb",
+        "bytes": 13546,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/379.png"
+      },
+      "source_client/shapes/364.png": {
+        "sha256": "8661f0a6fa7bc1d80111b161c8ab0f89fc7ef169209e43e0f7b1b5e879f30363",
+        "bytes": 13583,
+        "width": 71,
+        "height": 71,
+        "source": "client/shapes/364.png"
+      }
+    }
+  }
 }

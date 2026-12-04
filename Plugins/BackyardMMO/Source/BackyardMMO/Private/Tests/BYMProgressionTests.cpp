@@ -20,6 +20,7 @@ namespace BYMProgressionTests
     {
         UBYMSettings* Settings = GetMutableDefault<UBYMSettings>();
         const int32 Bots = Settings->RivalBotCount;
+        const int32 BeginnerPercent = Settings->BeginnerRivalPercent;
         const int32 Starting = Settings->StartingResources;
         const int32 Cells = Settings->YardCells;
         const int32 StorageFloor = Settings->ResourceStorageFloor;
@@ -33,6 +34,8 @@ namespace BYMProgressionTests
         explicit FSettingsGuard(int32 BotCount = 0)
         {
             Settings->RivalBotCount = BotCount;
+            // This suite checks unrestricted rivals against ordinary player progression rules.
+            Settings->BeginnerRivalPercent = 0;
             Settings->StartingResources = 10000;
             Settings->YardCells = 100;
             Settings->ResourceStorageFloor = 100000;
@@ -47,6 +50,7 @@ namespace BYMProgressionTests
         ~FSettingsGuard()
         {
             Settings->RivalBotCount = Bots;
+            Settings->BeginnerRivalPercent = BeginnerPercent;
             Settings->StartingResources = Starting;
             Settings->YardCells = Cells;
             Settings->ResourceStorageFloor = StorageFloor;
@@ -458,14 +462,14 @@ bool FBYMMonsterProgressionSaveTest::RunTest(const FString& Parameters)
     Child(SavedYard(BadDeadline, Player), TEXT("monsterUnlock"))->SetNumberField(TEXT("readyAt"), StartTime - 1);
     FBYMSimulation Deadline;
     TestFalse(TEXT("An unlock deadline preceding its start is rejected"), Deadline.Initialize(BadDeadline, Error));
-    for (const TCHAR* Type : { TEXT("C15"), TEXT("C200") })
+    for (const TCHAR* Type : { TEXT("C16"), TEXT("C200") })
     {
         FObject UnsupportedJobSave = Original.Serialize();
         const FObject Job = Child(SavedYard(UnsupportedJobSave, Player), TEXT("monsterUnlock"));
-        const bool bHealer = FString(Type) == TEXT("C15");
+        const bool bHealer = FString(Type) == TEXT("C16");
         Job->SetStringField(TEXT("type"), Type);
-        Job->SetNumberField(TEXT("puttyPaid"), bHealer ? 6192000 : 0);
-        Job->SetNumberField(TEXT("readyAt"), StartTime + (bHealer ? 216000.0 : 1.0));
+        Job->SetNumberField(TEXT("puttyPaid"), bHealer ? 384000 : 0);
+        Job->SetNumberField(TEXT("readyAt"), StartTime + (bHealer ? 129600.0 : 1.0));
         FBYMSimulation UnsupportedJob;
         TestFalse(FString(TEXT("An unavailable species cannot gain a persisted unlock job: ")) + Type,
             UnsupportedJob.Initialize(UnsupportedJobSave, Error));

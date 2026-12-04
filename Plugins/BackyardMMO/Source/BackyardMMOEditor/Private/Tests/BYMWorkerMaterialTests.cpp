@@ -13,15 +13,15 @@
 
 namespace BYMWorkerMaterialTests
 {
-    FString Snapshot(double FacingX,double FacingY,bool bMoving=false,bool bOwn=true)
+    FString Snapshot(double FacingX,double FacingY,bool bMoving=false,bool bOwn=true,double ToolsExpiresAt=0.)
     {
         return FString::Printf(TEXT("{\"selfId\":\"%s\",\"now\":100,\"rules\":{\"baseYardCells\":40,\"cellSize\":100},")
             TEXT("\"yard\":{\"id\":\"worker-yard\",\"minX\":-3,\"minY\":-2,\"width\":55,\"height\":44,")
             TEXT("\"buildings\":[{\"id\":\"edge-decoration\",\"type\":55,\"level\":1,\"x\":-3,\"y\":0,\"size\":1,\"hp\":100,\"maxHp\":100}],\"residentRoster\":[],")
-            TEXT("\"workers\":{\"total\":1,\"entries\":[{\"id\":\"worker-0\",\"x\":2,\"y\":2,\"facingX\":%.12f,\"facingY\":%.12f,")
+            TEXT("\"workers\":{\"total\":1,\"toolsExpiresAt\":%.12f,\"entries\":[{\"id\":\"worker-0\",\"x\":2,\"y\":2,\"facingX\":%.12f,\"facingY\":%.12f,")
             TEXT("\"state\":\"%s\",\"startedAt\":100,\"route\":%s}]},")
             TEXT("\"economy\":{\"mushrooms\":[{\"id\":\"mushroom-0\",\"x\":-5,\"y\":5,\"frame\":1,\"picking\":false}]}}}"),
-            bOwn?TEXT("worker-yard"):TEXT("visitor"),FacingX,FacingY,bMoving?TEXT("walking"):TEXT("idle"),
+            bOwn?TEXT("worker-yard"):TEXT("visitor"),ToolsExpiresAt,FacingX,FacingY,bMoving?TEXT("walking"):TEXT("idle"),
             bMoving?TEXT("[{\"x\":2,\"y\":2,\"at\":0,\"hop\":false},{\"x\":4,\"y\":2,\"at\":2,\"hop\":false}]"):TEXT("[]"));
     }
     TArray<UMaterialInstanceDynamic*> Materials(ABYMBoard& Board,UTexture2D* Texture,bool& bCustomDepth)
@@ -77,6 +77,17 @@ namespace BYMWorkerMaterialTests
             Board->Tick(.2f);
             TestTrue(TEXT("A held source pose never cycles facing frames"),Found[0]->K2_GetVectorParameterValue(TEXT("UVOffset")).Equals(UV,.00001f));
         }
+        Board->ApplySnapshot(Snapshot(1,0,false,true,101.));
+        auto Boosted=Materials(*Board,Worker,CustomDepth);
+        if(!TestEqual(TEXT("Sharper Tools reuses the single original worker sheet"),Boosted.Num(),1))return false;
+        TestTrue(TEXT("Sharper Tools selects original yellow-hat row one"),FMath::IsNearlyEqual(static_cast<double>(Boosted[0]->K2_GetVectorParameterValue(TEXT("UVOffset")).G),27.5/54.,.00001));
+        Board->Tick(1.1f);
+        TestTrue(TEXT("Expired Sharper Tools returns to normal row without a new snapshot"),FMath::IsNearlyEqual(static_cast<double>(Boosted[0]->K2_GetVectorParameterValue(TEXT("UVOffset")).G),.5/54.,.00001));
+        Board->ApplySnapshot(Snapshot(1,0,false,false,0.));
+        Boosted=Materials(*Board,Worker,CustomDepth);
+        if(!TestEqual(TEXT("Viewed yard retains its own worker presentation"),Boosted.Num(),1))return false;
+        TestTrue(TEXT("Owner's previous boost cannot color another yard"),FMath::IsNearlyEqual(static_cast<double>(Boosted[0]->K2_GetVectorParameterValue(TEXT("UVOffset")).G),.5/54.,.00001));
+        Board->ApplySnapshot(Snapshot(1,0));
         TestEqual(TEXT("Mushroom top is its original variant"),Materials(*Board,Top,CustomDepth).Num(),1);
         TestEqual(TEXT("Mushroom has independent alpha shadow"),Materials(*Board,Shadow,CustomDepth).Num(),1);
         TestEqual(TEXT("Build-mode boundary has four source lines and four underlays"),Materials(*Board,Line,CustomDepth).Num(),8);

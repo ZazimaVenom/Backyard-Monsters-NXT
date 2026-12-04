@@ -60,7 +60,7 @@ try {
             Write-Host 'Give everyone the entire Windows output folder. The same game can Host & Play or Join.'
         } elseif ($Action -eq 'Tests') {
             $reports = Join-Path $projectRoot ('TestResults\{0:yyyyMMdd-HHmmss}-{1}' -f (Get-Date),([Guid]::NewGuid().ToString('N').Substring(0,8)))
-            & $editorCmd $projectFile '-ExecCmds=Automation RunTests BackyardMMO' '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$reports" '-unattended' '-nop4' '-NullRHI' '-nosound' '-stdout' '-FullStdOutLogOutput'
+            & $editorCmd $projectFile '-ExecCmds=Automation RunTests BackyardMMO+BackyardMonstersNXT' '-TestExit=Automation Test Queue Empty' "-ReportExportPath=$reports" '-unattended' '-nop4' '-NullRHI' '-nosound' '-stdout' '-FullStdOutLogOutput'
             if ($LASTEXITCODE -ne 0) { throw "Unreal automation process failed (exit $LASTEXITCODE)." }
             $reportFile = Join-Path $reports 'index.json'
             if (-not (Test-Path -LiteralPath $reportFile)) { throw 'Automation did not produce its JSON report. Tests are not verified.' }
@@ -69,7 +69,7 @@ try {
             $testSourceRoot = Join-Path $projectRoot 'Plugins\BackyardMMO\Source'
             $expectedTests = @(Get-ChildItem -LiteralPath $testSourceRoot -Recurse -File -Filter '*.cpp' | Select-String -Pattern 'IMPLEMENT_SIMPLE_AUTOMATION_TEST\(').Count
             if ($expectedTests -lt 1) { throw 'The native test source inventory is missing. Tests are not verified.' }
-            if ($report.failed -gt 0 -or $report.succeeded -lt $expectedTests) { throw "Unreal automation failed or did not run all $expectedTests BackyardMMO tests. Inspect TestResults." }
+            if ($report.failed -gt 0 -or $report.succeeded -lt $expectedTests) { throw "Unreal automation failed or did not run all $expectedTests Backyard Monsters NXT tests. Inspect TestResults." }
             foreach ($pendingField in @('inProcess','notRun')) {
                 if (($report.PSObject.Properties.Name -contains $pendingField) -and $report.$pendingField -gt 0) { throw 'Unreal automation did not finish all selected tests. Inspect TestResults.' }
             }

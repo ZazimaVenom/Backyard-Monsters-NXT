@@ -14753,6 +14753,46 @@
       "mode": "RGBA"
     },
     {
+      "source": "derived/buildings/animations/9_L1_normal.png",
+      "sha256": "ca58c64610871a544a6ba81527defc3913462328b92ceabac8853de656fb9d0c",
+      "bytes": 186331,
+      "objectPath": "/BackyardMMO/Art/derived/buildings/animations/T_9_L1_normal.T_9_L1_normal",
+      "importable": true,
+      "width": 792,
+      "height": 588,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/buildings/champions/114_L1_open.png",
+      "sha256": "b16434cac49d925952a3e06fcdbb7ec5f57e5fb8bc7172a6bfd87b194e2cb7bc",
+      "bytes": 30166,
+      "objectPath": "/BackyardMMO/Art/derived/buildings/champions/T_114_L1_open.T_114_L1_open",
+      "importable": true,
+      "width": 287,
+      "height": 166,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/buildings/chaos/133_base.png",
+      "sha256": "8e48b67db4292510256f4dbdf8878bad536bdaaec9c09edc6904025f9c340c0b",
+      "bytes": 36372,
+      "objectPath": "/BackyardMMO/Art/derived/buildings/chaos/T_133_base.T_133_base",
+      "importable": true,
+      "width": 217,
+      "height": 125,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/buildings/chaos/134_base.png",
+      "sha256": "2c22ab98768de777b52c89a676e61892207a2c9fcb459172452541d577bc6801",
+      "bytes": 26735,
+      "objectPath": "/BackyardMMO/Art/derived/buildings/chaos/T_134_base.T_134_base",
+      "importable": true,
+      "width": 207,
+      "height": 156,
+      "mode": "RGBA"
+    },
+    {
       "source": "derived/buildings/composites/100_L1_normal.png",
       "sha256": "ed4c07d56cc3c86b9a4d0432faab4a6791501e0454754cad4293f24327b7e93c",
       "bytes": 13899,
@@ -22303,6 +22343,46 @@
       "mode": "RGBA"
     },
     {
+      "source": "derived/buildings/lab/116_base.png",
+      "sha256": "1a0308eb3fef74297988c3335fbe17bc7c28de69100841643a0dd4c302908e37",
+      "bytes": 21343,
+      "objectPath": "/BackyardMMO/Art/derived/buildings/lab/T_116_base.T_116_base",
+      "importable": true,
+      "width": 196,
+      "height": 173,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/buildings/railgun/118_base.png",
+      "sha256": "a7991aea56cd8fd38e167f2dcd854eeb679ef7fb21f7180e077c1b4afaec2eda",
+      "bytes": 5491,
+      "objectPath": "/BackyardMMO/Art/derived/buildings/railgun/T_118_base.T_118_base",
+      "importable": true,
+      "width": 90,
+      "height": 53,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/buildings/railgun/118_base_damaged.png",
+      "sha256": "19a81cd53830d2f6b2c863cd6aad56b008f6bfdd5cc478f210e12fe59542f0e7",
+      "bytes": 5397,
+      "objectPath": "/BackyardMMO/Art/derived/buildings/railgun/T_118_base_damaged.T_118_base_damaged",
+      "importable": true,
+      "width": 90,
+      "height": 53,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/effects/lab/venom.png",
+      "sha256": "f0d05802f4ece9e5ba9e07e85355ad3f47603093dce79566b409b9640c27d567",
+      "bytes": 1031,
+      "objectPath": "/BackyardMMO/Art/derived/effects/lab/venom.venom",
+      "importable": true,
+      "width": 16,
+      "height": 26,
+      "mode": "RGBA"
+    },
+    {
       "source": "derived/effects/original/cannonball.png",
       "sha256": "bfe4edecccf0afbbb2391c4073ad3bf26ec4389e3306c8390d6a91e2e53fbd07",
       "bytes": 245,
@@ -22370,6 +22450,1346 @@
       "importable": true,
       "width": 1,
       "height": 1,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/113_art1_damaged.png",
+      "sha256": "68e0369411a42f0391bd157e4fed177474a042d88d23da93edc6253646bd55e9",
+      "bytes": 13681,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_113_art1_damaged.T_113_art1_damaged",
+      "importable": true,
+      "width": 132,
+      "height": 149,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/113_art1_normal.png",
+      "sha256": "9522aef033681e3753e4a509ab68ac4521d3a137d5291f8e9aff872214f563b5",
+      "bytes": 13147,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_113_art1_normal.T_113_art1_normal",
+      "importable": true,
+      "width": 132,
+      "height": 146,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/119_art1_damaged.png",
+      "sha256": "e63ace908b261e42913777a01fd907927d0b651f8b61fff511066a925f376686",
+      "bytes": 26549,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_119_art1_damaged.T_119_art1_damaged",
+      "importable": true,
+      "width": 194,
+      "height": 135,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/119_art1_destroyed.png",
+      "sha256": "5aff6845423654249209d792b8115b8ddd5b0830097ae36f06abd20660f99849",
+      "bytes": 28228,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_119_art1_destroyed.T_119_art1_destroyed",
+      "importable": true,
+      "width": 200,
+      "height": 144,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/119_art1_normal.png",
+      "sha256": "8ff541bfc70f95f1b9b38730b232b977bff31ef7aa6df537bde3e3c7c1de8016",
+      "bytes": 28760,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_119_art1_normal.T_119_art1_normal",
+      "importable": true,
+      "width": 194,
+      "height": 144,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/127_art1_normal.png",
+      "sha256": "c366bc1053de7aa098e6aa09107390ee9a9ed376272c04f7b6d82fd05d684c07",
+      "bytes": 24003,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_127_art1_normal.T_127_art1_normal",
+      "importable": true,
+      "width": 216,
+      "height": 135,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/127_art2_normal.png",
+      "sha256": "492aa79272711cfa170964760e9bf637cc4ff55c3cfd3e2663a3297d92224884",
+      "bytes": 48145,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_127_art2_normal.T_127_art2_normal",
+      "importable": true,
+      "width": 266,
+      "height": 170,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/127_art3_normal.png",
+      "sha256": "80a29e830080b4eda6309cc50da4c4bbb3321cba092d7314207ddd53b36d389b",
+      "bytes": 62533,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_127_art3_normal.T_127_art3_normal",
+      "importable": true,
+      "width": 311,
+      "height": 214,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/127_art4_normal.png",
+      "sha256": "9123eb80ea533195d17b836a9a77fe1b6f5a5a28bb92b79d2f9c2a74d067e608",
+      "bytes": 84373,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_127_art4_normal.T_127_art4_normal",
+      "importable": true,
+      "width": 342,
+      "height": 257,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/128_art1_damaged.png",
+      "sha256": "f8dd1c3539c3c5d12b20c57582454bbab33aa79255db09868f7fa054273ce5f9",
+      "bytes": 42547,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_128_art1_damaged.T_128_art1_damaged",
+      "importable": true,
+      "width": 250,
+      "height": 219,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/128_art1_destroyed.png",
+      "sha256": "971b3237b10a4138c7f5fd6faf89b75a984d0c7bcf86085118122f679d6ca3f6",
+      "bytes": 13902,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_128_art1_destroyed.T_128_art1_destroyed",
+      "importable": true,
+      "width": 212,
+      "height": 124,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/128_art1_normal.png",
+      "sha256": "10e61491a3cc0110cf7e3a5c4181fe635e214153a82401ac193ea029b23879d0",
+      "bytes": 42063,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_128_art1_normal.T_128_art1_normal",
+      "importable": true,
+      "width": 250,
+      "height": 205,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/129_art1_base.png",
+      "sha256": "7d65d8fd81375f63221cb76438f0f596e4c1865f1c615329005288554847ce93",
+      "bytes": 4113,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_129_art1_base.T_129_art1_base",
+      "importable": true,
+      "width": 154,
+      "height": 66,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/129_art1_damaged.png",
+      "sha256": "c4bac1673e0e9c3c7e518b42d74519518936499cb668d9f2a39fe5cc93dba203",
+      "bytes": 19528,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_129_art1_damaged.T_129_art1_damaged",
+      "importable": true,
+      "width": 154,
+      "height": 157,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/129_art1_damaged_base.png",
+      "sha256": "8f72c0ed602901a6b3c7827872ea709308d96543864f485f76ef4682b2472e68",
+      "bytes": 19299,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_129_art1_damaged_base.T_129_art1_damaged_base",
+      "importable": true,
+      "width": 154,
+      "height": 157,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/129_art1_destroyed.png",
+      "sha256": "ef6d5452770ea782367867ce3062b5f08642fbaff5c103bee68128b65ee70d00",
+      "bytes": 16430,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_129_art1_destroyed.T_129_art1_destroyed",
+      "importable": true,
+      "width": 154,
+      "height": 86,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/129_art1_normal.png",
+      "sha256": "b29a7962834e28a8cc844467dd20961215e165e0f3a82559722e04ac8a59cc0a",
+      "bytes": 14961,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_129_art1_normal.T_129_art1_normal",
+      "importable": true,
+      "width": 154,
+      "height": 158,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/130_art1_base.png",
+      "sha256": "b4adef9ad1c344fd51c0a4f34e7840181dd34c9a85f73cdb09e4abe6bbe91bfe",
+      "bytes": 8285,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_130_art1_base.T_130_art1_base",
+      "importable": true,
+      "width": 142,
+      "height": 70,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/130_art1_damaged.png",
+      "sha256": "ee2e590593ab7e7c5e1e64c469303eeb22e9f8e0bcfc0fcc4dad78250582a7ad",
+      "bytes": 13221,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_130_art1_damaged.T_130_art1_damaged",
+      "importable": true,
+      "width": 142,
+      "height": 134,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/130_art1_damaged_base.png",
+      "sha256": "4896b62bb75f81015a2ef29471b029fad4dd59c4efc8825add6dbda6a6627cc4",
+      "bytes": 8854,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_130_art1_damaged_base.T_130_art1_damaged_base",
+      "importable": true,
+      "width": 142,
+      "height": 70,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/130_art1_destroyed.png",
+      "sha256": "ab09906c064a125d34ad3e5004a223298d5101ecca426009c503b5e3aa6c7cf0",
+      "bytes": 15472,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_130_art1_destroyed.T_130_art1_destroyed",
+      "importable": true,
+      "width": 142,
+      "height": 70,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/130_art1_normal.png",
+      "sha256": "90f5cf0b34dc97f4e837e8fe20f5d30effb2cd8df7bf533c8f70284f48784204",
+      "bytes": 12543,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_130_art1_normal.T_130_art1_normal",
+      "importable": true,
+      "width": 142,
+      "height": 134,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/132_art1_base.png",
+      "sha256": "6bb670e7d22200e903617bc28aa344450ae46580f42f31d304105f317e7f36c2",
+      "bytes": 7732,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_132_art1_base.T_132_art1_base",
+      "importable": true,
+      "width": 107,
+      "height": 67,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/132_art1_damaged.png",
+      "sha256": "c2e248b6fbff80aebe91450d56b0ff97275061d1b013871435da5e88f5d81a37",
+      "bytes": 8785,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_132_art1_damaged.T_132_art1_damaged",
+      "importable": true,
+      "width": 104,
+      "height": 68,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/132_art1_destroyed.png",
+      "sha256": "ffd57cda2a1a2ea7e0130e61dabdf296c765e8d0a16efd0ecf3b5a3ad3b09822",
+      "bytes": 5446,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_132_art1_destroyed.T_132_art1_destroyed",
+      "importable": true,
+      "width": 72,
+      "height": 45,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/132_art1_normal.png",
+      "sha256": "a3dbff22c164a1e3dc84d6eb1e6125c465f06686915eb0c3d1a0e1fcffb4e65e",
+      "bytes": 10564,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_132_art1_normal.T_132_art1_normal",
+      "importable": true,
+      "width": 107,
+      "height": 108,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/133_art1_destroyed.png",
+      "sha256": "db0543bad24b5583c23f26dfbfe3543ccf54a26e76319da1e5f3224838347fad",
+      "bytes": 35105,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_133_art1_destroyed.T_133_art1_destroyed",
+      "importable": true,
+      "width": 153,
+      "height": 131,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/134_art1_destroyed.png",
+      "sha256": "e6481615bdf42d91263123832165b7274dcee1c70ee2bca0adf2f54daf294cfb",
+      "bytes": 32849,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_134_art1_destroyed.T_134_art1_destroyed",
+      "importable": true,
+      "width": 131,
+      "height": 124,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/13_art1_damaged.png",
+      "sha256": "61565d43b4814a1f13a482e522a04262b380a8c0286c4be75c7f9d23d91927a3",
+      "bytes": 20308,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_13_art1_damaged.T_13_art1_damaged",
+      "importable": true,
+      "width": 150,
+      "height": 102,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/13_art1_destroyed.png",
+      "sha256": "86bb1082977f0bc95c88c35e0b81b07eee9d485ebea7cf844cbefaced4fe53db",
+      "bytes": 12118,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_13_art1_destroyed.T_13_art1_destroyed",
+      "importable": true,
+      "width": 150,
+      "height": 65,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/13_art1_normal.png",
+      "sha256": "ebf4e9aaf75756cd9ed0075ad13d73ab3f82787cf51ba35f99076f7cff48d4c6",
+      "bytes": 19386,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_13_art1_normal.T_13_art1_normal",
+      "importable": true,
+      "width": 150,
+      "height": 126,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/14_art1_damaged.png",
+      "sha256": "f9585d16015ce673f5ffa6993069b91e6585a1b631325d644bed2620a3cc7a4c",
+      "bytes": 35215,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_14_art1_damaged.T_14_art1_damaged",
+      "importable": true,
+      "width": 175,
+      "height": 205,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/14_art1_destroyed.png",
+      "sha256": "d7e83e8941d7bc56b482751b0dbb9e77ee65fca193070bd9f6aff39d6730a7bc",
+      "bytes": 25311,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_14_art1_destroyed.T_14_art1_destroyed",
+      "importable": true,
+      "width": 175,
+      "height": 158,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/14_art1_normal.png",
+      "sha256": "fb0c51b43be3c39aef85294f46e4e2db955c70d73ba2f6dac084be5b6c2fdff8",
+      "bytes": 31290,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_14_art1_normal.T_14_art1_normal",
+      "importable": true,
+      "width": 175,
+      "height": 195,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/14_art2_damaged.png",
+      "sha256": "168c03735b684bfab8cabc9d078aa795ffc966a5c4dd468a12e200d9c96f1b99",
+      "bytes": 34217,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_14_art2_damaged.T_14_art2_damaged",
+      "importable": true,
+      "width": 175,
+      "height": 222,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/14_art2_destroyed.png",
+      "sha256": "30b5fc5d47dd648015e8d34ea5e1af262e791f1a119cb1f7fa9f19825636006c",
+      "bytes": 24352,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_14_art2_destroyed.T_14_art2_destroyed",
+      "importable": true,
+      "width": 175,
+      "height": 160,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/14_art2_normal.png",
+      "sha256": "c85370afb3b87e18998dcb681e73b995532a4d25dcff24d38e1144de52b20ca5",
+      "bytes": 33225,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_14_art2_normal.T_14_art2_normal",
+      "importable": true,
+      "width": 175,
+      "height": 213,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/14_art3_damaged.png",
+      "sha256": "717e2d9d0024a14e9a4a474aa6ec9ebaf5d1d3b985ef9d8c2cbd3322c33c5ba5",
+      "bytes": 38765,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_14_art3_damaged.T_14_art3_damaged",
+      "importable": true,
+      "width": 175,
+      "height": 227,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/14_art3_destroyed.png",
+      "sha256": "0bf8cc587b07e83ffd2be56f874302b1a56505523301d6a27a1d7efd93f27e4f",
+      "bytes": 30915,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_14_art3_destroyed.T_14_art3_destroyed",
+      "importable": true,
+      "width": 175,
+      "height": 180,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/14_art3_normal.png",
+      "sha256": "87ce4cf700c76dc0bd138383749d418dc641d0738906358d5ac3c0776f46b554",
+      "bytes": 37564,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_14_art3_normal.T_14_art3_normal",
+      "importable": true,
+      "width": 214,
+      "height": 205,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/17_art1_damaged.png",
+      "sha256": "fb884c71309e43d781b713e4b85a77fce364ec4d76162e7a8125757243000677",
+      "bytes": 4482,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_17_art1_damaged.T_17_art1_damaged",
+      "importable": true,
+      "width": 67,
+      "height": 41,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/17_art1_destroyed.png",
+      "sha256": "c0c0fe51867d4fc98f43a8aa2ec1bda90e2e8b8c40035e27b884461f7652a21c",
+      "bytes": 4068,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_17_art1_destroyed.T_17_art1_destroyed",
+      "importable": true,
+      "width": 67,
+      "height": 41,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/17_art1_normal.png",
+      "sha256": "36d589aa3d2315640093d3e75f94447ec47ce2ae1f81c6629487211f68c60ccf",
+      "bytes": 4608,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_17_art1_normal.T_17_art1_normal",
+      "importable": true,
+      "width": 67,
+      "height": 41,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/17_art2_damaged.png",
+      "sha256": "89be384fe470c497ccbdfb4901c6f7165c85d31479df9d5e540f7cd1b0d8f3a2",
+      "bytes": 3698,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_17_art2_damaged.T_17_art2_damaged",
+      "importable": true,
+      "width": 63,
+      "height": 43,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/17_art2_destroyed.png",
+      "sha256": "1e53ea19ad176bb0665e714c012ecf1feb91833b0812fe43d1f310c83ec864d7",
+      "bytes": 3317,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_17_art2_destroyed.T_17_art2_destroyed",
+      "importable": true,
+      "width": 63,
+      "height": 43,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/17_art2_normal.png",
+      "sha256": "e7edfb9a6ab0d95859c87a357827574a3d305da20c47027f8b44ab762d9b6394",
+      "bytes": 3859,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_17_art2_normal.T_17_art2_normal",
+      "importable": true,
+      "width": 63,
+      "height": 43,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/17_art3_damaged.png",
+      "sha256": "6e641739c426555b2ca09c3b2135c8bfc1aa9575e2e838b92254495907c7e3f1",
+      "bytes": 5722,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_17_art3_damaged.T_17_art3_damaged",
+      "importable": true,
+      "width": 63,
+      "height": 61,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/17_art3_destroyed.png",
+      "sha256": "bf31567ee29c0b5e99e38308fceb5c4afce98345e887af9964b927e6ecdd883d",
+      "bytes": 3652,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_17_art3_destroyed.T_17_art3_destroyed",
+      "importable": true,
+      "width": 63,
+      "height": 42,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/17_art3_normal.png",
+      "sha256": "c6608816f78c7a260579742adc3e00d4f7d3e77a6f408583980670492c76cab4",
+      "bytes": 5130,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_17_art3_normal.T_17_art3_normal",
+      "importable": true,
+      "width": 63,
+      "height": 61,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/1_art1_base.png",
+      "sha256": "97fdd33cbcf5b6774ba4a3a0dc90a4851aec8f41997e00f5620806b5996c08bd",
+      "bytes": 9542,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_1_art1_base.T_1_art1_base",
+      "importable": true,
+      "width": 100,
+      "height": 112,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/1_art1_damaged.png",
+      "sha256": "4f74a51670b9e0b87c902713cca45656dc7c6a9e4543470ff8b3505fc5496bbc",
+      "bytes": 15355,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_1_art1_damaged.T_1_art1_damaged",
+      "importable": true,
+      "width": 100,
+      "height": 104,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/1_art1_destroyed.png",
+      "sha256": "455b90cc6bff5da18aa40d029a9f88343af92e390f614e9fd234e45dfe55bf8d",
+      "bytes": 10535,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_1_art1_destroyed.T_1_art1_destroyed",
+      "importable": true,
+      "width": 100,
+      "height": 60,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/1_art1_normal.png",
+      "sha256": "6d11ec2d1ed1a0e3c58c17be2849b59febea312e31c446457400f5b2c4ea246d",
+      "bytes": 14782,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_1_art1_normal.T_1_art1_normal",
+      "importable": true,
+      "width": 100,
+      "height": 112,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/1_art3_base.png",
+      "sha256": "165cc87dd54abdfa507d673387eeb9370b8c6dc11a2cb01742ce2166c006ee9c",
+      "bytes": 6558,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_1_art3_base.T_1_art3_base",
+      "importable": true,
+      "width": 105,
+      "height": 80,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/1_art3_damaged.png",
+      "sha256": "e33d54b0c4aee56e65690d2f26b893707ef28c08ed854fe11788e02a34e056f8",
+      "bytes": 9698,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_1_art3_damaged.T_1_art3_damaged",
+      "importable": true,
+      "width": 85,
+      "height": 88,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/1_art3_destroyed.png",
+      "sha256": "cdbc6c05dcd13bfad36bdf8a148934bc69944b12ac88b55a1a15c67ed437af1c",
+      "bytes": 7174,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_1_art3_destroyed.T_1_art3_destroyed",
+      "importable": true,
+      "width": 96,
+      "height": 58,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/1_art3_normal.png",
+      "sha256": "9208284b1abb996395a3850fec4367d236d658899ec7c326efbaceb5c1e7a7ef",
+      "bytes": 17024,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_1_art3_normal.T_1_art3_normal",
+      "importable": true,
+      "width": 105,
+      "height": 125,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/20_art1_damaged.png",
+      "sha256": "ee2e590593ab7e7c5e1e64c469303eeb22e9f8e0bcfc0fcc4dad78250582a7ad",
+      "bytes": 13221,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_20_art1_damaged.T_20_art1_damaged",
+      "importable": true,
+      "width": 142,
+      "height": 134,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/20_art1_destroyed.png",
+      "sha256": "2896ab717d14df9e687ca9a96a37b77bc85e8ee9bbb1b92b7673ff6b18527fcb",
+      "bytes": 17015,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_20_art1_destroyed.T_20_art1_destroyed",
+      "importable": true,
+      "width": 144,
+      "height": 96,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/20_art1_normal.png",
+      "sha256": "90f5cf0b34dc97f4e837e8fe20f5d30effb2cd8df7bf533c8f70284f48784204",
+      "bytes": 12543,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_20_art1_normal.T_20_art1_normal",
+      "importable": true,
+      "width": 142,
+      "height": 134,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/21_art1_damaged.png",
+      "sha256": "9e7ae2c8fe1c808b5246c268e0e8a350ed5368f0602f2363c2ae5447d4f941b8",
+      "bytes": 21185,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_21_art1_damaged.T_21_art1_damaged",
+      "importable": true,
+      "width": 152,
+      "height": 179,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/21_art1_destroyed.png",
+      "sha256": "9be78353e005861a114cc1263f65428812c2670750c2c85520987995120de924",
+      "bytes": 12304,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_21_art1_destroyed.T_21_art1_destroyed",
+      "importable": true,
+      "width": 150,
+      "height": 90,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/21_art1_normal.png",
+      "sha256": "73560894e32d5e62ea455f81343b42f3344988e398fb47036c6431e47f696975",
+      "bytes": 20334,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_21_art1_normal.T_21_art1_normal",
+      "importable": true,
+      "width": 156,
+      "height": 178,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/22_art1_damaged.png",
+      "sha256": "076abf4c3e9715afcb7298ac3d939e5eef659f91777bb48b42151033ae61b8bc",
+      "bytes": 11481,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_22_art1_damaged.T_22_art1_damaged",
+      "importable": true,
+      "width": 130,
+      "height": 96,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/22_art1_destroyed.png",
+      "sha256": "710500f3299eb55e7161bd82169c8dec7f8c25adfc1d8c598b002906c446acc4",
+      "bytes": 6970,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_22_art1_destroyed.T_22_art1_destroyed",
+      "importable": true,
+      "width": 91,
+      "height": 71,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/22_art1_normal.png",
+      "sha256": "6f65b62a118d91b36d6ac48dfa42fc9615e0a1e8f684ff7c7a9a54d8d5dd3fb9",
+      "bytes": 11600,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_22_art1_normal.T_22_art1_normal",
+      "importable": true,
+      "width": 138,
+      "height": 100,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/26_art1_damaged.png",
+      "sha256": "44bcc8afa07f71c8b5d523e57c511d76ff4d0e9870aca08a6b300aadad278179",
+      "bytes": 11737,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_26_art1_damaged.T_26_art1_damaged",
+      "importable": true,
+      "width": 102,
+      "height": 114,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/26_art1_destroyed.png",
+      "sha256": "955f256dc6c5849485adec4c04f28f8d30c4aa1fe75f2069bcd34e15e9643697",
+      "bytes": 12255,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_26_art1_destroyed.T_26_art1_destroyed",
+      "importable": true,
+      "width": 117,
+      "height": 76,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/26_art1_normal.png",
+      "sha256": "fc848a6680c7994ecdc1f1e2eb47a0a971ddd748f88146706672e194de2b7808",
+      "bytes": 19688,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_26_art1_normal.T_26_art1_normal",
+      "importable": true,
+      "width": 175,
+      "height": 164,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/26_art2_damaged.png",
+      "sha256": "26427f9759d05e90f52a9406534ee5d3723fc5abfbe412aa827531899ea79d6d",
+      "bytes": 17071,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_26_art2_damaged.T_26_art2_damaged",
+      "importable": true,
+      "width": 121,
+      "height": 154,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/26_art2_destroyed.png",
+      "sha256": "a6ae316b7a573f40aae503fa7afb0f5b7f1fb9cf2cdcaf5c83975ae306073957",
+      "bytes": 15793,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_26_art2_destroyed.T_26_art2_destroyed",
+      "importable": true,
+      "width": 142,
+      "height": 120,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/26_art2_normal.png",
+      "sha256": "52ea41a8bb6e278b3ece36df0eb61a413cf862b2bf6e002a30df42710f4a9e8f",
+      "bytes": 28882,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_26_art2_normal.T_26_art2_normal",
+      "importable": true,
+      "width": 175,
+      "height": 204,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/2_art1_base.png",
+      "sha256": "27e5c08cdece7418c5def9ae29958529e87624ee803a3c834b48c75415db2685",
+      "bytes": 10484,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_2_art1_base.T_2_art1_base",
+      "importable": true,
+      "width": 100,
+      "height": 114,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/2_art1_damaged.png",
+      "sha256": "1ed190b4e6b98dc9518574bf6b502b25a732257c42950bd21ff5b9cea2e297e8",
+      "bytes": 17235,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_2_art1_damaged.T_2_art1_damaged",
+      "importable": true,
+      "width": 100,
+      "height": 126,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/2_art1_destroyed.png",
+      "sha256": "c98b4dca9fdcb14bf1836587898c061af902f68191a11ad15e020184a4aeda0a",
+      "bytes": 11283,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_2_art1_destroyed.T_2_art1_destroyed",
+      "importable": true,
+      "width": 120,
+      "height": 77,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/2_art1_normal.png",
+      "sha256": "7d778fd35d587f5420915c971e226cf6d0c75befc69882ba2d45065e8fc80a00",
+      "bytes": 15216,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_2_art1_normal.T_2_art1_normal",
+      "importable": true,
+      "width": 100,
+      "height": 119,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/2_art3_base.png",
+      "sha256": "2d2ee42b523927a4448a3cfc73ddac1cddf1069ac5f9da7e2c38b2258cb0514a",
+      "bytes": 4854,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_2_art3_base.T_2_art3_base",
+      "importable": true,
+      "width": 100,
+      "height": 137,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/2_art3_damaged.png",
+      "sha256": "a77a909af45c93497c7b53c890cceb0a4b87af35f46f8d05a55f1e5e4c585f95",
+      "bytes": 16552,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_2_art3_damaged.T_2_art3_damaged",
+      "importable": true,
+      "width": 100,
+      "height": 137,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/2_art3_destroyed.png",
+      "sha256": "e97cb7b95d74c56b1a2e9a16c4fc0d5f14681791a3871d402dcb1cdbf0b64639",
+      "bytes": 17034,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_2_art3_destroyed.T_2_art3_destroyed",
+      "importable": true,
+      "width": 120,
+      "height": 101,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/2_art3_normal.png",
+      "sha256": "ba134878942e693d9d627171c5f433deccd8ca22ac1c7d9277b81a8fdd9648a4",
+      "bytes": 14224,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_2_art3_normal.T_2_art3_normal",
+      "importable": true,
+      "width": 100,
+      "height": 139,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/3_art1_base.png",
+      "sha256": "fa792f8b9a2324d92b149ca9f0ef00d652ae28926cd2dbfe5369be3782aee91a",
+      "bytes": 8383,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_3_art1_base.T_3_art1_base",
+      "importable": true,
+      "width": 100,
+      "height": 134,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/3_art1_damaged.png",
+      "sha256": "699fa364bc7eb1e2090713e397e63e5ee0c7866d580bb7aa7f0bce4a7680908b",
+      "bytes": 13979,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_3_art1_damaged.T_3_art1_damaged",
+      "importable": true,
+      "width": 102,
+      "height": 145,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/3_art1_destroyed.png",
+      "sha256": "1e1107f7d0de50ffe781ed46ca8a87a608055594cd1cbe6963dd71cfe2c40ec3",
+      "bytes": 7691,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_3_art1_destroyed.T_3_art1_destroyed",
+      "importable": true,
+      "width": 100,
+      "height": 71,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/3_art1_normal.png",
+      "sha256": "9ca313eececa34e27bd646631c9d998d927e2ce98363aed9d6ccddd39f27e46b",
+      "bytes": 12263,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_3_art1_normal.T_3_art1_normal",
+      "importable": true,
+      "width": 102,
+      "height": 151,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/3_art3_base.png",
+      "sha256": "89c2dd43b4e0929c97ca3a810466a2b4bd96c38b8f1b6450ec929461c8fd397c",
+      "bytes": 5987,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_3_art3_base.T_3_art3_base",
+      "importable": true,
+      "width": 100,
+      "height": 122,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/3_art3_damaged.png",
+      "sha256": "d8bcd7d30652e7a2f1769565a0c9312808e9e0b5ea416a840980180cdb67bef2",
+      "bytes": 17644,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_3_art3_damaged.T_3_art3_damaged",
+      "importable": true,
+      "width": 110,
+      "height": 172,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/3_art3_destroyed.png",
+      "sha256": "0a5e8ccfd503ddbe58a96302171b6a7012f3cdc9df151ed8ebfcdfc6056cf4fc",
+      "bytes": 10992,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_3_art3_destroyed.T_3_art3_destroyed",
+      "importable": true,
+      "width": 117,
+      "height": 78,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/3_art3_normal.png",
+      "sha256": "fad42bd4c3baa07a9ac8802a9bdaaef17e47859584acd9d2c2c734c33c60d12a",
+      "bytes": 14568,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_3_art3_normal.T_3_art3_normal",
+      "importable": true,
+      "width": 111,
+      "height": 167,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/4_art1_base.png",
+      "sha256": "420c76b0f8cf1190e5a646b9f777b3279784f2458b92d25e775962e588ba92cf",
+      "bytes": 8707,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_4_art1_base.T_4_art1_base",
+      "importable": true,
+      "width": 100,
+      "height": 99,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/4_art1_damaged.png",
+      "sha256": "3794e7a7769dcc34e43108c70af2dd11e886a2b22dd425915646d88f5152d025",
+      "bytes": 16352,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_4_art1_damaged.T_4_art1_damaged",
+      "importable": true,
+      "width": 100,
+      "height": 118,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/4_art1_destroyed.png",
+      "sha256": "e19f772bae1eae16b6ce610cc27071e63972ff5ab120daaa9f17868ee422b164",
+      "bytes": 9305,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_4_art1_destroyed.T_4_art1_destroyed",
+      "importable": true,
+      "width": 100,
+      "height": 68,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/4_art1_normal.png",
+      "sha256": "31adc96fc27e4cd4e7a2a37ba41cabe29a7095b14577f9a578a6d89b90cefa4b",
+      "bytes": 13333,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_4_art1_normal.T_4_art1_normal",
+      "importable": true,
+      "width": 100,
+      "height": 144,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/4_art3_base.png",
+      "sha256": "420c76b0f8cf1190e5a646b9f777b3279784f2458b92d25e775962e588ba92cf",
+      "bytes": 8707,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_4_art3_base.T_4_art3_base",
+      "importable": true,
+      "width": 100,
+      "height": 99,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/4_art3_damaged.png",
+      "sha256": "3794e7a7769dcc34e43108c70af2dd11e886a2b22dd425915646d88f5152d025",
+      "bytes": 16352,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_4_art3_damaged.T_4_art3_damaged",
+      "importable": true,
+      "width": 100,
+      "height": 118,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/4_art3_destroyed.png",
+      "sha256": "e19f772bae1eae16b6ce610cc27071e63972ff5ab120daaa9f17868ee422b164",
+      "bytes": 9305,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_4_art3_destroyed.T_4_art3_destroyed",
+      "importable": true,
+      "width": 100,
+      "height": 68,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/4_art3_normal.png",
+      "sha256": "31adc96fc27e4cd4e7a2a37ba41cabe29a7095b14577f9a578a6d89b90cefa4b",
+      "bytes": 13333,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_4_art3_normal.T_4_art3_normal",
+      "importable": true,
+      "width": 100,
+      "height": 144,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/6_art1_damaged.png",
+      "sha256": "fcae09ddcd61853eb29cecf5313a3a29cd3951acc5fa1c1ed179055e52cccf33",
+      "bytes": 17142,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_6_art1_damaged.T_6_art1_damaged",
+      "importable": true,
+      "width": 100,
+      "height": 123,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/6_art1_destroyed.png",
+      "sha256": "ad78b44125838b4bbaef5ff496885b0dfbfc06dadb5f420e7b5663bc8f0298f5",
+      "bytes": 13954,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_6_art1_destroyed.T_6_art1_destroyed",
+      "importable": true,
+      "width": 105,
+      "height": 76,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/6_art1_normal.png",
+      "sha256": "faf54bc59bf414e3465fb3f0d19f0e8be9383aea43ce29a26e452903b0a18076",
+      "bytes": 18602,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_6_art1_normal.T_6_art1_normal",
+      "importable": true,
+      "width": 100,
+      "height": 125,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/buildings/8_art1_normal.png",
+      "sha256": "104974dba9abfb3efb711330676919e423b31c41250e9b66f1291b428e672822",
+      "bytes": 15716,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/buildings/T_8_art1_normal.T_8_art1_normal",
+      "importable": true,
+      "width": 114,
+      "height": 125,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/effects/dig_particles.png",
+      "sha256": "ee44a3cd0d113c8f368e45f95ed5d781cd406a92bb83e43bbd204c58df7bc777",
+      "bytes": 309,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/effects/dig_particles.dig_particles",
+      "importable": true,
+      "width": 24,
+      "height": 6,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/effects/spurtz_burn_0.png",
+      "sha256": "88682ad04e3b6740f13ed4a4491707a281a8f387ef6d98adfa3dba1dc64b07f2",
+      "bytes": 1384,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/effects/spurtz_burn_0.spurtz_burn_0",
+      "importable": true,
+      "width": 80,
+      "height": 40,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/effects/spurtz_burn_1.png",
+      "sha256": "8af5bef218cde68f2428d43fb8ea653cc0422f1bef02726dea71a877056693e9",
+      "bytes": 1962,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/effects/spurtz_burn_1.spurtz_burn_1",
+      "importable": true,
+      "width": 80,
+      "height": 40,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/effects/spurtz_burn_2.png",
+      "sha256": "6d7e2758193c1784e13d217cac97f09e1f9c00944c2844f3760617541b508c6f",
+      "bytes": 1040,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/effects/spurtz_burn_2.spurtz_burn_2",
+      "importable": true,
+      "width": 80,
+      "height": 40,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_green_0.png",
+      "sha256": "78e0f09d7d5ce77557a78a53cb23aa76d47c692602215bfd5dc38c954c1b6333",
+      "bytes": 1205,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_green_0.pin_green_0",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_green_1.png",
+      "sha256": "0842d9aea355c302e549b2dabec2ea9531ba1c4509b572b2f32d80e4b37272f5",
+      "bytes": 1214,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_green_1.pin_green_1",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_green_2.png",
+      "sha256": "b88ece4e63226fd009691206451a171ce35630dd0edd035164933fa4134ef4e6",
+      "bytes": 1172,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_green_2.pin_green_2",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_green_3.png",
+      "sha256": "765fc513d3feab7a27c8371915ecc1b9303764bc8660a53cc251ab6b20cf1ff9",
+      "bytes": 1155,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_green_3.pin_green_3",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_green_4.png",
+      "sha256": "9a96bde38fb74628d0d47dbf0ff562381d6d787448bd64c2b45108bd6f750522",
+      "bytes": 1203,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_green_4.pin_green_4",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_orange_0.png",
+      "sha256": "6c98462921f56476b94509576e9df12a0589ff16de8aafa12a5daa21e5ff6756",
+      "bytes": 1261,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_orange_0.pin_orange_0",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_orange_1.png",
+      "sha256": "8d8cf7c78370c18ea45a8965a2ae8d8f1e09a59966d3aaf603a425ae5c192453",
+      "bytes": 1301,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_orange_1.pin_orange_1",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_orange_2.png",
+      "sha256": "308215cf3bec9b7b319c077a365edc9804d22600a847cdc0b5ce2b78e5311958",
+      "bytes": 1235,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_orange_2.pin_orange_2",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_orange_3.png",
+      "sha256": "7a27393acee165de3ed114319f7630063becac4601ae68f73d9d449c6c3d6618",
+      "bytes": 1231,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_orange_3.pin_orange_3",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_orange_4.png",
+      "sha256": "160f1b01e4ecf8f8dd8e62dea9bb3a1baa9812e7dcfdf5f292dd900a30651992",
+      "bytes": 1283,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_orange_4.pin_orange_4",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_red_0.png",
+      "sha256": "ea2f628570df5c643f038e03f0fc6ddadd3a30d791777eae1ce4051d8fc202c8",
+      "bytes": 1222,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_red_0.pin_red_0",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_red_1.png",
+      "sha256": "f0df386e2a544dfa543ea13b82f14392b9b2b5b4cc9a6407cc8f3ca9adf59796",
+      "bytes": 1184,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_red_1.pin_red_1",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_red_2.png",
+      "sha256": "1ecd9daeda669e7a5edec9f9d1693f84b2345c4c4602524fae00bb4fe6e06e28",
+      "bytes": 1169,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_red_2.pin_red_2",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_red_3.png",
+      "sha256": "1d831a289320af7f46d8991f9cd0668f1c1664b49abae129ff24c836789e6481",
+      "bytes": 1196,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_red_3.pin_red_3",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_red_4.png",
+      "sha256": "1fefc4094230f0cf01496100ce56d58cac32d71daee3e9de2faefad4e2714d53",
+      "bytes": 1153,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_red_4.pin_red_4",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_yellow_0.png",
+      "sha256": "54c4798a231549a53a2e839c00d83a921e0e6b70196f9c673c59b9aa4cd450b6",
+      "bytes": 1282,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_yellow_0.pin_yellow_0",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_yellow_1.png",
+      "sha256": "1ac716569a1c3da9818321904f54814bf8e863cd433204bc2ebc24f68452b833",
+      "bytes": 1308,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_yellow_1.pin_yellow_1",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_yellow_2.png",
+      "sha256": "ca54c701d962985e6d89d021b70749b2e79300886b6c9db7864b000863e6dbba",
+      "bytes": 1227,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_yellow_2.pin_yellow_2",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_yellow_3.png",
+      "sha256": "7e8345ed4eaf6a90cd3e58aef72100001a9338fe2036b7c03fd00d0c9e116a0a",
+      "bytes": 1231,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_yellow_3.pin_yellow_3",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/pin_yellow_4.png",
+      "sha256": "d181353946f5753e3768174ff91d67718be3f12c8f7657f03b24b3ccf1965415",
+      "bytes": 1265,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/pin_yellow_4.pin_yellow_4",
+      "importable": true,
+      "width": 21,
+      "height": 25,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/map/portrait_placeholder.png",
+      "sha256": "8cbe910dfd6b8809d6a0fe09781bcef566f42033fc5d986f5ba99598922b8f41",
+      "bytes": 4837,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/map/portrait_placeholder.portrait_placeholder",
+      "importable": true,
+      "width": 50,
+      "height": 50,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/missions/IC2.png",
+      "sha256": "8b20c88753088f6e17d925c7fcdfe4f099b5c078758f7a0d79294cea12556744",
+      "bytes": 5086,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/missions/IC2.IC2",
+      "importable": true,
+      "width": 64,
+      "height": 46,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/missions/IC3.png",
+      "sha256": "99de2189e8ab40218595458c7b70c1ef25dfb26040fa987f1af4d51454f35129",
+      "bytes": 4704,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/missions/IC3.IC3",
+      "importable": true,
+      "width": 51,
+      "height": 35,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/missions/IC4.png",
+      "sha256": "664c9fd748126968aca987bd58319de05f1ce5ab52aaed5e051e58fa41cd62ad",
+      "bytes": 5123,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/missions/IC4.IC4",
+      "importable": true,
+      "width": 55,
+      "height": 32,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/missions/IC6.png",
+      "sha256": "4a3f4a68269b6de3a22fbbdf735384687dc0c765acba311ab4460672b6faa914",
+      "bytes": 6553,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/missions/IC6.IC6",
+      "importable": true,
+      "width": 57,
+      "height": 39,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/terrain/lava_blended_tile.png",
+      "sha256": "b59a253d0796464dc409e68703ff65bd4514b1fc5d8ed94922ff9e6ea0c43f51",
+      "bytes": 990392,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/terrain/lava_blended_tile.lava_blended_tile",
+      "importable": true,
+      "width": 1000,
+      "height": 500,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/ui/resource_bones.png",
+      "sha256": "55cbc8ab854b1a6ce2dc50ac1dbfc029ede49fbee96fef125aa77e9c440bda71",
+      "bytes": 8177,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/ui/resource_bones.resource_bones",
+      "importable": true,
+      "width": 148,
+      "height": 56,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/ui/resource_coal.png",
+      "sha256": "c7d3a6e693ab3f1597717672fa8246b004bdcfb07b2059c3b55304838d0dcdf1",
+      "bytes": 7279,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/ui/resource_coal.resource_coal",
+      "importable": true,
+      "width": 148,
+      "height": 56,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/ui/resource_magma.png",
+      "sha256": "0a311b8ee8c65387abcea548628a1046716abd9dd912915a93de82889b45b863",
+      "bytes": 7683,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/ui/resource_magma.resource_magma",
+      "importable": true,
+      "width": 148,
+      "height": 56,
+      "mode": "RGBA"
+    },
+    {
+      "source": "derived/inferno/ui/resource_sulfur.png",
+      "sha256": "9ac98d0d2fc2d9b985d5ee51550e756bd4cf4031a9f58e5a523dba6b7f7569f9",
+      "bytes": 7670,
+      "objectPath": "/BackyardMMO/Art/derived/inferno/ui/resource_sulfur.resource_sulfur",
+      "importable": true,
+      "width": 148,
+      "height": 56,
       "mode": "RGBA"
     },
     {

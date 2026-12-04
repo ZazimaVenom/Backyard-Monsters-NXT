@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "sourceProject": "backyard-monsters-refitted",
+  "sourceBranch": "Active ordinary-yard classes selected by CREATURELOCKER, CREEPS and CREATURES; excludes rebalance/v2 alternatives",
+  "retainedPathBase": "Plugins/BackyardMMO/Content/Data/Original",
+  "purpose": "Exact supplied-source references for the ten Monster Lab powers, shared damage/targeting, component clocks, projectile behavior, Bunker ownership and original effect presentation. Audit reference material only; Unreal does not execute these ActionScript files.",
+  "files": [
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/Bolt.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/Bolt.as",
+      "bytes": 734,
+      "sha256": "9a01052ec45885f40acb7f038602f4a59092398be01ecf5448270afc404d3fb4",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/Fink.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/Fink.as",
+      "bytes": 1039,
+      "sha256": "2aca0cfc4cdf3e824032c8dc1c8e56ac205e6239066c5bf80aefcb02bfbeb459",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/Bandito.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/Bandito.as",
+      "bytes": 1026,
+      "sha256": "6c55f3859bd1dd129f25ce9a25cf652ea603fa9abdfe0eecfee4dfa41654bb10",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/Fang.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/Fang.as",
+      "bytes": 752,
+      "sha256": "164fc7cdac554cc18b823261c2b546e0b4c7c82aee03291766cef6e657b9c033",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/Eyera.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/Eyera.as",
+      "bytes": 663,
+      "sha256": "dcf1bc012e67942ca0eb70d5e8040158040dfaa9bbf67558d70fefaf84b2019f",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/Brain.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/Brain.as",
+      "bytes": 764,
+      "sha256": "e27ee1bf785f8de65926786dff4e8b279bf200d0a504780939f255bd70dba5eb",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/ProjectX.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/ProjectX.as",
+      "bytes": 1113,
+      "sha256": "d776fa02c80ccd0a01f5480b6ba89d924ad699bf84b54aa9254ba86beb1b6002",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/Wormzer.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/Wormzer.as",
+      "bytes": 1156,
+      "sha256": "91410149f9720188a57023d9439d8f3efa673e53ea3171f387bb5c851c1271b3",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/Teratorn.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/Teratorn.as",
+      "bytes": 1333,
+      "sha256": "76da5cdc7d3eec41e22a9496f95b3079493d9faf84863e3676e0f73b838006ec",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/DAVE.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/creeps/DAVE.as",
+      "bytes": 1929,
+      "sha256": "033fd0440ee787fc36a0ddf681e8446616300a3f2ed4d2cc0122bb817779f62e",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/Blink.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/Blink.as",
+      "bytes": 3421,
+      "sha256": "04a53731bdf63dde899826dd773a0d015927f0656297076b49fece1aacd3d5d5",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/AOEDamage.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/AOEDamage.as",
+      "bytes": 2695,
+      "sha256": "bbf9750a45b07ac56935220d30dbfbaebea7371ee0f1e6f38cc4b2e5ef82e75b",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/AOEDamageOnAttack.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/AOEDamageOnAttack.as",
+      "bytes": 1349,
+      "sha256": "d5f67453ab2707739c090af3611852d8f7fb1ef0a94881be1840a8c86102147c",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/AOEDamageOnAttackOncePerTarget.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/AOEDamageOnAttackOncePerTarget.as",
+      "bytes": 1157,
+      "sha256": "35215406c6299e583695e3dd1de1fa7d40a76d72252dd63455d56591d43d7d99",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/AOEDamageOnDeath.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/AOEDamageOnDeath.as",
+      "bytes": 876,
+      "sha256": "78559c715e6741904ebfd0357fb611f335c621c6b746ee53b2e716a59167357b",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/BanditoAOEDamageSpin.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/BanditoAOEDamageSpin.as",
+      "bytes": 1014,
+      "sha256": "bc1b459f315943a225ea95366304e5adbc5d99e82c2a32df3a5eb1c1dfbdcb68",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/PoisonOnAttack.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/PoisonOnAttack.as",
+      "bytes": 941,
+      "sha256": "6c1b74cebceb4312b0630e3df242ca013e8490a44960ed2e76e38c26cf0573e8",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/Invisibility.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/Invisibility.as",
+      "bytes": 1841,
+      "sha256": "9943a0aabbcc592e1b74deb945905ea0f2ebbc74f8a2764d6fba86ae5c55dfb5",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/GlavesOnAttack.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/GlavesOnAttack.as",
+      "bytes": 834,
+      "sha256": "d5ed8521b03d680185cee041bbffc96dab90dec79bee914f048e73d73ce92985",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/abilities/DAVERockets.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/abilities/DAVERockets.as",
+      "bytes": 930,
+      "sha256": "8fb82430ae16bc0835cc16c35c631500aff151a990d3eb190c84a64f1d179ef5",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/Targeting.as",
+      "retainedPath": "Bunker/Targeting.as",
+      "bytes": 16424,
+      "sha256": "57e59eb7aa0fbc85d14e6aaef18bc7579f5d25044d740974e07c72691179132c",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/ProjectileBase.as",
+      "retainedPath": "LabCombat/client/scripts/ProjectileBase.as",
+      "bytes": 1805,
+      "sha256": "63e7c8a83d07437bd7b017735a32a091409ed548e4a88dd0e2e7788f0b4a6da1",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/FIREBALL.as",
+      "retainedPath": "MonsterManagement/FIREBALL.as",
+      "bytes": 14077,
+      "sha256": "a2cd92f9ea1b51092f407bbe9936ef9779663a10ebafb25ce6bfd6239bd579ff",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/FIREBALLS.as",
+      "retainedPath": "MonsterManagement/FIREBALLS.as",
+      "bytes": 5895,
+      "sha256": "55957bdc4931b46029702549d6f0a118e8812be59fdb41c7d9f15e5704c353db",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/GLOBAL.as",
+      "retainedPath": "Combat/GLOBAL.as",
+      "bytes": 89645,
+      "sha256": "4e4c3fe3cedaf0239eb150ac64ee6e72371f2562155a545210fdeee575cba1a4",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/BFOUNDATION.as",
+      "retainedPath": "Combat/BFOUNDATION.as",
+      "bytes": 165031,
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/BTOWER.as",
+      "retainedPath": "Combat/BTOWER.as",
+      "bytes": 22064,
+      "sha256": "24bb3377e4f1f26c07fabcfffba04e6b271fa193cdc261f24f355f70e4ec5501",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/BUILDING22.as",
+      "retainedPath": "Bunker/BUILDING22.as",
+      "bytes": 31033,
+      "sha256": "c40cc79f246fdbb2fc719c3bcb127155d9ff8bb5af1f31667aa7d2890571eb44",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/SPRITES.as",
+      "retainedPath": "SPRITES.as",
+      "bytes": 20218,
+      "sha256": "b9f309a94ffddbab922d499e911cdfd872aa70bdb4a6021f87c5ee9af42c1339",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/EFFECTS.as",
+      "retainedPath": "Combat/EFFECTS.as",
+      "bytes": 11246,
+      "sha256": "de3c5cfb2ab23c823f3f46eae0fd3d4a4e80c205ce6098a47fbd251a30bfe3c2",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/CREATURES.as",
+      "retainedPath": "CREATURES.as",
+      "bytes": 11357,
+      "sha256": "e1cad92ee00b4a51817a09487ea6de4f8636680250a78d0539ab7f192253a9b6",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/CREATURELOCKER.as",
+      "retainedPath": "CREATURELOCKER.as",
+      "bytes": 62824,
+      "sha256": "06bf63980fd38d931d4630ded77b5e5d136772b3d6495c17ab21a70928975371",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/MonsterBase.as",
+      "retainedPath": "Combat/com/monsters/monsters/MonsterBase.as",
+      "bytes": 52480,
+      "sha256": "f8bd10187026024407b1ebd020102a9b9ac9f75612bedc427dbbc568359047e5",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/creeps/CreepBase.as",
+      "retainedPath": "Combat/com/monsters/monsters/creeps/CreepBase.as",
+      "bytes": 90786,
+      "sha256": "9b857d54d541e134d606f7d523fbd418aec4ac06f00f502bf21a108ced1449dc",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/com/monsters/GameObject.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/GameObject.as",
+      "bytes": 10781,
+      "sha256": "3bc115928b262872d96cae652ba856dc13af6a146df90fdf864bfcdc1943ed94",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/pathing/PATHING.as",
+      "retainedPath": "Bunker/PATHING.as",
+      "bytes": 34262,
+      "sha256": "d23752c71edae421f9f1efafcaccfbb60da5ae7d2072b55fd90e530ffe7193bd",
+      "reusedExisting": true
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/Component.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/Component.as",
+      "bytes": 1463,
+      "sha256": "6e61b343af36781a5c6dba6e31af4a5a86bb91fbef45dda9c8d43def28fd0808",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/IAttackingComponent.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/IAttackingComponent.as",
+      "bytes": 297,
+      "sha256": "da117f1fb1f07ac942220831516070e69bf1bb374be2bb9e1d4c620103edb98b",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/statusEffects/CStatusEffect.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/statusEffects/CStatusEffect.as",
+      "bytes": 3745,
+      "sha256": "5b65f66747e61148fe4f7bee78eb8d26eda12cae2b75b4f99c2ae104f575fc91",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/com/monsters/monsters/components/statusEffects/DOTEffect.as",
+      "retainedPath": "LabCombat/client/scripts/com/monsters/monsters/components/statusEffects/DOTEffect.as",
+      "bytes": 1768,
+      "sha256": "f8ed1487fa455b6f513b354d5c1243e8e0e69a20b1340a92b9397ad627de60ae",
+      "reusedExisting": false
+    },
+    {
+      "path": "client/scripts/CREEPS.as",
+      "retainedPath": "LabCombat/client/scripts/CREEPS.as",
+      "bytes": 16476,
+      "sha256": "bd9af98dba053ac061adea3055493c2b7e7060efe165e187424829ad0053a4c0",
+      "reusedExisting": false
+    }
+  ]
+}

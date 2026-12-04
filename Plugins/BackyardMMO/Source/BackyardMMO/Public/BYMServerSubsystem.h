@@ -4,9 +4,11 @@
 #include "Containers/Ticker.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "BYMSimulation.h"
+#include "BYMHostAdmin.h"
 #include "BYMServerSubsystem.generated.h"
 
 class FJsonObject;
+class ABYMPlayerController;
 class FJsonValue;
 struct FBYMPreparedAuthentication;
 
@@ -17,6 +19,11 @@ struct FBYMStoredAccount
     FString Salt;
     FString PasswordHash;
     int32 Iterations = 210000;
+    bool bBanned = false;
+    double BanUntilUnix = 0;
+    double BannedAtUnix = 0;
+    FString BanReason;
+    FString BannedBy;
 };
 
 struct FBYMAuthAttemptWindow
@@ -44,15 +51,27 @@ public:
     bool SaveNow(FString& Error);
 
     void AuthenticateAsync(const FString& ConnectionKey, const FString& Username, const FString& Password, bool bCreate,
-        TFunction<void(bool, const FString&, const FString&)> Completion);
+        TFunction<void(bool, const FString&, const FString&)> Completion, bool bLocalHost = false);
     void Disconnect(const FString& ConnectionKey, const FString& AccountId);
     FString Execute(const FString& AccountId, const FString& Operation, const FString& Payload);
     FString GetSnapshot(const FString& AccountId, const FString& ViewedYardId = TEXT(""));
-    FString GetLadder(const FString& AccountId, int32 Page = 0);
+    FString GetLadder(const FString& AccountId, int32 Page = 0, bool bBeginnerOnly = false);
+
+    /** Local-only APIs. Each call checks the actual local host controller and bound account. */
+    bool CanUseHostAdmin(const ABYMPlayerController* Caller) const;
+    FString GetHostAdminSnapshot(const ABYMPlayerController* Caller) const;
+    FString ExecuteHostAdmin(const ABYMPlayerController* Caller, const FString& Command);
 
 private:
+    bool IsLocalHostConnection(const FString& ConnectionKey) const;
+    bool IsProtectedHostAccount(const FString& AccountId) const;
+    void AddAdminEvent(const FString& Category, const FString& Actor, const FString& Message, double EventTime = 0);
+    void DrainSimulationActivity();
+    void RevokeAccountSession(const FString& AccountId, const FString& Reason);
+    bool CommitAccountBan(const FString& AccountId, bool bBan, double UntilUnix,
+        const FString& Reason, const FString& Actor, FString& Error);
     TSharedPtr<FBYMPreparedAuthentication, ESPMode::ThreadSafe> PrepareAuthentication(
-        const FString& ConnectionKey, const FString& Username, const FString& Password, bool bCreate, FString& Error);
+        const FString& ConnectionKey, const FString& Username, const FString& Password, bool bCreate, FString& Error, bool bLocalHost = false);
     bool FinishAuthentication(const TSharedRef<FBYMPreparedAuthentication, ESPMode::ThreadSafe>& Request, FString& OutAccountId, FString& Error);
     bool IsHostWorld() const;
     bool IsAccountOnline(const FString& AccountId) const;
@@ -78,6 +97,11 @@ private:
     TMap<FString, FBYMAuthAttemptWindow> AuthenticationAttempts;
     TMap<FString, FBYMAuthAttemptWindow> UsernameAttempts;
     TMap<FString, FBYMAuthAttemptWindow> GlobalAttempts;
+    TMap<FString, double> AccountConnectedAt;
+    TArray<BYMHostAdmin::FEvent> AdminEvents;
+    int64 NextAdminSequence = 1;
+    double AuthorityStartedAt = 0;
+    bool bAdminJoinsLocked = false;
     FTSTicker::FDelegateHandle TickHandle;
     FString SaveDirectory;
     FString WorldPath;

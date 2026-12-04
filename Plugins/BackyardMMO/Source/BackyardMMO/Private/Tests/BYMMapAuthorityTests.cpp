@@ -16,13 +16,14 @@ namespace BYMMapAuthorityTests
     using FObject = TSharedPtr<FJsonObject>;
     using FArray = TArray<TSharedPtr<FJsonValue>>;
     const FString Owner(TEXT("map-owner")), Other(TEXT("map-other"));
+    // These fixtures exercise ordinary rival map and legacy-layout behavior.
     struct FSettingsGuard
     {
         UBYMSettings* S = GetMutableDefault<UBYMSettings>();
-        const int32 Bots = S->RivalBotCount, Starting = S->StartingResources, Cells = S->YardCells;
+        const int32 Bots = S->RivalBotCount, BeginnerPercent = S->BeginnerRivalPercent, Starting = S->StartingResources, Cells = S->YardCells;
         const float Production = S->ResourceProductionMultiplier;
-        FSettingsGuard() { S->RivalBotCount = 0; S->StartingResources = 5000; S->YardCells = 40; S->ResourceProductionMultiplier = 0; }
-        ~FSettingsGuard() { S->RivalBotCount = Bots; S->StartingResources = Starting; S->YardCells = Cells; S->ResourceProductionMultiplier = Production; }
+        FSettingsGuard() { S->RivalBotCount = 0; S->BeginnerRivalPercent = 0; S->StartingResources = 5000; S->YardCells = 40; S->ResourceProductionMultiplier = 0; }
+        ~FSettingsGuard() { S->RivalBotCount = Bots; S->BeginnerRivalPercent = BeginnerPercent; S->StartingResources = Starting; S->YardCells = Cells; S->ResourceProductionMultiplier = Production; }
     };
     FObject Obj() { return MakeShared<FJsonObject>(); }
     FObject Decode(const FString& Text) { FObject V; FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), V); return V; }
@@ -589,15 +590,24 @@ namespace BYMMapAuthorityTests
     {
         FSettingsGuard Guard; FObject Save = EnabledSave(*this); if (!Save) return false;
         FObject Bot = SavedYard(Save); Bot->SetBoolField(TEXT("bot"), true); Bot->SetNumberField(TEXT("decisions"), 3); Bot->SetNumberField(TEXT("nextDecision"), 0);
+        // This fixture isolates MR3 participation. A progressed bot now also
+        // faces Moloch; keep it in the original twelve-hour interval after its
+        // first emergence rather than treating that valid defense as a map raid.
+        FObject InfernoProgress = Obj(); InfernoProgress->SetNumberField(TEXT("schema"), 1);
+        InfernoProgress->SetNumberField(TEXT("portalLevel"), 1); InfernoProgress->SetNumberField(TEXT("descentCompleted"), 0);
+        InfernoProgress->SetNumberField(TEXT("portalNextAt"), Number(Bot, TEXT("lastEconomy")) + 43200.);
+        Bot->SetObjectField(TEXT("infernoProgress"), InfernoProgress);
         Guard.S->RivalBotCount = 1;
         FBYMSimulation Sim; if (!Load(*this, Sim, Save)) return false;
+        TestFalse(TEXT("A real Cavern cooldown isolates the rival's map decision"), Flag(Child(Snapshot(Sim), TEXT("inferno")), TEXT("canEmerge")));
         const double Before = Wallet(Sim, TEXT("twigs")), Now = Number(Snapshot(Sim), TEXT("now"));
         const float DecisionStep = FMath::Clamp(Guard.S->SimulationStepSeconds, .1f, 60.f);
         Sim.Tick(Now + DecisionStep, DecisionStep);
         FObject Battle = Child(Snapshot(Sim), TEXT("battle"));
         if (!TestTrue(TEXT("A progressed rival starts a real original-map territory invasion"), Battle.IsValid())) return false;
         const FString CellId = String(Battle, TEXT("mapCellId"));
-        TestFalse(TEXT("Rival battles retain a checked world-map cell identity"), CellId.IsEmpty());
+        if (!TestFalse(TEXT("Rival battles retain a checked world-map cell identity"), CellId.IsEmpty())) return false;
+        TestEqual(TEXT("The rival is the invader, not the recipient of a campaign defense"), String(Battle, TEXT("attacker")), Owner);
         const FObject Cell = Selected(Sim, CellId);
         TestEqual(TEXT("Rival admission pays the same source distance cost as a human"), Wallet(Sim, TEXT("twigs")), Before - Number(Child(Cell, TEXT("attackCost")), TEXT("twigs")));
         const double Next = Now + DecisionStep + FMath::Clamp(static_cast<double>(Guard.S->BotDecisionSeconds), 1., 86400.) + 1.;

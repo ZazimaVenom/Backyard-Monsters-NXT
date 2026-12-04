@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "sources": {
+    "client/scripts/QUESTS.as": {
+      "file": "Original/Missions/client/scripts/QUESTS.as",
+      "bytes": 98955,
+      "sha256": "cc6ec8ba98518a29ff9d4441c53a4bf25d94f5a8d2d8984d6bb005cc1f9d54ff"
+    },
+    "client/scripts/KEYS.as": {
+      "file": "Original/Missions/client/scripts/KEYS.as",
+      "bytes": 3679,
+      "sha256": "cd54c166f12e36286730262df319729676ed6f13bc6a91cbed53ae06284a7f63"
+    },
+    "client/scripts/com/monsters/ai/WMBASE.as": {
+      "file": "Original/Missions/client/scripts/com/monsters/ai/WMBASE.as",
+      "bytes": 15180,
+      "sha256": "70dfd7eb53b415d2eff4d70e9bd4b357edb3d349282d19fed93eeba22ecfcd12"
+    },
+    "client/scripts/com/monsters/ai/TRIBES.as": {
+      "file": "Original/Missions/client/scripts/com/monsters/ai/TRIBES.as",
+      "bytes": 8845,
+      "sha256": "d5b80d637a9e357225c5ac5a90011d5607f36541d201ba2405008841cc7e1ea9"
+    },
+    "server/src/controllers/base/save/baseSave.ts": {
+      "file": "Original/Missions/server/src/controllers/base/save/baseSave.ts",
+      "bytes": 10849,
+      "sha256": "d3e74fe3bc038228f1e8657edeafb165fec3e151e1b80288287fc9b43c0926b5"
+    },
+    "server/src/controllers/maproom/v3/getCells.ts": {
+      "file": "Original/Missions/server/src/controllers/maproom/v3/getCells.ts",
+      "bytes": 11664,
+      "sha256": "ad0035eabd2cf210a9aa253f6fc8d9e60e3c420e536e13783464c0bcd53f0d33"
+    },
+    "server/src/config/MapRoom3Config.ts": {
+      "file": "Original/Missions/server/src/config/MapRoom3Config.ts",
+      "bytes": 5224,
+      "sha256": "87debae7f2a7d5a080910fc474219cbfac97e4bc56205ac3417e4498183cfe6f"
+    },
+    "client/scripts/BASE.as": {
+      "file": "Original/Missions/client/scripts/BASE.as",
+      "bytes": 271598,
+      "sha256": "12b017340b09f671e29aa7140ab9b32a2cda894f63f3fb568c1da6352d03bd2f"
+    },
+    "client/scripts/HOUSING.as": {
+      "file": "Original/Missions/client/scripts/HOUSING.as",
+      "bytes": 14082,
+      "sha256": "f692407f3d07167adc105f0b8ef233285ec3c0a5d6c8c62183dc9576308e1cd3"
+    },
+    "client/scripts/CREATURES.as": {
+      "file": "Original/Missions/client/scripts/CREATURES.as",
+      "bytes": 11357,
+      "sha256": "e1cad92ee00b4a51817a09487ea6de4f8636680250a78d0539ab7f192253a9b6"
+    },
+    "client/scripts/CREATURELOCKER.as": {
+      "file": "Original/Missions/client/scripts/CREATURELOCKER.as",
+      "bytes": 62824,
+      "sha256": "06bf63980fd38d931d4630ded77b5e5d136772b3d6495c17ab21a70928975371"
+    },
+    "client/scripts/MUSHROOMS.as": {
+      "file": "Original/Missions/client/scripts/MUSHROOMS.as",
+      "bytes": 10645,
+      "sha256": "45c99fabdee6b87e8bc1fcc87e521d8f570a2108e3b87caa1deb9553b5188bd6"
+    },
+    "client/scripts/BUILDING9.as": {
+      "file": "Original/Missions/client/scripts/BUILDING9.as",
+      "bytes": 8052,
+      "sha256": "e77b69eb8c7ee3ce6578aa84842e363764df3dc59f02cab3e64235761d85906a"
+    },
+    "client/scripts/com/monsters/monsters/creeps/CreepBase.as": {
+      "file": "Original/Missions/client/scripts/com/monsters/monsters/creeps/CreepBase.as",
+      "bytes": 90786,
+      "sha256": "9b857d54d541e134d606f7d523fbd418aec4ac06f00f502bf21a108ced1449dc"
+    },
+    "client/scripts/BRESOURCE.as": {
+      "file": "Original/Missions/client/scripts/BRESOURCE.as",
+      "bytes": 22917,
+      "sha256": "a22dd023743b779a24a630f11b112a1a5b942b52a775d166d99819c746b6d489"
+    },
+    "client/scripts/BFOUNDATION.as": {
+      "file": "Original/Missions/client/scripts/BFOUNDATION.as",
+      "bytes": 165031,
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b"
+    },
+    "client/scripts/QUESTSPOPUP.as": {
+      "file": "Original/Missions/client/scripts/QUESTSPOPUP.as",
+      "bytes": 15066,
+      "sha256": "caaaecbf9da4b3e33b4ef868a400b90284c61fc875cad1ca726d2eb55ef82842"
+    },
+    "client/scripts/QUESTSPOPUP_CLIP.as": {
+      "file": "Original/Missions/client/scripts/QUESTSPOPUP_CLIP.as",
+      "bytes": 393,
+      "sha256": "bb0a0430728d6b8266501553bd49160a5ebe93aeda0a4fd05dc07cb4b1f511e8"
+    },
+    "client/scripts/com/monsters/missions/UI_MISSIONMENU.as": {
+      "file": "Original/Missions/client/scripts/com/monsters/missions/UI_MISSIONMENU.as",
+      "bytes": 25159,
+      "sha256": "ba8c4ee210ddbacb800c1cda77d558ef35941d84fd0b8ceb2aa47455dae9959f"
+    },
+    "client/scripts/UI_MISSIONMENU_CLIP.as": {
+      "file": "Original/Missions/client/scripts/UI_MISSIONMENU_CLIP.as",
+      "bytes": 362,
+      "sha256": "8088786f1c5fd09a21a361b953125d117069cec64aef35efb730dae9a9b338e6"
+    },
+    "client/scripts/UI_MISSIONS_ITEM_CLIP.as": {
+      "file": "Original/Missions/client/scripts/UI_MISSIONS_ITEM_CLIP.as",
+      "bytes": 601,
+      "sha256": "974eeb126f1821ba86bec521bc7a685a70f0c5ca3679880a890149ea0fb404c7"
+    },
+    "client/scripts/MISSIONS_INFO_CLIP.as": {
+      "file": "Original/Missions/client/scripts/MISSIONS_INFO_CLIP.as",
+      "bytes": 913,
+      "sha256": "d47ead0a20dbb1607a49beb92d367d25660c8d0d89973daa81111f05cdf5ea6b"
+    },
+    "client/scripts/com/monsters/missions/MISSIONS_ITEM.as": {
+      "file": "Original/Missions/client/scripts/com/monsters/missions/MISSIONS_ITEM.as",
+      "bytes": 5076,
+      "sha256": "e9d95dd55912613f757e71754989c9ac3c7276e035d287187ab4da0994ec3375"
+    },
+    "client/scripts/com/monsters/missions/MISSIONS_INFO.as": {
+      "file": "Original/Missions/client/scripts/com/monsters/missions/MISSIONS_INFO.as",
+      "bytes": 7670,
+      "sha256": "99d9b002cb7429f4b7d6b28fd49a68f33c2463f6592ce8c8e8102513854f1f70"
+    },
+    "client/scripts/com/monsters/ui/UI_BOTTOM.as": {
+      "file": "Original/Missions/client/scripts/com/monsters/ui/UI_BOTTOM.as",
+      "bytes": 7548,
+      "sha256": "8683d63e94f2d26371149ecb51670ed28ea245e8d96b849e5a51e43851140b8d"
+    },
+    "server/public/gamestage/assets/english.json": {
+      "file": "Original/Missions/server/public/gamestage/assets/english.json",
+      "bytes": 338078,
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6"
+    }
+  },
+  "originalPixelsModified": false,
+  "missionCount": 58,
+  "subsetCounts": {
+    "resource": 36,
+    "townHallMonsterReward": 2,
+    "unlockMonsterReward": 12,
+    "juicer": 4,
+    "tribeTownHall": 4
+  },
+  "blockedOriginalIds": [
+    "C0",
+    "C1",
+    "C8"
+  ],
+  "omittedMainIds": [
+    "C0",
+    "C1",
+    "C8",
+    "D1",
+    "HG1",
+    "UG1",
+    "HG2",
+    "UG2",
+    "HG3",
+    "UG3",
+    "GA1",
+    "GA2",
+    "GA3"
+  ],
+  "unlockRewardVector": [
+    0,
+    0,
+    10,
+    10,
+    10,
+    2,
+    15,
+    15,
+    15,
+    20,
+    20,
+    5,
+    2,
+    5,
+    5,
+    1
+  ],
+  "parser": "Restricted literals and exact known unlock string/index expressions; no ActionScript execution.",
+  "hostAdaptations": [
+    "The host enforces the same claimed-prerequisite visibility contract on reward collection.",
+    "Clients never submit counters or accepted reward amounts; limited Housing collection requires a current host quote.",
+    "Persist native single-collector, Juicer, and tribe Town Hall counters; do not invent absent historical values during migration.",
+    "Bridge the original WM1-WM4 Town Hall objectives into shared MR3 tribe camps: only a contested attack that began with a living Town Hall and ended with it destroyed records that tribe once.",
+    "The original 90 percent MR3 outpost destruction and three-day regeneration remain separate from Town Hall quest completion; generic territory captures and player backyards never count."
+  ],
+  "art": "Original requested filenames are retained per mission. mission-art.json separately records resolved original textures and explicit fallback provenance."
+}

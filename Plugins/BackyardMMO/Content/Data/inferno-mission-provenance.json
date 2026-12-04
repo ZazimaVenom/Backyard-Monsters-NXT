@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "sources": {
+    "client/scripts/INFERNO_QUESTS.as": {
+      "file": "Original/InfernoMissions/client/scripts/INFERNO_QUESTS.as",
+      "sha256": "9b9293d5b628a77883a352493d0adf8507aca31cd07726c0ecf935d194d28aed",
+      "bytes": 35014
+    },
+    "client/scripts/QUESTS.as": {
+      "file": "Original/InfernoMissions/client/scripts/QUESTS.as",
+      "sha256": "cc6ec8ba98518a29ff9d4441c53a4bf25d94f5a8d2d8984d6bb005cc1f9d54ff",
+      "bytes": 98955
+    },
+    "client/scripts/BRESOURCE.as": {
+      "file": "Original/InfernoMissions/client/scripts/BRESOURCE.as",
+      "sha256": "a22dd023743b779a24a630f11b112a1a5b942b52a775d166d99819c746b6d489",
+      "bytes": 22917
+    },
+    "client/scripts/BFOUNDATION.as": {
+      "file": "Original/InfernoMissions/client/scripts/BFOUNDATION.as",
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b",
+      "bytes": 165031
+    },
+    "client/scripts/BASE.as": {
+      "file": "Original/InfernoMissions/client/scripts/BASE.as",
+      "sha256": "12b017340b09f671e29aa7140ab9b32a2cda894f63f3fb568c1da6352d03bd2f",
+      "bytes": 271598
+    },
+    "client/scripts/HOUSING.as": {
+      "file": "Original/InfernoMissions/client/scripts/HOUSING.as",
+      "sha256": "f692407f3d07167adc105f0b8ef233285ec3c0a5d6c8c62183dc9576308e1cd3",
+      "bytes": 14082
+    },
+    "client/scripts/CREATURELOCKER.as": {
+      "file": "Original/InfernoMissions/client/scripts/CREATURELOCKER.as",
+      "sha256": "06bf63980fd38d931d4630ded77b5e5d136772b3d6495c17ab21a70928975371",
+      "bytes": 62824
+    },
+    "client/scripts/com/monsters/missions/UI_MISSIONMENU.as": {
+      "file": "Original/InfernoMissions/client/scripts/com/monsters/missions/UI_MISSIONMENU.as",
+      "sha256": "ba8c4ee210ddbacb800c1cda77d558ef35941d84fd0b8ceb2aa47455dae9959f",
+      "bytes": 25159
+    },
+    "client/scripts/com/monsters/missions/MISSIONS_INFO.as": {
+      "file": "Original/InfernoMissions/client/scripts/com/monsters/missions/MISSIONS_INFO.as",
+      "sha256": "99d9b002cb7429f4b7d6b28fd49a68f33c2463f6592ce8c8e8102513854f1f70",
+      "bytes": 7670
+    },
+    "server/public/gamestage/assets/english.json": {
+      "file": "Original/InfernoMissions/server/public/gamestage/assets/english.json",
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6",
+      "bytes": 338078
+    }
+  },
+  "originalCount": 38,
+  "supportedCount": 31,
+  "excluded": [
+    {
+      "id": "IS2",
+      "prereq": "IS1",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IS3",
+      "prereq": "IS2",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IS4",
+      "prereq": "IS3",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IS5",
+      "prereq": "IS4",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IUC10",
+      "prereq": "IUC9",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IUC11",
+      "prereq": "IUC10",
+      "reason": "Missing original prerequisite or descendant of one."
+    },
+    {
+      "id": "IUC12",
+      "prereq": "IUC13",
+      "reason": "Missing original prerequisite or descendant of one."
+    }
+  ],
+  "preservedOriginalOddities": [
+    "IUC5 unlock condition is IC5, while its name and two-monster reward are IC4.",
+    "IC16 depends on IC14, not IC15. Completion checks latch before prerequisite collection.",
+    "No IS1, IUC9 or IUC13 is invented to make unreachable source records claimable."
+  ],
+  "hostAdaptations": [
+    "Host owns all progress, domain, claim token and rewards.",
+    "Mission state stays on its owned Inferno yard. Surface, rival and camp progress cannot satisfy it.",
+    "Only completed existing building and unlock evidence migrates. Absent historical collector records start at zero.",
+    "Host enforces claimed prerequisites and bounded wallet arithmetic in addition to source conditions."
+  ]
+}

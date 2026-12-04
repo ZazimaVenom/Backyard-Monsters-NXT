@@ -13,6 +13,22 @@ from prepare_ui import prepare_ui
 from prepare_combat import prepare_combat
 from prepare_experience import prepare_experience
 from prepare_bunker import prepare_bunker
+from prepare_monster_management import prepare_monster_management
+from prepare_missions import prepare_missions
+from prepare_mission_art import prepare_mission_art
+from prepare_inferno_missions import prepare as prepare_inferno_missions
+from prepare_chaos_missions import prepare as prepare_chaos_missions
+from prepare_creature_carnage import prepare as prepare_creature_carnage
+from prepare_planner import prepare_planner
+from prepare_monster_lab import prepare_lab
+from prepare_catapult import prepare_catapult
+from prepare_traps import prepare_traps
+from prepare_railgun import prepare_railgun
+from prepare_champions import prepare_champions
+from prepare_chaos_presentation import prepare_chaos_presentation
+from prepare_inferno_art import prepare_inferno_art
+from prepare_inferno_rules import prepare as prepare_inferno_rules
+from prepare_lab_presentation import prepare as prepare_lab_presentation
 from prepare_workers import prepare_workers
 from prepare_store_rules import prepare_store_rules
 from prepare_maproom_art import prepare_maproom_art
@@ -251,7 +267,7 @@ def main():
             stats=pick(row.get('stats',[]),i,{})
             if not isinstance(stats,dict):stats={}
             tex,layer=texture_for(row,i+1)
-            lv={'level':i+1,'twigs':cost.get('r1',0),'pebbles':cost.get('r2',0),'putty':cost.get('r3',0),'goo':cost.get('r4',0),'time':cost.get('time',0),'hp':pick(row.get('hp',[]),i,0),'production':pick(row.get('produce',[]),i,0),'productionCycleSeconds':pick(row.get('cycleTime',[]),i,10),'capacity':pick(row.get('capacity',[]),i,0),'damage':stats.get('damage',0),'range':stats.get('range',0),'attackRateTicks':stats.get('rate',0),'attackRateFrames':stats.get('rate',0),'attackIntervalSeconds':stats.get('rate',0)/30.0,'splash':stats.get('splash',0),'repairTime':pick(row.get('repairTime',[]),i,0),'requirements':resolve(cost.get('re',[])),'texture':tex}
+            lv={'level':i+1,'twigs':cost.get('r1',0),'pebbles':cost.get('r2',0),'putty':cost.get('r3',0),'goo':cost.get('r4',0),'time':cost.get('time',0),'hp':pick(row.get('hp',[]),i,0),'production':pick(row.get('produce',[]),i,0),'productionCycleSeconds':pick(row.get('cycleTime',[]),i,10),'capacity':pick(row.get('capacity',[]),i,0),'damage':stats.get('damage',pick(row.get('damage',[]),i,0) if row.get('type')=='trap' else 0),'range':stats.get('range',0),'attackRateTicks':stats.get('rate',0),'attackRateFrames':stats.get('rate',0),'attackIntervalSeconds':stats.get('rate',0)/30.0,'splash':stats.get('splash',0),'repairTime':pick(row.get('repairTime',[]),i,0),'requirements':resolve(cost.get('re',[])),'texture':tex}
             if layer:lv['imageLayers']=layer
             for state,label in (('','composite'),('damaged','damagedComposite'),('destroyed','destroyedComposite')):
                 comp=composite(row,i+1,state)
@@ -261,6 +277,13 @@ def main():
         tex,_=texture_for(row,1)
         entry={'id':row['id'],'name':localized(row.get('name','Unknown')),'type':row.get('type','special'),'size':row.get('size',100),'texture':tex,'levels':levels,'quantityByTownHall':row.get('quantity',[]),'buildStatus':row.get('buildStatus',0),'group':row.get('group',0),'attackgroup':row.get('attackgroup',0),'description':localized(row.get('description','')),'source':'client/scripts/YARD_PROPS.as','imageBaseURL':row.get('imageData',{}).get('baseurl','')}
         entry.update(footprint_metadata(row))
+        if row['id'] == 51:
+            # BUILDING51 sets a 90x90 foundation. YARD_PROPS.size190 is the
+            # nominal source targeting size, not its placement footprint.
+            entry['sourceNominalSize'] = entry['size']
+            entry['size'] = 90
+            entry['placementSizeSource'] = 'client/scripts/BUILDING51.as: _footprint Rectangle(0,0,90,90)'
+
         menu_names=row.get('buildingbuttons') or [str(row['id'])]
         menu_path='buildingbuttons/'+str(menu_names[0])+'.jpg'
         if not (assets/menu_path).is_file() and (assets/f'buildingbuttons/{row["id"]}.1.jpg').is_file():menu_path=f'buildingbuttons/{row["id"]}.1.jpg'
@@ -301,6 +324,7 @@ def main():
         entry={'id':cid,'name':localized(row.get('name',cid)),'texture':desc.get('texture',''),'hp':pick(p.get('health',[]),0,0),'damage':pick(p.get('damage',[]),0,0),'speed':pick(p.get('speed',[]),0,0),'range':pick(p.get('range',[]),0,0),'housing':pick(p.get('cStorage',[]),0,0),'goo':pick(p.get('cResource',[]),0,0),'time':pick(p.get('cTime',[]),0,0),'requiredLevel':row.get('level',1),'targetGroup':pick(p.get('targetGroup',[]),0,1),'unlockResource':row.get('resource',0),'unlockTime':row.get('time',0),'unlockRequirements':row.get('unlock',[]),'trainingCosts':row.get('trainingCosts',[]),'sourceProps':p,'sprite':desc,'source':'client/scripts/CREATURELOCKER.as','realm':'inferno' if cid.startswith('IC') else 'overworld','description':localized(row.get('description',''))}
         entry.update(movement=row.get('movement','walk'),pathing=row.get('pathing',''),flying=row.get('movement') in ('fly','fly_low'),movementExplicit='movement' in row,attackDelayFrames=pick(p.get('attackDelay',[]),0,0))
         entry.update(monster_progression(cid, row))
+        entry['antiHeal'] = bool(row.get('antiHeal', False))
         entry['descriptionPlain']=' '.join(re.sub(r'<[^>]*>',' ',html.unescape(entry['description'])).split())
         icon=f'monsters/{cid}-small.png'
         if (assets/icon).is_file():entry['menuTexture']=icon
@@ -349,6 +373,17 @@ def main():
     prepare_experience(source,plugin)
     combat=prepare_combat(source,assets,data,buildings,monsters,sprites)
     prepare_bunker(source,assets,data,buildings)
+    prepare_monster_management(source,assets,data,buildings,monsters,combat['effects'])
+    prepare_missions(source,data)
+    prepare_mission_art(source,assets,data,json.loads((data/'missions-rules.json').read_text(encoding='utf-8'))['missions'])
+    prepare_planner(source,assets,data,buildings)
+    prepare_lab(source,assets,data)
+    prepare_catapult(source,assets,data)
+    prepare_traps(source,assets,data,buildings)
+    prepare_railgun(source,assets,data,buildings)
+    prepare_champions(source,assets,data,buildings)
+    prepare_chaos_presentation(source,assets,data,buildings)
+    prepare_inferno_rules(source,plugin)
     prepare_workers(source,assets,data,buildings)
     prepare_store_rules(source,assets,data,buildings,raw['YARD_PROPS.as'])
     prepare_maproom_art(source,assets,data)
@@ -357,13 +392,20 @@ def main():
     prepare_maproom_monsters(source,data)
     issues=[issue for issue in issues if not issue.startswith('Building 7 level 1: using original thumbnail')]
     issues.append('Mushroom thumbnail is UI-only; live yard rendering uses five original SWF top variants with their matching multiply shadows.')
-    catalog={'schema':1,'sourceVersion':'128.5690 (original source README)','sourceCatalog':'YARD_PROPS.as + CREATURELOCKER.as; original raw catalogs retained in Content/Data/Original','buildings':buildings,'monsters':monsters,'sprites':sprites,'terrain':{'grassField':'derived/terrain/grass_blended_tile.png','grass':'yardbg/grass/2174_isograss1_isograss1.png','grassAlternates':list(GRASS_SOURCES),'placementOutline':'derived/ui/placement_outline.png','worldMap':'worldmap/background.jpg','composition':{'source':'client/scripts/MAPBG.as:MakeTile','seed':0,'tileWidth':1000,'tileHeight':500,'swatchWidth':200,'swatchHeight':100,'octaves':2,'stitch':True,'fractalNoise':False,'seedPolicy':'Prepared original default base seed; per-yard original baseseed selection is not implemented.'}},'music':music,'conversionNotes':sorted(set(issues)),'unimplementedOriginalSystems':['Complete original specialized creep AI / projectile behavior','Inferno and outpost campaign logic','Champions, siege weapons, events, quests and monetization','State-specific animation frame selection; raw sprite control preserved']}
+    catalog={'schema':1,'sourceVersion':'128.5690 (original source README)','sourceCatalog':'YARD_PROPS.as + CREATURELOCKER.as; original raw catalogs retained in Content/Data/Original','buildings':buildings,'monsters':monsters,'sprites':sprites,'terrain':{'grassField':'derived/terrain/grass_blended_tile.png','grass':'yardbg/grass/2174_isograss1_isograss1.png','grassAlternates':list(GRASS_SOURCES),'placementOutline':'derived/ui/placement_outline.png','worldMap':'worldmap/background.jpg','composition':{'source':'client/scripts/MAPBG.as:MakeTile','seed':0,'tileWidth':1000,'tileHeight':500,'swatchWidth':200,'swatchHeight':100,'octaves':2,'stitch':True,'fractalNoise':False,'seedPolicy':'Prepared original default base seed; per-yard original baseseed selection is not implemented.'}},'music':music,'conversionNotes':sorted(set(issues)),'unimplementedOriginalSystems':['Complete original specialized creep AI / projectile behavior','Inferno and outpost campaign logic','Event champion unlocks (Korath/Krallen), remaining original siege weapons, events, quests and monetization','State-specific animation frame selection; raw sprite control preserved']}
     catalog['combatTiming']=combat['timing']
     catalog['effects']=combat['effects']
     catalog['combatSounds']=combat['sounds']
     catalog['unimplementedOriginalSystems'].remove('State-specific animation frame selection; raw sprite control preserved')
     catalog['unimplementedOriginalSystems'].append('Monster attack/death sequences absent from original atlases cannot be fabricated; explicit available source row states and original effects are catalogued')
     (data/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding='utf-8')
+    prepare_lab_presentation(plugin.parents[1])
+    catalog=json.loads((data/'catalog.json').read_text(encoding='utf-8'))
+    prepare_inferno_art(source,assets,data,catalog)
+    (data/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding='utf-8')
+    prepare_inferno_missions(source,plugin)
+    prepare_chaos_missions(source,plugin)
+    prepare_creature_carnage(source,plugin)
     manifest=[];collisions={}
     for p in sorted(assets.rglob('*')):
         if not p.is_file():continue

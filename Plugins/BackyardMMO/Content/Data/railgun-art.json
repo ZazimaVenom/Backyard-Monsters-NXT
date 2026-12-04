@@ -1,0 +1,454 @@
+{
+  "schema": 1,
+  "buildingType": 118,
+  "railgunLayers": {
+    "normal": {
+      "base": {
+        "texture": "derived/buildings/railgun/118_base.png",
+        "pixelWidth": 90,
+        "pixelHeight": 53,
+        "pivotX": 40,
+        "pivotY": -7
+      },
+      "turret": {
+        "texture": "buildings/railguntower/anim.3.loaded.png",
+        "textureWidth": 3072,
+        "textureHeight": 56,
+        "frameWidth": 96,
+        "frameHeight": 56,
+        "pixelWidth": 96,
+        "pixelHeight": 56,
+        "columns": 32,
+        "rows": 1,
+        "frames": 32,
+        "directions": 1,
+        "pivotX": 49,
+        "pivotY": 9,
+        "mode": "directional",
+        "fps": 0,
+        "loop": false,
+        "sourceAimFrameCount": 31,
+        "sourceAimFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "sourceAngleDegrees": 30,
+        "sourceAngleDivisor": 12,
+        "source": "client/scripts/BUILDING118.as:TickAttack/AnimFrame; YARD_PROPS.as:118.imageData"
+      }
+    },
+    "damaged": {
+      "base": {
+        "texture": "derived/buildings/railgun/118_base_damaged.png",
+        "pixelWidth": 90,
+        "pixelHeight": 53,
+        "pivotX": 40,
+        "pivotY": -7
+      },
+      "turret": {
+        "texture": "buildings/railguntower/anim.3.damaged.png",
+        "textureWidth": 3104,
+        "textureHeight": 56,
+        "frameWidth": 97,
+        "frameHeight": 56,
+        "pixelWidth": 97,
+        "pixelHeight": 56,
+        "columns": 32,
+        "rows": 1,
+        "frames": 32,
+        "directions": 1,
+        "pivotX": 49,
+        "pivotY": 9,
+        "mode": "directional",
+        "fps": 0,
+        "loop": false,
+        "sourceAimFrameCount": 31,
+        "sourceAimFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "sourceAngleDegrees": 30,
+        "sourceAngleDivisor": 12,
+        "source": "client/scripts/BUILDING118.as:TickAttack/AnimFrame; YARD_PROPS.as:118.imageData"
+      }
+    }
+  },
+  "combatPresentation": {
+    "sound": "railgun1",
+    "soundVolume": 0.8,
+    "railgunOrb": {
+      "texture": "source_client/shapes/1563.png",
+      "pixelWidth": 10,
+      "pixelHeight": 10,
+      "textureWidth": 10,
+      "textureHeight": 10,
+      "frameWidth": 10,
+      "frameHeight": 10,
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "directions": 1,
+      "pivotX": 4.5,
+      "pivotY": 4.5,
+      "mode": "static",
+      "fps": 0,
+      "loop": false
+    },
+    "railgunTrail": {
+      "texture": "derived/effects/source_line.png",
+      "textureWidth": 1,
+      "textureHeight": 1,
+      "frameWidth": 1,
+      "frameHeight": 1,
+      "pixelWidth": 1,
+      "pixelHeight": 1,
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "directions": 1,
+      "pivotX": 0.5,
+      "pivotY": 0.5,
+      "mode": "static",
+      "fps": 0,
+      "loop": false
+    },
+    "sourceDisplayHz": 40,
+    "beamSegments": 50,
+    "segmentISOPixels": 32,
+    "fadeStartFrame": 10,
+    "fadeEndFrame": 15,
+    "removeFrame": 16,
+    "fadePerFrame": 0.2,
+    "trailWidthPixels": 1,
+    "trailColor": 16777215,
+    "glowColor": 35003,
+    "glowAlpha": 1,
+    "glowBlurMin": 5,
+    "glowBlurRandom": 2,
+    "glowStrength": 4,
+    "glowQuality": 1,
+    "damageArtThreshold": 0.5,
+    "damageArtComparison": "strictly_less"
+  },
+  "projectileSymbol": {
+    "class": "RAILGUNPROJECTILE_CLIP",
+    "spriteId": 1564,
+    "shapeId": 1563,
+    "frames": 1,
+    "identityPlacement": true,
+    "shapeBoundsPixels": [
+      -4.5,
+      4.5,
+      -4.5,
+      4.5
+    ],
+    "shapeTagSha256": "a7af33149c0dd2fb0330e33b6a4c71223e30d426bbf3643593364fa379365b40"
+  },
+  "menu": {
+    "texture": "buildingbuttons/118.jpg",
+    "pixelWidth": 120,
+    "pixelHeight": 160
+  },
+  "silhouette": {
+    "texture": "buildingbuttons/118.silhouette.jpg",
+    "pixelWidth": 120,
+    "pixelHeight": 160
+  },
+  "destroyed": {
+    "topdestroyed": {
+      "texture": "buildings/railguntower/top.3.destroyed.png",
+      "pixelWidth": 77,
+      "pixelHeight": 62
+    },
+    "shadowdestroyed": {
+      "texture": "buildings/railguntower/shadow.3.destroyed.jpg",
+      "pixelWidth": 78,
+      "pixelHeight": 34
+    }
+  },
+  "sound": {
+    "sourceId": "railgun1",
+    "original": "sounds/attacksounds/sound_railgun1.mp3",
+    "playback": "sounds/attacksounds/sound_railgun1.wav",
+    "sha256Original": "6a6fcbd27446e90dea1063a3827cad39291b69a522bd95f80de76c0e16c5cb4b",
+    "sha256Playback": "03695f731323c34a8d0374cc212ba09e9e3a4245cd7fc62bdae1595e579713d0",
+    "channels": 1,
+    "sampleRate": 44100,
+    "sampleWidth": 2,
+    "frames": 111744
+  },
+  "inputs": {
+    "buildings/railguntower/shadow.3.jpg": {
+      "source": "server/public/assets/buildings/railguntower/shadow.3.jpg",
+      "sha256": "1718a3b11471e8fab3c3ace126edf260e250b0a7d71c848603553aef8f808668",
+      "bytes": 1517,
+      "width": 90,
+      "height": 40
+    },
+    "buildings/railguntower/top.3.png": {
+      "source": "server/public/assets/buildings/railguntower/top.3.png",
+      "sha256": "b90223bbe05f54f8ac1651611d419d4d29e21da874b6199a208c4e17d0e3a448",
+      "bytes": 5172,
+      "width": 76,
+      "height": 51
+    },
+    "buildings/railguntower/anim.3.loaded.png": {
+      "source": "server/public/assets/buildings/railguntower/anim.3.loaded.png",
+      "sha256": "dfd5df583f707e3db1243f340018e56e8322feebd4c60ab4624943dcb4e0bd11",
+      "bytes": 114623,
+      "width": 3072,
+      "height": 56
+    },
+    "buildings/railguntower/top.3.damaged.png": {
+      "source": "server/public/assets/buildings/railguntower/top.3.damaged.png",
+      "sha256": "77042435850f958dab2ceee3f4a9fac7cb25907a40c753d60d4e08455365b413",
+      "bytes": 5430,
+      "width": 78,
+      "height": 51
+    },
+    "buildings/railguntower/anim.3.damaged.png": {
+      "source": "server/public/assets/buildings/railguntower/anim.3.damaged.png",
+      "sha256": "87a2e6ca14d1c0736fcdb93d36a532a2846c366870f4dfdd7f51036c32ee1f2e",
+      "bytes": 123821,
+      "width": 3104,
+      "height": 56
+    },
+    "source_client/shapes/1563.png": {
+      "source": "client/shapes/1563.png",
+      "sha256": "200c6853194af0fe833f0d3da737fae7d3d1bb625decb5b5b3b7e65cd37b535d",
+      "bytes": 257,
+      "width": 10,
+      "height": 10
+    },
+    "buildingbuttons/118.jpg": {
+      "source": "server/public/assets/buildingbuttons/118.jpg",
+      "sha256": "42e48aa4c08586c2b7f7562b649049c95e48b435a56ad9a92bb3a08eb32b67f8",
+      "bytes": 35267,
+      "width": 120,
+      "height": 160
+    },
+    "buildingbuttons/118.silhouette.jpg": {
+      "source": "server/public/assets/buildingbuttons/118.silhouette.jpg",
+      "sha256": "77f9b0335b8bf5fba26951e48fc1243d98c4d29d182fea014f8c4e47100b2620",
+      "bytes": 29092,
+      "width": 120,
+      "height": 160
+    },
+    "buildings/railguntower/top.3.destroyed.png": {
+      "source": "server/public/assets/buildings/railguntower/top.3.destroyed.png",
+      "sha256": "be8d22fcb0f948deab926e869102b9423760da975834e1d9e2442199b0086ba3",
+      "bytes": 8101,
+      "width": 77,
+      "height": 62
+    },
+    "buildings/railguntower/shadow.3.destroyed.jpg": {
+      "source": "server/public/assets/buildings/railguntower/shadow.3.destroyed.jpg",
+      "sha256": "966cdc72aacbd6b1d7e3f6430410c71e29b9ceec53e42af55addc21d68f97284",
+      "bytes": 1748,
+      "width": 78,
+      "height": 34
+    }
+  },
+  "sourceFiles": {
+    "client/scripts/BUILDING118.as": {
+      "file": "Original/Railgun/client/scripts/BUILDING118.as",
+      "sha256": "9d53331f659fb62631be112ed105ba6c669995b123e030216fd1d910576f9a7d",
+      "bytes": 11822
+    },
+    "client/scripts/RAILGUNPROJECTILE_CLIP.as": {
+      "file": "Original/Railgun/client/scripts/RAILGUNPROJECTILE_CLIP.as",
+      "sha256": "d08a36454bb1d859dc323795de44db89a5d417d2c326ad724aa37a32c8185a57",
+      "bytes": 292
+    },
+    "asconfig.json": {
+      "file": "Original/Railgun/asconfig.json",
+      "sha256": "7871c607322cafeedbd93abc51abda6cc022e426e24f8029d54296ecb195c78e",
+      "bytes": 808
+    },
+    "client/scripts/YARD_PROPS.as": {
+      "file": "Original/MapRoom3/client/scripts/YARD_PROPS.as",
+      "sha256": "53a68b85c398be7d1410cc48b2843ae2fb9a712072c8c88a34caec309b99b894",
+      "bytes": 375554,
+      "shared": true
+    },
+    "server/public/gamestage/assets/english.json": {
+      "file": "Original/Missions/server/public/gamestage/assets/english.json",
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6",
+      "bytes": 338078,
+      "shared": true
+    },
+    "client/scripts/BTOWER.as": {
+      "file": "Original/MapRoom3/client/scripts/BTOWER.as",
+      "sha256": "24bb3377e4f1f26c07fabcfffba04e6b271fa193cdc261f24f355f70e4ec5501",
+      "bytes": 22064,
+      "shared": true
+    },
+    "client/scripts/_assets/assets.swf": {
+      "file": "Original/Store/client/scripts/_assets/assets.swf",
+      "sha256": "fee7571c96bd536ce32384b433ce88bdbacbf762cac5d51dc244ca8f57428820",
+      "bytes": 2242443,
+      "shared": true
+    },
+    "client/scripts/BFOUNDATION.as": {
+      "file": "Original/MapRoom3/client/scripts/BFOUNDATION.as",
+      "sha256": "29abd5161cbca96a6f91c3e8cc84c5c3341352c2568aae4427a77caf7e2e485b",
+      "bytes": 165031,
+      "shared": true
+    },
+    "client/scripts/Targeting.as": {
+      "file": "Original/MapRoom3/client/scripts/Targeting.as",
+      "sha256": "57e59eb7aa0fbc85d14e6aaef18bc7579f5d25044d740974e07c72691179132c",
+      "bytes": 16424,
+      "shared": true
+    },
+    "client/scripts/GLOBAL.as": {
+      "file": "Original/Combat/GLOBAL.as",
+      "sha256": "4e4c3fe3cedaf0239eb150ac64ee6e72371f2562155a545210fdeee575cba1a4",
+      "bytes": 89645,
+      "shared": true
+    },
+    "client/scripts/GRID.as": {
+      "file": "Original/MapRoom3/client/scripts/GRID.as",
+      "sha256": "9001f7bbc8e0080cf2f46d6a21bec316bc655bf28d69db274e76b4acd7ee8983",
+      "bytes": 6001,
+      "shared": true
+    },
+    "client/scripts/com/monsters/pathing/PATHING.as": {
+      "file": "Original/MapRoom3/client/scripts/com/monsters/pathing/PATHING.as",
+      "sha256": "d23752c71edae421f9f1efafcaccfbb60da5ae7d2072b55fd90e530ffe7193bd",
+      "bytes": 34262,
+      "shared": true
+    },
+    "client/scripts/com/monsters/monsters/MonsterBase.as": {
+      "file": "Original/Combat/com/monsters/monsters/MonsterBase.as",
+      "sha256": "f8bd10187026024407b1ebd020102a9b9ac9f75612bedc427dbbc568359047e5",
+      "bytes": 52480,
+      "shared": true
+    },
+    "client/scripts/com/monsters/baseBuffs/buffs/TowerDamageBuff.as": {
+      "file": "Original/MapRoom3/client/scripts/com/monsters/baseBuffs/buffs/TowerDamageBuff.as",
+      "sha256": "ac229fa4d9d5abc9f94da609d779a3e8bf2849f06e7af9ac86513497459d65da",
+      "bytes": 1666,
+      "shared": true
+    }
+  },
+  "derived": [
+    {
+      "texture": "derived/buildings/railgun/118_base.png",
+      "sha256": "a7991aea56cd8fd38e167f2dcd854eeb679ef7fb21f7180e077c1b4afaec2eda",
+      "bytes": 5491,
+      "sourceLayers": [
+        {
+          "texture": "buildings/railguntower/shadow.3.jpg",
+          "offset": [
+            -40,
+            20
+          ],
+          "sha256": "1718a3b11471e8fab3c3ace126edf260e250b0a7d71c848603553aef8f808668"
+        },
+        {
+          "texture": "buildings/railguntower/top.3.png",
+          "offset": [
+            -39,
+            7
+          ],
+          "sha256": "b90223bbe05f54f8ac1651611d419d4d29e21da874b6199a208c4e17d0e3a448"
+        }
+      ],
+      "pixelMethod": "Unscaled original RGBA layers with grayscale multiply shadow encoded as alpha; excludes directional turret."
+    },
+    {
+      "texture": "derived/buildings/railgun/118_base_damaged.png",
+      "sha256": "19a81cd53830d2f6b2c863cd6aad56b008f6bfdd5cc478f210e12fe59542f0e7",
+      "bytes": 5397,
+      "sourceLayers": [
+        {
+          "texture": "buildings/railguntower/shadow.3.jpg",
+          "offset": [
+            -40,
+            20
+          ],
+          "sha256": "1718a3b11471e8fab3c3ace126edf260e250b0a7d71c848603553aef8f808668"
+        },
+        {
+          "texture": "buildings/railguntower/top.3.damaged.png",
+          "offset": [
+            -39,
+            7
+          ],
+          "sha256": "77042435850f958dab2ceee3f4a9fac7cb25907a40c753d60d4e08455365b413"
+        }
+      ],
+      "pixelMethod": "Unscaled original RGBA layers with grayscale multiply shadow encoded as alpha; excludes directional turret."
+    }
+  ],
+  "sharedDerived": {
+    "texture": "derived/effects/source_line.png",
+    "sha256": "d5a51b6aed15684ec8c123e30fe5703155359d6543b6d7b47cb5766ef44939de"
+  },
+  "originalPixelsModified": false,
+  "engineRenderingVerified": false,
+  "missingOptionalOriginalFiles": [
+    "buildingthumbs/118.png",
+    "buildings/railguntower/top.3.destroyed.fire.png"
+  ],
+  "policy": "Original source images and sounds remain byte-identical. Two independent static bases preserve original scale/offsets and exclude the separately rendered turret; no original assets are repainted."
+}

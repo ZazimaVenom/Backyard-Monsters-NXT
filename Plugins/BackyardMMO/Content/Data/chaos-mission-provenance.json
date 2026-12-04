@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "sources": {
+    "client/scripts/QUESTS.as": {
+      "file": "Original/ChaosMissions/client/scripts/QUESTS.as",
+      "sha256": "cc6ec8ba98518a29ff9d4441c53a4bf25d94f5a8d2d8984d6bb005cc1f9d54ff",
+      "bytes": 98955
+    },
+    "client/scripts/com/monsters/siege/SiegeFactory.as": {
+      "file": "Original/ChaosMissions/client/scripts/com/monsters/siege/SiegeFactory.as",
+      "sha256": "365e8a22d5339caac1950442deabdcd309be41f6aeca51751c188c968a5a2578",
+      "bytes": 7386
+    },
+    "client/scripts/com/monsters/siege/SiegeBuilding.as": {
+      "file": "Original/ChaosMissions/client/scripts/com/monsters/siege/SiegeBuilding.as",
+      "sha256": "bb90941f3a58c8648714758390adc0a47c4ed568b5dbbba5821402e2989e594b",
+      "bytes": 5187
+    },
+    "client/scripts/com/monsters/siege/weapons/SiegeWeapon.as": {
+      "file": "Original/ChaosMissions/client/scripts/com/monsters/siege/weapons/SiegeWeapon.as",
+      "sha256": "d929643f232a4d7de8f9122d44eb4961faa35699b2ec679fce458d4920f03429",
+      "bytes": 10659
+    },
+    "server/public/gamestage/assets/english.json": {
+      "file": "Original/ChaosMissions/server/public/gamestage/assets/english.json",
+      "sha256": "4fb94ef4cd42233e36caca787675ad26996ac75ddbd46a27bcc6e2adde1e01d6",
+      "bytes": 338078
+    }
+  },
+  "supportedCount": 9,
+  "hostAdaptations": [
+    "Host owns research progress, claim token, once-only completion and Factory stock.",
+    "Host validates current researched level, Factory identity and Chaos revision before granting.",
+    "A completed Factory is required to preserve the existing saved-stock invariant; no health gate is added.",
+    "Claims are unavailable during any account battle and to permanent beginner rivals.",
+    "Research retained from an earlier version qualifies; no prior purchase or combat history is fabricated."
+  ],
+  "sourceBehavior": [
+    "One weapon at current researched level; zero resource/Shiny cost and zero XP.",
+    "No weapon is overwritten, partially granted or silently discarded.",
+    "Active Factory production blocks collection, unrelated Lab research does not."
+  ]
+}

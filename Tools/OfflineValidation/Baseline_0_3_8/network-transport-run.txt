@@ -1,0 +1,15 @@
+Offline adapters only; not Unreal/socket execution.
+PASS BackyardMMO.Network.FullDeltaAndUnchangedSnapshots
+PASS BackyardMMO.Network.ArrayShapeTypesAndUnicode
+PASS BackyardMMO.Network.RejectMalformedAndOversizedFrames
+PASS BackyardMMO.Network.RejectInvalidDeltaOperationsAtomically
+PASS BackyardMMO.Network.AcknowledgementCoalescingAndBarriers
+PASS BackyardMMO.Network.ChunkValidationAndFullResynchronization
+NETWORK_TESTS 6 238 0
+TRAP_NETWORK_SCENARIO 301 1 1 901.005 1
+RAILGUN_NETWORK_SCENARIO 301 14 10 8000 14 9 1 3
+CHAMPION_NETWORK_SCENARIO 301 450 177 13951 20 448 4 87 302
+CHAMPION_LIFECYCLE_NETWORK_SCENARIO 31 4 31 97 110 4
+STORE_WARFARE_NETWORK_SCENARIO 31 301 9 9 664 3 5 1.5 0.7 1.25 2596.3 9
+INFERNO_MAP_NETWORK_SCENARIO 5 31 7 9 46 5 5 3276 0
+QUEST_RECYCLE_NETWORK_SCENARIO 62 2 2 4 1750 2 6 62

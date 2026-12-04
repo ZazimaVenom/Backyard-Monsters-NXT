@@ -8,7 +8,7 @@ public class BackyardMMOEditor : ModuleRules
         PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine" });
         PrivateDependencyModuleNames.AddRange(new[] {
             "BackyardMMO", "UnrealEd", "AudioEditor", "AssetTools", "AssetRegistry", "Projects",
-            "Slate", "SlateCore", "ToolMenus", "LevelEditor", "Json", "JsonUtilities",
+            "Slate", "SlateCore", "InputCore", "ToolMenus", "LevelEditor", "Json", "JsonUtilities",
             "DeveloperSettings", "DeveloperToolSettings", "EngineSettings", "MessageLog", "RenderCore", "RHI"
         });
     }
