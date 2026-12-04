@@ -6,30 +6,54 @@ Using original Backyard Monsters artwork, animated sprites and source-based game
 
 ## Current features
 
-Build your backyard: Construct, upgrade, move and repair buildings, manage resources and develop your defenses.
-Train your monster army: Hatch monsters, unlock additional species through the Monster Locker and improve their abilities through Academy research.
-Living yards: Up to 50 wandering monsters bring each backyard to life, displaying a variety of monsters from its owner’s trained army.
-Animated action: Monster movement and attacks, building production animations, defensive effects and visible combat bring battles to life.
-Backyard invasions: Scout opponents, deploy troops, break through defenses and raid resources. Damage-protection shields help main backyards recover between attacks.
-Monster Bunkers: Assign trained monsters to defensive garrisons that emerge to fight invading armies.
-Visual Map Room: Explore the hex world, scout backyards, bookmark locations and fight to capture resource outposts, strongholds and fortifications.
-5,000 rival bots by default: Persistent opponents build, train, research, invade and participate in territorial competition, with varied backyard layouts.
-Shared ranking ladder: Players and bots compete for RP, gaining or losing points through invasion results.
-Workers and yard expansion: Workers handle construction and mushroom clearing. Expand your buildable space within a clearly marked yard boundary.
-Shiny and the General Store: Gather Shiny from mushrooms and spend it on additional workers, yard expansions, decorations and supported construction speedups.
-Persistent multiplayer: Host-owned accounts and progress, automatic saving, configurable server settings and a player limit set to 100 by default.
-Classic presentation: Original terrain, building and monster artwork, familiar resource displays and native menus recreate the game’s distinctive look.
-Expanded yard management with the Hatchery Control Center, Monster Juicer and Yard Planner.
-Functional Zafreeti and Vorg healers, with original progression and host-controlled healing behavior.
-98 supported original quests in the current release: 67 surface quests and 31 Inferno quests.
-Monster Lab powers, Catapult warfare, defensive traps and the eight-level Railgun.
-A permanent beginner-rival cohort, keeping starter opponents available on progressed servers.
-A built-in host-only World Server administration window, live player counter, moderation tools and account grants.
-Gorgo, Drull and Fomor champions, including feeding, evolution, combat, freezing and original-asset lifecycle presentation.
-Expanded General Store purchases, protection, boosts, research speedups, repairs and building recycling.
-The Inferno unlock campaign, owned Inferno yards and economy, neighbour map, PvP and original monster abilities.
-Functional Chaos Factory/Lab systems, all three Chaos weapons and their research-reward quests.
-Creature Carnage, the first implemented calendar event, scheduled using the host PC’s local date and time.
+- Build your backyard: Construct, upgrade, move and repair buildings, manage resources and develop your defenses.
+  
+- Train your monster army: Hatch monsters, unlock additional species through the Monster Locker and improve their abilities through Academy research.
+  
+- Living yards: Up to 50 wandering monsters bring each backyard to life, displaying a variety of monsters from its owner’s trained army.
+  
+- Animated action: Monster movement and attacks, building production animations, defensive effects and visible combat bring battles to life.
+  
+- Backyard invasions: Scout opponents, deploy troops, break through defenses and raid resources. Damage-protection shields help main backyards recover between attacks.
+  
+- Monster Bunkers: Assign trained monsters to defensive garrisons that emerge to fight invading armies.
+  
+- Visual Map Room: Explore the hex world, scout backyards, bookmark locations and fight to capture resource outposts, strongholds and fortifications.
+  
+- 5,000 rival bots by default: Persistent opponents build, train, research, invade and participate in territorial competition, with varied backyard layouts.
+  
+- Shared ranking ladder: Players and bots compete for RP, gaining or losing points through invasion results.
+  
+- Workers and yard expansion: Workers handle construction and mushroom clearing. Expand your buildable space within a clearly marked yard boundary.
+  
+- Shiny and the General Store: Gather Shiny from mushrooms and spend it on additional workers, yard expansions, decorations and supported construction speedups.
+  
+- Persistent multiplayer: Host-owned accounts and progress, automatic saving, configurable server settings and a player limit set to 100 by default.
+  
+- Classic presentation: Original terrain, building and monster artwork, familiar resource displays and native menus recreate the game’s distinctive look.
+  
+- Expanded yard management with the Hatchery Control Center, Monster Juicer and Yard Planner.
+  
+- Functional Zafreeti and Vorg healers, with original progression and host-controlled healing behavior.
+  
+- 98 supported original quests in the current release: 67 surface quests and 31 Inferno quests.
+  
+- Monster Lab powers, Catapult warfare, defensive traps and the eight-level Railgun.
+  
+- A permanent beginner-rival cohort, keeping starter opponents available on progressed servers.
+  
+- A built-in host-only World Server administration window, live player counter, moderation tools and account grants.
+  
+- Gorgo, Drull and Fomor champions, including feeding, evolution, combat, freezing and original-asset lifecycle presentation.
+  
+- Expanded General Store purchases, protection, boosts, research speedups, repairs and building recycling.
+  
+- The Inferno unlock campaign, owned Inferno yards and economy, neighbour map, PvP and original monster abilities.
+  
+- Functional Chaos Factory/Lab systems, all three Chaos weapons and their research-reward quests.
+  
+- Creature Carnage, the first implemented calendar event, scheduled using the host PC’s local date and time.
+  
 
 ## Screenshots
 
