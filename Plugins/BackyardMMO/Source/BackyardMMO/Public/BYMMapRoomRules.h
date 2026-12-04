@@ -7,6 +7,8 @@ namespace BYMMapRoomRules
 {
     constexpr int32 Width = 500;
     constexpr int32 Height = 500;
+    // Host capacity grows in original-source regions; source arithmetic stays 500x500.
+    constexpr int32 MaximumDimension = 50000;
     constexpr int32 Player = 101;
     constexpr int32 Resource = 102;
     constexpr int32 Stronghold = 103;

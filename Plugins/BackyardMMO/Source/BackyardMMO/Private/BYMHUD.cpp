@@ -6,6 +6,7 @@
 #include "BYMPlayerController.h"
 #include "BYMSettings.h"
 #include "SBYMWorldMap.h"
+#include "BYMWorldMapViewRules.h"
 #include "SBYMInfernoMap.h"
 #include "SBYMYardPlanner.h"
 #if WITH_DEV_AUTOMATION_TESTS
@@ -4770,15 +4771,12 @@ private:
         Navigation->AddSlot().AutoWidth()[SNew(SBox).WidthOverride(58)[SAssignNew(MapJumpY,SEditableTextBox).Text(FText::AsNumber(FMath::Max(0,MapCenterY))).Font(Font(11))]];
         Navigation->AddSlot().AutoWidth().Padding(6,0)[Button(TEXT("Jump"),[this]()
         {
-            auto Coordinate=[](const FString& Text,int32& Value)
-            {
-                const FString Digits=Text.TrimStartAndEnd();if(Digits.IsEmpty()||Digits.Len()>3)return false;
-                for(const TCHAR Digit:Digits)if(Digit<TEXT('0')||Digit>TEXT('9'))return false;
-                Value=FCString::Atoi(*Digits);return Value<500;
-            };
+            const int32 Width=BYMWorldMapViewRules::Dimension(WorldMap,TEXT("width"));
+            const int32 Height=BYMWorldMapViewRules::Dimension(WorldMap,TEXT("height"));
             int32 X=0,Y=0;
-            if(!MapJumpX||!MapJumpY||!Coordinate(MapJumpX->GetText().ToString(),X)||!Coordinate(MapJumpY->GetText().ToString(),Y))
-            {if(PC.IsValid())PC->StatusMessage=TEXT("Enter map coordinates from 0 to 499.");return;}
+            if(!MapJumpX||!MapJumpY||!BYMWorldMapViewRules::ParseCoordinate(MapJumpX->GetText().ToString().TrimStartAndEnd(),Width,X)
+                ||!BYMWorldMapViewRules::ParseCoordinate(MapJumpY->GetText().ToString().TrimStartAndEnd(),Height,Y))
+            {if(PC.IsValid())PC->StatusMessage=FString::Printf(TEXT("Enter X from 0 to %d and Y from 0 to %d."),Width-1,Height-1);return;}
             MapCenterX=X;MapCenterY=Y;bMapCentered=true;SelectedMapCellId.Empty();
             if(MapCanvas)MapCanvas->CenterOn(X,Y);RequestMap();
         })];

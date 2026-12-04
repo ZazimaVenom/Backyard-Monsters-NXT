@@ -127,6 +127,58 @@ bool FBYMSimulation::FImpl::LoadMapRules(FString& Error)
     MapCells = MapBaseCells; bMapReady = true; ReindexMapOwners(); return true;
 }
 
+// Keep the supplied region immutable. Extra regions translate its pristine
+// structures, never a live player's ownership, damage or captured territories.
+bool FBYMSimulation::FImpl::OriginalMapCell(int32 X, int32 Y, FMapCell& Out) const
+{
+    if (X < 0 || X >= MapWidth || Y < 0 || Y >= BYMMapRoomRules::Height) return false;
+    const int32 Offset = (X / BYMMapRoomRules::Width) * BYMMapRoomRules::Width;
+    const FMapCell* Base = MapBaseCells.Find(BYMMapState::CellId(X - Offset, Y));
+    if (!Base) return false;
+    Out = *Base;
+    if (Offset == 0) return true;
+    Out.X += Offset; Out.Id = BYMMapState::CellId(Out.X, Out.Y); Out.YardId = TEXT("map-") + Out.Id;
+    if (!Base->Parent.IsEmpty())
+    {
+        const FMapCell* Parent = MapBaseCells.Find(Base->Parent);
+        if (!Parent) return false;
+        Out.Parent = BYMMapState::CellId(Parent->X + Offset, Parent->Y);
+    }
+    return true;
+}
+
+int32 FBYMSimulation::FImpl::MapTerrainAt(int32 X, int32 Y) const
+{
+    return MapTerrain[Y * BYMMapRoomRules::Width + X % BYMMapRoomRules::Width];
+}
+
+bool FBYMSimulation::FImpl::EnsureMapWidth(int32 Width, FString& Error)
+{
+    if (Width < BYMMapRoomRules::Width || Width > BYMMapRoomRules::MaximumDimension
+        || Width % BYMMapRoomRules::Width != 0)
+    { Error = TEXT("The saved world map dimensions are invalid. Existing host data was preserved."); return false; }
+    if (Width <= MapWidth) return true; // Never shrink or relocate an existing world.
+    const int32 PreviousWidth = MapWidth; MapWidth = Width;
+    for (int32 Offset = PreviousWidth; Offset < Width; Offset += BYMMapRoomRules::Width)
+        for (const auto& Pair : MapBaseCells)
+        {
+            FMapCell Cell;
+            if (!OriginalMapCell(Pair.Value.X + Offset, Pair.Value.Y, Cell))
+            { Error = TEXT("An original map structure has an invalid parent. Existing host data was preserved."); return false; }
+            MapYardCells.Add(Cell.YardId, Cell.Id); MapCells.Add(Cell.Id, Cell);
+        }
+    return true;
+}
+
+bool FBYMSimulation::FImpl::EnsureMapPopulation(int32 Population, FString& Error)
+{
+    // Leave headroom for new accounts, independent of the simultaneous-online
+    // cap. Existing saved positions and the seven-cell separation never move.
+    constexpr int32 HomesPerRegion = 2000;
+    const int32 Regions = FMath::Max(1, (Population + 100 + HomesPerRegion - 1) / HomesPerRegion);
+    return EnsureMapWidth(FMath::Max(MapWidth, Regions * BYMMapRoomRules::Width), Error);
+}
+
 FString FBYMSimulation::FImpl::MapTemplateKey(const FMapCell& Cell) const
 {
     if (Cell.Kind == 102) return FString::Printf(TEXT("resources_%d"), Cell.Level);
@@ -159,15 +211,18 @@ bool FBYMSimulation::FImpl::AddMapPlayer(const FString& Id, FString& Error, cons
 {
     if (MapPlayers.Contains(Id)) return true;
     if (!Yards.Contains(Id)) { Error = TEXT("Map owner does not have a main yard."); return false; }
+    if (!Destination && !EnsureMapPopulation(MapPlayers.Num() + 1, Error)) return false;
     // Search every legal source cell in a deterministic, identity-specific
     // permutation. Minimum main-yard separation and seven-cell footprint apply
     // equally to accounts and rival bots. No captured structure is overwritten.
-    const uint32 Start = GetTypeHash(Id) % (494U * 494U);
+    const int32 InteriorWidth = MapWidth - 6;
+    const uint64 Candidates = static_cast<uint64>(InteriorWidth) * 494U;
+    const uint64 Start = GetTypeHash(Id) % Candidates;
     FIntPoint Chosen(-1, -1); int32 BestDistance = TNumericLimits<int32>::Max();
-    for (int32 Index = 0; Index < 494 * 494; ++Index)
+    for (uint64 Index = 0; Index < Candidates; ++Index)
     {
-        const uint32 Flat = (Start + static_cast<uint32>(Index) * 7919U) % (494U * 494U);
-        const FIntPoint Point(static_cast<int32>(Flat % 494) + 3, static_cast<int32>(Flat / 494) + 3);
+        const uint64 Flat = (Start + Index * 7919ULL) % Candidates;
+        const FIntPoint Point(static_cast<int32>(Flat % InteriorWidth) + 3, static_cast<int32>(Flat / InteriorWidth) + 3);
         const int32 CandidateDistance = Destination ? BYMMapRoomRules::HexDistance(Point, *Destination) : 0;
         if (Destination && CandidateDistance >= BestDistance) continue;
         bool bAllowed = true;
@@ -175,7 +230,7 @@ bool FBYMSimulation::FImpl::AddMapPlayer(const FString& Id, FString& Error, cons
         for (const FIntPoint& P : Sector)
         {
             const FMapCell* Existing = MapCells.Find(BYMMapState::CellId(P.X, P.Y));
-            if (!BYMMapRoomRules::IsValidCell(P) || (Existing && (Existing->Kind != 1 || !Existing->Owner.IsEmpty() || Busy(Existing->YardId)))) { bAllowed = false; break; }
+            if ((P.X < 0 || P.X >= MapWidth || P.Y < 0 || P.Y >= BYMMapRoomRules::Height) || (Existing && (Existing->Kind != 1 || !Existing->Owner.IsEmpty() || Busy(Existing->YardId)))) { bAllowed = false; break; }
         }
         if (!bAllowed) continue;
         for (const auto& Player : MapPlayers)
@@ -187,7 +242,15 @@ bool FBYMSimulation::FImpl::AddMapPlayer(const FString& Id, FString& Error, cons
         Chosen = Point; BestDistance = CandidateDistance;
         if (!Destination || BestDistance == 0) break;
     }
-    if (Chosen.X < 0) { Error = TEXT("No legal main-yard sector remains on this host's world map."); return false; }
+    if (Chosen.X < 0)
+    {
+        if (!Destination && MapWidth < BYMMapRoomRules::MaximumDimension)
+        {
+            if (!EnsureMapWidth(MapWidth + BYMMapRoomRules::Width, Error)) return false;
+            return AddMapPlayer(Id, Error);
+        }
+        Error = TEXT("The host world cannot allocate another backyard within its supported map size. Existing yards were preserved."); return false;
+    }
     FMapCell Home; Home.X = Chosen.X; Home.Y = Chosen.Y; Home.Id = BYMMapState::CellId(Home.X, Home.Y);
     Home.Kind = 101; Home.Owner = Id; Home.YardId = Id; Home.Terrain = 5 + (Home.X * 73 + Home.Y * 31) % 45;
     // Placement can replace a neutral tribal sector. Remove its separate lazy
@@ -224,7 +287,8 @@ void FBYMSimulation::FImpl::RemoveMapPlayer(const FString& Id)
     for (const FString& CellId : Remove)
     {
         const FMapCell* Cell = MapCells.Find(CellId); if (Cell && Cell->Kind != 101) Yards.Remove(Cell->YardId);
-        if (const FMapCell* Base = MapBaseCells.Find(CellId)) MapCells.Add(CellId, *Base); else MapCells.Remove(CellId);
+        FMapCell Base;
+        if (Cell && OriginalMapCell(Cell->X, Cell->Y, Base)) MapCells.Add(CellId, Base); else MapCells.Remove(CellId);
     }
     MapPlayers.Remove(Id); OnlinePlayers.Remove(Id); ReindexMapOwners();
     for (auto& Pair : MapPlayers)
@@ -358,12 +422,14 @@ FString FBYMSimulation::FImpl::RelocateMapPlayer(FYard& Y, const FObject& Params
     if (Str(Params, TEXT("mode")) != TEXT("random") || Str(Params, TEXT("expectedHome")) != PriorPlayer.HomeCell)
         return Reply(false, TEXT("Your map position changed. Refresh and confirm random relocation again."));
     // Choose and validate the complete destination BEFORE removing any saved territory.
-    const uint32 Start = (GetTypeHash(OwnerId) + static_cast<uint32>(FMath::Fmod(Now, 1000000000.))) % (494U * 494U);
+    const int32 InteriorWidth = MapWidth - 6;
+    const uint64 Candidates = static_cast<uint64>(InteriorWidth) * 494U;
+    const uint64 Start = (static_cast<uint64>(GetTypeHash(OwnerId)) + static_cast<uint32>(FMath::Fmod(Now, 1000000000.))) % Candidates;
     FIntPoint Destination(-1, -1);
-    for (int32 Index = 0; Index < 494 * 494; ++Index)
+    for (uint64 Index = 0; Index < Candidates; ++Index)
     {
-        const uint32 Flat = (Start + static_cast<uint32>(Index) * 7919U) % (494U * 494U);
-        const FIntPoint P(static_cast<int32>(Flat % 494) + 3, static_cast<int32>(Flat / 494) + 3);
+        const uint64 Flat = (Start + Index * 7919ULL) % Candidates;
+        const FIntPoint P(static_cast<int32>(Flat % InteriorWidth) + 3, static_cast<int32>(Flat / InteriorWidth) + 3);
         bool Legal = true; TArray<FIntPoint> Sector = BYMMapRoomRules::Neighbors(P); Sector.Add(P);
         for (const FIntPoint& S : Sector)
         { const FMapCell* Existing = MapCells.Find(BYMMapState::CellId(S.X, S.Y)); if (Existing && (Existing->Kind != 1 || !Existing->Owner.IsEmpty() || Busy(Existing->YardId))) { Legal = false; break; } }
@@ -385,7 +451,8 @@ FString FBYMSimulation::FImpl::RelocateMapPlayer(FYard& Y, const FObject& Params
     {
         const FMapCell* Old = MapCells.Find(Key); if (Old && Old->Kind != 101) Yards.Remove(Old->YardId);
         MapDirtySites.Remove(Key); MapSiteCacheOrder.Remove(Key);
-        if (const FMapCell* Original = MapBaseCells.Find(Key)) MapCells.Add(Key, *Original); else MapCells.Remove(Key);
+        FMapCell Original;
+        if (Old && OriginalMapCell(Old->X, Old->Y, Original)) MapCells.Add(Key, Original); else MapCells.Remove(Key);
     }
     ReindexMapOwners();
     for (auto& Pair : MapPlayers) Pair.Value.Bookmarks.RemoveAll([this](const FString& Key) { return !MapCells.Contains(Key); });
@@ -394,7 +461,7 @@ FString FBYMSimulation::FImpl::RelocateMapPlayer(FYard& Y, const FObject& Params
 
 int32 FBYMSimulation::FImpl::MapDistanceBeyondRange(const FString& Owner, const FMapCell& Cell) const
 {
-    int32 Distance = 1000; const auto* Owned = MapOwned.Find(Owner); if (!Owned) return Distance;
+    int32 Distance = MapWidth + BYMMapRoomRules::Height; const auto* Owned = MapOwned.Find(Owner); if (!Owned) return Distance;
     for (const FString& Id : *Owned)
     {
         const FMapCell* Source = MapCells.Find(Id); if (!Source) continue;
@@ -540,7 +607,7 @@ FObject FBYMSimulation::FImpl::MapCellJSON(const FYard& Actor, const FMapCell& C
 FObject FBYMSimulation::FImpl::MapView(const FYard& Actor, const FObject& Params) const
 {
     FObject Result = Obj(); Result->SetBoolField(TEXT("ok"), true); FObject Map = Obj(); Result->SetObjectField(TEXT("map"), Map);
-    Map->SetNumberField(TEXT("width"), 500); Map->SetNumberField(TEXT("height"), 500); Map->SetStringField(TEXT("selfId"), Actor.Id);
+    Map->SetNumberField(TEXT("width"), MapWidth); Map->SetNumberField(TEXT("height"), 500); Map->SetStringField(TEXT("selfId"), Actor.Id);
     Map->SetNumberField(TEXT("now"), Now); const FString Gate = MapGate(Actor);
     Map->SetBoolField(TEXT("available"), Gate.IsEmpty()); Map->SetStringField(TEXT("reason"), Gate);
     const FString RelocateReason = MapRelocateReason(Actor); Map->SetBoolField(TEXT("canRelocate"), RelocateReason.IsEmpty()); Map->SetStringField(TEXT("relocateReason"), RelocateReason);
@@ -549,7 +616,7 @@ FObject FBYMSimulation::FImpl::MapView(const FYard& Actor, const FObject& Params
     Map->SetNumberField(TEXT("homeX"), Home ? Home->X : 250); Map->SetNumberField(TEXT("homeY"), Home ? Home->Y : 250);
     int32 X = Home ? Home->X : 250, Y = Home ? Home->Y : 250, Radius = 12;
     int32 InputX = -1, InputY = -1;
-    if (Params->HasField(TEXT("x")) && !Integer(Params, TEXT("x"), -1, 499, InputX)) return FObject();
+    if (Params->HasField(TEXT("x")) && !Integer(Params, TEXT("x"), -1, MapWidth - 1, InputX)) return FObject();
     if (Params->HasField(TEXT("y")) && !Integer(Params, TEXT("y"), -1, 499, InputY)) return FObject();
     if ((InputX < 0) != (InputY < 0)) return FObject();
     if (InputX >= 0) { X = InputX; Y = InputY; }
@@ -565,14 +632,14 @@ FObject FBYMSimulation::FImpl::MapView(const FYard& Actor, const FObject& Params
     if (Gate.IsEmpty())
     {
         for (int32 Row = FMath::Max(0, Y - Radius); Row <= FMath::Min(499, Y + Radius); ++Row)
-            for (int32 Column = FMath::Max(0, X - Radius); Column <= FMath::Min(499, X + Radius); ++Column)
+            for (int32 Column = FMath::Max(0, X - Radius); Column <= FMath::Min(MapWidth - 1, X + Radius); ++Column)
             {
                 const FString Key = BYMMapState::CellId(Column, Row); const FMapCell* Cell = MapCells.Find(Key);
                 if (Cell) Cells.Add(MakeShared<FJsonValueObject>(MapCellJSON(Actor, *Cell, false)));
                 else
                 {
                     FObject Terrain = Obj(); Terrain->SetStringField(TEXT("id"), Key); Terrain->SetNumberField(TEXT("x"), Column); Terrain->SetNumberField(TEXT("y"), Row);
-                    Terrain->SetNumberField(TEXT("kind"), 100); Terrain->SetNumberField(TEXT("terrain"), MapTerrain[Row * 500 + Column]);
+                    Terrain->SetNumberField(TEXT("kind"), 100); Terrain->SetNumberField(TEXT("terrain"), MapTerrainAt(Column, Row));
                     Cells.Add(MakeShared<FJsonValueObject>(Terrain));
                 }
             }
@@ -605,11 +672,11 @@ FString FBYMSimulation::FImpl::ExecuteMap(FYard& Actor, const FString& Operation
         if (!Home) return Reply(false, TEXT("Your backyard has no world-map position."));
         if (Busy(Actor.Id)) return Reply(false, TEXT("Finish the current battle before finding a tribe target."));
         // An explicit Find action examines at most 65 by 65 cells. It never
-        // instantiates yards or scans the entire shared 500 by 500 world.
+        // instantiates yards or scans the entire shared world.
         constexpr int32 SearchRadius = 32;
         const FMapCell* Target = nullptr; int32 BestDistance = MAX_int32;
         for (int32 Row = FMath::Max(0, Home->Y - SearchRadius); Row <= FMath::Min(499, Home->Y + SearchRadius); ++Row)
-            for (int32 Column = FMath::Max(0, Home->X - SearchRadius); Column <= FMath::Min(499, Home->X + SearchRadius); ++Column)
+            for (int32 Column = FMath::Max(0, Home->X - SearchRadius); Column <= FMath::Min(MapWidth - 1, Home->X + SearchRadius); ++Column)
             {
                 const FMapCell* Candidate = MapCells.Find(BYMMapState::CellId(Column, Row));
                 if (!Candidate || Candidate->Kind != BYMMapRoomRules::Tribe || Candidate->TribeIndex != TribeIndex

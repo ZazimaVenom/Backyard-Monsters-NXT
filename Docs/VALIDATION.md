@@ -1,5 +1,29 @@
 # Validation record
 
+## Current 0.3.9.2 UE5.8.4 compile correction
+
+The supplied UE5.8.4 Windows build reported eight fatal diagnostics from four `ApplicationContextMask` references in `BYMAccountAdmissionTests.cpp`. All four registrations now use `EditorContext | EngineFilter`, matching existing tests accepted by that build.
+
+Focused verification passed **all 474 actual runtime/editor test registration expressions**, a syntax compile of the **complete actual admission-test translation unit**, and **four required compiler-failure controls** restoring each original invalid declaration. The optional adapter now evaluates the flags expression so this error cannot be silently discarded again. Exact current inputs/results are in `Tools/OfflineValidation/automation-registration-flags-results.json`.
+
+The 5,000/10,000-rival gameplay and persistence code is byte-identical to the prior capacity hotfix. Its executed admission/map results below remain historical; they were not rerun for a test-registration-only correction. Original 0.3.9.1 receipts are preserved in `Tools/OfflineValidation/Baseline_0_3_9_1/`.
+
+These focused checks use explicit Unreal substitutes. Native Windows/Unreal rebuilding and final linking were not executed here; the supplied log establishes the actual rejected symbols and shows the updated runtime translation units compiling before overall failure.
+
+
+## Current 0.3.9.1 map-capacity correction
+
+The unmodified 0.3.9 production simulation reproduced the user's exact startup error with **5,000 rivals**. The corrected source passed:
+
+- **4 admission test bodies / 25,757 assertions:** 1,000 and 5,000 rivals with 100 player accounts; rollback, save/reload and further registration; migration of an old world through 5,000 and 10,000 rivals; unchanged existing homes/human progression; lower active counts retaining dormant yards; malformed dimensions rejected.
+- **36 existing map/beginner and new client-bound test bodies / 23,142 assertions:** original map geometry, capture/combat, territory persistence, allocation, relocation, privacy and beginner policies. These executed from the same compiled binary and matching source hashes as the admission run.
+- **692 client bounds assertions, 6 required negative controls and 8 integration checks:** actual helper/canvas/controller expressions with explicit substitutes.
+- Module-dependency and editor/game texture packaging-contract checks passed.
+- A 5,000-rival/100-account condensed world envelope measured **40,525,593 bytes**; a migrated 10,000-rival envelope measured **79,641,033 bytes**. Both are below the existing 128 MiB host-save limit.
+
+All 40 executed runtime test bodies passed with zero assertion failures. The complete earlier 426-body suite was **not rerun** for this focused correction. Historical 0.3.9 receipts are preserved unchanged under `Tools/OfflineValidation/Baseline_0_3_9/`; the current reports are listed in `DELIVERY_INTEGRITY.json`. These tests execute production C++ through explicit Unreal substitutes, not the Unreal engine. Native Windows compilation, packaging, real Slate rendering, native `.sav` disk I/O and live multiplayer/load tests were not run here.
+
+
 ## Current Creature Carnage, Vorg and Chaos mission validation — 0.3.9
 
 This release continues from the user-tested 0.3.8 full source. Its implemented scope and original/NXT distinctions are described in [RELEASE_0_3_9.md](RELEASE_0_3_9.md). It remains a source preview, not complete original-game parity.

@@ -1,6 +1,10 @@
 # Backyard Monsters NXT — Unreal Engine 5.8 source preview
 
-Current package **0.3.9** adds **Creature Carnage**, the first playable original calendar event: ten original enemy yards and the operational **Vorg** healing-monster reward. Open **Menu → Events**. Runs follow the **host PC’s local date, time and timezone**, with editable weekly settings. Original entry is Town Hall 2–4; Town Hall 5+ retains the paid Monster Locker fallback. Nine original Chaos research quests now grant ready weapons through the actual Factory stock. See [the 0.3.9 release](Docs/RELEASE_0_3_9.md), [implementation status](Docs/STATUS.md) and [validation](Docs/VALIDATION.md).
+**Current package: 0.3.9.2.** Fixes the UE5.8.4 automation-test registration compile errors while retaining the complete large-world/account-admission correction and 5,000-rival project setting. See [the compile correction](Docs/COMPILE_FIX_0_3_9_2.md).
+
+**Previous capacity hotfix: 0.3.9.1.** Fixes startup/account creation with 5,000 rivals by expanding world-map capacity without resetting existing yards. This project is configured for 5,000 rivals. Open the `.uproject` normally and rebuild/package. See [the hotfix notes](Docs/RELEASE_0_3_9_1.md).
+
+Previous package **0.3.9** added **Creature Carnage**, the first playable original calendar event: ten original enemy yards and the operational **Vorg** healing-monster reward. Open **Menu → Events**. Runs follow the **host PC’s local date, time and timezone**, with editable weekly settings. Original entry is Town Hall 2–4; Town Hall 5+ retains the paid Monster Locker fallback. Nine original Chaos research quests now grant ready weapons through the actual Factory stock. See [the 0.3.9 release](Docs/RELEASE_0_3_9.md), [implementation status](Docs/STATUS.md) and [validation](Docs/VALIDATION.md).
 
 Retained package **0.3.8** adds **completed-building recycling** and **31 original Inferno quests**, continuing from the user-tested 0.3.7 source. Recycling includes cumulative upgrade refunds, building-specific restrictions and an explicit confirmation for lost queues, garrisons and uncollected resources. Inferno quests have their own progression, resource rewards, monster gifts and experience. See [the 0.3.8 release](Docs/RELEASE_0_3_8.md), [implementation status](Docs/STATUS.md) and [validation](Docs/VALIDATION.md).
 
@@ -55,7 +59,7 @@ Find Monster Lab under **Buildings → Buildings → page 2**. Its construction 
 
 Retained package **0.2.6** restores visible **Logout/Stop Host** controls and adds an explicit **Exit Game** action. It also implements original **Production Overdrive**, **Repair All Buildings** instant purchases and a separate free **Start all repairs** action. Original artwork, host quotes, saved boost expiry, collector animation and territory income are integrated. The user confirmed the preceding 0.2.5 build working. See `Docs/RELEASE_0_2_6.md` and `Docs/VALIDATION.md` for scope and verification.
 
-Extract into **BackyardMonstersNXT-v0.3.9** and open **BackyardMonstersNXT.uproject** normally. If moving an existing host's progress, stop the host and copy its complete **Saved** folder into the fresh project. Do not copy old compiled Binaries or Intermediate files. No setup script is required.
+Extract into **BackyardMonstersNXT-v0.3.9.2** and open **BackyardMonstersNXT.uproject** normally. If moving an existing host's progress, stop the host and copy its complete **Saved** folder into the fresh project. Do not copy old compiled Binaries or Intermediate files. No setup script is required.
 
 Retained **0.2.5** fixes sparse construction pages and implements all twelve original resource bundles and three Hatchery Overdrive tiers. Quests, the Yard Planner and prior compile corrections remain included.
 
@@ -100,7 +104,7 @@ The original source was audited instead of treating texture import as a complete
 
 ## First run on Windows x64
 
-1. Extract the entire `BackyardMonstersNXT-v0.3.9` folder to a writable location, for example `C:\Games\BackyardMonstersNXT-v0.3.9`. Keep `Plugins\BackyardMMO\SourceAssets` in place.
+1. Extract the entire `BackyardMonstersNXT-v0.3.9.2` folder to a writable location, for example `C:\Games\BackyardMonstersNXT-v0.3.9.2`. Keep `Plugins\BackyardMMO\SourceAssets` in place.
 2. Install Unreal Engine **5.8** and its supported Visual Studio C++ toolchain/Windows SDK.
 3. Open **`BackyardMonstersNXT.uproject`** normally and accept Unreal's module rebuild prompt if it appears.
 4. Once the editor opens, the plugin automatically prepares missing assets, materials and maps from its bundled `SourceAssets` folder. Updated bundled asset/catalog revisions also trigger import automatically. Wait for setup to finish. The toolbar's **Set Up Everything** action can also run this inside the editor.

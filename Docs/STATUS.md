@@ -1,5 +1,9 @@
 # Implementation status — 0.3.9
 
+**0.3.9.2 compile correction:** four invalid account-admission test flags were replaced with supported UE5.8 flags. All gameplay, expanded map support, saves and original assets remain included.
+
+**0.3.9.1 hosting hotfix:** the fixed-world registration/startup capacity blocker is corrected with persistent, source-derived map expansion. Existing coordinates and bot progress are preserved. This package uses the requested 5,000-rival project setting; see [RELEASE_0_3_9_1.md](RELEASE_0_3_9_1.md).
+
 **Creature Carnage, Vorg and Chaos quests — 0.3.9:** adds the first playable original event with ten authored yards, host-local weekly scheduling, personal saved stage progress, Town Hall victory and a permanent operational Vorg unlock. Original Town Hall entry/fallback rules and explicit NXT calendar adaptations are documented. Adds nine SW4–SW12 weapon rewards through the actual Chaos Factory, bringing the supported quests to 67 surface plus 31 Inferno. See [release scope](RELEASE_0_3_9.md), [event source artwork](CREATURE_CARNAGE_ART.md), [Vorg behavior](VORG.md), [Chaos quests](CHAOS_MISSIONS.md) and [validation](VALIDATION.md).
 
 **Retained completed-building recycling and Inferno quests — 0.3.8:** adds source cumulative half-cost refunds for supported completed buildings, native exact-quote confirmation, Housing and research guards, disclosed Hatchery/HCC/Bunker losses, Locker cancellation refunds and correct Inferno/Chaos wallet routing. Adds 31 reachable original Inferno missions with independent realm progress, host-owned rewards, original artwork and ordinary-rival participation. Seven source records with missing prerequisite chains remain excluded. See [release scope](RELEASE_0_3_8.md), [Inferno missions](INFERNO_MISSIONS.md), [recycling rules](BUILDING_RECYCLING.md) and [current validation](VALIDATION.md).

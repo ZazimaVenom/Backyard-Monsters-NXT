@@ -1,0 +1,21 @@
+{
+  "scope": "offline source and asset integrity only",
+  "unreal_compiled": false,
+  "runtime_tested": false,
+  "passed": true,
+  "checks": 70310,
+  "manifest_assets": 6703,
+  "importable_assets": 6591,
+  "atlas_descriptors_checked": 325,
+  "atlas_images_checked": 144,
+  "experience_thresholds": 100,
+  "asset_bytes_hashed": 238105203,
+  "building_records": 140,
+  "inferno_building_records": 135,
+  "monster_records": 28,
+  "errors": [],
+  "warnings": [
+    "Surface catalog records without usable building art: 112, 122, 123, 124, 125, 126, 128, 130. This warning applies only to catalog.buildings; separate Inferno definitions are checked independently.",
+    "Unreal Engine compilation, editor import, packaged gameplay, network security and 100-client/1,000-bot performance were NOT tested by this script."
+  ]
+}

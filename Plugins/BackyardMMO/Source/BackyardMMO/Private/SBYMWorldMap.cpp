@@ -1,4 +1,5 @@
 #include "SBYMWorldMap.h"
+#include "BYMWorldMapViewRules.h"
 
 #include "Dom/JsonObject.h"
 #include "Fonts/FontMeasure.h"
@@ -54,15 +55,15 @@ FVector2D SBYMWorldMap::ComputeDesiredSize(float LayoutScaleMultiplier) const
 {return FVector2D(748,450);}
 
 int32 SBYMWorldMap::GetCenterY() const
-{return FMath::Clamp(static_cast<int32>(FMath::RoundToInt((CenterPixels.Y-34.)/BYMMapDrawing::RowStride)),0,499);}
+{return FMath::Clamp(static_cast<int32>(FMath::RoundToInt((CenterPixels.Y-34.)/BYMMapDrawing::RowStride)),0,BYMWorldMapViewRules::Dimension(MapData.Get(),TEXT("height"))-1);}
 int32 SBYMWorldMap::GetCenterX() const
-{return FMath::Clamp(static_cast<int32>(FMath::RoundToInt((CenterPixels.X-52.-(GetCenterY()&1)*52.)/104.)),0,499);}
+{return FMath::Clamp(static_cast<int32>(FMath::RoundToInt((CenterPixels.X-52.-(GetCenterY()&1)*52.)/104.)),0,BYMWorldMapViewRules::Dimension(MapData.Get(),TEXT("width"))-1);}
 
 void SBYMWorldMap::ClampCenter()
 {
     const auto Data=MapData.Get();
-    const double Width=FMath::Clamp(BYMMapDrawing::Number(Data,TEXT("width"),500.),1.,500.);
-    const double Height=FMath::Clamp(BYMMapDrawing::Number(Data,TEXT("height"),500.),1.,500.);
+    const double Width=BYMWorldMapViewRules::Dimension(Data,TEXT("width"));
+    const double Height=BYMWorldMapViewRules::Dimension(Data,TEXT("height"));
     CenterPixels.X=FMath::Clamp(CenterPixels.X,52.,(Width-1.)*104.+104.);
     CenterPixels.Y=FMath::Clamp(CenterPixels.Y,34.,(Height-1.)*50.+34.);
 }
@@ -76,7 +77,8 @@ void SBYMWorldMap::NotifyViewChanged()
 
 void SBYMWorldMap::CenterOn(int32 X,int32 Y)
 {
-    CenterPixels=BYMMapDrawing::Origin(FMath::Clamp(X,0,499),FMath::Clamp(Y,0,499))+FVector2D(52.,34.);
+    const auto Data=MapData.Get();
+    CenterPixels=BYMMapDrawing::Origin(FMath::Clamp(X,0,BYMWorldMapViewRules::Dimension(Data,TEXT("width"))-1),FMath::Clamp(Y,0,BYMWorldMapViewRules::Dimension(Data,TEXT("height"))-1))+FVector2D(52.,34.);
     ClampCenter();NotifyViewChanged();
 }
 

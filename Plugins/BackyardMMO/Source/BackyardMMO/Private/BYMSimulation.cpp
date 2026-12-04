@@ -4089,6 +4089,7 @@ bool FBYMSimulation::Initialize(const TSharedPtr<FJsonObject>& Saved, FString& E
     }
     Impl->BotIds.Sort(); Impl->YardIds.Sort();
     Impl->RefreshBeginnerRivals(true);
+    if (!Impl->EnsureMapPopulation(Impl->YardIds.Num(), Error)) return false;
     for (const FString& Owner : Impl->YardIds) if (!Impl->AddMapPlayer(Owner, Error)) return false;
     for (const FString& Bot : Impl->BotIds) if (FYard* Yard = Impl->Yards.Find(Bot)) Impl->MigrateBotLayout(*Yard);
     for (const FString& Owner : Impl->YardIds) if (FYard* Yard = Impl->Yards.Find(Owner)) Impl->RefreshCarnage(*Yard);

@@ -6,6 +6,7 @@
 #include "BYMGameMode.h"
 #include "BYMServerSubsystem.h"
 #include "BYMSettings.h"
+#include "BYMWorldMapViewRules.h"
 #include "Containers/StringConv.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
@@ -609,7 +610,7 @@ void ABYMPlayerController::RequestWorldMap(int32 CenterX, int32 CenterY, int32 R
     if (!bAuthenticated || SelectedCell.Len() > 128) { return; }
     // Retain the newest drag/selection request across the throttle interval.
     // In particular, the last mouse-up must not leave the prior viewport stuck.
-    QueuedMapX=FMath::Clamp(CenterX,-1,499);QueuedMapY=FMath::Clamp(CenterY,-1,499);
+    QueuedMapX=BYMWorldMapViewRules::TransportCoordinate(CenterX);QueuedMapY=BYMWorldMapViewRules::TransportCoordinate(CenterY);
     QueuedMapRadius=FMath::Clamp(Radius,4,15);QueuedMapSelected=SelectedCell;QueuedOwnedPage=FMath::Clamp(OwnedPage,0,5000);bMapRequestQueued=true;
     FlushPendingMapRequest();
 }
@@ -642,7 +643,7 @@ void ABYMPlayerController::FlushPendingMapRequest()
 void ABYMPlayerController::ServerWorldMap_Implementation(int32 CenterX, int32 CenterY, int32 Radius, const FString& SelectedCell, int32 OwnedPage)
 {
     if (!AllowServerCall(SelectedCell.Len(),true) || SelectedCell.Len() > 128) { return; }
-    ServerMapX=FMath::Clamp(CenterX,-1,499);ServerMapY=FMath::Clamp(CenterY,-1,499);
+    ServerMapX=BYMWorldMapViewRules::TransportCoordinate(CenterX);ServerMapY=BYMWorldMapViewRules::TransportCoordinate(CenterY);
     ServerMapRadius=FMath::Clamp(Radius,4,15);ServerMapSelected=SelectedCell;ServerOwnedPage=FMath::Clamp(OwnedPage,0,5000);bServerMapRequestQueued=true;
     FlushServerMapRequest();
 }

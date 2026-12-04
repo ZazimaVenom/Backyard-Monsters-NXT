@@ -1,9 +1,9 @@
 {
   "result": "PASS",
-  "completed_at_utc": "2026-12-04T09:50:36.821676+00:00",
+  "completed_at_utc": "2026-12-04T11:53:17.615700+00:00",
   "scope": "Static direct-module dependency contract for actual native InputCore references. Literal C# dependency lists only; not configuration evaluation, UBT/UHT, an Unreal link, Windows packaging or gameplay execution.",
   "modules_checked": 3,
-  "source_files_scanned": 207,
+  "source_files_scanned": 210,
   "references_checked": 72,
   "controls": [
     {
@@ -157,17 +157,17 @@
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp",
-          "line": 22,
+          "line": 23,
           "reference": "#include \"InputCoreTypes.h\""
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp",
-          "line": 5213,
+          "line": 5211,
           "reference": "EKeys::Up"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp",
-          "line": 5213,
+          "line": 5211,
           "reference": "EKeys::Down"
         },
         {
@@ -227,107 +227,107 @@
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 6,
+          "line": 7,
           "reference": "#include \"InputCoreTypes.h\""
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 104,
+          "line": 106,
           "reference": "EKeys::Left"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 104,
+          "line": 106,
           "reference": "EKeys::A"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 105,
+          "line": 107,
           "reference": "EKeys::Right"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 105,
+          "line": 107,
           "reference": "EKeys::D"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 106,
+          "line": 108,
           "reference": "EKeys::Up"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 106,
+          "line": 108,
           "reference": "EKeys::W"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 107,
+          "line": 109,
           "reference": "EKeys::Down"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 107,
+          "line": 109,
           "reference": "EKeys::S"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 122,
+          "line": 124,
           "reference": "EKeys::Left"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 122,
+          "line": 124,
           "reference": "EKeys::Right"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 122,
+          "line": 124,
           "reference": "EKeys::Up"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 122,
+          "line": 124,
           "reference": "EKeys::Down"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 122,
+          "line": 124,
           "reference": "EKeys::W"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 122,
+          "line": 124,
           "reference": "EKeys::A"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 122,
+          "line": 124,
           "reference": "EKeys::S"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 122,
+          "line": 124,
           "reference": "EKeys::D"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 353,
+          "line": 355,
           "reference": "EKeys::LeftMouseButton"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 353,
+          "line": 355,
           "reference": "EKeys::RightMouseButton"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 353,
+          "line": 355,
           "reference": "EKeys::MiddleMouseButton"
         },
         {
           "file": "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp",
-          "line": 377,
+          "line": 379,
           "reference": "EKeys::LeftMouseButton"
         },
         {
@@ -401,7 +401,7 @@
           "reference": "EKeys::Down"
         }
       ],
-      "source_files_scanned": 175
+      "source_files_scanned": 178
     },
     {
       "module": "BackyardMMOEditor",
@@ -489,7 +489,7 @@
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMExperience.cpp": "60d11114ed38ccca252beb8bd103f11e597a61d7da09f943872e6801b712b451",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMGameInstance.cpp": "5170e75ebe774855833bf0ff6489b956758401af37a47edc905fe2b084a0eba7",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMGameMode.cpp": "93f9ff39cd1f9e6cbaa4f5ace2404c3bd04aa831be879f1973ebd302ab31dff4",
-    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp": "74a33f3efcafb1549514feac1dba9ad9b46dc56e71b09ae53c450325bba6c69c",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp": "99ed533a20a63b8b988bdedd796fc39433ff25c12b702ef2904ea39cdcbfc59c",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHostAdmin.cpp": "e7f8afd1aa58c7e9870361cbb4703778b4bab4426596c38c0e148386c0ef5e5e",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMInfernoMonsterRules.cpp": "256dd800aa5434ed0b7c316779952fbc5d59b55a7527f84dbc361e8ebefda32a",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMMapRoomRules.cpp": "c20a3b56f4c29b21ec0bcf40e0aa69c16b7bf8234757bc1c3d1b449a19a85706",
@@ -497,20 +497,22 @@
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMNetworkSnapshot.cpp": "4470df20a11e91e44aa4ec06eca25ff642ed8c67f5f5848bfea23d52c691836d",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMNetworkStream.cpp": "b18e8db5128ba457754097b0a33c226ef34f956b2c76c2351bc95b5033110bae",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMPassword.cpp": "fe0975aa9596cf7a471fab37e280d165654e6adbc2be1d8ee8d69d653b1af9b9",
-    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMPlayerController.cpp": "94345ea50681fde25ec6ab5300325e2cc607fa35e792b7d268eb9e5b357970ca",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMPlayerController.cpp": "32594dd436ce49c75d7edbd38f78555508aa562ac73d0614557fd9e29bbf52e9",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMServerSubsystem.cpp": "6fc21e153ea7a81ca80f5b346a6b9123331bf4cb4fbbac3b3ece3d8470f33d21",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMSettings.cpp": "c352dabc651c98139493e8d4223995cf9a97711029474cf115b7714fbdeb2063",
-    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMSimulation.cpp": "44b6a0a59b80191793a6448a3d5441b16b900d3b00ab60ce04b02fbeaf2d58c4",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMSimulation.cpp": "934ef16ab968a606d659fd23feaeaafff84c40e140027330864bbd0e272c23e0",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMSpriteAtlas.cpp": "7208f8719e3fefa14cbbac49aa3e0a747175a21988853fe088129aabaf32cc59",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMWorkerMovement.cpp": "0549ea575bc0bb6221b6eb02a6556705ad3f74e1bacfc703f3a7ff715c28a704",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMWorldMapViewRules.h": "877b2f83be9b2a6149e2cc4044862e1c342984a5d08c2990f2d6bf9777ef7370",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMYardResidents.cpp": "c4c1b6cbdca29d5deac63e6e010178a8c7ac40cae2b4c718c0ee91ad4bb13635",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BackyardMMO.cpp": "3a8f00df884c0c2edd5d9c8f41798699b4a84b3feddbde65736df4966e5413ae",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMInfernoMap.cpp": "9f420716c4df0746a27355a138faad9246de86efbf628361f5355f0521ab0f69",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMInfernoMap.h": "fb43738dcbb0adf760bae3aed31209d13b5677382110028a75fe337f803f6b96",
-    "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp": "008b175933ca686077e51a1075e23ecb65a74ef63b16563b151d0c6dfcf47c11",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp": "3fe2f813002dc07dfc2d92f9ba70b526b2d9db287bdaaaba1c7c857c8805f6be",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.h": "679f238013cc3c87fcd61c5879535ef7f6ca37f6239cc085161bac292474cdae",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMYardPlanner.cpp": "d45c95c97616bca7d3721120f34a150d88c92c7e3f945e6cbcf0392f750beea8",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMYardPlanner.h": "c0a8608b0bdeda5e795baae5088e184814c9fca737a2d5d1653811caee96c0cf",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMAccountAdmissionTests.cpp": "1d2165b135cffa94b86a2776c8ad86fed140d801a449471645715a33735ff8e9",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMAccountSaveGameTests.cpp": "851916f0979b53af0588484f44a058726f6caf58ec59a9660352f16feb082708",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMAdminGrantTests.cpp": "290e352170fc965b758ee9fc703b9bcbfb69224724fea6533572441ff93cf5bb",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMBeginnerMapMigrationTests.cpp": "e213b26156c17e5d8fd7623c4e18f4db439fdfd1d7875c3472f786e6f5d3a17d",
@@ -610,12 +612,13 @@
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMTribeQuestTests.cpp": "a193a65a762ac8761316d2ab1b679abb209a60eb2f54b203084e2229f0cfc8d7",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMWorkerAuthorityTests.cpp": "835f2aafe5d086b43baaac75e739c64d8f1fbeb66b3eef76be6ee98d1fe4505c",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMWorkerMovementTests.cpp": "8c7145bac048a778bd1e335aa8c5004fbe6614ffeb0b779e86cd21e5d55aca8b",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMWorldMapViewRulesTests.cpp": "5c8131cc889e234345a2126330fb421716f482349be72d95dd4ac5a05b27c1c7",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMYardPlannerTests.cpp": "04b1f12a2d88582f03db38f3a16e1e9098a47c97b5c5a3a07422ef4bbb78548d",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMYardResidentsTests.cpp": "a43d70324e8a436ef7d675c42cbe1238386bca0d15d6c7ae9417e50ae7ecb5bf",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMAccountSaveGame.h": "6b8d31aeeb5ae57819835d61f73b1836217b0e955a09bfdfdbd0ad6c5d56d8b3",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMBoard.h": "76236446bb5444c7798413740ed1990b434549d2f5f68a4ac204fa1b2a310f6e",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMBotLayout.h": "43b7eadac14989a8ec146c4cd6c784e2cc505a03aca70676c9a7b60c0292aae3",
-    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMBuildInfo.h": "68e9a15f0315f121f7978a79a4f1ab04977fc8a5c30d0355aab86fa17ad1d62a",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMBuildInfo.h": "976eef7bd76cb53f72cb89e4df03d9f79245ba0687a2d06108be2153dfbd1bc4",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMBuildingAnimation.h": "2ba30eaf22d1f22e9d99a6ebc8987a2ae1be130d1234e4533e5fc16527007365",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMBuildingLifecycle.h": "2823dceccfd962847899f9da5de14189cfeac53ad5ea12df4a4c62d0fb026b0e",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMBunkerRules.h": "d07f123a3ea3cfde576b15001eb06928a964cbba412760e3ddb58993052a7366",
@@ -635,7 +638,7 @@
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMInfernoMonsterPresentation.h": "344c923576cbe641eff075b2717f5c3438cba6672abbea7db0870b4c3c2de5c3",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMInfernoMonsterRules.h": "4b2953863cddc44d9df7da26296356649e59edfe4025d75f09286f87d08460f7",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMLabPresentation.h": "d92edb9c0ef1799ee098e1dc03ca47ab67494345ccc5d9cde2f3bdd3c0305b64",
-    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMMapRoomRules.h": "e5e6bdb98761ff6262c67602255332f63f4d3a82fe95f6a2e3e88015bd94be49",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMMapRoomRules.h": "a4bce6f61aa5c2aba90e29cde9c681b538753932bcb3a489b515933dd5e83dc1",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMMenuGameMode.h": "1aa66c1bede21f97cfa67253d7fa2ba9250f27fd73af01219f8d23e639afdd42",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMNetworkSnapshot.h": "e1bb7bcb24e008436509d77c1764e5b2adf62bff6ebab5ed8faf6d458d37ec91",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMNetworkStream.h": "c1f7cb8bf18c30f2f52a85b20aa49fdbde72582844752dd590531acdaffda558",

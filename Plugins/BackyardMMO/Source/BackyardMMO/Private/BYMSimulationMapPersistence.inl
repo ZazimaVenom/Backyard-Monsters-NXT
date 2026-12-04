@@ -1,7 +1,9 @@
 // Host-owned Map Room save state; included after BYMSimulationMap.inl.
 FObject FBYMSimulation::FImpl::SaveMap() const
 {
-    FObject O = Obj(); O->SetNumberField(TEXT("version"), 1); FArray Cells, Players, Sites;
+    FObject O = Obj(); O->SetNumberField(TEXT("version"), 2);
+    O->SetNumberField(TEXT("width"), MapWidth); O->SetNumberField(TEXT("height"), BYMMapRoomRules::Height);
+    FArray Cells, Players, Sites;
     TSet<FString> ActiveSites;
     for (const auto& Pair : Battles)
         if (!Pair.Value.MapCellId.IsEmpty()) ActiveSites.Add(Pair.Value.MapCellId);
@@ -97,17 +99,32 @@ bool FBYMSimulation::FImpl::LoadMap(const FObject& Saved, FString& Error)
     }
     const int32 ExpectedPlayers = Yards.Num();
     const FObject O = Child(Saved, TEXT("worldMap")); int32 Version = 0;
-    if (!Integer(O, TEXT("version"), 1, 1, Version)) return Fail(TEXT("unsupported territory version"));
+    if (!Integer(O, TEXT("version"), 1, 2, Version)) return Fail(TEXT("unsupported territory version"));
+    int32 SavedWidth = BYMMapRoomRules::Width, SavedHeight = BYMMapRoomRules::Height;
+    if (Version == 2)
+    {
+        if (!Integer(O, TEXT("width"), BYMMapRoomRules::Width, BYMMapRoomRules::MaximumDimension, SavedWidth)
+            || SavedWidth % BYMMapRoomRules::Width != 0
+            || !Integer(O, TEXT("height"), BYMMapRoomRules::Height, BYMMapRoomRules::Height, SavedHeight))
+            return Fail(TEXT("invalid expanded territory dimensions"));
+    }
+    else if ((O->HasField(TEXT("width")) && !Integer(O, TEXT("width"), BYMMapRoomRules::Width, BYMMapRoomRules::Width, SavedWidth))
+        || (O->HasField(TEXT("height")) && !Integer(O, TEXT("height"), BYMMapRoomRules::Height, BYMMapRoomRules::Height, SavedHeight)))
+        return Fail(TEXT("legacy territory dimensions differ from the original map"));
+    const int32 SavedCellLimit = SavedWidth * SavedHeight;
     const FArray* Cells = nullptr; const FArray* Players = nullptr; const FArray* Sites = nullptr;
-    if (!O->TryGetArrayField(TEXT("cells"), Cells) || !Cells || Cells->Num() > 250000
+    if (!O->TryGetArrayField(TEXT("cells"), Cells) || !Cells || Cells->Num() > SavedCellLimit
         || !O->TryGetArrayField(TEXT("players"), Players) || !Players || Players->Num() != ExpectedPlayers
-        || !O->TryGetArrayField(TEXT("sites"), Sites) || !Sites || Sites->Num() > 250000)
+        || !O->TryGetArrayField(TEXT("sites"), Sites) || !Sites || Sites->Num() > SavedCellLimit)
         return Fail(TEXT("territory arrays missing or oversized"));
+    // Rebuild only pristine source-derived regions before applying saved
+    // ownership and damage. Earlier 500-by-500 saves keep every original ID.
+    if (!EnsureMapWidth(SavedWidth, Error)) return false;
     TSet<FString> SeenCells, MainOwners;
     for (const auto& Value : *Cells)
     {
         const FObject Item = Value && Value->Type == EJson::Object ? Value->AsObject() : FObject(); FMapCell Cell;
-        if (!Item || !Integer(Item, TEXT("x"), 0, 499, Cell.X) || !Integer(Item, TEXT("y"), 0, 499, Cell.Y)
+        if (!Item || !Integer(Item, TEXT("x"), 0, MapWidth - 1, Cell.X) || !Integer(Item, TEXT("y"), 0, BYMMapRoomRules::Height - 1, Cell.Y)
             || !Integer(Item, TEXT("kind"), 1, 104, Cell.Kind) || !Integer(Item, TEXT("level"), 0, 50, Cell.Level)
             || !Integer(Item, TEXT("revision"), 0, 1000000000, Cell.Revision) || !Item->TryGetBoolField(TEXT("homeDefense"), Cell.bHomeDefense))
             return Fail(TEXT("invalid territory cell fields"));
@@ -116,16 +133,17 @@ bool FBYMSimulation::FImpl::LoadMap(const FObject& Saved, FString& Error)
             || (!Cell.Owner.IsEmpty() && !Yards.Contains(Cell.Owner))) return Fail(TEXT("duplicate cell or missing owner"));
         if (!BYMMapState::Position(Item, TEXT("shieldUntil"), 0, Now + 31536000., Cell.ShieldUntil)
             || !BYMMapState::Position(Item, TEXT("destroyedUntil"), 0, Now + 3. * 86400., Cell.DestroyedUntil)) return Fail(TEXT("invalid territory timestamps"));
-        Cell.Terrain = MapTerrain[Cell.Y * 500 + Cell.X];
+        Cell.Terrain = MapTerrainAt(Cell.X, Cell.Y);
         // Dynamic homes and their six fortifications use the same stable
         // ground-atlas variation as AddMapPlayer. Reconstruct it after a save
         // reload instead of reverting to the terrain that the yard replaced.
         if (Cell.Kind == 101 || Cell.bHomeDefense) Cell.Terrain = 5 + (Cell.X * 73 + Cell.Y * 31) % 45;
-        const FMapCell* Base = MapBaseCells.Find(Cell.Id);
+        FMapCell OriginalCell;
+        const FMapCell* Base = OriginalMapCell(Cell.X, Cell.Y, OriginalCell) ? &OriginalCell : nullptr;
         if (Cell.Kind == 101)
         {
             if (Cell.Owner.IsEmpty() || Cell.YardId != Cell.Owner || MainOwners.Contains(Cell.Owner) || Cell.bHomeDefense || Cell.Level != 0 || !Cell.Parent.IsEmpty()
-                || Cell.X < 3 || Cell.X > 497 || Cell.Y < 3 || Cell.Y > 497
+                || Cell.X < 3 || Cell.X > MapWidth - 3 || Cell.Y < 3 || Cell.Y > BYMMapRoomRules::Height - 3
                 || (Base && Base->Kind != 1)) return Fail(TEXT("invalid main-yard sector"));
             MainOwners.Add(Cell.Owner);
         }
