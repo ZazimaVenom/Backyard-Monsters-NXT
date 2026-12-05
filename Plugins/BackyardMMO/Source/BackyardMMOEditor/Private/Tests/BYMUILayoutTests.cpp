@@ -653,7 +653,7 @@ namespace BYMUILayoutTests
     bool FBYMMapRoomLayoutTest::RunTest(const FString& Parameters)
     {
         if (!TestTrue(TEXT("Slate must be initialized before constructing the real map UI"), FSlateApplication::IsInitialized())) return false;
-        for (const TCHAR* Variant : {TEXT("MapRoom"), TEXT("MapRoomLongText"), TEXT("MapRoomLocked"), TEXT("MapRoomPaged"), TEXT("MapAttack")})
+        for (const TCHAR* Variant : {TEXT("MapRoom"), TEXT("MapRoomLongText"), TEXT("MapRoomLocked"), TEXT("MapRoomPaged"), TEXT("MapRoomGlobe"), TEXT("MapAttack")})
         {
             for (const float DPI : {1.f, 1.25f, 1.5f, 2.f})
             {
@@ -675,9 +675,33 @@ namespace BYMUILayoutTests
                         TestTrue(TEXT("Actions retain nonzero clickable dimensions"), Actions->GetLocalSize().X > 0 && Actions->GetLocalSize().Y > 0);
                     }
                     SingleLine(*this, Fixture, Geometry, TEXT("Title"), DPI);
-                    if (FString(Variant) == TEXT("MapAttack")) continue;
-                    for (const TCHAR* Name : {TEXT("MapCanvas"), TEXT("MapNavigation"), TEXT("MapDetails"), TEXT("MapPlaces")})
+                    const FGeometry* Screen = ProbeGeometry(*this, Fixture, Geometry, TEXT("PlanetScreen"));
+                    if (Screen) TestTrue(TEXT("Planet fills the complete viewport without the yard popup margins"),
+                        Inside(*Screen, Root) && Inside(Root, *Screen));
+                    const FGeometry* Canvas = ProbeGeometry(*this, Fixture, Geometry, TEXT("MapCanvas"));
+                    const bool bGlobeOnly = FString(Variant) == TEXT("MapRoomGlobe");
+                    if (Canvas)
                     {
+                        const FVector2D Extent = Canvas->LocalToAbsolute(Canvas->GetLocalSize()) - Canvas->LocalToAbsolute(FVector2D::ZeroVector);
+                        TestTrue(TEXT("Planet uses the available horizontal area"), Extent.X + 2. >= Viewport.X * (bGlobeOnly ? 1. : .68));
+                        TestTrue(TEXT("Planet retains at least 79 percent of the height at high DPI"), Extent.Y + 2. >= Viewport.Y * .79);
+                    }
+                    if (FString(Variant) == TEXT("MapAttack"))
+                    {
+                        const FGeometry* Modal = ProbeGeometry(*this, Fixture, Geometry, TEXT("PlanetModal"));
+                        if (Modal && Frame) TestTrue(TEXT("The attack dialog stays inside a viewport-sized input blocker"),
+                            Inside(*Frame, *Modal) && Inside(Root, *Modal) && Inside(*Modal, Root));
+                        continue;
+                    }
+                    for (const TCHAR* Name : {TEXT("MapNavigation"), TEXT("MapDetails"), TEXT("MapPlaces")})
+                    {
+                        if (bGlobeOnly && FString(Name) != TEXT("MapNavigation"))
+                        {
+                            const TSharedPtr<SWidget>* Panel = Fixture.Probes.Find(FName(Name));
+                            TestTrue(FString(Name) + TEXT(" leaves the hit-test layout when hidden"),
+                                Panel && Panel->IsValid() && !Geometry.Contains(Panel->Get()));
+                            continue;
+                        }
                         const FGeometry* Region = ProbeGeometry(*this, Fixture, Geometry, Name);
                         if (Region && Body)
                         {
@@ -685,7 +709,8 @@ namespace BYMUILayoutTests
                             TestTrue(FString(Name) + TEXT(" retains positive usable area"), Region->GetLocalSize().X > 0 && Region->GetLocalSize().Y > 0);
                         }
                     }
-                    const FGeometry* Canvas = ProbeGeometry(*this, Fixture, Geometry, TEXT("MapCanvas"));
+                    if (Canvas && Body) TestTrue(TEXT("The planet stays inside the screen body"), Inside(*Canvas, *Body));
+                    if (bGlobeOnly) continue;
                     const FGeometry* Details = ProbeGeometry(*this, Fixture, Geometry, TEXT("MapDetails"));
                     if (Canvas && Details)
                     {

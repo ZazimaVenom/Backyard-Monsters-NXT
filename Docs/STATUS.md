@@ -1,4 +1,6 @@
-# Implementation status — 0.3.9
+# Implementation status — 0.4.0
+
+**Planet Map Room** replaces the surface map popup with a fullscreen hemispherical map, curved grid and live site artwork. Eight zoom levels, animated lighting, projected selection, compact drawing data, matching site details and an optional territory panel build on 0.3.9.2. Existing host saves, expanded-world support and the separate Inferno map are retained. See [release notes](RELEASE_0_4_0.md) and [verification](VALIDATION.md).
 
 **0.3.9.2 compile correction:** four invalid account-admission test flags were replaced with supported UE5.8 flags. All gameplay, expanded map support, saves and original assets remain included.
 

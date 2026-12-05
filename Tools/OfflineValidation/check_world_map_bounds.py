@@ -40,7 +40,7 @@ struct FViewNotification {
 };
 struct SBYMWorldMap {
  FMapAttribute MapData;FVector2D CenterPixels;FViewNotification OnViewChanged;
- float Zoom=1.f;int LastRequestedX=-1,LastRequestedY=-1,PaintInvalidations=0;
+ float Zoom=1.f,ZoomTarget=1.f;bool bAnchorZoom=false;int LastRequestedX=-1,LastRequestedY=-1,PaintInvalidations=0;
  int32 GetCenterY() const;int32 GetCenterX() const;
  void ClampCenter();void CenterOn(int32,int32);void NotifyViewChanged();
  void Invalidate(EInvalidateWidgetReason::Type){++PaintInvalidations;}

@@ -86,6 +86,8 @@ public:
     FString LastSnapshot;
     FString LastLadder;
     FString LastWorldMap;
+    // Shared with the local Slate HUD, avoiding a second full viewport parse.
+    TSharedPtr<FJsonObject> WorldMapResponse;
     FString LastInfernoMap;
     int32 InfernoMapRevision=0;
     // A normal periodic map refresh cannot erase a newly found quest target

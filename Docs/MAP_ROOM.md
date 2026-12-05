@@ -2,6 +2,10 @@
 
 This update follows the supplied original **Map Room 3 overworld** source. It does not combine Map Room 2's paid takeover system with Map Room 3's automatic territory capture. The native map is separate from the RP Rankings screen. This is source implementation; Unreal build, Slate rendering and remote-client execution require target-engine verification.
 
+## Planet presentation in 0.4.0
+
+The fullscreen [planet view](RELEASE_0_4_0.md) displays a navigable region of the authoritative odd-row world. The original 500 × 500 generator provides a region. The expanded host can add regions while retaining saved coordinates. X bounds come from the host. The project configuration requests 5,000 rivals, with a 1,000-rival fallback in the settings class.
+
 ## Original world and artwork
 
 The bundled world comes from executing the supplied original `getGeneratedCells` TypeScript dependency graph with its original Alea 1.0.1 and Simplex Noise 4.0.3 versions. Its 500 × 500 odd-row hex grid contains 10,625 resource sites, 765 strongholds, 68,340 surrounding fortifications and 23,464 tribal sites before player-home placement. The original generator also supplies 63,131 non-empty terrain cells. Empty coordinates remain valid map ground; the map has no exploration fog.
@@ -44,7 +48,7 @@ Captured map sites use their authored structures. They do not permit new buildin
 
 The original MR3 progression route requires Town Hall 6 and an operational level-2 Map Room, with no pending Map Room upgrade. NXT enters this world directly instead of running the original online game's historical MR1-to-MR2 migration service. Once an account enters MR3, damaging its Map Room does not remove its participation or allow it to bypass map attack costs through Rankings.
 
-Drag or use the arrow/WASD keys to scroll the map. The map has the source's two zoom scales, Find Base, coordinate Jump, scouting, bookmarks, selected-site details and a paged owned-territory list. Attacks use a host-priced confirmation. The yard camera and placement controls are suspended while the map or its confirmation is open.
+Drag or use the arrow/WASD keys to scroll the map. The planet has eight smoothly animated zoom levels from 65% to 225%, Find Base, coordinate Jump, scouting, bookmarks, selected-site details and a paged owned-territory list. Attacks use a host-priced confirmation. The yard camera and placement controls are suspended while the map or its confirmation is open.
 
 Random relocation on this host has no source fee or cooldown. It finds a legal destination before changing the old home, keeps held outposts and strongholds, and resets the old surrounding fortifications. Friend-directed or cross-server migration is not offered.
 
@@ -60,7 +64,7 @@ Rivals gain access to the map through the same progression gate, attack quote, r
 
 ## Intentional NXT adaptations and remaining differences
 
-- One shared hosted world accommodates the requested 1,000 rivals plus players, rather than the source's 1,000-account world limit. Home spacing and its seven-cell footprint still constrain placement; cells are not silently overwritten to force a new home.
+- The expanded hosted world accommodates the configured 5,000 rivals plus players, rather than the source's 1,000-account world limit. Home spacing and its seven-cell footprint still constrain placement; cells are not silently overwritten to force a new home.
 - Early progression retains the existing pre-MR3 rival battle loop between accounts that have not entered MR3. It cannot be used as a free attack route against MR3 participants.
 - The original obsolete attack-price experiment is fixed at its baseline multiplier of 1. Prices are host-checked instead of trusting the legacy client.
 - Stronghold range includes the stronghold's own coordinate. This corrects the supplied server's truthiness check that accidentally excluded distance zero. The native host recomputes territory bonuses from current ownership during combat; the original client received those buffs at base load.

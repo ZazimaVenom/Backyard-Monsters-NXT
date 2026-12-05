@@ -47,7 +47,7 @@ double MapTowerBonus(const FBattle& Battle) const;
 double MapBuildingDamageMultiplier(const FBattle& Battle) const;
 double MapDamagePercent(const FYard& Yard) const;
 FString MapAttackReason(const FYard& Actor, const FMapCell& Cell) const;
-FObject MapCellJSON(const FYard& Actor, const FMapCell& Cell, bool bSelected) const;
+FObject MapCellJSON(const FYard& Actor, const FMapCell& Cell, bool bSelected, bool bDrawingOnly = false) const;
 FObject MapView(const FYard& Actor, const FObject& Params) const;
 FString ExecuteMap(FYard& Actor, const FString& Operation, const FObject& Params);
 void FinishMapBattle(const FBattle& Battle, bool bWon, bool bContested);

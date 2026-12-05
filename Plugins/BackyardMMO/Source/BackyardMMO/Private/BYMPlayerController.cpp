@@ -653,6 +653,10 @@ void ABYMPlayerController::FlushServerMapRequest()
     if (!HasAuthority() || AuthenticatedId.IsEmpty() || !bServerMapRequestQueued || !GetGameInstance()) { return; }
     const double Now = FPlatformTime::Seconds();
     if (Now - LastServerMapRequestAt < .25) { return; }
+    // A remote client can acknowledge only one map chunk at a time. Keep
+    // just the latest request until that stream is free instead of building
+    // intermediate frames which will be superseded before transmission.
+    if (!IsLocalController() && (NetworkSenders[1].HasInFlight() || NetworkSenders[1].GetQueuedFrames() > 0)) { return; }
     LastServerMapRequestAt = Now;
     bServerMapRequestQueued=false;
     const TSharedRef<FJsonObject> Request = MakeShared<FJsonObject>();
@@ -661,6 +665,7 @@ void ABYMPlayerController::FlushServerMapRequest()
     Request->SetNumberField(TEXT("radius"),ServerMapRadius);
     Request->SetStringField(TEXT("selected"),ServerMapSelected);
     Request->SetNumberField(TEXT("ownedPage"),ServerOwnedPage);
+    Request->SetBoolField(TEXT("compactViewport"), true);
     const FString Json = GetGameInstance()->GetSubsystem<UBYMServerSubsystem>()->Execute(AuthenticatedId,TEXT("mapView"),WriteJson(Request));
     QueueNetworkPayload(1, Json, false);
 }
@@ -679,6 +684,7 @@ void ABYMPlayerController::ApplyWorldMapJson(const FString& Json)
     if(ObjectField(Response,TEXT("infernoMap")))
     {LastInfernoMap=Json;++InfernoMapRevision;return;}
     LastWorldMap = Json;
+    WorldMapResponse = Response;
     ++WorldMapRevision;
     const auto Search=ObjectField(ObjectField(Response,TEXT("map")),TEXT("tribeSearch"));
     bool bFound=false;

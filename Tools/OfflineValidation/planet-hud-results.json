@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "output": "517 planet HUD assertions passed",
+  "icons": 14,
+  "viewport_dpi_combinations": 120,
+  "scope": "Compile the production Map Room selection, details, command, quote and\ncontrol-scale methods. The clock, locale, modal navigation, pointer wrapper\nand command transport are substituted. This does not paint or compile Slate."
+}

@@ -1,0 +1,9 @@
+Actual production simulation and native test bodies with test-only adapters. Not an Unreal engine run.
+PASS BackyardMMO.AccountAdmission.Default1000RivalsAnd100Players
+INFO 5000 rivals + 100 accounts: 40525593 condensed UTF-8 world-save bytes.
+PASS BackyardMMO.AccountAdmission.Configured5000RivalsAnd100Players
+INFO Migrated 5000 rivals: 39782905 condensed UTF-8 world-save bytes; width 1500.
+INFO Migrated 10000 rivals: 79641033 condensed UTF-8 world-save bytes; width 3000.
+PASS BackyardMMO.AccountAdmission.LegacyWorldGrowsTo5000Then10000Rivals
+PASS BackyardMMO.AccountAdmission.RejectInvalidSavedDimensions
+4 native test bodies, 25757 assertions, 0 assertion failures, 0 failing tests

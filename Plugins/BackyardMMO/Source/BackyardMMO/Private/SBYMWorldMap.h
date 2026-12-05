@@ -11,7 +11,7 @@ struct FSlateBrush;
 DECLARE_DELEGATE_OneParam(FBYMMapCellSelected, const FString&);
 DECLARE_DELEGATE_ThreeParams(FBYMMapViewChanged, int32, int32, float);
 
-/** The original Map Room 3 hex projection, drawn with the bundled source art. */
+/** Interactive hemispherical view of the host’s original Map Room 3 hex cells. */
 class SBYMWorldMap : public SLeafWidget
 {
 public:
@@ -31,6 +31,7 @@ public:
     void Construct(const FArguments& Args);
     void CenterOn(int32 X, int32 Y);
     void SetZoom(float Value);
+    void StepZoom(int32 Direction);
     float GetZoom() const { return Zoom; }
     int32 GetCenterX() const;
     int32 GetCenterY() const;
@@ -46,6 +47,7 @@ public:
     virtual FReply OnMouseButtonUp(const FGeometry& Geometry, const FPointerEvent& Event) override;
     virtual FReply OnMouseMove(const FGeometry& Geometry, const FPointerEvent& Event) override;
     virtual FReply OnMouseWheel(const FGeometry& Geometry, const FPointerEvent& Event) override;
+    virtual void OnMouseLeave(const FPointerEvent& Event) override;
     virtual void OnMouseCaptureLost(const FCaptureLostEvent& Event) override;
 
 private:
@@ -60,7 +62,21 @@ private:
     FVector2D CenterPixels = FVector2D::ZeroVector;
     FVector2D PointerDown = FVector2D::ZeroVector;
     FVector2D PreviousPointer = FVector2D::ZeroVector;
+    struct FSite
+    {
+        TSharedPtr<FJsonObject> Cell, Tile;
+        FString Id;
+        int32 X = 0, Y = 0, Kind = 100, Terrain = 0;
+        FVector2D Center = FVector2D::ZeroVector;
+    };
+    mutable TSharedPtr<FJsonObject> CachedSnapshot;
+    mutable TArray<FSite> Sites;
+    void RefreshSites() const;
     FString HoveredCell;
+    FKey DragButton;
+    FVector2D ZoomWorld = FVector2D::ZeroVector, ZoomLocal = FVector2D::ZeroVector;
+    FVector2D CursorScreen = FVector2D::ZeroVector;
+    bool bAnchorZoom = false, bPointerInside = false;
     float Zoom = 1.f;
     float ZoomFrom = 1.f, ZoomTarget = 1.f, ZoomElapsed = 1.f;
     double AnimationTime = 0.;
@@ -72,7 +88,7 @@ private:
 
     void ClampCenter();
     void NotifyViewChanged();
-    FVector2D WorldFromPointer(const FGeometry& Geometry, const FVector2D& ScreenPosition) const;
+    FString Pick(const FGeometry& Geometry, const FVector2D& ScreenPosition) const;
     FString CellAt(const FVector2D& WorldPixels) const;
     TSharedPtr<FJsonObject> TileFor(int32 Altitude, int32 X, int32 Y) const;
 };

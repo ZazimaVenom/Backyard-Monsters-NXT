@@ -1,0 +1,46 @@
+{
+  "version": "0.3.9.2",
+  "baseline_version": "0.3.9.1",
+  "baseline_archive_sha256": "638569ec332a3b175287706cb4e62d6180accc69c3ce46abe75cb190f88da087",
+  "baseline_files_retained": 8094,
+  "missing_baseline_files": [],
+  "total_source_assets": 6703,
+  "unchanged_prior_source_assets": 6703,
+  "changed_prior_source_assets": [],
+  "changed_baseline_files": [
+    "Config/DefaultGame.ini",
+    "Docs/OFFLINE_VALIDATION.json",
+    "Docs/STATUS.md",
+    "Docs/VALIDATION.md",
+    "Plugins/BackyardMMO/BackyardMMO.uplugin",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMAccountAdmissionTests.cpp",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMBuildInfo.h",
+    "README.md",
+    "Tools/OfflineValidation/Adapters/Misc/AutomationTest.h",
+    "Tools/OfflineValidation/README.md"
+  ],
+  "added_files": [
+    "Docs/COMPILE_FIX_0_3_9_2.md",
+    "Tools/OfflineValidation/Baseline_0_3_9_1/DELIVERY_INTEGRITY.json",
+    "Tools/OfflineValidation/Baseline_0_3_9_1/OFFLINE_VALIDATION.json",
+    "Tools/OfflineValidation/Baseline_0_3_9_1/last-run-manifest.json",
+    "Tools/OfflineValidation/Baseline_0_3_9_1/map-capacity-regression.json",
+    "Tools/OfflineValidation/Baseline_0_3_9_1/world-map-bounds-results.json",
+    "Tools/OfflineValidation/automation-registration-flags-results.json",
+    "Tools/OfflineValidation/check_automation_registration_flags.py"
+  ],
+  "current_validation": {
+    "version": "0.3.9.2",
+    "result": "PASS",
+    "reported_fatal_diagnostics": 8,
+    "corrected_test_registrations": 4,
+    "registration_expressions_compiled": 474,
+    "complete_admission_test_translation_unit_syntax_compiled": true,
+    "required_original_code_compiler_failures": 4,
+    "gameplay_logic_changed": false,
+    "native_unreal_windows_build_executed": false,
+    "current_report": "Tools/OfflineValidation/automation-registration-flags-results.json",
+    "current_report_sha256": "bc32c58e52940bddfc357231eb5e04b57de9d5a5dd62a8a9ca7d612a476da8f1"
+  },
+  "gameplay_and_persistence_source_byte_identical_to_baseline": true
+}

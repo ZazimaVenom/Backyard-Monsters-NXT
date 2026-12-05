@@ -1,0 +1,5 @@
+{
+  "result": "PASS",
+  "output": "136 planet stream assertions passed",
+  "scope": "Exercise the compiled planet request and reply methods with a fake clock, RPC\nloopback and explicit sender credit. No Unreal build, sockets or rendered UI."
+}

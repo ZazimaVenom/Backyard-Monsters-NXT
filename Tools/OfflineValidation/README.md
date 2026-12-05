@@ -1,10 +1,30 @@
 # Optional source regression validation
 
-**Current 0.3.9.2 compile correction:** `python Tools/OfflineValidation/check_automation_registration_flags.py --record` checks all actual registrations, syntax-compiles the real admission test file and rejects each original invalid declaration. The portable macro now evaluates flags. Native Windows/Unreal rebuilding is not claimed.
+**Planet Map Room 0.4.0**
 
-**Current 0.3.9.1:** focused account admission and map-capacity fix. `python Tools/OfflineValidation/run.py --filter 'AccountAdmission|MapRoom|Beginner|WorldMap' --record` executes the relevant native bodies through explicit substitutes. `python Tools/OfflineValidation/check_world_map_bounds.py --record` checks client bounds. These are optional developer checks, never required to open the `.uproject`. See the current validation section for executed results; older full-suite results below are historical.
+Run the following optional checks from the project root. The full runtime suite includes projection round trips and compact host response parity. The focused checks compile extracted HUD, canvas and controller methods against explicit substitutes. UE rendering, input routing and automation still require Windows and UE 5.8.
 
-**Current v0.3.8:** 405 production runtime test bodies / 288,958 assertions passed through explicit Unreal substitutes, plus all 37 focused release checks. This is not a UE5.8 build or Windows package. See `Docs/VALIDATION.md` and `Docs/DELIVERY_INTEGRITY.json` for current receipts and limits.
+```sh
+python Tools/OfflineValidation/run.py --record
+python Tools/OfflineValidation/check_planet_widget.py
+python Tools/OfflineValidation/check_planet_hud.py
+python Tools/OfflineValidation/check_planet_stream.py
+python Tools/OfflineValidation/check_world_map_bounds.py --record
+python Tools/OfflineValidation/check_inferno_map_ui.py --record
+python Tools/OfflineValidation/check_automation_registration_flags.py --record
+python Tools/validate_source.py
+python -m unittest discover -s Tools -p "test_*.py"
+```
+
+The widget check requires a C++20 compiler. It reads the bundled world and verifies actual widget input and drawing geometry with a small test-only Slate substitute. Pass `--sanitize` with a compiler supporting AddressSanitizer and UndefinedBehaviorSanitizer. The adapter does not reproduce Unreal font metrics, GPU sampling or the real input router.
+
+The prior 0.3.9.2 validation records are retained under `Baseline_0_3_9_2/`.
+
+**Previous 0.3.9.2 compile correction.** `python Tools/OfflineValidation/check_automation_registration_flags.py --record` checks all actual registrations, syntax-compiles the real admission test file and rejects each original invalid declaration. The portable macro now evaluates flags. Native Windows/Unreal rebuilding is not claimed.
+
+**Previous 0.3.9.1** focused account admission and map-capacity fix. `python Tools/OfflineValidation/run.py --filter 'AccountAdmission|MapRoom|Beginner|WorldMap' --record` executes the relevant native bodies through explicit substitutes. `python Tools/OfflineValidation/check_world_map_bounds.py --record` checks client bounds. These are optional developer checks, never required to open the `.uproject`. See the current validation section for executed results; older full-suite results below are historical.
+
+**Previous v0.3.8** 405 production runtime test bodies / 288,958 assertions passed through explicit Unreal substitutes, plus all 37 focused release checks. This is not a UE5.8 build or Windows package. See `Docs/VALIDATION.md` and `Docs/DELIVERY_INTEGRITY.json` for current receipts and limits.
 
 Optional developer commands: `python Tools/OfflineValidation/run.py --record` for the complete runtime suite; `python Tools/OfflineValidation/run.py --filter 'BuildingRecycle|InfernoMissions'` for the new gameplay; `python Tools/OfflineValidation/check_v038_native_ui.py --record` for UI helpers; and `python Tools/OfflineValidation/check_network_transport.py --record` for transport. They are never prerequisites for opening the `.uproject` normally. Prior 0.3.7 receipts are preserved under `Baseline_0_3_7/`.
 

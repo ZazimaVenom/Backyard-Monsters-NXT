@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "output": [
+    "actual zoom=1",
+    "standard meshes=160 triangles=16270 boxes=245 labels=1",
+    "verified center selections=240",
+    "actual zoom=0.65",
+    "overview meshes=246 triangles=19836 boxes=341 labels=1",
+    "verified center selections=417",
+    "actual zoom=2.25",
+    "detail meshes=42 triangles=11046 boxes=71 labels=10",
+    "verified center selections=27",
+    "All three 40-frame stronghold strips, damaged site, long name, wide range, capture loss, late/empty replacement covered.",
+    "OK total selections=693 view events=49 sprite lookups=40"
+  ],
+  "asan_ubsan": true,
+  "scope": "Compile the complete production planet widget against a small test-only API.\n\nChecks input mapping, state changes, finite geometry, UV/index bounds and source\npaths. The substitute uses an identity transform, approximate font metrics and\nsimulated capture. Run Unreal for real Slate layout, focus, DPI and GPU output.\n",
+  "leak_detection": false,
+  "additional_scope": "No leak check. This environment runs under a tracer, which prevents LeakSanitizer from running."
+}

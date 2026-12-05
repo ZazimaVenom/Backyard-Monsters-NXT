@@ -673,7 +673,7 @@ def validate(project: Path, skip_hashes: bool = False) -> dict:
     try: ini.read(project / 'Config/DefaultGame.ini', encoding='utf-8')
     except configparser.Error as e: errors.append('DefaultGame.ini parse error: ' + str(e))
     section = '/Script/BackyardMMO.BYMSettings'
-    for name, value in [('MaxPlayers',100),('RivalBotCount',1000),('AutosaveSeconds',3600),('ShieldSeconds',3600),('MaxVisibleYardMonsters',50),('CombatSimulationStepSeconds',.1),('BattleSnapshotIntervalSeconds',.2)]:
+    for name, value in [('MaxPlayers',100),('RivalBotCount',5000),('AutosaveSeconds',3600),('ShieldSeconds',3600),('MaxVisibleYardMonsters',50),('CombatSimulationStepSeconds',.1),('BattleSnapshotIntervalSeconds',.2)]:
         try: actual = ini.getfloat(section, name)
         except (ValueError, configparser.Error): actual = None
         check(actual == value, f'Required packaged default differs: {name}={value}.')
@@ -696,7 +696,7 @@ def validate(project: Path, skip_hashes: bool = False) -> dict:
     for file in project.rglob('*'):
         if file.is_file() and file.name in {'world.json', 'world.json.bak', 'world.previous.json', 'BackyardMonstersNXT_Accounts.sav', 'BackyardMonstersNXT_Accounts_Previous.sav', 'host-private.pem', 'host-private-key.pem', 'host-key.pem'}:
             check(False, f'Private host state accidentally bundled: {file.relative_to(project)}')
-    warnings.append('Unreal Engine compilation, editor import, packaged gameplay, network security and 100-client/1,000-bot performance were NOT tested by this script.')
+    warnings.append('Unreal Engine compilation, editor import, packaged gameplay, network security and 100-client/5,000-bot performance were NOT tested by this script.')
     return {'scope':'offline source and asset integrity only', 'unreal_compiled':False, 'runtime_tested':False,
             'passed':not errors, 'checks':checks, 'manifest_assets':len(by_source), 'importable_assets':importable_count,
             'atlas_descriptors_checked':atlas_descriptors_checked, 'atlas_images_checked':len(atlas_image_sizes),

@@ -200,6 +200,20 @@ public:
         if(MissionDockHost.IsValid()&&MissionUIVisible()&&MissionDockHost->GetCachedGeometry().IsUnderLocation(Event.GetScreenSpacePosition()))return FReply::Handled();
         return Popup.IsEmpty()?SCompoundWidget::OnMouseWheel(Geometry,Event):FReply::Handled();
     }
+    virtual bool SupportsKeyboardFocus()const override
+    {return PlanetScreen.IsValid()&&IsPlanetConfirmation();}
+    virtual FReply OnKeyDown(const FGeometry& Geometry,const FKeyEvent& Event) override
+    {
+        if(PlanetScreen&&Event.GetKey()==EKeys::Escape)
+        {
+            if(IsPlanetConfirmation())DismissPlanetOrPopup();
+            else if(Popup==TEXT("MapRoom")){ClosePopup();FSlateApplication::Get().SetAllUserFocusToGameViewport();}
+            return FReply::Handled();
+        }
+        if(Popup==TEXT("MapRoom")&&Event.GetKey()==EKeys::Home)
+        {FindPlanetHome();return FReply::Handled();}
+        return SCompoundWidget::OnKeyDown(Geometry,Event);
+    }
     virtual void Tick(const FGeometry& Geometry,double Time,float Delta) override
     {
         SCompoundWidget::Tick(Geometry,Time,Delta);
@@ -258,18 +272,20 @@ public:
         if(SeenWorldMap!=PC->WorldMapRevision)
         {
             SeenWorldMap=PC->WorldMapRevision;
-            const auto Response=BYMUI::Parse(PC->LastWorldMap);
+            const auto Response=PC->WorldMapResponse;
             WorldMap=BYMUI::Object(Response,TEXT("map"));
             if(!WorldMap&&Response)
             {
                 WorldMap=MakeShared<FJsonObject>();WorldMap->SetBoolField(TEXT("available"),false);
                 WorldMap->SetStringField(TEXT("reason"),BYMUI::String(Response,TEXT("error")));
             }
-            if(WorldMap&&!bMapCentered)
+            if(BYMUI::Bool(WorldMap,TEXT("available"))&&!bMapCentered)
             {
                 MapCenterX=static_cast<int32>(BYMUI::Number(WorldMap,TEXT("centerX"),BYMUI::Number(WorldMap,TEXT("homeX"),250)));
                 MapCenterY=static_cast<int32>(BYMUI::Number(WorldMap,TEXT("centerY"),BYMUI::Number(WorldMap,TEXT("homeY"),250)));
                 bMapCentered=true;
+                if(SelectedMapCellId.IsEmpty())SelectedMapCellId=BYMUI::String(WorldMap,TEXT("homeCellId"));
+                SyncPlanetJumpFields();
                 if(MapCanvas)MapCanvas->CenterOn(MapCenterX,MapCenterY);
             }
             // A late reply from the previous page must not overwrite a newer
@@ -278,7 +294,7 @@ public:
             FString Structure=(BYMUI::Bool(WorldMap,TEXT("available"))?TEXT("ready"):TEXT("locked"))+FString::FromInt(MapOwnedPage);
             for(const TCHAR* Key:{TEXT("ownedCells"),TEXT("bookmarks")})
                 for(const auto& Value:BYMUI::Array(WorldMap,Key))if(Value&&Value->Type==EJson::Object)Structure+=TEXT("|")+BYMUI::String(Value->AsObject(),TEXT("id"));
-            if(Structure!=SeenMapStructure){SeenMapStructure=Structure;if(Popup==TEXT("MapRoom"))bRefreshPopup=true;}
+            if(Structure!=SeenMapStructure){SeenMapStructure=Structure;RefreshMapPlaces();}
             if(MapCanvas)MapCanvas->Invalidate(EInvalidateWidgetReason::Paint);
         }
         if(SeenInfernoMap!=PC->InfernoMapRevision)
@@ -350,8 +366,17 @@ public:
             }
             else if(PC->LastCommandOperation.StartsWith(TEXT("map")))
             {
+                if(PlanetScreen)
+                {
+                    PlanetNotice=PC->StatusMessage;PlanetNoticeUntil=FPlatformTime::Seconds()+5.;
+                    if(Popup==TEXT("MapRoom")&&MapCanvas&&FSlateApplication::IsInitialized())
+                        FSlateApplication::Get().SetKeyboardFocus(MapCanvas,EFocusCause::SetDirectly);
+                }
                 if(PC->bLastCommandSucceeded&&PC->LastCommandOperation==TEXT("mapRelocate"))
-                {bMapCentered=false;MapCenterX=MapCenterY=-1;SelectedMapCellId.Empty();MapOwnedPage=0;}
+                {
+                    bMapCentered=false;MapCenterX=MapCenterY=-1;SelectedMapCellId.Empty();MapOwnedPage=0;
+                    WorldMap.Reset();SeenMapStructure.Empty();RefreshMapPlaces();
+                }
                 if(PC->bLastCommandSucceeded&&(Popup==TEXT("MapAttack")||Popup==TEXT("MapAbandon")||Popup==TEXT("MapRelocate")))ShowPopup(TEXT("MapRoom"));
                 RequestMap();
             }
@@ -435,6 +460,15 @@ private:
     TSharedPtr<SEditableTextBox> UsernameBox,PasswordBox,AddressBox;
     TSharedPtr<SEditableTextBox> MapJumpX,MapJumpY;
     TSharedPtr<SBYMWorldMap> MapCanvas;
+    TSharedPtr<SBox> PlanetHost,PlanetModal;
+    TSharedPtr<SWidget> PlanetScreen;
+    TSharedPtr<SScrollBox> MapPlaces,MapDetails;
+    mutable TWeakPtr<FJsonObject> SummarySource;
+    mutable TSharedPtr<FJsonObject> CellSummary;
+    mutable FString SummaryCellId;
+    FString PlanetNotice;
+    double PlanetNoticeUntil=0.;
+    bool bPlanetDetails=true;
     TSharedPtr<SBYMInfernoMap> InfernoMapCanvas;
     TSharedPtr<FJsonObject> InfernoMapData;
     FString SelectedInfernoTarget,InfernoConfirmedTarget,InfernoConfirmedOwner;
@@ -980,7 +1014,7 @@ private:
             +SHorizontalBox::Slot().AutoWidth()
                 [SNew(SBox).WidthOverride(27).HeightOverride(27)
                     [SNew(SButton).ButtonStyle(&CloseStyle).ContentPadding(0).IsFocusable(false).ToolTipText(FText::FromString(TEXT("Close")))
-                        .OnClicked_Lambda([this](){ClosePopup();return FReply::Handled();})[SNew(SBox)]]]];
+                        .OnClicked_Lambda([this](){DismissPlanetOrPopup();return FReply::Handled();})[SNew(SBox)]]]];
         return Body;
     }
     void Command(const FString& Operation,const TSharedRef<FJsonObject>& Request)
@@ -1683,7 +1717,7 @@ private:
         {return PC.IsValid()&&PC->ProtectionConfirmationCurrent()?FString(TEXT("Continue only if you want to give up that protection when you attack.")):FString(TEXT("Your protection or selected battle changed. Close this warning and choose the action again."));},11,Red,false,550);
         const TSharedRef<SScrollBox> StatusScroll=SNew(SScrollBox)+SScrollBox::Slot()[Status];
         Body->AddSlot().FillHeight(1).Padding(0,0,0,12)[StatusScroll];
-        const TSharedRef<SWidget> Cancel=Button(TEXT("Keep protection"),[this](){ClosePopup();});
+        const TSharedRef<SWidget> Cancel=Button(TEXT("Keep protection"),[this](){DismissPlanetOrPopup();});
         const TSharedRef<SWidget> Confirm=Button(TEXT("Continue attack"),[this]()
         {if(PC.IsValid()&&PC->ConfirmProtectionAction())ClosePopup();},[this](){return PC.IsValid()&&PC->ProtectionConfirmationCurrent();});
         const TSharedRef<SHorizontalBox> Actions=SNew(SHorizontalBox)+SHorizontalBox::Slot().FillWidth(1).Padding(0,0,5,0)[Cancel]
@@ -2301,13 +2335,27 @@ private:
                     .Visibility_Lambda([this](){return MissionUIVisible()?EVisibility::Visible:EVisibility::Collapsed;})
                     [SNew(SBox)]]
             +SOverlay::Slot().Padding(24,34,24,130)
-                [SAssignNew(PopupHost,SBox).Visibility(EVisibility::Collapsed)]];
+                [SAssignNew(PopupHost,SBox).Visibility(EVisibility::Collapsed)]
+            +SOverlay::Slot()[SAssignNew(PlanetHost,SBox).Visibility(EVisibility::Collapsed)]];
         RecordLayoutProbe(TEXT("MissionDock"),MissionDockHost.ToSharedRef());
         SeenStructure.Empty();SeenMissionStructure.Empty();RefreshDeployment();RefreshMissionDock();RefreshPopup();
     }
     void RefreshPopup()
     {
         if(!PopupHost)return;
+        if(PlanetHost&&(Popup==TEXT("MapRoom")||(PlanetScreen&&IsPlanetConfirmation())))
+        {
+            PopupHost->SetContent(SNullWidget::NullWidget);PopupHost->SetVisibility(EVisibility::Collapsed);
+            RefreshPlanetScreen();
+            return;
+        }
+        if(PlanetScreen)
+        {
+            if(PlanetHost){PlanetHost->SetContent(SNullWidget::NullWidget);PlanetHost->SetVisibility(EVisibility::Collapsed);}
+            PlanetScreen.Reset();PlanetModal.Reset();MapCanvas.Reset();MapJumpX.Reset();MapJumpY.Reset();
+            MapPlaces.Reset();MapDetails.Reset();CellSummary.Reset();SummarySource.Reset();SummaryCellId.Empty();
+            PlanetNotice.Empty();
+        }
         if(Popup.IsEmpty()){PopupHost->SetContent(SNullWidget::NullWidget);PopupHost->SetVisibility(EVisibility::Collapsed);return;}
         TSharedRef<SWidget> Content=SNew(SBox);
         if(Popup==TEXT("ServerAdmin"))Content=AdminDialog();
@@ -2335,7 +2383,6 @@ private:
         else if(Popup==TEXT("Juicer"))Content=JuicerDialog();
         else if(Popup==TEXT("ConfirmJuice"))Content=JuiceConfirmationDialog();
         else if(Popup==TEXT("Rivals"))Content=RivalsDialog();
-        else if(Popup==TEXT("MapRoom"))Content=MapRoomDialog();
         else if(Popup==TEXT("YardPlanner"))Content=PlannerDialog();
         else if(Popup==TEXT("MapAttack")||Popup==TEXT("MapAbandon")||Popup==TEXT("MapRelocate"))Content=MapConfirmationDialog();
         else if(Popup==TEXT("Building"))Content=BuildingDialog();
@@ -2356,8 +2403,6 @@ private:
             FSlateApplication::Get().SetKeyboardFocus(ChampionRenameInput,EFocusCause::SetDirectly);
         if(Popup==TEXT("InfernoMap")&&InfernoMapCanvas&&PC.IsValid()&&FSlateApplication::IsInitialized())
             FSlateApplication::Get().SetUserFocus(PC->GetLocalPlayer()?PC->GetLocalPlayer()->GetControllerId():0,InfernoMapCanvas.ToSharedRef(),EFocusCause::SetDirectly);
-        if(Popup==TEXT("MapRoom")&&MapCanvas&&PC.IsValid()&&FSlateApplication::IsInitialized())
-            FSlateApplication::Get().SetKeyboardFocus(MapCanvas,EFocusCause::SetDirectly);
         if(Popup==TEXT("YardPlanner")&&PlannerCanvas&&PC.IsValid()&&FSlateApplication::IsInitialized())
             FSlateApplication::Get().SetKeyboardFocus(PlannerCanvas,EFocusCause::SetDirectly);
     }
@@ -4659,9 +4704,30 @@ private:
     {
         const auto Selected=BYMUI::Object(WorldMap,TEXT("selected"));
         if(Selected&&BYMUI::String(Selected,TEXT("id"))==SelectedMapCellId)return Selected;
-        for(const auto& Value:BYMUI::Array(WorldMap,TEXT("cells")))
-            if(Value&&Value->Type==EJson::Object&&BYMUI::String(Value->AsObject(),TEXT("id"))==SelectedMapCellId)return Value->AsObject();
-        return nullptr;
+        // A terrain hex has no separate detail object. Cache its summary once
+        // per response instead of scanning up to 961 cells for every live label.
+        if(!WorldMap||SelectedMapCellId.IsEmpty())return nullptr;
+        if(SummarySource.Pin()!=WorldMap||SummaryCellId!=SelectedMapCellId)
+        {
+            // A bare terrain selection can leave the visible receiver window as
+            // the camera pans. Retain that non-actionable coordinate until a
+            // newer summary for the same location is present.
+            if(SummaryCellId!=SelectedMapCellId||BYMUI::Number(CellSummary,TEXT("kind"))!=100
+                ||!BYMUI::Bool(WorldMap,TEXT("available")))CellSummary.Reset();
+            SummarySource=WorldMap;SummaryCellId=SelectedMapCellId;
+            const TArray<TSharedPtr<FJsonValue>>* Cells=nullptr;
+            if(WorldMap->TryGetArrayField(TEXT("cells"),Cells)&&Cells)
+                for(const auto& Value:*Cells)
+                    if(Value&&Value->Type==EJson::Object&&BYMUI::String(Value->AsObject(),TEXT("id"))==SelectedMapCellId)
+                    {CellSummary=Value->AsObject();break;}
+        }
+        return CellSummary;
+    }
+    bool MapSelectionReady()const
+    {
+        const auto Detail=BYMUI::Object(WorldMap,TEXT("selected"));
+        return BYMUI::Bool(WorldMap,TEXT("available"))&&Detail&&!SelectedMapCellId.IsEmpty()
+            &&BYMUI::String(Detail,TEXT("id"))==SelectedMapCellId;
     }
     FString MapCellKind(const TSharedPtr<FJsonObject>& Cell)const
     {
@@ -4684,18 +4750,25 @@ private:
         return BYMUI::Number(Cell,TEXT("kind"))==101&&!Owner.IsEmpty()?Owner:MapCellKind(Cell);
     }
     void SelectMapCell(const FString& Id)
-    {SelectedMapCellId=Id;RequestMap();}
+    {
+        if(Popup!=TEXT("MapRoom")||!BYMUI::Bool(WorldMap,TEXT("available")))return;
+        SelectedMapCellId=Id;bPlanetDetails=true;PlanetNotice.Empty();
+        if(MapDetails)MapDetails->ScrollToStart();
+        RequestMap();
+    }
     void FocusMapCell(const TSharedPtr<FJsonObject>& Cell)
     {
         if(!Cell)return;
         SelectedMapCellId=BYMUI::String(Cell,TEXT("id"));
         MapCenterX=static_cast<int32>(BYMUI::Number(Cell,TEXT("x")));
         MapCenterY=static_cast<int32>(BYMUI::Number(Cell,TEXT("y")));
-        bMapCentered=true;if(MapCanvas)MapCanvas->CenterOn(MapCenterX,MapCenterY);
-        RequestMap();bRefreshPopup=true;
+        bMapCentered=true;bPlanetDetails=true;SyncPlanetJumpFields();
+        if(MapDetails)MapDetails->ScrollToStart();
+        if(MapCanvas)MapCanvas->CenterOn(MapCenterX,MapCenterY);else RequestMap();
     }
     void MapCommand(const FString& Operation)
     {
+        if(!MapSelectionReady()||!Idle())return;
         const auto Cell=MapCell();if(!Cell)return;
         const auto Request=MakeShared<FJsonObject>();Request->SetStringField(TEXT("cell"),BYMUI::String(Cell,TEXT("id")));
         if(Operation==TEXT("mapBookmark"))Request->SetBoolField(TEXT("enabled"),!BYMUI::Bool(Cell,TEXT("bookmarked")));
@@ -4709,6 +4782,7 @@ private:
             MapConfirmedCell=BYMUI::String(WorldMap,TEXT("homeCellId"));MapConfirmedTitle=TEXT("Your backyard");
             ShowPopup(Name);return;
         }
+        if(!ViewedCell&&!MapSelectionReady())return;
         const auto Cell=ViewedCell?ViewedCell:MapCell();if(!Cell)return;
         SelectedMapCellId=BYMUI::String(Cell,TEXT("id"));
         MapConfirmedTitle=MapCellTitle(Cell);
@@ -4754,121 +4828,361 @@ private:
         Body->AddSlot().AutoHeight()[Actions];RecordLayoutProbe(TEXT("Actions"),Actions);
         return Frame(Body,550,440);
     }
+    bool IsPlanetConfirmation()const
+    {
+        return Popup==TEXT("MapAttack")||Popup==TEXT("MapAbandon")||Popup==TEXT("MapRelocate")
+            ||(Popup==TEXT("ProtectionConfirm")&&PlanetScreen&&PC.IsValid()&&PC->PendingProtectionOperation==TEXT("mapInvade"));
+    }
+    void DismissPlanetOrPopup()
+    {
+        if(!PlanetScreen||!IsPlanetConfirmation()){ClosePopup();return;}
+        if(!Idle())return;
+        if(Popup==TEXT("ProtectionConfirm")&&PC.IsValid())PC->CancelProtectionAction();
+        ShowPopup(TEXT("MapRoom"));
+    }
+
+    void RefreshPlanetScreen()
+    {
+        const bool bOpening=!PlanetScreen;
+        if(bOpening)PlanetScreen=MapRoomDialog();
+        if(bOpening||!PlanetHost->GetVisibility().IsVisible())PlanetHost->SetContent(PlanetScreen.ToSharedRef());
+        PlanetHost->SetVisibility(EVisibility::Visible);
+        const bool bConfirm=IsPlanetConfirmation();
+        const bool bChangeFocus=bOpening||bConfirm||PlanetModal->GetVisibility().IsVisible();
+        if(bConfirm)
+        {
+            // Hold the world, scroll positions and camera steady behind the
+            // confirmation. Hit testing and keyboard focus belong to the modal.
+            PlanetModal->SetContent(SNew(SBorder).BorderImage(BYMUI::WhiteBrush())
+                .BorderBackgroundColor(FLinearColor(.002f,.008f,.018f,.72f)).Padding(12)
+                .OnMouseButtonDown_Lambda([](const FGeometry&,const FPointerEvent&){return FReply::Handled();})
+                .OnMouseButtonUp_Lambda([](const FGeometry&,const FPointerEvent&){return FReply::Handled();})
+                [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+                    .HAlign(HAlign_Center).VAlign(VAlign_Center)
+                    [Popup==TEXT("ProtectionConfirm")?ProtectionConfirmationDialog():MapConfirmationDialog()]]);
+            PlanetModal->SetVisibility(EVisibility::Visible);
+        }
+        else
+        {
+            PlanetModal->SetVisibility(EVisibility::Collapsed);
+            PlanetModal->SetContent(SNullWidget::NullWidget);
+        }
+        if(bChangeFocus&&PC.IsValid()&&FSlateApplication::IsInitialized())
+        {
+            if(bConfirm)FSlateApplication::Get().SetKeyboardFocus(AsShared(),EFocusCause::SetDirectly);
+            else FSlateApplication::Get().SetKeyboardFocus(MapCanvas,EFocusCause::SetDirectly);
+        }
+    }
+    void SyncPlanetJumpFields()
+    {
+        // Group separators in a localized number would fail the digit parser
+        // for valid coordinates on expanded, multi-region worlds.
+        if(MapJumpX)MapJumpX->SetText(FText::FromString(FString::FromInt(MapCenterX)));
+        if(MapJumpY)MapJumpY->SetText(FText::FromString(FString::FromInt(MapCenterY)));
+    }
+    void FindPlanetHome()
+    {
+        if(!MapCanvas||!BYMUI::Bool(WorldMap,TEXT("available")))return;
+        MapCenterX=static_cast<int32>(BYMUI::Number(WorldMap,TEXT("homeX"),250));
+        MapCenterY=static_cast<int32>(BYMUI::Number(WorldMap,TEXT("homeY"),250));
+        SelectedMapCellId=BYMUI::String(WorldMap,TEXT("homeCellId"));
+        bMapCentered=true;PlanetNotice.Empty();SyncPlanetJumpFields();
+        if(MapDetails)MapDetails->ScrollToStart();
+        MapCanvas->CenterOn(MapCenterX,MapCenterY);
+    }
+    FReply PlanetFocusReply()
+    {
+        if(MapCanvas&&Popup==TEXT("MapRoom"))return FReply::Handled().SetUserFocus(MapCanvas.ToSharedRef(),EFocusCause::SetDirectly);
+        return FReply::Handled();
+    }
+    TSharedRef<SWidget> PlanetButton(const FString& Label,TFunction<void()> Action,TFunction<bool()> Enabled=TFunction<bool()>())
+    {
+        return SNew(SButton).ButtonStyle(&StoneStyle).IsFocusable(false).ContentPadding(FMargin(2,1))
+            .HAlign(HAlign_Center).VAlign(VAlign_Center).IsEnabled_Lambda([Enabled](){return !Enabled||Enabled();})
+            .OnClicked_Lambda([this,Action](){Action();return PlanetFocusReply();})
+            [SNew(STextBlock).Text(FText::FromString(Label)).Font(BYMUI::ButtonFont(11)).ColorAndOpacity(BYMUI::White)];
+    }
+    // Only the controls scale down at high DPI. The world always receives its
+    // actual fill geometry, including ultrawide, resized and panel-hidden views.
+    float PlanetControlScale()const
+    {return FMath::Clamp(FMath::Min(ViewportWidth/980.f,ViewportHeight/560.f),.05f,1.f);}
+    TSharedRef<SWidget> PlanetBand(const TSharedRef<SWidget>& Row)
+    {
+        return SNew(SBox).HeightOverride_Lambda([this](){return FOptionalSize(56.f*PlanetControlScale());})
+            [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+                [SNew(SBox).HeightOverride(56.f).WidthOverride_Lambda([this](){return FOptionalSize(ViewportWidth/PlanetControlScale());})
+                    [Wood(Row,FMargin(14,9))]]];
+    }
+    FString PlanetIcon(const TSharedPtr<FJsonObject>& Cell,bool bThumbnail)const
+    {
+        switch(static_cast<int32>(BYMUI::Number(Cell,TEXT("kind"))))
+        {
+            case 101:return TEXT("worldmap/icons/player_base.png");
+            case 102:return bThumbnail?TEXT("worldmap/hud/bookmark_thumbnail_resource.png"):TEXT("worldmap/icons/resource_cell.png");
+            case 103:return bThumbnail?TEXT("worldmap/hud/bookmark_thumbnail_stronghold.png"):TEXT("worldmap/icons/guard_tower.png");
+            case 104:return TEXT("worldmap/icons/fortification_v2.png");
+            case 1:return TEXT("worldmap/icons/wild_monster_base_v2.png");
+            default:return TEXT("worldmap/tiles/clover01.png");
+        }
+    }
+    void RefreshMapPlaces()
+    {
+        using namespace BYMUI;
+        if(!MapPlaces)return;
+        MapPlaces->ClearChildren();MapPlaces->ScrollToStart();
+        const auto Entries=Array(WorldMap,MapListTab==0?TEXT("ownedCells"):TEXT("bookmarks"));
+        for(const auto& Value:Entries)
+        {
+            if(!Value||Value->Type!=EJson::Object)continue;
+            const auto Cell=Value->AsObject();
+            const FString Location=FString::Printf(TEXT("%d, %d"),static_cast<int32>(Number(Cell,TEXT("x"))),static_cast<int32>(Number(Cell,TEXT("y"))));
+            MapPlaces->AddSlot().Padding(0,2,6,1)
+                [SNew(SButton).ButtonStyle(&CardStyle).IsFocusable(false).ContentPadding(1)
+                    .OnClicked_Lambda([this,Cell](){FocusMapCell(Cell);return PlanetFocusReply();})
+                    [SNew(SHorizontalBox)
+                        +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,8,0)[Image(PlanetIcon(Cell,true),40,32)]
+                        +SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[SNew(SVerticalBox)
+                            +SVerticalBox::Slot().AutoHeight()[Text(MapCellTitle(Cell),11,Ink,true,180)]
+                            +SVerticalBox::Slot().AutoHeight()[Text(Location,10,Muted)]]]];
+        }
+        if(Entries.IsEmpty())MapPlaces->AddSlot().Padding(4,6)
+            [Text(MapListTab==0?TEXT("Captured territories appear here."):TEXT("Use the star on a selected site to save it here."),11,Muted,false,238)];
+    }
+    FString PlanetCellInfo()const
+    {
+        using namespace BYMUI;
+        const auto Cell=MapCell();
+        if(!Cell)return SelectedMapCellId.IsEmpty()?TEXT("Select a hex to inspect its territory."):TEXT("Checking this location…");
+        FString Result=FString::Printf(TEXT("%d, %d"),static_cast<int32>(Number(Cell,TEXT("x"))),static_cast<int32>(Number(Cell,TEXT("y"))));
+        const int32 Kind=static_cast<int32>(Number(Cell,TEXT("kind")));
+        if(Number(Cell,TEXT("level"))>0)Result+=TEXT("    •    Level ")+Count(Number(Cell,TEXT("level")));
+        if(Kind==100)return Result+TEXT("\nUnoccupied ground");
+        if(MapCellKind(Cell)!=MapCellTitle(Cell))Result+=TEXT("\n")+MapCellKind(Cell);
+        if(Bool(Cell,TEXT("owned")))Result+=TEXT("\nYour territory");
+        else if(!String(Cell,TEXT("ownerName")).IsEmpty()&&Kind!=101)Result+=TEXT("\n")+String(Cell,TEXT("ownerName"));
+        if(!MapSelectionReady())return Result+TEXT("\nChecking site details…");
+        if(Number(Cell,TEXT("range"))>0)Result+=TEXT("\nAttack range   ")+Count(Number(Cell,TEXT("range")))+TEXT(" hexes");
+        if(Number(Cell,TEXT("productionPerSecond"))>0)Result+=TEXT("\nProduction   +")+Count(Number(Cell,TEXT("productionPerSecond"))*60)+TEXT(" / min each");
+        if(Number(Cell,TEXT("resourceCapacity"))>0)Result+=TEXT("\nStorage   +")+Count(Number(Cell,TEXT("resourceCapacity")))+TEXT(" each");
+        if(Number(Cell,TEXT("monsterBonus"))>0)Result+=TEXT("\nMonster damage   +")+Count(Number(Cell,TEXT("monsterBonus")))+TEXT("%");
+        if(Number(Cell,TEXT("towerBonus"))>0)Result+=TEXT("\nTower damage   +")+Count(Number(Cell,TEXT("towerBonus")))+TEXT("%");
+        if(Number(Cell,TEXT("damageReduction"))>0)Result+=TEXT("\nFortification   ")+Count(Number(Cell,TEXT("damageReduction")))+TEXT("% damage reduction");
+        if(Number(Cell,TEXT("damagePercent"))>0)Result+=TEXT("\nDamage   ")+Count(Number(Cell,TEXT("damagePercent")))+TEXT("%");
+        const double Shield=Number(Cell,TEXT("shieldUntil"))-ServerNow();if(Shield>0)Result+=TEXT("\nProtected for ")+Duration(Shield);
+        const double Regrow=Number(Cell,TEXT("destroyedUntil"))-ServerNow();if(Regrow>0)Result+=TEXT("\nReturns in ")+Duration(Regrow);
+        if(!Bool(Cell,TEXT("owned")))
+        {
+            const double Distance=Number(Cell,TEXT("distanceBeyondRange"));
+            if(Distance>0)Result+=TEXT("\n")+Count(Distance)+TEXT(" hexes beyond your range");
+            if(const auto Quote=Object(Cell,TEXT("attackCost")))
+                Result+=Distance>0?TEXT("\nTravel cost   ")+Cost(Quote):FString(TEXT("\nIn range   •   Free travel"));
+        }
+        return Result;
+    }
+    TSharedRef<SWidget> PlanetSidebar()
+    {
+        using namespace BYMUI;
+        const auto Sidebar=SNew(SVerticalBox);
+        const auto Selected=SNew(SVerticalBox);
+        Selected->AddSlot().AutoHeight().Padding(0,1,0,6)
+            [SNew(SHorizontalBox)
+                +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,8,0)
+                    [SNew(SBox).WidthOverride(46).HeightOverride(50)
+                        [SNew(SScaleBox).Stretch(EStretch::ScaleToFit)
+                            [SNew(SImage).Image_Lambda([this]()->const FSlateBrush*{return ImageBrush(PlanetIcon(MapCell(),false));})]]]
+                +SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
+                    [LiveText([this](){return MapCellTitle(MapCell());},15,Ink,true,182)]];
+        Selected->AddSlot().AutoHeight().Padding(1,0,1,5)[LiveText([this](){return PlanetCellInfo();},11,Ink,false,236)];
+        Selected->AddSlot().AutoHeight().Padding(1,3)[LiveText([this](){return String(MapCell(),TEXT("captureRule"));},10,Muted,false,236)];
+        Selected->AddSlot().AutoHeight().Padding(1,3)[LiveText([this]()
+        {
+            const auto Cell=MapCell();
+            if(!MapSelectionReady()||(Bool(Cell,TEXT("owned"))&&Number(Cell,TEXT("kind"))==101))return FString();
+            return String(Cell,Bool(Cell,TEXT("owned"))?TEXT("manageReason"):TEXT("reason"));
+        },10,Red,false,236)];
+        Sidebar->AddSlot().FillHeight(.62f)
+            [SAssignNew(MapDetails,SScrollBox)+SScrollBox::Slot().Padding(0,0,6,0)[Selected]];
+        RecordLayoutProbe(TEXT("MapDetails"),MapDetails.ToSharedRef());
+        // Keep actions reachable even if a long player name or explanation scrolls.
+        const auto CanUse=[this](){return Idle()&&MapSelectionReady();};
+        Sidebar->AddSlot().AutoHeight().Padding(0,4)
+            [SNew(SHorizontalBox)
+                +SHorizontalBox::Slot().FillWidth(1).Padding(0,0,2,0)
+                    [SNew(SButton).ButtonStyle(&StoneStyle).IsFocusable(false).ContentPadding(1).HAlign(HAlign_Center).VAlign(VAlign_Center)
+                        .IsEnabled_Lambda([this,CanUse](){return CanUse()&&(Bool(MapCell(),TEXT("canScout"))||Bool(MapCell(),TEXT("canEnter")));})
+                        .OnClicked_Lambda([this](){MapCommand(TEXT("mapInspect"));return PlanetFocusReply();})
+                        [SNew(STextBlock).Font(ButtonFont(12)).ColorAndOpacity(White)
+                            .Text_Lambda([this](){return FText::FromString(Bool(MapCell(),TEXT("owned"))?TEXT("Enter"):TEXT("Scout"));})]]
+                +SHorizontalBox::Slot().FillWidth(1).Padding(2,0,4,0)
+                    [PlanetButton(TEXT("Attack"),[this](){ConfirmMapAction(TEXT("MapAttack"));},[this,CanUse](){return CanUse()&&Bool(MapCell(),TEXT("canAttack"));})]
+                +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+                    [SNew(SButton).ButtonStyle(&WorkerStyle).IsFocusable(false).ContentPadding(0)
+                        .IsEnabled_Lambda(CanUse)
+                        .ToolTipText_Lambda([this](){return FText::FromString(Bool(MapCell(),TEXT("bookmarked"))?TEXT("Remove bookmark"):TEXT("Bookmark this site"));})
+                        .OnClicked_Lambda([this](){MapCommand(TEXT("mapBookmark"));return PlanetFocusReply();})
+                        [SNew(SBox).WidthOverride(36).HeightOverride(36)
+                            [SNew(SImage).Image_Lambda([this]()->const FSlateBrush*{return ImageBrush(Bool(MapCell(),TEXT("bookmarked"))
+                                ?TEXT("worldmap/rollover/button_bookmark_remove.png"):TEXT("worldmap/rollover/button_bookmark_add.png"));})]]]];
+        Sidebar->AddSlot().AutoHeight().Padding(0,0,0,4)
+            [SNew(SHorizontalBox).Visibility_Lambda([this](){return Bool(MapCell(),TEXT("owned"))&&Number(MapCell(),TEXT("kind"))!=101?EVisibility::Visible:EVisibility::Collapsed;})
+                +SHorizontalBox::Slot().FillWidth(1).Padding(0,0,2,0)
+                    [PlanetButton(TEXT("Repair"),[this](){MapCommand(TEXT("mapRepair"));},[this,CanUse](){return CanUse()&&Bool(MapCell(),TEXT("canRepair"));})]
+                +SHorizontalBox::Slot().FillWidth(1).Padding(2,0,0,0)
+                    [PlanetButton(TEXT("Abandon"),[this](){ConfirmMapAction(TEXT("MapAbandon"));},[this,CanUse](){return CanUse()&&Bool(MapCell(),TEXT("canAbandon"));})]];
+        const auto Tabs=SNew(SHorizontalBox);
+        for(int32 Tab=0;Tab<2;++Tab)
+        {
+            Tabs->AddSlot().FillWidth(1).Padding(2,0)
+                [SNew(SButton).ButtonStyle(&StoneStyle).IsFocusable(false).ContentPadding(1).HAlign(HAlign_Center)
+                    .OnClicked_Lambda([this,Tab](){MapListTab=Tab;RefreshMapPlaces();return PlanetFocusReply();})
+                    [SNew(STextBlock).Font(ButtonFont(10)).Text(FText::FromString(Tab==0?TEXT("My territory"):TEXT("Bookmarks")))
+                        .ColorAndOpacity_Lambda([this,Tab](){return FSlateColor(MapListTab==Tab?Gold:White);})]];
+        }
+        Sidebar->AddSlot().AutoHeight().Padding(0,4,0,3)[Tabs];
+        Sidebar->AddSlot().FillHeight(.38f)[SAssignNew(MapPlaces,SScrollBox)];
+        RefreshMapPlaces();RecordLayoutProbe(TEXT("MapPlaces"),MapPlaces.ToSharedRef());
+        Sidebar->AddSlot().AutoHeight().Padding(0,3,0,0)
+            [SNew(SHorizontalBox).Visibility_Lambda([this](){return MapListTab==0&&Number(WorldMap,TEXT("ownedPages"),1)>1?EVisibility::Visible:EVisibility::Collapsed;})
+                +SHorizontalBox::Slot().AutoWidth()[PlanetButton(TEXT("<"),[this](){MapOwnedPage=FMath::Max(0,MapOwnedPage-1);RequestMap();},[this](){return MapOwnedPage>0;})]
+                +SHorizontalBox::Slot().FillWidth(1).HAlign(HAlign_Center).VAlign(VAlign_Center)
+                    [LiveText([this](){return Count(Number(WorldMap,TEXT("ownedPage"))+1)+TEXT(" / ")+Count(Number(WorldMap,TEXT("ownedPages"),1));},10)]
+                +SHorizontalBox::Slot().AutoWidth()[PlanetButton(TEXT(">"),[this](){++MapOwnedPage;RequestMap();},[this](){return MapOwnedPage+1<Number(WorldMap,TEXT("ownedPages"),1);})]];
+        return Wood(SNew(SBorder).BorderImage(ImageBrush(TEXT("source_client/shapes/1.png"))).Padding(10)[Sidebar],FMargin(9));
+    }
     TSharedRef<SWidget> MapRoomDialog()
     {
         using namespace BYMUI;
-        const auto Body=DialogBody(TEXT("Map Room"));
-        const auto Navigation=SNew(SHorizontalBox);
-        Navigation->AddSlot().AutoWidth().Padding(0,0,6,0)[Button(TEXT("Find Base"),[this]()
+        const auto Ready=[this](){return Bool(WorldMap,TEXT("available"));};
+        const auto Jump=[this]()
         {
-            MapCenterX=static_cast<int32>(Number(WorldMap,TEXT("homeX"),250));MapCenterY=static_cast<int32>(Number(WorldMap,TEXT("homeY"),250));
-            SelectedMapCellId=String(WorldMap,TEXT("homeCellId"));bMapCentered=true;
-            if(MapCanvas)MapCanvas->CenterOn(MapCenterX,MapCenterY);RequestMap();bRefreshPopup=true;
-        })];
-        Navigation->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(3,0)[Text(TEXT("X"),11)];
-        Navigation->AddSlot().AutoWidth()[SNew(SBox).WidthOverride(58)[SAssignNew(MapJumpX,SEditableTextBox).Text(FText::AsNumber(FMath::Max(0,MapCenterX))).Font(Font(11))]];
-        Navigation->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(6,0,3,0)[Text(TEXT("Y"),11)];
-        Navigation->AddSlot().AutoWidth()[SNew(SBox).WidthOverride(58)[SAssignNew(MapJumpY,SEditableTextBox).Text(FText::AsNumber(FMath::Max(0,MapCenterY))).Font(Font(11))]];
-        Navigation->AddSlot().AutoWidth().Padding(6,0)[Button(TEXT("Jump"),[this]()
-        {
+            if(!MapCanvas||!Bool(WorldMap,TEXT("available")))return;
             const int32 Width=BYMWorldMapViewRules::Dimension(WorldMap,TEXT("width"));
             const int32 Height=BYMWorldMapViewRules::Dimension(WorldMap,TEXT("height"));
             int32 X=0,Y=0;
             if(!MapJumpX||!MapJumpY||!BYMWorldMapViewRules::ParseCoordinate(MapJumpX->GetText().ToString().TrimStartAndEnd(),Width,X)
                 ||!BYMWorldMapViewRules::ParseCoordinate(MapJumpY->GetText().ToString().TrimStartAndEnd(),Height,Y))
-            {if(PC.IsValid())PC->StatusMessage=FString::Printf(TEXT("Enter X from 0 to %d and Y from 0 to %d."),Width-1,Height-1);return;}
-            MapCenterX=X;MapCenterY=Y;bMapCentered=true;SelectedMapCellId.Empty();
-            if(MapCanvas)MapCanvas->CenterOn(X,Y);RequestMap();
-        })];
-        Navigation->AddSlot().FillWidth(1).HAlign(HAlign_Center).VAlign(VAlign_Center)
-            [LiveText([this](){return FString::Printf(TEXT("%d, %d"),FMath::Max(0,MapCenterX),FMath::Max(0,MapCenterY));},12,Ink,true)];
-        Navigation->AddSlot().AutoWidth().Padding(4,0)[SNew(SButton).ButtonStyle(&StoneStyle).IsFocusable(false).ContentPadding(4)
-            .ToolTipText(FText::FromString(TEXT("Zoom out"))).OnClicked_Lambda([this](){if(MapCanvas)MapCanvas->SetZoom(.5f);return FReply::Handled();})
-            [Image(TEXT("worldmap/hud/options/button_zoom_out.png"),26,26)]];
-        Navigation->AddSlot().AutoWidth().Padding(0,0,6,0)[SNew(SButton).ButtonStyle(&StoneStyle).IsFocusable(false).ContentPadding(4)
-            .ToolTipText(FText::FromString(TEXT("Zoom in"))).OnClicked_Lambda([this](){if(MapCanvas)MapCanvas->SetZoom(1.f);return FReply::Handled();})
-            [Image(TEXT("worldmap/hud/options/button_zoom_in.png"),26,26)]];
-        Navigation->AddSlot().AutoWidth()[Button(TEXT("Refresh"),[this](){RequestMap();})];
-        Body->AddSlot().AutoHeight().Padding(0,0,0,8)[Navigation];
+            {
+                PlanetNotice=FString::Printf(TEXT("Use X from 0 to %d and Y from 0 to %d."),Width-1,Height-1);
+                PlanetNoticeUntil=FPlatformTime::Seconds()+6.;return;
+            }
+            PlanetNotice.Empty();MapCenterX=X;MapCenterY=Y;bMapCentered=true;
+            SelectedMapCellId=FString::Printf(TEXT("cell-%d-%d"),X,Y);
+            if(MapDetails)MapDetails->ScrollToStart();
+            MapCanvas->CenterOn(X,Y);
+            if(FSlateApplication::IsInitialized())FSlateApplication::Get().SetKeyboardFocus(MapCanvas,EFocusCause::SetDirectly);
+        };
+        const auto CommitJump=[Jump](const FText&,ETextCommit::Type Method){if(Method==ETextCommit::OnEnter)Jump();};
+        const auto Heading=SNew(STextBlock).Font(ButtonFont(18)).Text(FText::FromString(TEXT("World Map"))).ColorAndOpacity(Gold);
+        RecordLayoutProbe(TEXT("Title"),Heading);
+        const auto Navigation=SNew(SHorizontalBox);
+        Navigation->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(4,0,14,0)[Heading];
+        Navigation->AddSlot().AutoWidth().Padding(0,0,10,0)[PlanetButton(TEXT("Find Base"),[this](){FindPlanetHome();},Ready)];
+        Navigation->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,4,0)[Text(TEXT("X"),11,White,true)];
+        Navigation->AddSlot().AutoWidth().VAlign(VAlign_Center)
+            [SNew(SBox).WidthOverride(62)[SAssignNew(MapJumpX,SEditableTextBox).Font(Font(11)).IsEnabled_Lambda(Ready)
+                .Text(FText::FromString(FString::FromInt(FMath::Max(0,MapCenterX)))).OnTextCommitted_Lambda(CommitJump)]];
+        Navigation->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(7,0,4,0)[Text(TEXT("Y"),11,White,true)];
+        Navigation->AddSlot().AutoWidth().VAlign(VAlign_Center)
+            [SNew(SBox).WidthOverride(62)[SAssignNew(MapJumpY,SEditableTextBox).Font(Font(11)).IsEnabled_Lambda(Ready)
+                .Text(FText::FromString(FString::FromInt(FMath::Max(0,MapCenterY)))).OnTextCommitted_Lambda(CommitJump)]];
+        Navigation->AddSlot().AutoWidth().Padding(6,0)[PlanetButton(TEXT("Jump"),Jump,Ready)];
+        Navigation->AddSlot().FillWidth(1).VAlign(VAlign_Center).HAlign(HAlign_Center)
+            [SNew(SOverlay)
+                +SOverlay::Slot()[Image(TEXT("worldmap/hud/coordinates_background.png"),122,38)]
+                +SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)
+                    [SNew(STextBlock).Font(ButtonFont(11)).ColorAndOpacity(White).Text_Lambda([this]()
+                    {
+                        if(!MapCanvas||!bMapCentered)return FText::FromString(TEXT("– , –"));
+                        return FText::FromString(FString::Printf(TEXT("%d, %d"),MapCanvas->GetCenterX(),MapCanvas->GetCenterY()));
+                    })]];
+        const auto ZoomButton=[this,Ready](int32 Direction)
+        {
+            return SNew(SButton).ButtonStyle(&StoneStyle).IsFocusable(false).ContentPadding(0).IsEnabled_Lambda(Ready)
+                .ToolTipText(FText::FromString(Direction>0?TEXT("Zoom in"):TEXT("Zoom out")))
+                .OnClicked_Lambda([this,Direction](){if(MapCanvas)MapCanvas->StepZoom(Direction);return PlanetFocusReply();})
+                [Image(Direction>0?TEXT("worldmap/hud/options/button_zoom_in.png"):TEXT("worldmap/hud/options/button_zoom_out.png"),24,24)];
+        };
+        Navigation->AddSlot().AutoWidth().Padding(4,0,0,0)[ZoomButton(-1)];
+        Navigation->AddSlot().AutoWidth().VAlign(VAlign_Center)
+            [SNew(SBox).WidthOverride(64).HAlign(HAlign_Center)
+                [LiveText([this](){return FString::Printf(TEXT("%d%%"),FMath::RoundToInt(100.f*(MapCanvas?MapCanvas->GetZoom():MapZoom)));},11,Gold,true)]];
+        Navigation->AddSlot().AutoWidth().Padding(0,0,8,0)[ZoomButton(1)];
+        Navigation->AddSlot().AutoWidth().Padding(0,0,10,0)
+            [SNew(SButton).ButtonStyle(&StoneStyle).IsFocusable(false).ContentPadding(0)
+                .ToolTipText_Lambda([this](){return FText::FromString(bPlanetDetails?TEXT("Hide the territory panel"):TEXT("Show the territory panel"));})
+                .OnClicked_Lambda([this](){bPlanetDetails=!bPlanetDetails;return PlanetFocusReply();})
+                [SNew(SHorizontalBox)
+                    +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Image(TEXT("worldmap/hud/options/button_full_screen.png"),22,22)]
+                    +SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(5,0,0,0)
+                        [SNew(STextBlock).Font(ButtonFont(10)).ColorAndOpacity(White)
+                            .Text_Lambda([this](){return FText::FromString(bPlanetDetails?TEXT("Hide panel"):TEXT("Show panel"));})]]];
+        Navigation->AddSlot().AutoWidth().VAlign(VAlign_Center)
+            [SNew(SBox).WidthOverride(30).HeightOverride(30)
+                [SNew(SButton).ButtonStyle(&CloseStyle).IsFocusable(false).ContentPadding(0)
+                    .ToolTipText(FText::FromString(TEXT("Close map (Esc)")))
+                    .OnClicked_Lambda([this](){ClosePopup();FSlateApplication::Get().SetAllUserFocusToGameViewport();return FReply::Handled();})[SNew(SBox)]]];
+        RecordLayoutProbe(TEXT("MapNavigation"),Navigation);
         FSlateFontInfo MapLabelFont=Font(10);MapLabelFont.OutlineSettings.OutlineSize=1;MapLabelFont.OutlineSettings.OutlineColor=FLinearColor::Black;
         const auto Canvas=SAssignNew(MapCanvas,SBYMWorldMap)
             .MapData_Lambda([this](){return WorldMap;}).SelectedCell_Lambda([this](){return SelectedMapCellId;})
-            .BrushResolver([this](const FString& Path){return ImageBrush(Path);}).LabelFont(MapLabelFont)
+            .BrushResolver([this](const FString& Path)->const FSlateBrush*{return ImageBrush(Path);}).LabelFont(MapLabelFont)
             .CenterX(FMath::Max(0,MapCenterX)).CenterY(FMath::Max(0,MapCenterY)).Zoom(MapZoom)
             .OnCellSelected_Lambda([this](const FString& Id){SelectMapCell(Id);})
-            .OnViewChanged_Lambda([this](int32 X,int32 Y,float Zoom){MapCenterX=X;MapCenterY=Y;MapZoom=Zoom;bMapCentered=true;RequestMap();});
+            .OnViewChanged_Lambda([this](int32 X,int32 Y,float Zoom)
+            {
+                if(Popup!=TEXT("MapRoom")||!Bool(WorldMap,TEXT("available")))return;
+                MapCenterX=X;MapCenterY=Y;MapZoom=Zoom;bMapCentered=true;RequestMap();
+            });
         RecordLayoutProbe(TEXT("MapCanvas"),Canvas);
         const auto MapPanel=SNew(SOverlay)
-            +SOverlay::Slot()[Canvas]
-            +SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(24)
-                [SNew(SBorder).BorderImage(WhiteBrush()).BorderBackgroundColor(FLinearColor(.90f,.85f,.67f,.96f)).Padding(18)
-                    .Visibility_Lambda([this](){return Bool(WorldMap,TEXT("available"))?EVisibility::Collapsed:EVisibility::Visible;})
-                    [LiveText([this](){const FString Reason=String(WorldMap,TEXT("reason"));return Reason.IsEmpty()?FString(TEXT("Loading the world map…")):Reason;},14,Ink,true,540)]];
-        const auto Selected=SNew(SVerticalBox);
-        Selected->AddSlot().AutoHeight().Padding(2,0,2,6)[LiveText([this](){return MapCellTitle(MapCell());},17,Ink,true,246)];
-        Selected->AddSlot().AutoHeight().Padding(2,0,2,6)[LiveText([this]()
-        {
-            const auto Cell=MapCell();if(!Cell)return FString(TEXT("Click a backyard, outpost or stronghold to see its details. Drag the map to explore; use the wheel to zoom."));
-            FString Result=MapCellKind(Cell)+FString::Printf(TEXT("  (%d, %d)"),static_cast<int32>(Number(Cell,TEXT("x"))),static_cast<int32>(Number(Cell,TEXT("y"))));
-            if(Number(Cell,TEXT("level"))>0)Result+=TEXT("\nLevel ")+Count(Number(Cell,TEXT("level")));
-            const FString Owner=String(Cell,TEXT("ownerName"));if(!Owner.IsEmpty())Result+=TEXT("\nOwner: ")+Owner;
-            if(Number(Cell,TEXT("range"))>0)Result+=TEXT("\nRange: ")+Count(Number(Cell,TEXT("range")))+TEXT(" cells");
-            if(Number(Cell,TEXT("productionPerSecond"))>0)Result+=TEXT("\nProduction: ")+Count(Number(Cell,TEXT("productionPerSecond"))*60)+TEXT(" of each resource / minute");
-            if(Number(Cell,TEXT("resourceCapacity"))>0)Result+=TEXT("\nCapacity: ")+Count(Number(Cell,TEXT("resourceCapacity")))+TEXT(" per resource");
-            if(Number(Cell,TEXT("monsterBonus"))>0)Result+=TEXT("\nMonster damage: +")+Count(Number(Cell,TEXT("monsterBonus")))+TEXT("%");
-            if(Number(Cell,TEXT("towerBonus"))>0)Result+=TEXT("\nTower damage: +")+Count(Number(Cell,TEXT("towerBonus")))+TEXT("%");
-            if(Number(Cell,TEXT("damageReduction"))>0)Result+=TEXT("\nFortification: ")+Count(Number(Cell,TEXT("damageReduction")))+TEXT("% damage reduction");
-            if(Number(Cell,TEXT("damagePercent"))>0)Result+=TEXT("\nDamage: ")+Count(Number(Cell,TEXT("damagePercent")))+TEXT("%");
-            if(Number(Cell,TEXT("distanceBeyondRange"))>0)Result+=TEXT("\nBeyond your range: ")+Count(Number(Cell,TEXT("distanceBeyondRange")))+TEXT(" cells");
-            const double Shield=Number(Cell,TEXT("shieldUntil"))-ServerNow();if(Shield>0)Result+=TEXT("\nProtected for ")+Duration(Shield);
-            const double Regrow=Number(Cell,TEXT("destroyedUntil"))-ServerNow();if(Regrow>0)Result+=TEXT("\nReturns in ")+Duration(Regrow);
-            return Result;
-        },11,Muted,false,246)];
-        Selected->AddSlot().AutoHeight().Padding(2,4)[LiveText([this](){return String(MapCell(),TEXT("captureRule"));},11,Ink,false,246)];
-        Selected->AddSlot().AutoHeight().Padding(2,4)[LiveText([this](){const auto Cell=MapCell();return String(Cell,Bool(Cell,TEXT("owned"))?TEXT("manageReason"):TEXT("reason"));},11,Red,false,246)];
-        Selected->AddSlot().AutoHeight().Padding(0,4)[SNew(SHorizontalBox)
-            +SHorizontalBox::Slot().FillWidth(1).Padding(0,0,3,0)[Button(TEXT("Scout / Enter"),[this](){MapCommand(TEXT("mapInspect"));},[this](){return Bool(MapCell(),TEXT("canScout"))||Bool(MapCell(),TEXT("canEnter"));})]
-            +SHorizontalBox::Slot().FillWidth(1).Padding(3,0,0,0)[Button(TEXT("Attack"),[this](){ConfirmMapAction(TEXT("MapAttack"));},[this](){return Bool(MapCell(),TEXT("canAttack"));})]];
-        Selected->AddSlot().AutoHeight().Padding(0,3)[SNew(SButton).ButtonStyle(&StoneStyle).IsFocusable(false).IsEnabled_Lambda([this](){const int32 Kind=static_cast<int32>(Number(MapCell(),TEXT("kind")));return Idle()&&Bool(WorldMap,TEXT("available"))&&(Kind==1||Kind==101||Kind==102||Kind==103||Kind==104);})
-            .OnClicked_Lambda([this](){MapCommand(TEXT("mapBookmark"));return FReply::Handled();})
-            [SNew(STextBlock).Text_Lambda([this](){return FText::FromString(Bool(MapCell(),TEXT("bookmarked"))?TEXT("Remove bookmark"):TEXT("Bookmark"));}).Font(ButtonFont()).ColorAndOpacity(White)]];
-        Selected->AddSlot().AutoHeight().Padding(0,3)[Button(TEXT("Repair territory"),[this](){MapCommand(TEXT("mapRepair"));},[this](){return Bool(MapCell(),TEXT("canRepair"));})];
-        Selected->AddSlot().AutoHeight().Padding(0,3)[Button(TEXT("Abandon"),[this](){ConfirmMapAction(TEXT("MapAbandon"));},[this](){return Bool(MapCell(),TEXT("canAbandon"));})];
-        const auto Sidebar=SNew(SVerticalBox);
-        const auto SelectedScroll=SNew(SScrollBox)+SScrollBox::Slot().Padding(0,0,8,0)[Selected];
-        Sidebar->AddSlot().FillHeight(.68f)[SelectedScroll];
-        Sidebar->AddSlot().AutoHeight().Padding(0,8,0,5)[SNew(SHorizontalBox)
-            +SHorizontalBox::Slot().FillWidth(1).Padding(0,0,3,0)[Button(MapListTab==0?TEXT("[ My territory ]"):TEXT("My territory"),[this](){MapListTab=0;bRefreshPopup=true;})]
-            +SHorizontalBox::Slot().FillWidth(1).Padding(3,0,0,0)[Button(MapListTab==1?TEXT("[ Bookmarks ]"):TEXT("Bookmarks"),[this](){MapListTab=1;bRefreshPopup=true;})]];
-        const auto Places=SNew(SScrollBox);
-        for(const auto& Value:Array(WorldMap,MapListTab==0?TEXT("ownedCells"):TEXT("bookmarks")))
-        {
-            if(!Value||Value->Type!=EJson::Object)continue;const auto Cell=Value->AsObject();
-            const FString Label=MapCellTitle(Cell)+FString::Printf(TEXT("  %d,%d"),static_cast<int32>(Number(Cell,TEXT("x"))),static_cast<int32>(Number(Cell,TEXT("y"))));
-            Places->AddSlot().Padding(0,2,7,2)[SNew(SButton).ButtonStyle(&CardStyle).IsFocusable(false).OnClicked_Lambda([this,Cell](){FocusMapCell(Cell);return FReply::Handled();})[Text(Label,11,Ink,false,237)]];
-        }
-        if(Array(WorldMap,MapListTab==0?TEXT("ownedCells"):TEXT("bookmarks")).IsEmpty())
-            Places->AddSlot()[Text(MapListTab==0?TEXT("Captured territories appear here."):TEXT("Select a cell and choose Bookmark."),11,Muted,false,246)];
-        Sidebar->AddSlot().FillHeight(.32f)[Places];
-        Sidebar->AddSlot().AutoHeight().Padding(0,5,0,0)
-            [SNew(SBox).Visibility_Lambda([this](){return MapListTab==0&&Number(WorldMap,TEXT("ownedPages"),1)>1?EVisibility::Visible:EVisibility::Collapsed;})
-                [SNew(SHorizontalBox)
-                    +SHorizontalBox::Slot().AutoWidth()[Button(TEXT("<"),[this](){MapOwnedPage=FMath::Max(0,MapOwnedPage-1);RequestMap();},[this](){return MapOwnedPage>0;})]
-                    +SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).HAlign(HAlign_Center)[LiveText([this](){return Count(MapOwnedPage+1)+TEXT(" / ")+Count(Number(WorldMap,TEXT("ownedPages"),1));},10)]
-                    +SHorizontalBox::Slot().AutoWidth()[Button(TEXT(">"),[this](){++MapOwnedPage;RequestMap();},[this](){return MapOwnedPage+1<Number(WorldMap,TEXT("ownedPages"),1);})]]];
-        RecordLayoutProbe(TEXT("MapDetails"),SelectedScroll);RecordLayoutProbe(TEXT("MapPlaces"),Places);
-        const auto Content=SNew(SHorizontalBox)+SHorizontalBox::Slot().FillWidth(1)[MapPanel]
-            +SHorizontalBox::Slot().AutoWidth().Padding(12,0,0,0)[SNew(SBox).WidthOverride(276)[Sidebar]];
-        Body->AddSlot().FillHeight(1)[Content];
+            +SOverlay::Slot()[SNew(SBox).Visibility_Lambda([Ready](){return Ready()?EVisibility::SelfHitTestInvisible:EVisibility::HitTestInvisible;})[Canvas]]
+            +SOverlay::Slot().Padding(12)
+                [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+                    .Visibility_Lambda([Ready](){return Ready()?EVisibility::Collapsed:EVisibility::Visible;})
+                    .HAlign(HAlign_Center).VAlign(VAlign_Center)
+                    [Wood(SNew(SBorder).BorderImage(ImageBrush(TEXT("source_client/shapes/1.png"))).Padding(18)
+                        [LiveText([this](){const FString Reason=String(WorldMap,TEXT("reason"));return Reason.IsEmpty()?FString(TEXT("Loading the world map…")):Reason;},14,Ink,true,436)])]];
         const auto Footer=SNew(SHorizontalBox)
-            +SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Text(TEXT("Drag to move • Wheel to zoom • Click a cell to select"),10,Muted,false,640)]
-            +SHorizontalBox::Slot().AutoWidth().Padding(5,0)[SNew(SBox).ToolTipText_Lambda([this](){return FText::FromString(String(WorldMap,TEXT("relocateReason")));})
-                [Button(TEXT("Relocate backyard"),[this](){ConfirmMapAction(TEXT("MapRelocate"));},[this](){return Bool(WorldMap,TEXT("canRelocate"));})]]
-            +SHorizontalBox::Slot().AutoWidth().Padding(5,0)[Button(TEXT("Rankings"),[this](){ShowPopup(TEXT("Rivals"));})]
-            +SHorizontalBox::Slot().AutoWidth()[Button(TEXT("Enter Base"),[this](){if(PC.IsValid())PC->ReturnHome();ClosePopup();})];
-        Body->AddSlot().AutoHeight().Padding(0,8,0,0)[Footer];RecordLayoutProbe(TEXT("Actions"),Footer);
-        RecordLayoutProbe(TEXT("MapNavigation"),Navigation);
-        return Frame(Body,1120,660);
+            +SHorizontalBox::Slot().AutoWidth().Padding(0,0,10,0)[PlanetButton(TEXT("Refresh"),[this](){RequestMap();})]
+            +SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(0,0,8,0)
+                [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly).HAlign(HAlign_Left)
+                    [LiveText([this]()
+                    {
+                        if(!PlanetNotice.IsEmpty()&&FPlatformTime::Seconds()<PlanetNoticeUntil)return PlanetNotice;
+                        if(PC.IsValid()&&PC->IsCommandPending())return FString(TEXT("Waiting for the host…"));
+                        return FString(TEXT("Drag or WASD to move    •    Wheel to zoom    •    Home to find base"));
+                    },10,White,false,520)]]
+            +SHorizontalBox::Slot().AutoWidth().Padding(0,0,5,0)
+                [SNew(SBox).ToolTipText_Lambda([this](){return FText::FromString(String(WorldMap,TEXT("relocateReason")));})
+                    [PlanetButton(TEXT("Relocate backyard"),[this](){ConfirmMapAction(TEXT("MapRelocate"));},
+                        [this,Ready](){return Idle()&&Ready()&&Bool(WorldMap,TEXT("canRelocate"));})]]
+            +SHorizontalBox::Slot().AutoWidth().Padding(0,0,5,0)[PlanetButton(TEXT("Rankings"),[this](){ShowPopup(TEXT("Rivals"));},[this](){return Idle();})]
+            +SHorizontalBox::Slot().AutoWidth()[PlanetButton(TEXT("Enter Base"),[this]()
+                {if(PC.IsValid())PC->ReturnHome();ClosePopup();FSlateApplication::Get().SetAllUserFocusToGameViewport();},[this](){return Idle();})];
+        RecordLayoutProbe(TEXT("Actions"),Footer);
+        const auto Body=SNew(SVerticalBox).Visibility_Lambda([this](){return IsPlanetConfirmation()?EVisibility::HitTestInvisible:EVisibility::SelfHitTestInvisible;})
+            +SVerticalBox::Slot().AutoHeight()[PlanetBand(Navigation)]
+            +SVerticalBox::Slot().FillHeight(1)
+                [SNew(SHorizontalBox)
+                    +SHorizontalBox::Slot().FillWidth(1)[MapPanel]
+                    +SHorizontalBox::Slot().AutoWidth()
+                        [SNew(SBox).Visibility_Lambda([this](){return bPlanetDetails?EVisibility::Visible:EVisibility::Collapsed;})
+                            .WidthOverride_Lambda([this](){return FOptionalSize(304.f*PlanetControlScale());})
+                            [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)
+                                [SNew(SBox).WidthOverride(304.f).HeightOverride_Lambda([this]()
+                                    {return FOptionalSize(FMath::Max(1.f,ViewportHeight/PlanetControlScale()-112.f));})[PlanetSidebar()]]]]]
+            +SVerticalBox::Slot().AutoHeight()[PlanetBand(Footer)];
+        RecordLayoutProbe(TEXT("Body"),Body);
+        const auto Screen=SNew(SBorder).BorderImage(WhiteBrush()).BorderBackgroundColor(FLinearColor(.005f,.012f,.027f)).Padding(0)
+            .Clipping(EWidgetClipping::ClipToBounds)
+            .OnMouseButtonDown_Lambda([](const FGeometry&,const FPointerEvent&){return FReply::Handled();})
+            .OnMouseButtonUp_Lambda([](const FGeometry&,const FPointerEvent&){return FReply::Handled();})
+            .OnMouseDoubleClick_Lambda([](const FGeometry&,const FPointerEvent&){return FReply::Handled();})
+            [SNew(SOverlay)+SOverlay::Slot()[Body]+SOverlay::Slot()[SAssignNew(PlanetModal,SBox).Visibility(EVisibility::Collapsed)]];
+        BoardInputBlockers.Add(TWeakPtr<SWidget>(StaticCastSharedRef<SWidget>(Screen)));
+        RecordLayoutProbe(TEXT("Frame"),Screen);RecordLayoutProbe(TEXT("PlanetScreen"),Screen);
+        RecordLayoutProbe(TEXT("PlanetModal"),PlanetModal.ToSharedRef());
+        return Screen;
     }
     bool RivalPageMatches()const
     {
@@ -6091,16 +6405,19 @@ public:
             ChildSlot[SNew(SOverlay)+SOverlay::Slot().Padding(24)
                 [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)[Content]]];
         }
-        else if(Variant==TEXT("MapRoom")||Variant==TEXT("MapRoomLongText")||Variant==TEXT("MapRoomLocked")||Variant==TEXT("MapRoomPaged")||Variant==TEXT("MapAttack"))
+        else if(Variant==TEXT("MapRoom")||Variant==TEXT("MapRoomLongText")||Variant==TEXT("MapRoomLocked")||Variant==TEXT("MapRoomPaged")||Variant==TEXT("MapRoomGlobe")||Variant==TEXT("MapAttack"))
         {
             PrepareMapLayoutFixture(Variant==TEXT("MapRoomLongText"),Variant==TEXT("MapRoomLocked"));
+            bPlanetDetails=Variant!=TEXT("MapRoomGlobe");
             if(Variant==TEXT("MapRoomPaged"))
             {MapOwnedPage=1;WorldMap->SetNumberField(TEXT("ownedPage"),1);WorldMap->SetNumberField(TEXT("ownedPages"),3);WorldMap->SetNumberField(TEXT("ownedTotal"),121);}
             Popup=TEXT("MapRoom");
-            if(Variant==TEXT("MapAttack"))ConfirmMapAction(TEXT("MapAttack"));
-            const TSharedRef<SWidget> Content=Variant==TEXT("MapAttack")?MapConfirmationDialog():MapRoomDialog();
-            ChildSlot[SNew(SOverlay)+SOverlay::Slot().Padding(20)
-                [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)[Content]]];
+
+            // Use the production full-viewport host, including the real modal layer.
+            ChildSlot[SNew(SOverlay)+SOverlay::Slot().Padding(24,34,24,130)[SAssignNew(PopupHost,SBox)]
+                +SOverlay::Slot()[SAssignNew(PlanetHost,SBox)]];
+            RefreshPopup();
+            if(Variant==TEXT("MapAttack")){ConfirmMapAction(TEXT("MapAttack"));RefreshPopup();}
         }
         else if(Variant==TEXT("HUDWorkers"))
         {

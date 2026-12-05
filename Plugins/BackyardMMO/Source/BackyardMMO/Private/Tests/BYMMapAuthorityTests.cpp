@@ -3,6 +3,7 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "BYMExperience.h"
 #include "BYMMapRoomRules.h"
+#include "BYMNetworkSnapshot.h"
 #include "BYMSettings.h"
 #include "Dom/JsonValue.h"
 #include "Misc/AutomationTest.h"
@@ -699,6 +700,77 @@ namespace BYMMapAuthorityTests
             { const FString Id = String(Value->AsObject(), TEXT("id")); TestFalse(TEXT("Paging cannot repeat or omit owned identities"), Seen.Contains(Id)); Seen.Add(Id); }
         }
         TestEqual(TEXT("Paging exposes every owned cell exactly once"), Seen.Num(), 122);
+        return true;
+    }
+
+    IMPLEMENT_SIMPLE_AUTOMATION_TEST(FBYMPlanetViewportTest, "BackyardMMO.MapRoom.PlanetViewportAndQuoteParity",
+        EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+    bool FBYMPlanetViewportTest::RunTest(const FString& Parameters)
+    {
+        FSettingsGuard Guard;
+        FObject Request = Obj();
+        Request->SetNumberField(TEXT("x"), 250);
+        Request->SetNumberField(TEXT("y"), 250);
+        Request->SetNumberField(TEXT("radius"), 15);
+        // This resource outpost is far outside the drawing window. Its
+        // selection and host-priced quote must survive every camera move.
+        Request->SetStringField(TEXT("selected"), TEXT("cell-47-21"));
+        Request->SetBoolField(TEXT("compactViewport"), true);
+        {
+            FBYMSimulation Locked; if (!Start(*this, Locked)) return false;
+            const FObject Denied = Child(Execute(Locked, TEXT("mapView"), Request), TEXT("map"));
+            TestTrue(TEXT("Compact views enforce the original gate"), Denied && !Flag(Denied, TEXT("available"))
+                && Array(Denied, TEXT("cells")).IsEmpty() && !Child(Denied, TEXT("selected")));
+        }
+        FObject Save = EnabledSave(*this); if (!Save) return false;
+        FBYMSimulation Sim; if (!Load(*this, Sim, Save)) return false;
+        FObject Bookmark = CellRequest(TEXT("cell-47-21")); Bookmark->SetBoolField(TEXT("enabled"), true);
+        if (!TestTrue(TEXT("The live map accepts an outpost bookmark"), Flag(Execute(Sim, TEXT("mapBookmark"), Bookmark), TEXT("ok")))) return false;
+        Request->SetBoolField(TEXT("compactViewport"), false);
+        const FString FullJson = Sim.Execute(Owner, TEXT("mapView"), Encode(Request));
+        const FObject Full = Child(Decode(FullJson), TEXT("map"));
+        Request->SetBoolField(TEXT("compactViewport"), true);
+        const FString DrawingJson = Sim.Execute(Owner, TEXT("mapView"), Encode(Request));
+        const FObject Drawing = Child(Decode(DrawingJson), TEXT("map"));
+        if (!TestTrue(TEXT("The full and drawing views are both available"), Flag(Full, TEXT("available")) && Flag(Drawing, TEXT("available")))) return false;
+        const FArray& Before = Array(Full, TEXT("cells"));
+        const FArray& After = Array(Drawing, TEXT("cells"));
+        if (!TestEqual(TEXT("The drawing viewport retains every coordinate"), After.Num(), 31 * 31)
+            || !TestEqual(TEXT("Both views have the same number of cells"), After.Num(), Before.Num())) return false;
+        for (int32 Index = 0; Index < Before.Num(); ++Index)
+        {
+            const FObject A = Before[Index]->AsObject(), B = After[Index]->AsObject();
+            for (const TCHAR* Key : {TEXT("id"), TEXT("name"), TEXT("ownerName"), TEXT("ownerId"), TEXT("buffEffect")})
+                TestTrue(TEXT("Every label and relationship matches"), A->HasField(Key) == B->HasField(Key) && String(A, Key) == String(B, Key));
+            for (const TCHAR* Key : {TEXT("kind"), TEXT("terrain"), TEXT("x"), TEXT("y"), TEXT("level"), TEXT("range"),
+                TEXT("shieldUntil"), TEXT("damagePercent"), TEXT("tribeIndex"), TEXT("parentX"), TEXT("parentY")})
+                TestTrue(TEXT("Every source position and visual value matches"), A->HasField(Key) == B->HasField(Key) && Number(A, Key) == Number(B, Key));
+            for (const TCHAR* Key : {TEXT("owned"), TEXT("isDestroyed"), TEXT("fortifiesParent"), TEXT("fullyFortified")})
+                TestTrue(TEXT("Fortification, ownership and destruction flags match"), A->HasField(Key) == B->HasField(Key) && Flag(A, Key) == Flag(B, Key));
+            TestFalse(TEXT("Drawing rows never authorize a map action"), B->HasField(TEXT("canScout")) || B->HasField(TEXT("canAttack")) || B->HasField(TEXT("attackCost")));
+        }
+        const FObject Quoted = Child(Drawing, TEXT("selected"));
+        if (!TestTrue(TEXT("An off-screen selection has a complete quote and bookmark state"), Quoted && Child(Quoted, TEXT("attackCost"))
+            && Flag(Quoted, TEXT("bookmarked")) && Quoted->HasField(TEXT("attackRevision")) && Quoted->HasField(TEXT("canAttack")))) return false;
+        TestEqual(TEXT("Drawing requests retain every selected action and cost"), Encode(Quoted), Encode(Child(Full, TEXT("selected"))));
+        for (const TCHAR* Key : {TEXT("bookmarks"), TEXT("ownedCells")})
+        {
+            const FArray& Items = Array(Drawing, Key);
+            if (!TestTrue(TEXT("Territory and bookmark rows remain available"), !Items.IsEmpty() && Items.Num() == Array(Full, Key).Num())) return false;
+            for (int32 Index = 0; Index < Items.Num(); ++Index)
+                TestEqual(TEXT("List row details are unmodified"), Encode(Items[Index]->AsObject()), Encode(Array(Full, Key)[Index]->AsObject()));
+        }
+        TestTrue(TEXT("A dense drawing window saves at least a quarter of decoded JSON"), DrawingJson.Len() * 4 < FullJson.Len() * 3);
+        BYMNetworkSnapshot::FEncoded Frame; FString Failure, Reconstructed;
+        if (!BYMNetworkSnapshot::Encode(DrawingJson, FString(), false, true, Frame, Failure)
+            || !BYMNetworkSnapshot::Decode(Frame, FString(), Reconstructed, Failure)) { AddError(Failure); return false; }
+        TestTrue(TEXT("The compressed transport preserves the entire drawing window"), Reconstructed == DrawingJson);
+        AddInfo(FString::Printf(TEXT("Planet viewport: %d full characters, %d drawing characters, %d compressed bytes."),
+            FullJson.Len(), DrawingJson.Len(), Frame.Bytes.Num()));
+        Request->SetNumberField(TEXT("x"), 0); Request->SetNumberField(TEXT("y"), 499);
+        const FObject Edge = Child(Execute(Sim, TEXT("mapView"), Request), TEXT("map"));
+        TestEqual(TEXT("The southwest corner clips to real map cells"), Array(Edge, TEXT("cells")).Num(), 16 * 16);
+        TestEqual(TEXT("Selecting an outpost survives reaching the world boundary"), String(Child(Edge, TEXT("selected")), TEXT("id")), FString(TEXT("cell-47-21")));
         return true;
     }
 

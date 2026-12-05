@@ -537,7 +537,7 @@ FString FBYMSimulation::FImpl::MapAttackReason(const FYard& Actor, const FMapCel
     return FString();
 }
 
-FObject FBYMSimulation::FImpl::MapCellJSON(const FYard& Actor, const FMapCell& Cell, bool bSelected) const
+FObject FBYMSimulation::FImpl::MapCellJSON(const FYard& Actor, const FMapCell& Cell, bool bSelected, bool bDrawingOnly) const
 {
     FObject O = Obj(); const FYard* Owner = Yards.Find(Cell.Owner); const FYard* Yard = Yards.Find(Cell.YardId);
     const bool bRegeneratedTribe = Cell.Kind == 1 && Cell.DestroyedUntil > 0 && Cell.DestroyedUntil <= Now;
@@ -547,18 +547,13 @@ FObject FBYMSimulation::FImpl::MapCellJSON(const FYard& Actor, const FMapCell& C
     O->SetNumberField(TEXT("kind"), Cell.Kind); O->SetNumberField(TEXT("level"), Cell.Kind == 101 && Yard ? BYMExperience::Progress(Yard->EarnedExperience, Yard->BaseValue).Level : Cell.Level);
     O->SetStringField(TEXT("name"), Cell.Kind == 101 && Yard ? Yard->Name : BYMMapState::Name(Cell));
     O->SetStringField(TEXT("ownerId"), Cell.Owner); O->SetStringField(TEXT("ownerName"), Owner ? Owner->Name : TEXT("Wild Monsters"));
-    O->SetBoolField(TEXT("ownerBot"), Owner && Owner->bBot); O->SetStringField(TEXT("yardId"), Cell.YardId);
     O->SetNumberField(TEXT("terrain"), Cell.Terrain); O->SetBoolField(TEXT("owned"), Cell.Owner == Actor.Id);
     O->SetNumberField(TEXT("range"), BYMMapRoomRules::Range(Cell.Kind, Cell.Level));
-    O->SetBoolField(TEXT("inRange"), MapDistanceBeyondRange(Actor.Id, Cell) == 0);
     O->SetNumberField(TEXT("shieldUntil"), FMath::Max(Cell.ShieldUntil, Yard ? Yard->ShieldUntil : 0.));
-    O->SetNumberField(TEXT("destroyedUntil"), Cell.DestroyedUntil); O->SetNumberField(TEXT("attackRevision"), Cell.Revision);
-    O->SetBoolField(TEXT("requiresMapAttack"), Cell.Kind != 101 || MapParticipant(Actor.Id) || MapParticipant(Cell.Owner) || MapGate(Actor).IsEmpty() || (Owner && MapGate(*Owner).IsEmpty()));
     O->SetBoolField(TEXT("isDestroyed"), Cell.DestroyedUntil > Now);
     O->SetNumberField(TEXT("damagePercent"), DamagePercent);
     const int32 PlayerBuff = MapStrongholdBonus(Actor.Id, Cell), EnemyBuff = Cell.Owner == Actor.Id ? 0 : MapStrongholdBonus(Cell.Owner, Cell);
     O->SetStringField(TEXT("buffEffect"), PlayerBuff > 0 ? (EnemyBuff > 0 ? TEXT("mixed") : TEXT("player")) : (EnemyBuff > 0 ? TEXT("enemy") : TEXT("")));
-    O->SetStringField(TEXT("parentId"), Cell.Parent);
     const FMapCell* DisplayParent = nullptr;
     if (Cell.Kind == 104) for (const FIntPoint& P : BYMMapRoomRules::Neighbors(FIntPoint(Cell.X, Cell.Y)))
     {
@@ -570,16 +565,27 @@ FObject FBYMSimulation::FImpl::MapCellJSON(const FYard& Actor, const FMapCell& C
     O->SetBoolField(TEXT("fortifiesParent"), DisplayParent != nullptr);
     if (!DisplayParent) DisplayParent = MapCells.Find(Cell.Parent);
     if (DisplayParent) { O->SetNumberField(TEXT("parentX"), DisplayParent->X); O->SetNumberField(TEXT("parentY"), DisplayParent->Y); }
-    const int32 Reduction = MapFortificationReduction(Cell);
-    O->SetNumberField(TEXT("damageReduction"), Reduction);
     int32 Forts = 0;
     if (!Cell.Owner.IsEmpty()) for (const FIntPoint& P : BYMMapRoomRules::Neighbors(FIntPoint(Cell.X, Cell.Y)))
     { const FMapCell* Fort = MapCells.Find(BYMMapState::CellId(P.X, P.Y)); if (Fort && Fort->Kind == 104 && Fort->Owner == Cell.Owner) ++Forts; }
-    O->SetNumberField(TEXT("fortificationsOwned"), Forts); O->SetBoolField(TEXT("fullyFortified"), Forts == 6);
+    O->SetBoolField(TEXT("fullyFortified"), Forts == 6);
+    // The planet reuses this drawing data across all zoom levels. Avoid
+    // allocating hundreds of unused action fields and scanning all owned
+    // ranges on every tile while panning. A selected cell always gets a full
+    // server quote, even if it also appears in the drawing window.
+    if (bDrawingOnly && !bSelected) return O;
+    O->SetBoolField(TEXT("ownerBot"), Owner && Owner->bBot); O->SetStringField(TEXT("yardId"), Cell.YardId);
+    const int32 BeyondRange = MapDistanceBeyondRange(Actor.Id, Cell);
+    O->SetBoolField(TEXT("inRange"), BeyondRange == 0);
+    O->SetNumberField(TEXT("destroyedUntil"), Cell.DestroyedUntil); O->SetNumberField(TEXT("attackRevision"), Cell.Revision);
+    O->SetBoolField(TEXT("requiresMapAttack"), Cell.Kind != 101 || MapParticipant(Actor.Id) || MapParticipant(Cell.Owner) || MapGate(Actor).IsEmpty() || (Owner && MapGate(*Owner).IsEmpty()));
+    O->SetStringField(TEXT("parentId"), Cell.Parent);
+    O->SetNumberField(TEXT("damageReduction"), MapFortificationReduction(Cell));
+    O->SetNumberField(TEXT("fortificationsOwned"), Forts);
     O->SetNumberField(TEXT("resourceCapacity"), Cell.Kind == 102 ? static_cast<double>(BYMMapRoomRules::ResourceCapacity(Cell.Level)) : 0.);
     O->SetNumberField(TEXT("productionPerSecond"), Cell.Kind == 102 ? static_cast<double>(BYMMapRoomRules::ResourceRate(Cell.Level)) : 0.);
-    O->SetNumberField(TEXT("monsterBonus"), Cell.Kind == 103 ? BYMMapRoomRules::StrongholdBonus(Cell.Level) : MapStrongholdBonus(Actor.Id, Cell));
-    O->SetNumberField(TEXT("towerBonus"), Cell.Kind == 103 ? BYMMapRoomRules::StrongholdBonus(Cell.Level) : MapStrongholdBonus(Cell.Owner, Cell));
+    O->SetNumberField(TEXT("monsterBonus"), Cell.Kind == 103 ? BYMMapRoomRules::StrongholdBonus(Cell.Level) : PlayerBuff);
+    O->SetNumberField(TEXT("towerBonus"), Cell.Kind == 103 ? BYMMapRoomRules::StrongholdBonus(Cell.Level) : (Cell.Owner == Actor.Id ? PlayerBuff : EnemyBuff));
     const FString Gate = MapGate(Actor);
     const bool bSite = Cell.Kind == 1 || Cell.Kind == 101 || BYMMapState::IsCapturable(Cell.Kind);
     O->SetBoolField(TEXT("canScout"), Gate.IsEmpty() && bSite && Cell.DestroyedUntil <= Now);
@@ -587,9 +593,9 @@ FObject FBYMSimulation::FImpl::MapCellJSON(const FYard& Actor, const FMapCell& C
     if (bSelected)
     {
         const FString Reason = MapAttackReason(Actor, Cell); O->SetBoolField(TEXT("canAttack"), Reason.IsEmpty()); O->SetStringField(TEXT("reason"), Reason);
-        const int64 Cost = BYMMapRoomRules::AttackCost(MapDistanceBeyondRange(Actor.Id, Cell), AttainedLevel(Actor, 14));
+        const int64 Cost = BYMMapRoomRules::AttackCost(BeyondRange, AttainedLevel(Actor, 14));
         const int64 Costs[] = {Cost, Cost, Cost, 0}; O->SetObjectField(TEXT("attackCost"), ResourceObject(Costs));
-        O->SetNumberField(TEXT("distanceBeyondRange"), MapDistanceBeyondRange(Actor.Id, Cell));
+        O->SetNumberField(TEXT("distanceBeyondRange"), BeyondRange);
         O->SetBoolField(TEXT("capturable"), BYMMapState::IsCapturable(Cell.Kind));
         O->SetNumberField(TEXT("destructionPercent"), DamagePercent);
         const FMapPlayer* Player = MapPlayers.Find(Actor.Id);
@@ -631,11 +637,13 @@ FObject FBYMSimulation::FImpl::MapView(const FYard& Actor, const FObject& Params
     FArray Cells, Owned, Bookmarks;
     if (Gate.IsEmpty())
     {
+        const bool bDrawingOnly = Flag(Params, TEXT("compactViewport"));
+        Cells.Reserve((2 * Radius + 1) * (2 * Radius + 1));
         for (int32 Row = FMath::Max(0, Y - Radius); Row <= FMath::Min(499, Y + Radius); ++Row)
             for (int32 Column = FMath::Max(0, X - Radius); Column <= FMath::Min(MapWidth - 1, X + Radius); ++Column)
             {
                 const FString Key = BYMMapState::CellId(Column, Row); const FMapCell* Cell = MapCells.Find(Key);
-                if (Cell) Cells.Add(MakeShared<FJsonValueObject>(MapCellJSON(Actor, *Cell, false)));
+                if (Cell) Cells.Add(MakeShared<FJsonValueObject>(MapCellJSON(Actor, *Cell, false, bDrawingOnly)));
                 else
                 {
                     FObject Terrain = Obj(); Terrain->SetStringField(TEXT("id"), Key); Terrain->SetNumberField(TEXT("x"), Column); Terrain->SetNumberField(TEXT("y"), Row);

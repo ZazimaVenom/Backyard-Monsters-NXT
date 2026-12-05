@@ -1,0 +1,13 @@
+{
+  "version": "0.3.9.2",
+  "result": "PASS",
+  "reported_fatal_diagnostics": 8,
+  "corrected_test_registrations": 4,
+  "registration_expressions_compiled": 474,
+  "complete_admission_test_translation_unit_syntax_compiled": true,
+  "required_original_code_compiler_failures": 4,
+  "gameplay_logic_changed": false,
+  "native_unreal_windows_build_executed": false,
+  "current_report": "Tools/OfflineValidation/automation-registration-flags-results.json",
+  "current_report_sha256": "bc32c58e52940bddfc357231eb5e04b57de9d5a5dd62a8a9ca7d612a476da8f1"
+}

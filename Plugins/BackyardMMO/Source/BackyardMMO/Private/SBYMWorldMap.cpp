@@ -1,5 +1,6 @@
 #include "SBYMWorldMap.h"
 #include "BYMWorldMapViewRules.h"
+#include "BYMPlanetPaint.h"
 
 #include "Dom/JsonObject.h"
 #include "Fonts/FontMeasure.h"
@@ -29,19 +30,13 @@ namespace BYMMapDrawing
     const TArray<TSharedPtr<FJsonValue>>& Array(const TSharedPtr<FJsonObject>& Parent,const TCHAR* Key)
     {static const TArray<TSharedPtr<FJsonValue>> Empty;const TArray<TSharedPtr<FJsonValue>>* Value=nullptr;return Parent&&Parent->TryGetArrayField(Key,Value)&&Value?*Value:Empty;}
     FVector2D Origin(int32 X,int32 Y){return FVector2D(X*HexWidth+(Y&1)*HexWidth*.5,Y*RowStride);}
-    bool InsideHex(const FVector2D& Point)
-    {
-        if(Point.X<0.||Point.X>HexWidth||Point.Y<0.||Point.Y>HexHeight)return false;
-        const double Side=FMath::Abs(Point.X-52.)/52.;
-        return Point.Y>=Side*17.&&Point.Y<=68.-Side*18.;
-    }
 }
 
 void SBYMWorldMap::Construct(const FArguments& Args)
 {
     MapData=Args._MapData;SelectedCell=Args._SelectedCell;BrushResolver=Args._BrushResolver;LabelFont=Args._LabelFont;
     OnCellSelected=Args._OnCellSelected;OnViewChanged=Args._OnViewChanged;
-    Zoom=ZoomFrom=ZoomTarget=FMath::Clamp(Args._Zoom,.5f,1.f);
+    Zoom=ZoomFrom=ZoomTarget=FMath::Clamp(Args._Zoom,BYMPlanet::MinZoom,BYMPlanet::MaxZoom);
     CenterPixels=BYMMapDrawing::Origin(Args._CenterX,Args._CenterY)+FVector2D(52.,34.);
     SetClipping(EWidgetClipping::ClipToBounds);
     const TSharedPtr<IPlugin> Plugin=IPluginManager::Get().FindPlugin(TEXT("BackyardMMO"));
@@ -49,10 +44,11 @@ void SBYMWorldMap::Construct(const FArguments& Args)
     if(Plugin&&FFileHelper::LoadFileToString(Text,*FPaths::Combine(Plugin->GetContentDir(),TEXT("Data/maproom-art.json"))))
         FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Artwork);
     ClampCenter();
+    LastRequestedX=GetCenterX();LastRequestedY=GetCenterY();
 }
 
 FVector2D SBYMWorldMap::ComputeDesiredSize(float LayoutScaleMultiplier) const
-{return FVector2D(748,450);}
+{return FVector2D(320,240);}
 
 int32 SBYMWorldMap::GetCenterY() const
 {return FMath::Clamp(static_cast<int32>(FMath::RoundToInt((CenterPixels.Y-34.)/BYMMapDrawing::RowStride)),0,BYMWorldMapViewRules::Dimension(MapData.Get(),TEXT("height"))-1);}
@@ -71,7 +67,7 @@ void SBYMWorldMap::ClampCenter()
 void SBYMWorldMap::NotifyViewChanged()
 {
     LastRequestedX=GetCenterX();LastRequestedY=GetCenterY();
-    OnViewChanged.ExecuteIfBound(LastRequestedX,LastRequestedY,Zoom);
+    OnViewChanged.ExecuteIfBound(LastRequestedX,LastRequestedY,ZoomTarget);
     Invalidate(EInvalidateWidgetReason::Paint);
 }
 
@@ -79,28 +75,51 @@ void SBYMWorldMap::CenterOn(int32 X,int32 Y)
 {
     const auto Data=MapData.Get();
     CenterPixels=BYMMapDrawing::Origin(FMath::Clamp(X,0,BYMWorldMapViewRules::Dimension(Data,TEXT("width"))-1),FMath::Clamp(Y,0,BYMWorldMapViewRules::Dimension(Data,TEXT("height"))-1))+FVector2D(52.,34.);
+    bAnchorZoom=false;
     ClampCenter();NotifyViewChanged();
 }
 
 void SBYMWorldMap::SetZoom(float Value)
 {
-    ZoomFrom=Zoom;ZoomTarget=FMath::Clamp(Value,.5f,1.f);ZoomElapsed=0.f;
-    // Persist the intended scale if an ownership/page update rebuilds the
-    // surrounding native panel while this one-second source tween is active.
+    bAnchorZoom=false;
+    ZoomFrom=Zoom;
+    ZoomTarget=FMath::Clamp(Value,BYMPlanet::MinZoom,BYMPlanet::MaxZoom);
+    ZoomElapsed=0.f;
     OnViewChanged.ExecuteIfBound(GetCenterX(),GetCenterY(),ZoomTarget);
     Invalidate(EInvalidateWidgetReason::Paint);
+}
+
+void SBYMWorldMap::StepZoom(int32 Direction)
+{
+    constexpr float Stops[]={.65f,.8f,1.f,1.2f,1.45f,1.7f,1.95f,2.25f};
+    if(Direction>0)
+    {
+        for(float Stop:Stops)if(Stop>ZoomTarget+.001f){SetZoom(Stop);return;}
+    }
+    else if(Direction<0)
+    {
+        for(int32 I=UE_ARRAY_COUNT(Stops)-1;I>=0;--I)if(Stops[I]<ZoomTarget-.001f){SetZoom(Stops[I]);return;}
+    }
 }
 
 void SBYMWorldMap::Tick(const FGeometry& Geometry,double Time,float DeltaSeconds)
 {
     SLeafWidget::Tick(Geometry,Time,DeltaSeconds);
-    const float Delta=FMath::Clamp(DeltaSeconds,0.f,.25f);AnimationTime=FMath::Fmod(Time,1000.);
+    const float Delta=FMath::Clamp(DeltaSeconds,0.f,.1f);
+    AnimationTime+=Delta;
+    if(!BYMMapDrawing::Bool(MapData.Get(),TEXT("available")))HeldKeys.Empty();
+    const FVector2D Size(Geometry.GetLocalSize());
     if(ZoomElapsed<1.f)
     {
-        ZoomElapsed=FMath::Min(1.f,ZoomElapsed+Delta);
-        const float T=ZoomElapsed,Ease=T<.5f?2.f*T*T:1.f-FMath::Square(-2.f*T+2.f)*.5f;
-        Zoom=FMath::Lerp(ZoomFrom,ZoomTarget,Ease);
-        if(ZoomElapsed>=1.f)NotifyViewChanged();
+        ZoomElapsed=FMath::Min(1.f,ZoomElapsed+Delta/.28f);
+        Zoom=FMath::Lerp(ZoomFrom,ZoomTarget,float(BYMPlanet::Smooth(ZoomElapsed)));
+        FVector2D Offset;
+        if(bAnchorZoom && BYMPlanet::FView(Size,Zoom).Unproject(ZoomLocal,Offset))
+        {
+            CenterPixels=ZoomWorld-Offset;
+            ClampCenter();
+        }
+        if(ZoomElapsed>=1.f){bAnchorZoom=false;NotifyViewChanged();}
     }
     FVector2D Scroll=FVector2D::ZeroVector;
     if(HeldKeys.Contains(EKeys::Left)||HeldKeys.Contains(EKeys::A))Scroll.X-=1.;
@@ -109,18 +128,24 @@ void SBYMWorldMap::Tick(const FGeometry& Geometry,double Time,float DeltaSeconds
     if(HeldKeys.Contains(EKeys::Down)||HeldKeys.Contains(EKeys::S))Scroll.Y+=1.;
     if(!Scroll.IsNearlyZero())
     {
-        // MapRoom3Window accelerates from8 to18 source pixels per40Hz tick.
+        bAnchorZoom=false;
         KeyScrollVelocity=FMath::Min(18.f,KeyScrollVelocity+Delta*10.f);
-        CenterPixels+=Scroll*KeyScrollVelocity*(Delta*40.)/Zoom;ClampCenter();
-        if(FMath::Abs(GetCenterX()-LastRequestedX)>=2||FMath::Abs(GetCenterY()-LastRequestedY)>=2)NotifyViewChanged();
+        CenterPixels+=Scroll.GetSafeNormal()*KeyScrollVelocity*(Delta*40.)/Zoom;
+        ClampCenter();
     }
     else KeyScrollVelocity=8.f;
+    if(LastRequestedX>=0 && (FMath::Abs(GetCenterX()-LastRequestedX)>=2 || FMath::Abs(GetCenterY()-LastRequestedY)>=2))
+        NotifyViewChanged();
+    if(bPointerInside && !bDragging)HoveredCell=Pick(Geometry,CursorScreen);
     Invalidate(EInvalidateWidgetReason::Paint);
 }
 
 FReply SBYMWorldMap::OnKeyDown(const FGeometry& Geometry,const FKeyEvent& Event)
 {
+    if(!BYMMapDrawing::Bool(MapData.Get(),TEXT("available")))return SLeafWidget::OnKeyDown(Geometry,Event);
     const FKey Key=Event.GetKey();
+    if(Key==EKeys::Add||Key==EKeys::Equals){StepZoom(1);return FReply::Handled();}
+    if(Key==EKeys::Subtract||Key==EKeys::Hyphen){StepZoom(-1);return FReply::Handled();}
     if(Key==EKeys::Left||Key==EKeys::Right||Key==EKeys::Up||Key==EKeys::Down||Key==EKeys::W||Key==EKeys::A||Key==EKeys::S||Key==EKeys::D)
     {HeldKeys.Add(Key);return FReply::Handled();}
     return SLeafWidget::OnKeyDown(Geometry,Event);
@@ -135,17 +160,50 @@ FReply SBYMWorldMap::OnKeyUp(const FGeometry& Geometry,const FKeyEvent& Event)
 void SBYMWorldMap::OnFocusLost(const FFocusEvent& Event)
 {HeldKeys.Empty();KeyScrollVelocity=8.f;SLeafWidget::OnFocusLost(Event);}
 
-FVector2D SBYMWorldMap::WorldFromPointer(const FGeometry& Geometry,const FVector2D& ScreenPosition) const
-{return CenterPixels+(Geometry.AbsoluteToLocal(ScreenPosition)-FVector2D(Geometry.GetLocalSize())*.5)/Zoom;}
+void SBYMWorldMap::RefreshSites() const
+{
+    using namespace BYMMapDrawing;
+    const auto Data=MapData.Get();
+    if(Data==CachedSnapshot)return;
+    CachedSnapshot=Data;
+    Sites.Reset();
+    if(!Bool(Data,TEXT("available")))return;
+    const auto& Cells=Array(Data,TEXT("cells"));
+    Sites.Reserve(Cells.Num());
+    for(const auto& Value:Cells)
+    {
+        if(!Value||Value->Type!=EJson::Object)continue;
+        FSite Site;
+        Site.Cell=Value->AsObject();
+        Site.Id=String(Site.Cell,TEXT("id"));
+        Site.X=int32(Number(Site.Cell,TEXT("x")));
+        Site.Y=int32(Number(Site.Cell,TEXT("y")));
+        Site.Center=Origin(Site.X,Site.Y)+FVector2D(52,34);
+        Site.Kind=int32(Number(Site.Cell,TEXT("kind"),100.));
+        Site.Terrain=int32(Number(Site.Cell,TEXT("terrain")));
+        Site.Tile=TileFor(Site.Terrain,Site.X,Site.Y);
+        Sites.Add(MoveTemp(Site));
+    }
+    Sites.Sort([](const FSite& A,const FSite& B){return A.Y==B.Y ? A.X<B.X : A.Y<B.Y;});
+}
+
+FString SBYMWorldMap::Pick(const FGeometry& Geometry,const FVector2D& ScreenPosition) const
+{
+    const FVector2D Size(Geometry.GetLocalSize()), Local=Geometry.AbsoluteToLocal(ScreenPosition);
+    FVector2D Offset;
+    if(Local.X<0.||Local.Y<0.||Local.X>=Size.X||Local.Y>=Size.Y||
+       !BYMPlanet::FView(Size,Zoom).Unproject(Local,Offset))return FString();
+    return CellAt(CenterPixels+Offset);
+}
 
 FString SBYMWorldMap::CellAt(const FVector2D& WorldPixels) const
 {
-    using namespace BYMMapDrawing;
-    for(const auto& Value:Array(MapData.Get(),TEXT("cells")))
+    RefreshSites();
+    for(const FSite& Site:Sites)
     {
-        if(!Value||Value->Type!=EJson::Object)continue;
-        const auto Cell=Value->AsObject();
-        if(InsideHex(WorldPixels-Origin(static_cast<int32>(Number(Cell,TEXT("x"))),static_cast<int32>(Number(Cell,TEXT("y"))))))return String(Cell,TEXT("id"));
+        const FVector2D Delta=WorldPixels-Site.Center;
+        if(Delta.Y < -34.)break;
+        if(BYMPlanet::InsideHex(Delta+FVector2D(52,34)))return Site.Id;
     }
     return FString();
 }
@@ -174,70 +232,82 @@ int32 SBYMWorldMap::OnPaint(const FPaintArgs& Args,const FGeometry& Geometry,con
     FSlateWindowElementList& DrawElements,int32 LayerId,const FWidgetStyle& Style,bool bParentEnabled) const
 {
     using namespace BYMMapDrawing;
-    const FVector2D Size=Geometry.GetLocalSize();
+    const FVector2D Size(Geometry.GetLocalSize());
+    if(Size.X<=1.||Size.Y<=1.)return LayerId;
+    RefreshSites();
     const auto Data=MapData.Get();
+    const FString Selection=SelectedCell.Get();
     const FLinearColor Tint=Style.GetColorAndOpacityTint();
-    FSlateDrawElement::MakeBox(DrawElements,LayerId,Geometry.ToPaintGeometry(),FCoreStyle::Get().GetBrush(TEXT("WhiteBrush")),ESlateDrawEffect::None,FLinearColor(.10f,.19f,.22f)*Tint);
-    auto DrawAsset=[&](const TSharedPtr<FJsonObject>& Asset,const FVector2D& Position,int32 Layer,const FLinearColor& Color=FLinearColor::White)
-    {
-        const FString Path=String(Asset,TEXT("path"));if(Path.IsEmpty()||!BrushResolver)return;
-        const FSlateBrush* Brush=BrushResolver(Path);if(!Brush||!Brush->GetResourceObject())return;
-        const FVector2D Extent(Number(Asset,TEXT("imageWidth")),Number(Asset,TEXT("imageHeight")));
-        if(Extent.X<=0.||Extent.Y<=0.)return;
-        FSlateDrawElement::MakeBox(DrawElements,Layer,Geometry.ToPaintGeometry(Extent*Zoom,FSlateLayoutTransform(Position)),Brush,ESlateDrawEffect::None,Color*Tint);
-    };
-    // The original water backdrop continues behind empty/unloaded cells.
+    const BYMPlanet::FView View(Size,Zoom);
+    BYMPlanet::FMesh Mesh(Geometry,DrawElements,Tint);
+    Mesh.Sky(View,Size,CenterPixels,AnimationTime,LayerId);
     const auto Background=Object(Artwork,TEXT("background"));
-    const double BackgroundWidth=Number(Background,TEXT("imageWidth")),BackgroundHeight=Number(Background,TEXT("imageHeight"));
-    if(BackgroundWidth>0.&&BackgroundHeight>0.)
-    {
-        const double W=BackgroundWidth*Zoom,H=BackgroundHeight*Zoom;
-        const double OffsetX=FMath::Fmod(-CenterPixels.X*Zoom+Size.X*.5,W),OffsetY=FMath::Fmod(-CenterPixels.Y*Zoom+Size.Y*.5,H);
-        for(double Y=OffsetY-H;Y<Size.Y;Y+=H)for(double X=OffsetX-W;X<Size.X;X+=W)DrawAsset(Background,FVector2D(X,Y),LayerId+1);
-    }
-    auto DrawAnchored=[&](const TSharedPtr<FJsonObject>& Asset,const FVector2D& Position,int32 Layer)
-    {if(Asset)DrawAsset(Asset,Position+FVector2D(Number(Asset,TEXT("offsetX")),Number(Asset,TEXT("offsetY")))*Zoom,Layer);};
-    auto DrawSheetFrame=[&](const TSharedPtr<FJsonObject>& Asset,const FVector2D& Position,int32 Layer,int32 Frame,bool bVertical)
-    {
-        const FString Path=String(Asset,TEXT("path"));if(Path.IsEmpty()||!BrushResolver)return;
-        const FSlateBrush* Base=BrushResolver(Path);if(!Base||!Base->GetResourceObject())return;
-        const int32 Frames=FMath::Clamp(static_cast<int32>(Number(Asset,TEXT("frames"),40)),1,40);
-        const double FrameWidth=Number(Asset,TEXT("frameWidth"),100),FrameHeight=Number(Asset,TEXT("frameHeight"),110);
-        if(FrameWidth<=0.||FrameHeight<=0.)return;
-        Frame=FMath::Clamp(Frame,0,Frames-1);
-        // Each source sheet frame has its own stable brush and UV region.
-        const FString Key=Path+(bVertical?TEXT(":v:"):TEXT(":h:"))+FString::FromInt(Frame);
-        TSharedPtr<FSlateBrush>& Brush=AnimationBrushes.FindOrAdd(Key);
-        if(!Brush)
-        {
-            Brush=MakeShared<FSlateBrush>(*Base);
-            Brush->SetUVRegion(bVertical
-                ?FBox2f(FVector2f(0.f,static_cast<float>(Frame)/Frames),FVector2f(1.f,static_cast<float>(Frame+1)/Frames))
-                :FBox2f(FVector2f(static_cast<float>(Frame)/Frames,0.f),FVector2f(static_cast<float>(Frame+1)/Frames,1.f)));
-            Brush->SetImageSize(FVector2D(FrameWidth,FrameHeight));
-        }
-        const FVector2D Offset(Number(Asset,TEXT("offsetX")),Number(Asset,TEXT("offsetY")));
-        FSlateDrawElement::MakeBox(DrawElements,Layer,Geometry.ToPaintGeometry(FVector2D(FrameWidth,FrameHeight)*Zoom,FSlateLayoutTransform(Position+Offset*Zoom)),Brush.Get(),ESlateDrawEffect::None,Tint);
-    };
+    const FSlateBrush* Grass=BrushResolver && Background ? BrushResolver(String(Background,TEXT("path"))) : nullptr;
+    Mesh.Surface(View,CenterPixels,Grass&&Grass->GetResourceObject()?Grass:nullptr,LayerId+1,AnimationTime);
     const auto Icons=Object(Artwork,TEXT("icons")),Overlays=Object(Artwork,TEXT("overlays"));
     const FString Self=String(Data,TEXT("selfId"));
-    TArray<TSharedPtr<FJsonValue>> Cells=Array(Data,TEXT("cells"));
-    Cells.Sort([](const TSharedPtr<FJsonValue>& A,const TSharedPtr<FJsonValue>& B)
+    const double Pulse=.5+.5*std::sin(4.*AnimationTime);
+
+    // Ground cover and relationship pools follow the curved surface. Sprites
+    // with vertical relief stand upright on the projected hex center.
+    auto Ground=[&](const TSharedPtr<FJsonObject>& Asset,const FVector2D& Offset,int32 Layer,float Fade)
     {
-        const auto AO=A&&A->Type==EJson::Object?A->AsObject():nullptr,BO=B&&B->Type==EJson::Object?B->AsObject():nullptr;
-        const double AY=Number(AO,TEXT("y")),BY=Number(BO,TEXT("y"));
-        return AY==BY?Number(AO,TEXT("x"))<Number(BO,TEXT("x")):AY<BY;
-    });
-    // Source unblocked ground belongs to baseLayer. Plants at altitude51+
-    // belong to the row-sorted tileLayer with cell icons, so foreground plants
-    // can correctly overlap the preceding row.
-    for(const auto& Value:Cells)
+        if(!Asset||!BrushResolver)return;
+        const FSlateBrush* Brush=BrushResolver(String(Asset,TEXT("path")));
+        if(!Brush||!Brush->GetResourceObject())return;
+        const FVector2D Start=Offset+FVector2D(Number(Asset,TEXT("offsetX"))-52.,Number(Asset,TEXT("offsetY"))-34.);
+        const double W=Number(Asset,TEXT("imageWidth")),H=Number(Asset,TEXT("imageHeight"));
+        for(int32 Row=0;Row<=3;++Row)for(int32 Col=0;Col<=3;++Col)
+        {
+            const double U=Col/3.,V=Row/3.;
+            const int32 N=Mesh.Vertices.Num();
+            Mesh.Vertex(View.Project(Start+FVector2D(W*U,H*V)),FLinearColor(1.f,1.f,1.f,Fade),U,V);
+            if(Col&&Row)Mesh.Quad(N-5,N-4,N,N-1);
+        }
+        Mesh.Flush(Layer,Brush);
+    };
+
+    struct FVisible
     {
-        if(!Value||Value->Type!=EJson::Object)continue;const auto Cell=Value->AsObject();
-        const int32 X=static_cast<int32>(Number(Cell,TEXT("x"))),Y=static_cast<int32>(Number(Cell,TEXT("y")));
-        const FVector2D Position=(Origin(X,Y)-CenterPixels)*Zoom+Size*.5;
-        const auto Tile=TileFor(static_cast<int32>(Number(Cell,TEXT("terrain"))),X,Y);
-        if(Tile&&Number(Cell,TEXT("terrain"))<51.)DrawAnchored(Tile,Position,LayerId+2);
+        const FSite* Site;
+        FVector2D Offset, Screen;
+        double Distance, Scale;
+        float Fade;
+    };
+    TArray<FVisible> Visible;
+    Visible.Reserve(Sites.Num());
+    for(const FSite& Site:Sites)
+    {
+        const FVector2D Offset=Site.Center-CenterPixels;
+        const double R=View.Distance(Offset);
+        if(R>=.97)continue;
+        const FVector2D Screen=View.Project(Offset);
+        const double Scale=View.SpriteScale(R);
+        if(Screen.X<-110.*Scale||Screen.Y<-100.*Scale||Screen.X>Size.X+110.*Scale||Screen.Y>Size.Y+160.*Scale)continue;
+        const float Fade=float(1.-BYMPlanet::Smooth((R-.78)/.19));
+        Visible.Add(FVisible{&Site,Offset,Screen,R,Scale,Fade});
+        if(Site.Tile&&Site.Terrain<51)Ground(Site.Tile,Offset,LayerId+2,Fade);
+    }
+    const FVector2D Corners[]={FVector2D(0,-34),FVector2D(52,-17),FVector2D(52,16),
+        FVector2D(0,34),FVector2D(-52,16),FVector2D(-52,-17),FVector2D(0,-34)};
+    auto Hex=[&](const FVisible& Item,int32 Layer,FLinearColor Color,float Thickness,double Factor,int32 Edges)
+    {
+        TArray<FVector2f> Points;
+        Points.Reserve(Edges*2+1);
+        for(int32 I=0;I<Edges;++I)
+        {
+            Points.Add(FVector2f(View.Project(Item.Offset+Corners[I]*Factor)));
+            Points.Add(FVector2f(View.Project(Item.Offset+(Corners[I]+Corners[I+1])*(Factor*.5))));
+        }
+        Points.Add(FVector2f(View.Project(Item.Offset+Corners[Edges]*Factor)));
+        Color.A*=Item.Fade;
+        FSlateDrawElement::MakeLines(DrawElements,Layer,Geometry.ToPaintGeometry(),Points,ESlateDrawEffect::None,Color*Tint,true,Thickness);
+    };
+    // One copy of each shared edge. Ground highlights and ornamentation have
+    // no gameplay authority and are never targets outside the host snapshot.
+    for(const FVisible& Item:Visible)
+    {
+        Hex(Item,LayerId+3,FLinearColor(.68f,.9f,.48f,.24f),1.f,1.,3);
     }
     // Use the original rounded range path. Owned ranges stay visible; a
     // selected/hovered rival range is shown red without hiding distant terrain.
@@ -245,9 +315,35 @@ int32 SBYMWorldMap::OnPaint(const FPaintArgs& Args,const FGeometry& Geometry,con
     {
         const double Range=Number(Cell,TEXT("range"));if(Range<=0.)return;
         const int32 X=static_cast<int32>(Number(Cell,TEXT("x"))),Y=static_cast<int32>(Number(Cell,TEXT("y")));
-        const FVector2D Center=(Origin(X,Y)+FVector2D(52,34)-CenterPixels)*Zoom+Size*.5;
+        const FVector2D Center=Origin(X,Y)+FVector2D(52,34)-CenterPixels;
         TArray<FVector2f> Points;
-        auto Add=[&](const FVector2D& Point){Points.Add(FVector2f(Center+Point*Zoom));};
+        // Break the path whenever it leaves the hemisphere so two disjoint
+        // arcs cannot turn into a chord across the whole planet.
+        const FLinearColor Color=bOwn?FLinearColor(.08f,.45f,1.f,.61f):FLinearColor(1.f,.19f,.09f,.69f);
+        auto FlushPath=[&]()
+        {
+            if(Points.Num()>1)
+            {
+                FSlateDrawElement::MakeLines(DrawElements,LayerId+4,Geometry.ToPaintGeometry(),Points,ESlateDrawEffect::None,Color*Tint,true,4.f);
+                FSlateDrawElement::MakeLines(DrawElements,LayerId+4,Geometry.ToPaintGeometry(),Points,ESlateDrawEffect::None,FLinearColor(1.f,1.f,1.f,.76f)*Tint,true,1.f);
+            }
+            Points.Reset();
+        };
+        FVector2D Previous=FVector2D::ZeroVector;
+        bool bFirst=true;
+        auto Add=[&](const FVector2D& Point)
+        {
+            const int32 Steps=bFirst ? 1 : FMath::Clamp(int32(std::ceil((Point-Previous).Size()/33.)),1,96);
+            if(bFirst)Previous=Point;
+            for(int32 I=1;I<=Steps;++I)
+            {
+                const FVector2D Offset=Center+Previous+(Point-Previous)*(double(I)/Steps);
+                if(View.Distance(Offset)<.93)Points.Add(FVector2f(View.Project(Offset)));
+                else FlushPath();
+            }
+            bFirst=false;
+            Previous=Point;
+        };
         if(Range<2.)
         {
             for(int32 I=0;I<=48;++I){const double A=2.*PI*I/48.;Add(FVector2D(FMath::Cos(A)*(52.+Range*104.),FMath::Sin(A)*(25.+Range*50.)));}
@@ -265,32 +361,89 @@ int32 SBYMWorldMap::OnPaint(const FPaintArgs& Args,const FGeometry& Geometry,con
             Add(FVector2D(-W+2*C,H));Curve(FVector2D(-W+2*C,H),FVector2D(-W,H),FVector2D(-W-C,H-C));
             Add(FVector2D(-2*W+C,C));Curve(FVector2D(-2*W+C,C),FVector2D(-2*W,0),FVector2D(-2*W+C,-C));
         }
-        const FLinearColor Color=bOwn?FLinearColor(.22f,.62f,1.f,.55f):FLinearColor(1.f,.24f,.16f,.70f);
-        FSlateDrawElement::MakeLines(DrawElements,LayerId+3,Geometry.ToPaintGeometry(),Points,ESlateDrawEffect::None,Color*Tint,true,6.f);
-        FSlateDrawElement::MakeLines(DrawElements,LayerId+3,Geometry.ToPaintGeometry(),Points,ESlateDrawEffect::None,FLinearColor(1.f,1.f,1.f,.8f)*Tint,true,1.f);
+        FlushPath();
     };
-    for(const auto& Value:Cells)if(Value&&Value->Type==EJson::Object&&Bool(Value->AsObject(),TEXT("owned")))DrawRange(Value->AsObject(),true);
-    int32 RowLayer=LayerId+5;
-    const int32 InfoLayer=LayerId+5+Cells.Num()*8+1;
-    for(const auto& Value:Cells)
+    for(const FSite& Site:Sites)
     {
-        if(!Value||Value->Type!=EJson::Object)continue;const auto Cell=Value->AsObject();
-        const int32 CellLayer=RowLayer;RowLayer+=8;
-        const int32 X=static_cast<int32>(Number(Cell,TEXT("x"))),Y=static_cast<int32>(Number(Cell,TEXT("y")));
-        const FVector2D Position=(Origin(X,Y)-CenterPixels)*Zoom+Size*.5;
-        if(Position.X<-320.*Zoom||Position.Y<-160.*Zoom||Position.X>Size.X+320.*Zoom||Position.Y>Size.Y+320.*Zoom)continue;
-        if(Number(Cell,TEXT("terrain"))>=51.)DrawAnchored(TileFor(static_cast<int32>(Number(Cell,TEXT("terrain"))),X,Y),Position,CellLayer);
-        const int32 Kind=static_cast<int32>(Number(Cell,TEXT("kind")));
-        const FString Id=String(Cell,TEXT("id"));
+        if(Site.Kind==100)continue;
+        if(Bool(Site.Cell,TEXT("owned")))DrawRange(Site.Cell,true);
+        else if(Site.Id==Selection||Site.Id==HoveredCell)DrawRange(Site.Cell,false);
+    }
+    // Bounds are independent of world width and of the number of host accounts.
+    const int32 InfoLayer=LayerId+8+Visible.Num()*8;
+    int32 RowLayer=LayerId+7;
+    const FString Home=String(Data,TEXT("homeCellId"));
+    for(const FVisible& Item:Visible)
+    {
+        const FSite& Site=*Item.Site;
+        const auto& Cell=Site.Cell;
+        const int32 X=Site.X,Y=Site.Y,Kind=Site.Kind;
+        const FString& Id=Site.Id;
+        const bool bSelected=Id==Selection,bHover=Id==HoveredCell;
+        const double Scale=Item.Scale;
+        const FVector2D Position=Item.Screen-FVector2D(52.,34.)*Scale;
+        const int32 CellLayer=RowLayer;
+        RowLayer+=8;
+        FLinearColor SpriteTint=Tint;
+        SpriteTint.A*=Item.Fade;
+        auto DrawAsset=[&](const TSharedPtr<FJsonObject>& Asset,const FVector2D& TopLeft,int32 Layer)
+        {
+            const FString Path=String(Asset,TEXT("path"));
+            if(Path.IsEmpty()||!BrushResolver)return;
+            const FSlateBrush* Brush=BrushResolver(Path);
+            if(!Brush||!Brush->GetResourceObject())return;
+            const FVector2D Extent(Number(Asset,TEXT("imageWidth")),Number(Asset,TEXT("imageHeight")));
+            if(Extent.X<=0.||Extent.Y<=0.)return;
+            FSlateDrawElement::MakeBox(DrawElements,Layer,Geometry.ToPaintGeometry(Extent*Scale,FSlateLayoutTransform(TopLeft)),Brush,ESlateDrawEffect::None,SpriteTint);
+        };
+        auto DrawAnchored=[&](const TSharedPtr<FJsonObject>& Asset,const FVector2D& TopLeft,int32 Layer)
+        {
+            if(Asset)DrawAsset(Asset,TopLeft+FVector2D(Number(Asset,TEXT("offsetX")),Number(Asset,TEXT("offsetY")))*Scale,Layer);
+        };
+        auto DrawSheetFrame=[&](const TSharedPtr<FJsonObject>& Asset,const FVector2D& TopLeft,int32 Layer,int32 Frame,bool bVertical)
+        {
+            const FString Path=String(Asset,TEXT("path"));if(Path.IsEmpty()||!BrushResolver)return;
+            const FSlateBrush* Base=BrushResolver(Path);if(!Base||!Base->GetResourceObject())return;
+            const int32 Frames=FMath::Clamp(static_cast<int32>(Number(Asset,TEXT("frames"),40)),1,40);
+            const double FrameWidth=Number(Asset,TEXT("frameWidth"),100),FrameHeight=Number(Asset,TEXT("frameHeight"),110);
+            if(FrameWidth<=0.||FrameHeight<=0.)return;
+            Frame=FMath::Clamp(Frame,0,Frames-1);
+            // Each source sheet frame has its own stable brush and UV region.
+            const FString Key=Path+(bVertical?TEXT(":v:"):TEXT(":h:"))+FString::FromInt(Frame);
+            TSharedPtr<FSlateBrush>& Brush=AnimationBrushes.FindOrAdd(Key);
+            if(!Brush)
+            {
+                Brush=MakeShared<FSlateBrush>(*Base);
+                Brush->SetUVRegion(bVertical
+                    ?FBox2f(FVector2f(0.f,static_cast<float>(Frame)/Frames),FVector2f(1.f,static_cast<float>(Frame+1)/Frames))
+                    :FBox2f(FVector2f(static_cast<float>(Frame)/Frames,0.f),FVector2f(static_cast<float>(Frame+1)/Frames,1.f)));
+                Brush->SetImageSize(FVector2D(FrameWidth,FrameHeight));
+            }
+            const FVector2D Offset(Number(Asset,TEXT("offsetX")),Number(Asset,TEXT("offsetY")));
+            FSlateDrawElement::MakeBox(DrawElements,Layer,Geometry.ToPaintGeometry(FVector2D(FrameWidth,FrameHeight)*Scale,FSlateLayoutTransform(TopLeft+Offset*Scale)),Brush.Get(),ESlateDrawEffect::None,SpriteTint);
+        };
+        if(Site.Tile && Site.Terrain>=51)
+        {
+            // As a canopy rolls over the limb it flattens onto the ground.
+            // A crossfade keeps the original plant silhouettes out of the sky.
+            const float Flat=float(BYMPlanet::Smooth((Item.Distance-.58)/.18));
+            if(Flat>0.f)Ground(Site.Tile,Item.Offset,CellLayer,Item.Fade*Flat);
+            if(Flat<1.f)
+            {
+                SpriteTint.A=Tint.A*Item.Fade*(1.f-Flat);
+                DrawAnchored(Site.Tile,Position,CellLayer);
+                SpriteTint.A=Tint.A*Item.Fade;
+            }
+        }
         if(Kind!=100)
         {
             const bool Own=Bool(Cell,TEXT("owned"))||(!Self.IsEmpty()&&String(Cell,TEXT("ownerId"))==Self);
             const FString HostRelationship=String(Cell,TEXT("relationship"));
             const TCHAR* Relationship=Own?TEXT("self"):HostRelationship==TEXT("ally")?TEXT("ally"):HostRelationship==TEXT("neutral")?TEXT("neutral"):TEXT("enemy");
-            if(!Own&&(Id==HoveredCell||Id==SelectedCell.Get()))DrawRange(Cell,false);
-            if(Kind!=104)DrawAnchored(Object(Overlays,Relationship),Position,LayerId+4);
+            if(Kind!=104)Ground(Object(Overlays,Relationship),Item.Offset,LayerId+5,
+                Item.Fade*float(.88+.12*std::sin(AnimationTime*2.5+X*.63+Y*.31)));
             const FString Buff=String(Cell,TEXT("buffEffect"));
-            if(Zoom>=1.f&&(Buff==TEXT("player")||Buff==TEXT("enemy")||Buff==TEXT("mixed")))
+            if(Scale>.48&&(Buff==TEXT("player")||Buff==TEXT("enemy")||Buff==TEXT("mixed")))
                 // Source update increments before copying at the 40Hz display clock.
                 DrawSheetFrame(Object(Object(Artwork,TEXT("strongholdEffects")),*Buff),Position,CellLayer+1,(static_cast<int32>(AnimationTime*40.)+1)%40,false);
             const bool FullyFortified=(Kind==101||Kind==102||Kind==103)&&Bool(Cell,TEXT("fullyFortified"));
@@ -312,83 +465,175 @@ int32 SBYMWorldMap::OnPaint(const FPaintArgs& Args,const FGeometry& Geometry,con
             if(Number(Cell,TEXT("shieldUntil"))>Number(Data,TEXT("now")))
             {
                 const auto Shield=Object(Icons,TEXT("damageProtection"));
-                DrawAsset(Shield,Position+FVector2D(Number(Shield,TEXT("offsetX")),Number(Shield,TEXT("offsetY")))*Zoom,CellLayer+5);
+                DrawAsset(Shield,Position+FVector2D(Number(Shield,TEXT("offsetX")),Number(Shield,TEXT("offsetY")))*Scale,CellLayer+5);
             }
             const double Damage=Number(Cell,TEXT("damagePercent"),Number(Cell,TEXT("destructionPercent")));
             if(Damage>0.)
             {
                 const int32 Frame=static_cast<int32>(FMath::FloorToInt(17.*FMath::Clamp(Damage*.01,0.,.99)));
-                DrawSheetFrame(Object(Artwork,TEXT("damageBar")),Position+FVector2D(32,0)*Zoom,CellLayer+5,Frame,true);
+                DrawSheetFrame(Object(Artwork,TEXT("damageBar")),Position+FVector2D(32,0)*Scale,CellLayer+5,Frame,true);
             }
-            if(Zoom>=1.f&&Kind!=104)
+            if((bHover||bSelected||Id==Home||(Scale>=1.12&&Item.Distance<.64&&Kind!=104)) && Item.Distance<.84)
             {
                 FString Label=String(Cell,TEXT("name"));
                 if(Label.IsEmpty())Label=String(Cell,TEXT("ownerName"));
-                Label+=FString::Printf(TEXT(" (%d)"),static_cast<int32>(Number(Cell,TEXT("level"))));
+                if(!bHover&&!bSelected)
+                {
+                    if(Kind==1)Label=TEXT("Tribe");
+                    else if(Kind==102)Label=TEXT("Outpost");
+                }
+                const FString LevelTag=FString::Printf(TEXT(" (%d)"),static_cast<int32>(Number(Cell,TEXT("level"))));
+                FString BaseName=Label;
+                Label+=LevelTag;
+                // Labels use a fixed legible type size, with dynamic width at close range.
+                const double Limit=bHover||bSelected||Id==Home ? 162. : FMath::Clamp(Scale*85.,74.,154.);
                 double LabelWidth=Label.Len()*7.;
                 FSlateRenderer* Renderer=FSlateApplication::IsInitialized()?FSlateApplication::Get().GetRenderer():nullptr;
                 if(Renderer)
                 {
                     const auto Measure=Renderer->GetFontMeasureService();
                     LabelWidth=Measure->Measure(FText::FromString(Label),LabelFont,1.f).X;
-                    while(LabelWidth>156.&&Label.Len()>2)
-                    {Label=Label.LeftChop(2)+TEXT("…");LabelWidth=Measure->Measure(FText::FromString(Label),LabelFont,1.f).X;}
+                    while(LabelWidth>Limit&&BaseName.Len()>1)
+                    {
+                        BaseName=BaseName.LeftChop(1);
+                        Label=BaseName+TEXT("…")+LevelTag;
+                        LabelWidth=Measure->Measure(FText::FromString(Label),LabelFont,1.f).X;
+                    }
                 }
-                // Source infoLayer is above row-sorted vegetation, centered over
-                // 1.5hex widths and hidden while zoomed out.
-                const FVector2D LabelPosition=Position+FVector2D(52.-LabelWidth*.5,48.)*Zoom;
-                FSlateDrawElement::MakeText(DrawElements,InfoLayer,Geometry.ToPaintGeometry(FVector2D(156.*Zoom,20.),FSlateLayoutTransform(LabelPosition)),Label,LabelFont,ESlateDrawEffect::None,FLinearColor::White*Tint);
+                const FVector2D LabelPosition=Item.Screen+FVector2D(-LabelWidth*.5,19.*Scale);
+                const int32 TextLayer=InfoLayer+(bSelected||bHover?4:2);
+                FSlateDrawElement::MakeBox(DrawElements,TextLayer-1,Geometry.ToPaintGeometry(FVector2D(LabelWidth+8.,18.),FSlateLayoutTransform(LabelPosition-FVector2D(4.,1.))),
+                    FCoreStyle::Get().GetBrush(TEXT("WhiteBrush")),ESlateDrawEffect::None,FLinearColor(.005f,.012f,.022f,.72f)*SpriteTint);
+                const FLinearColor TextColor=Id==Home?FLinearColor(.55f,.9f,1.f):bSelected?FLinearColor(1.f,.86f,.34f):FLinearColor::White;
+                FSlateDrawElement::MakeText(DrawElements,TextLayer,Geometry.ToPaintGeometry(FVector2D(LabelWidth+2.,20.),FSlateLayoutTransform(LabelPosition)),Label,LabelFont,ESlateDrawEffect::None,TextColor*SpriteTint);
             }
         }
-        if(Id==SelectedCell.Get()||Id==HoveredCell)
+        if(bSelected||bHover)
         {
-            const FVector2D Corners[]={FVector2D(52,0),FVector2D(104,17),FVector2D(104,50),FVector2D(52,68),FVector2D(0,50),FVector2D(0,17),FVector2D(52,0)};
-            TArray<FVector2f> Points;for(const FVector2D& Corner:Corners)Points.Add(FVector2f(Position+Corner*Zoom));
-            FSlateDrawElement::MakeLines(DrawElements,CellLayer+7,Geometry.ToPaintGeometry(),Points,ESlateDrawEffect::None,Id==SelectedCell.Get()?FLinearColor::White:FLinearColor(1.f,.85f,.2f),true,Id==SelectedCell.Get()?2.5f:1.25f);
+            const FLinearColor Accent=bSelected?FLinearColor(1.f,.7f,.08f):FLinearColor(.74f,1.f,.91f);
+            Hex(Item,InfoLayer-1,FLinearColor(.016f,.04f,.012f,.7f),4.5f,1.,6);
+            Hex(Item,InfoLayer,Accent,bSelected?2.6f:1.75f,1.,6);
+            if(bSelected)
+            {
+                Hex(Item,InfoLayer,FLinearColor(1.f,.88f,.41f,float(.34+.42*Pulse)),1.f,1.10+.08*Pulse,6);
+                const FVector2D P=Item.Screen-FVector2D(0.,44.*Scale+6.+4.*Pulse);
+                TArray<FVector2f> Points;
+                Points.Add(FVector2f(P+FVector2D(-7.,-5.)));
+                Points.Add(FVector2f(P+FVector2D(0.,1.)));
+                Points.Add(FVector2f(P+FVector2D(7.,-5.)));
+                FSlateDrawElement::MakeLines(DrawElements,InfoLayer,Geometry.ToPaintGeometry(),Points,ESlateDrawEffect::None,FLinearColor(.075f,.035f,.01f)*SpriteTint,true,6.f);
+                FSlateDrawElement::MakeLines(DrawElements,InfoLayer,Geometry.ToPaintGeometry(),Points,ESlateDrawEffect::None,Accent*SpriteTint,true,3.f);
+            }
         }
     }
-    return InfoLayer;
+    // Small, staggered beacon reflections and fireflies share one triangle
+    // batch. Positions are keyed to real cells so dragging never reseeds them.
+    for(const FVisible& Item:Visible)
+    {
+        if(Item.Distance>.76||Item.Scale<.42)continue;
+        const FSite& Site=*Item.Site;
+        const double Phase=Site.X*7.31+Site.Y*11.7;
+        const double S=Item.Scale;
+        const float Fade=float(BYMPlanet::Smooth((.76-Item.Distance)/.16));
+        if(Site.Kind==104&&!Bool(Site.Cell,TEXT("isDestroyed")))
+        {
+            const float Glint=Fade*float(std::pow(.5+.5*std::sin(AnimationTime*2.6+Phase),5.));
+            const FVector2D P=Item.Screen-FVector2D(0.,19.)*S;
+            Mesh.Glow(P,8.*S,5.*S,FLinearColor(.93f,.97f,1.f,.34f*Glint),12);
+            Mesh.Glow(P,3.*S,1.8*S,FLinearColor(1.f,1.f,1.f,.85f*Glint),8);
+        }
+        else if(Site.Kind==100&&Site.Tile&&(Site.X+Site.Y)%3==0)
+        {
+            const double T=Phase+AnimationTime*1.07;
+            const FVector2D P=Item.Screen+FVector2D(26.*std::cos(T*.61),-19.+9.*std::sin(T))*S;
+            const float Sparkle=Fade*float(.5+.5*std::sin(T*2.3));
+            Mesh.Glow(P,5.*S,5.*S,FLinearColor(.76f,1.f,.12f,.35f*Sparkle),10);
+            Mesh.Glow(P,1.7*S,1.7*S,FLinearColor(1.f,1.f,.48f,Sparkle),8);
+        }
+    }
+    Mesh.Flush(InfoLayer-2);
+    Mesh.Atmosphere(View,AnimationTime,InfoLayer+5);
+    return InfoLayer+5;
 }
 
 FReply SBYMWorldMap::OnMouseButtonDown(const FGeometry& Geometry,const FPointerEvent& Event)
 {
-    if(Event.GetEffectingButton()!=EKeys::LeftMouseButton&&Event.GetEffectingButton()!=EKeys::RightMouseButton&&Event.GetEffectingButton()!=EKeys::MiddleMouseButton)return FReply::Unhandled();
-    bDragging=true;bMoved=false;PointerDown=PreviousPointer=Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition());
+    const FKey Button=Event.GetEffectingButton();
+    if(bDragging||!BYMMapDrawing::Bool(MapData.Get(),TEXT("available"))||
+        (Button!=EKeys::LeftMouseButton && Button!=EKeys::RightMouseButton && Button!=EKeys::MiddleMouseButton))return FReply::Unhandled();
+    bDragging=true;bMoved=false;bAnchorZoom=false;
+    HoveredCell.Empty();DragButton=Button;
+    PointerDown=PreviousPointer=Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition());
     return FReply::Handled().CaptureMouse(SharedThis(this)).SetUserFocus(SharedThis(this),EFocusCause::Mouse,false);
 }
 
 FReply SBYMWorldMap::OnMouseMove(const FGeometry& Geometry,const FPointerEvent& Event)
 {
+    CursorScreen=Event.GetScreenSpacePosition();bPointerInside=true;
     if(bDragging&&HasMouseCapture())
     {
-        const FVector2D Pointer=Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition());
+        const FVector2D Pointer=Geometry.AbsoluteToLocal(CursorScreen);
         bMoved=bMoved||(Pointer-PointerDown).SizeSquared()>16.;
-        if(bMoved){CenterPixels-=(Pointer-PreviousPointer)/Zoom;ClampCenter();}
-        PreviousPointer=Pointer;
-        if(FMath::Abs(GetCenterX()-LastRequestedX)>=3||FMath::Abs(GetCenterY()-LastRequestedY)>=3)NotifyViewChanged();
+        if(bMoved)
+        {
+            const BYMPlanet::FView View(FVector2D(Geometry.GetLocalSize()),Zoom);
+            FVector2D A,B;
+            const FVector2D Tangent=View.TangentDelta(Pointer-PreviousPointer);
+            FVector2D Change=Tangent;
+            if(View.Unproject(PreviousPointer,A)&&View.Unproject(Pointer,B))
+            {
+                Change=B-A;
+                const double MaxStep=Tangent.Size()*2.5;
+                if(Change.Size()>MaxStep)Change=Change.GetSafeNormal()*MaxStep;
+            }
+            CenterPixels-=Change;
+            ClampCenter();
+            PreviousPointer=Pointer;
+            if(FMath::Abs(GetCenterX()-LastRequestedX)>=2||FMath::Abs(GetCenterY()-LastRequestedY)>=2)NotifyViewChanged();
+        }
         Invalidate(EInvalidateWidgetReason::Paint);return FReply::Handled();
     }
-    const FString Hover=CellAt(WorldFromPointer(Geometry,Event.GetScreenSpacePosition()));
-    if(Hover!=HoveredCell){HoveredCell=Hover;Invalidate(EInvalidateWidgetReason::Paint);}
+    HoveredCell=Pick(Geometry,CursorScreen);
     return FReply::Handled();
 }
 
 FReply SBYMWorldMap::OnMouseButtonUp(const FGeometry& Geometry,const FPointerEvent& Event)
 {
-    if(!HasMouseCapture())return FReply::Unhandled();
-    if(!bMoved&&Event.GetEffectingButton()==EKeys::LeftMouseButton)
+    if(!HasMouseCapture()||!bDragging||Event.GetEffectingButton()!=DragButton)return FReply::Unhandled();
+    const FVector2D Pointer=Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition());
+    bMoved=bMoved||(Pointer-PointerDown).SizeSquared()>16.;
+    if(!bMoved&&DragButton==EKeys::LeftMouseButton)
     {
-        const FString Id=CellAt(WorldFromPointer(Geometry,Event.GetScreenSpacePosition()));
+        const FString Id=Pick(Geometry,Event.GetScreenSpacePosition());
         if(!Id.IsEmpty())OnCellSelected.ExecuteIfBound(Id);
     }
-    bDragging=false;NotifyViewChanged();return FReply::Handled().ReleaseMouseCapture();
+    if(bMoved)NotifyViewChanged();
+    bDragging=false;
+    return FReply::Handled().ReleaseMouseCapture();
 }
 
 FReply SBYMWorldMap::OnMouseWheel(const FGeometry& Geometry,const FPointerEvent& Event)
 {
-    SetZoom(Event.GetWheelDelta()>0.f?1.f:.5f);
+    if(bDragging||Event.GetWheelDelta()==0.f||!BYMMapDrawing::Bool(MapData.Get(),TEXT("available")))return FReply::Handled();
+    const FVector2D Size(Geometry.GetLocalSize());
+    ZoomLocal=Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition());
+    FVector2D Offset,EndOffset;
+    StepZoom(Event.GetWheelDelta()>0.f?1:-1);
+    bAnchorZoom=BYMPlanet::FView(Size,Zoom).Unproject(ZoomLocal,Offset)
+        && BYMPlanet::FView(Size,ZoomTarget).Unproject(ZoomLocal,EndOffset);
+    if(bAnchorZoom)ZoomWorld=CenterPixels+Offset;
     return FReply::Handled();
 }
 
+void SBYMWorldMap::OnMouseLeave(const FPointerEvent& Event)
+{
+    bPointerInside=false;
+    HoveredCell.Empty();
+    SLeafWidget::OnMouseLeave(Event);
+}
+
 void SBYMWorldMap::OnMouseCaptureLost(const FCaptureLostEvent& Event)
-{bDragging=false;bMoved=false;SLeafWidget::OnMouseCaptureLost(Event);}
+{
+    bDragging=false;bMoved=false;
+    SLeafWidget::OnMouseCaptureLost(Event);
+}

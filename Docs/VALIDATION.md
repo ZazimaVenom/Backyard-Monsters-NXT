@@ -1,6 +1,31 @@
 # Validation record
 
-## Current 0.3.9.2 UE5.8.4 compile correction
+## 0.4.0 • Planet Map Room
+
+**Portable checks passed. Windows and UE 5.8 validation is outstanding.** The test programs run the project’s C++ logic with test substitutes for Unreal APIs. The [release checklist](RELEASE_0_4_0.md) covers the next steps in the editor and packaged client.
+
+| Area | Executed checks |
+| --- | --- |
+| Runtime simulation | All 433 portable test bodies passed with 335,511 assertions. The 44 map, beginner, territory, quest and related cases account for 43,621 of those assertions. |
+| Map widget | Built the complete production widget with the test Slate implementation, AddressSanitizer and UndefinedBehaviorSanitizer. Verified 693 cell selections, 40 sprite lookups, three 40-frame animation strips, geometry bounds, zoom, drag, lost capture and late snapshot replacement. No sanitizer failures. Leak detection was disabled under the process tracer. |
+| HUD and requests | 517 HUD assertions, including 120 viewport and DPI combinations and 14 artwork paths, plus 136 request-stream assertions. These checks use extracted methods and test substitutes. |
+| Client continuity | 692 surface map bounds assertions and six negative controls. The separate Inferno map passed 816 assertions and nine negative controls. Network and store controller checks passed 71 and 1,117 assertions respectively. |
+| Network transport | Six transport test bodies passed 238 assertions. An independent decoder compared 3,542 reconstructed snapshots. This uses offline adapters without live sockets. |
+| Large worlds | Created 100 accounts with 5,000 configured rivals. The condensed world save occupied 40,525,593 bytes. Legacy-world migration to 5,000 and 10,000 rivals passed. Concurrent player throughput remains untested. |
+| Build checks | Compiled registration expressions for 476 automation tests with stubs. Confirmed the four previous invalid flag uses are rejected. Module dependencies and source packaging checks passed. |
+| Source and assets | 70,344 source and data checks passed. All 6,703 supplied source assets are unchanged. The original surface catalog still lacks usable building artwork for IDs 112, 122, 123, 124, 125, 126, 128 and 130. |
+| Python tools | 286 tests passed. Seven reconstruction tests require the external original Flash tree or SWF files and were skipped. |
+
+### Reproducing the checks
+
+The [portable test guide](../Tools/OfflineValidation/README.md) lists commands. The simulation runner built a single executable. To finish the suite in parallel, we ran the account-admission group, the focused map group and each of the other 385 test names in separate filtered processes. The combined result contains each eligible registration exactly once. Interrupted attempts were discarded and rerun. The final test-name list and input hashes are in [last-run.txt](../Tools/OfflineValidation/last-run.txt) and [last-run-manifest.json](../Tools/OfflineValidation/last-run-manifest.json). [OFFLINE_VALIDATION.json](OFFLINE_VALIDATION.json) identifies the current reports. Reports for earlier versions are historical.
+
+### What still needs Unreal
+
+The 41 editor tests and two runtime tests requiring Unreal account save and password APIs were excluded from portable execution. UHT, UBT, Windows packaging, the asset importer, actual Slate focus, fonts, GPU output, live multiplayer, resource use and frame rate remain unverified. The preview uses a software renderer, test data and scripted input. Its scope is the map canvas. The release includes the surrounding native HUD for testing in Unreal.
+
+
+## Previous 0.3.9.2 UE5.8.4 compile correction
 
 The supplied UE5.8.4 Windows build reported eight fatal diagnostics from four `ApplicationContextMask` references in `BYMAccountAdmissionTests.cpp`. All four registrations now use `EditorContext | EngineFilter`, matching existing tests accepted by that build.
 
