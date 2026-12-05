@@ -59,6 +59,8 @@ Using original Backyard Monsters artwork, animated sprites and source-based game
 
 <img width="3840" height="2082" alt="1" src="https://github.com/user-attachments/assets/4ad946fb-5f16-44e9-a53c-cae3df35ead6" />
 
+<img width="3840" height="2074" alt="NewWorldMap" src="https://github.com/user-attachments/assets/cfce64ce-d070-45ed-aa25-eaf075e4cfd7" />
+
 <img width="3840" height="2080" alt="2" src="https://github.com/user-attachments/assets/8bd26c50-6f3f-4137-b8e6-ce2780453968" />
 
 <img width="3840" height="2076" alt="1" src="https://github.com/user-attachments/assets/b210da9a-1f33-488d-95c9-497baeb73662" />
