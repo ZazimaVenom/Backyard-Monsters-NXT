@@ -32,6 +32,8 @@
 #include "Serialization/JsonWriter.h"
 
 #include <cmath>
+#include <queue>
+#include <vector>
 
 namespace BYMSim
 {
@@ -125,6 +127,40 @@ namespace BYMSim
         const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Text);
         return FJsonSerializer::Deserialize(Reader, Out) && Out.IsValid();
     }
+    // Only a few retained records (logs, effects, rule fragments and completed
+    // battles) predate a snapshot. Detach these at the insertion point. The
+    // rest of the document is built afresh, so the listen host can consume it
+    // directly without serializing and reparsing the entire yard for isolation.
+    FObject CopySnapshotRecord(const FObject& Source);
+    TSharedPtr<FJsonValue> CopySnapshotValue(const TSharedPtr<FJsonValue>& Source)
+    {
+        if (!Source) return MakeShared<FJsonValueNull>();
+        switch (Source->Type)
+        {
+        case EJson::Object: return MakeShared<FJsonValueObject>(CopySnapshotRecord(Source->AsObject()));
+        case EJson::Array:
+        {
+            FArray Items;
+            Items.Reserve(Source->AsArray().Num());
+            for (const auto& Item : Source->AsArray()) Items.Add(CopySnapshotValue(Item));
+            return MakeShared<FJsonValueArray>(MoveTemp(Items));
+        }
+        case EJson::String: return MakeShared<FJsonValueString>(Source->AsString());
+        case EJson::Number: return MakeShared<FJsonValueNumber>(Source->AsNumber());
+        case EJson::Boolean: return MakeShared<FJsonValueBoolean>(Source->AsBool());
+        default: return MakeShared<FJsonValueNull>();
+        }
+    }
+    FObject CopySnapshotRecord(const FObject& Source)
+    {
+        if (!Source) return nullptr;
+        FObject Copy = Obj();
+        Copy->Values.Reserve(Source->Values.Num());
+        for (const auto& Pair : Source->Values)
+            Copy->SetField(FString(*Pair.Key), CopySnapshotValue(Pair.Value));
+        return Copy;
+    }
+
     FString Reply(bool Ok, const FString& Message)
     {
         FObject R = Obj(); R->SetBoolField(TEXT("ok"), Ok);
@@ -420,9 +456,32 @@ struct FBYMSimulation::FImpl
     TMap<FString, FBattle> Battles; // Key = attacking yard id. One outgoing battle per yard.
     TMap<FString, FObject> CompletedBattles; // Bounded, three-second presentation cache; never serialized.
     TArray<FString> BotIds;
-    int32 BotCursor = 0, EconomyCursor = 0;
+    // Keep one deadline per active rival. Indices into the sorted roster are
+    // stable even if registering a new player reallocates the yard table.
+    struct FRivalTurn
+    {
+        double Due;
+        int32 Index;
+        bool operator<(const FRivalTurn& Other) const
+        { return Due == Other.Due ? Index > Other.Index : Due > Other.Due; }
+    };
+    std::priority_queue<FRivalTurn> RivalTurns;
+    TMap<FString, int32> RivalIndex;
+    int32 ScheduledPopulation = -1, EconomyCursor = 0;
+    TArray<FString> OnlineRaidTargets;
+    TMap<FString, double> NextRivalDefense;
+    int32 RaidTargetCursor = 0;
+    void RunRivals(int32 Budget);
+    bool TryBackyardRaid(FYard& Y, bool bBeginner);
+    bool DeployRivalGroup(FYard& Y, const FYard& Target, const FString& Type, int32 Count);
+    bool RivalBattleAvailable() const
+    {
+        // Leave slots for players and avoid saturating the combat step with AI.
+        const int32 Limit = FMath::Clamp(BattleLimit() - 1, 1, 3);
+        return Battles.Num() < Limit;
+    }
     TArray<FString> YardIds;
-    double Now = 0, CombatAccumulator = 0, BotAccumulator = 0;
+    double Now = 0, CombatAccumulator = 0;
     double EventWallNow = 0;
 #if WITH_DEV_AUTOMATION_TESTS
     double HostClockOverrideForAutomation = -1;
@@ -601,8 +660,8 @@ struct FBYMSimulation::FImpl
     bool Busy(const FString& Id) const { return Battles.Contains(Id) || UnderAttack(Id); }
     bool ActiveBot(const FString& Id) const
     {
-        const int32 Index = BotIds.Find(Id);
-        return Index != INDEX_NONE && Index < FMath::Clamp(GetDefault<UBYMSettings>()->RivalBotCount, 0, 10000);
+        const int32* Index = RivalIndex.Find(Id);
+        return Index && *Index < FMath::Clamp(GetDefault<UBYMSettings>()->RivalBotCount, 0, 10000);
     }
     bool CanAfford(const FYard& Y, const FLevel& L) const
     {
@@ -803,7 +862,7 @@ struct FBYMSimulation::FImpl
     bool LoadSave(const FObject& Saved, FString& Error);
     FYard NewYard(const FString& Id, const FString& Name, bool bBot);
     void Advance(FYard& Y, double Until = -1.);
-    FObject YardJSON(const FYard& Y, bool bSave, bool bPrivate = true, bool bRevealTraps = false) const;
+    FObject YardJSON(const FYard& Y, bool bSave, bool bPrivate = true, bool bRevealTraps = false, bool bHomeSummary = false) const;
     FObject BattleJSON(const FBattle& B, bool bSave) const;
     FString Execute(const FString& Id, const FString& Op, const FObject& P);
     FString ExecuteInternal(const FString& Id, const FString& Op, const FObject& P);
@@ -836,6 +895,28 @@ struct FBYMSimulation::FImpl
     int32 BunkerUsed(const FYard& Y, const FBuilding& Building) const;
     FString BunkerManageReason(const FYard& Y, const FBuilding& Building) const;
     FArray BunkersJSON(const FYard& Y) const;
+    // Transient movement scratch. A battle step never moves a building, but an
+    // earlier troop can destroy one. Track the exact live mask before reuse.
+    struct FCohortRoute
+    {
+        int32 Start = INDEX_NONE;
+        FString TargetId, Species, Substitute;
+        double Range = 0.;
+        bool bFound = false;
+        TArray<FIntPoint> Reverse;
+    };
+    struct FRouteGrid
+    {
+        bool bReady = false;
+        FString Ignore;
+        TArray<uint8> Live, Edges;
+        TArray<int32> BlockedBy;
+        TArray<FCohortRoute> Routes;
+        int32 StoredPoints = 0;
+    };
+    FRouteGrid RouteGrids[4]; // Structure / chase, with or without wall jumping.
+    TArray<int32> RouteParents, RouteQueue;
+    FRouteGrid& PrepareRouteGrid(const FYard& Yard, bool bChase, bool bJumps, const FString& Ignore);
     void BuildUnitPath(FTroop& Unit, const FYard& Yard, const FVector2D& Destination, double Range, const FString& Ignore);
     bool MoveToUnit(FTroop& Unit, const FYard& Yard, const FVector2D& Destination, double Range, double Speed, double Step, const FString& Ignore, double At);
     void TickBunkers(FBattle& B, FYard& Yard, double Step);
@@ -1607,7 +1688,7 @@ FArray FBYMSimulation::FImpl::HatcheriesJSON(const FYard& Y, bool bSave) const
     return Result;
 }
 
-FObject FBYMSimulation::FImpl::YardJSON(const FYard& Y, bool bSave, bool bPrivate, bool bRevealTraps) const
+FObject FBYMSimulation::FImpl::YardJSON(const FYard& Y, bool bSave, bool bPrivate, bool bRevealTraps, bool bHomeSummary) const
 {
     FObject O = Obj(); O->SetStringField(TEXT("id"), Y.Id); O->SetStringField(TEXT("name"), Y.Name); O->SetBoolField(TEXT("bot"), Y.bBot);
     O->SetBoolField(TEXT("inferno"), Y.bInferno); O->SetStringField(TEXT("ownerId"), Y.bInferno ? Y.OwnerId : Y.Id);
@@ -1630,7 +1711,13 @@ FObject FBYMSimulation::FImpl::YardJSON(const FYard& Y, bool bSave, bool bPrivat
     }
     else O->SetObjectField(TEXT("experience"), ExperienceJSON(Y));
     O->SetNumberField(TEXT("shieldUntil"), Y.ShieldUntil); O->SetObjectField(TEXT("resources"), ResourceObject(Y.Resource));
-    O->SetNumberField(TEXT("storageCapacity"), static_cast<double>(Storage(Y))); O->SetNumberField(TEXT("housingCapacity"), Housing(Y));
+    FRecycleViewLimits Limits;
+    Limits.Storage = Storage(Y);
+    Limits.Housing = Housing(Y);
+    if (!bSave && !bHomeSummary && bPrivate)
+        for (int32 Resource = 0; Resource < 4; ++Resource)
+            Limits.Inferno[Resource] = InfernoCapacity(Y, Resource);
+    O->SetNumberField(TEXT("storageCapacity"), static_cast<double>(Limits.Storage)); O->SetNumberField(TEXT("housingCapacity"), Limits.Housing);
     O->SetNumberField(TEXT("housingUsed"), UsedHousing(Y)); O->SetBoolField(TEXT("underAttack"), UnderAttack(Y.Id));
     if (!bSave && bPrivate)
     {
@@ -1664,15 +1751,20 @@ FObject FBYMSimulation::FImpl::YardJSON(const FYard& Y, bool bSave, bool bPrivat
         if (bPrivate) O->SetObjectField(TEXT("shop"), EconomySnapshot(Y, true));
         if (bPrivate) O->SetNumberField(TEXT("shiny"), static_cast<double>(Y.Shiny));
     }
-    WriteMonsterManagement(Y, O, bSave, bPrivate);
+    WriteMonsterManagement(Y, O, bSave, bHomeSummary);
     if (bSave) WriteMissions(Y, O);
     if (!bSave && bPrivate) O->SetArrayField(TEXT("bunkers"), BunkersJSON(Y));
+    // Emitting these rows also computes all refunds, worker hints, private
+    // recycle quotes and upgrade checks. Never construct rows to throw away.
     FArray BA;
-    for (const FBuilding& B : Y.Buildings)
+    if (!bHomeSummary) BA.Reserve(Y.Buildings.Num());
+    if (!bHomeSummary) for (const FBuilding& B : Y.Buildings)
     {
         const FBuildingDef* D = this->Definition(B); const FLevel* L = Stats(B); if (!D || !L) continue;
         if (!bSave && !bPrivate && !bRevealTraps && D->Type == TEXT("trap")) continue;
-        FObject BO = Obj(); BO->SetStringField(TEXT("id"), B.Id); BO->SetNumberField(TEXT("type"), B.Type); BO->SetBoolField(TEXT("inferno"), B.bInferno); BO->SetBoolField(TEXT("sourceIsInferno"), B.bInferno); BO->SetStringField(TEXT("resourceDomain"), D->bInfernoCost ? TEXT("inferno") : TEXT("overworld"));
+        FObject BO = Obj();
+        if (!bSave) BO->Values.Reserve(52);
+        BO->SetStringField(TEXT("id"), B.Id); BO->SetNumberField(TEXT("type"), B.Type); BO->SetBoolField(TEXT("inferno"), B.bInferno); BO->SetBoolField(TEXT("sourceIsInferno"), B.bInferno); BO->SetStringField(TEXT("resourceDomain"), D->bInfernoCost ? TEXT("inferno") : TEXT("overworld"));
         BO->SetNumberField(TEXT("level"), B.Level); BO->SetNumberField(TEXT("targetLevel"), B.TargetLevel);
         BO->SetNumberField(TEXT("x"), B.X); BO->SetNumberField(TEXT("y"), B.Y); BO->SetNumberField(TEXT("hp"), B.HP);
         BO->SetNumberField(TEXT("readyAt"), B.bRepairing ? RepairReadyAt(B) : WorkReadyAt(Y, B));
@@ -1716,7 +1808,7 @@ FObject FBYMSimulation::FImpl::YardJSON(const FYard& Y, bool bSave, bool bPrivat
             BO->SetBoolField(TEXT("canMove"), MoveError.IsEmpty()); BO->SetStringField(TEXT("moveReason"), MoveError);
             int64 Refund[4] = {0, 0, 0, 0}; if (bPrivate) WorkRefund(Y, B, Refund);
             BO->SetObjectField(TEXT("cancelRefund"), ResourceObject(Refund));
-            if (bPrivate) BO->SetObjectField(TEXT("recycle"), BuildingRecycleJSON(Y, B));
+            if (bPrivate) BO->SetObjectField(TEXT("recycle"), BuildingRecycleJSON(Y, B, Limits));
             bool bWorking = false;
             if (B.Type >= 1 && B.Type <= 4)
             {
@@ -1744,7 +1836,7 @@ FObject FBYMSimulation::FImpl::YardJSON(const FYard& Y, bool bSave, bool bPrivat
                 else if (B.HP < L->HP) CollectReason = TEXT("Fully repair this collector before collecting.");
                 else if (HasWork(B) || B.bRepairing) CollectReason = TEXT("Wait for this collector's upgrade to finish.");
                 else if (B.Stored < 1.) CollectReason = TEXT("This collector has no resources ready.");
-                else if (Y.Resource[B.Type - 1] >= Storage(Y)) CollectReason = TEXT("Your resource storage is full.");
+                else if (Y.Resource[B.Type - 1] >= Limits.Storage) CollectReason = TEXT("Your resource storage is full.");
                 BO->SetBoolField(TEXT("canCollect"), CollectReason.IsEmpty());
                 BO->SetStringField(TEXT("collectReason"), CollectReason);
             }
@@ -1776,7 +1868,7 @@ FObject FBYMSimulation::FImpl::YardJSON(const FYard& Y, bool bSave, bool bPrivat
         }
         BA.Add(MakeShared<FJsonValueObject>(BO));
     }
-    O->SetArrayField(TEXT("buildings"), BA);
+    if (!bHomeSummary) O->SetArrayField(TEXT("buildings"), BA);
     FObject Army = Obj();
     if (bPrivate || bSave) for (const TPair<FString, int32>& P : Y.Army) Army->SetNumberField(P.Key, P.Value);
     O->SetObjectField(TEXT("army"), Army);
@@ -1816,10 +1908,10 @@ FObject FBYMSimulation::FImpl::YardJSON(const FYard& Y, bool bSave, bool bPrivat
         O->SetObjectField(TEXT("monsterUnlock"), MonsterJobJSON(Y.MonsterUnlock, false));
         FArray Research; for (const FMonsterJob& Job : Y.MonsterResearch) Research.Add(MakeShared<FJsonValueObject>(MonsterJobJSON(Job, true)));
         O->SetArrayField(TEXT("monsterResearch"), Research);
-        FArray Logs; for (const FObject& L : Y.Log) Logs.Add(MakeShared<FJsonValueObject>(L)); O->SetArrayField(TEXT("log"), Logs);
+        FArray Logs; for (const FObject& L : Y.Log) Logs.Add(MakeShared<FJsonValueObject>(bSave ? L : CopySnapshotRecord(L))); O->SetArrayField(TEXT("log"), Logs);
     }
     if (bSave) { WriteLab(Y, O); WriteChampions(Y, O); WriteChaos(Y, O); if (!Y.bInferno) O->SetObjectField(TEXT("infernoProgress"), InfernoOwnerStateJSON(Y)); }
-    else { const FObject Resident = ChampionResident(Y); if (Resident) O->SetObjectField(TEXT("champion"), Resident); }
+    else if (!bHomeSummary) { const FObject Resident = ChampionResident(Y); if (Resident) O->SetObjectField(TEXT("champion"), Resident); }
     
     if (bSave)
     { O->SetNumberField(TEXT("lastEconomy"), Y.LastEconomy); O->SetNumberField(TEXT("nextDecision"), Y.NextDecision); O->SetNumberField(TEXT("decisions"), Y.Decisions); O->SetNumberField(TEXT("layoutRevision"), Y.LayoutRevision); }
@@ -1855,7 +1947,7 @@ FObject FBYMSimulation::FImpl::BattleJSON(const FBattle& B, bool bSave) const
         O->SetNumberField(TEXT("remainingTroopSlots"), FMath::Max(0, TroopLimit() - B.Deployed));
         O->SetNumberField(TEXT("deploymentBandCells"), 3);
         O->SetNumberField(TEXT("serverTime"), B.SimulatedAt);
-        FArray Events; for (const FObject& Event : B.Events) Events.Add(MakeShared<FJsonValueObject>(Event));
+        FArray Events; for (const FObject& Event : B.Events) Events.Add(MakeShared<FJsonValueObject>(CopySnapshotRecord(Event)));
         O->SetArrayField(TEXT("events"), Events);
         FArray Defenses; const FYard* Yard = FindYard(B.Defender);
         if (Yard) for (const FBuilding& Defense : Yard->Buildings)
@@ -1888,7 +1980,9 @@ FObject FBYMSimulation::FImpl::BattleJSON(const FBattle& B, bool bSave) const
     O->SetNumberField(TEXT("destructionPercent"), !B.MapCellId.IsEmpty() && Defender ? MapDamagePercent(*Defender) : (B.InitialBuildings > 0 ? 100.0 * (B.InitialBuildings - RemainingBuildings) / B.InitialBuildings : 0));
     auto TroopObject = [&](const FTroop& T)
     {
-        FObject TO = Obj(); TO->SetStringField(TEXT("id"), T.Id); TO->SetStringField(TEXT("type"), T.Type);
+        FObject TO = Obj();
+        if (!bSave) TO->Values.Reserve(28);
+        TO->SetStringField(TEXT("id"), T.Id); TO->SetStringField(TEXT("type"), T.Type);
         TO->SetNumberField(TEXT("level"), T.Level);
         TO->SetNumberField(TEXT("x"), T.Position.X); TO->SetNumberField(TEXT("y"), T.Position.Y); TO->SetNumberField(TEXT("hp"), T.HP);
         TO->SetStringField(TEXT("target"), T.Target); TO->SetStringField(TEXT("targetCreep"), T.TargetCreep);
@@ -1927,7 +2021,7 @@ FObject FBYMSimulation::FImpl::BattleJSON(const FBattle& B, bool bSave) const
         if (!bSave) WriteCatapultTroop(T, TO, B.SimulatedAt);
         return TO;
     };
-    FArray TA; for (const FTroop& T : B.Troops) TA.Add(MakeShared<FJsonValueObject>(TroopObject(T)));
+    FArray TA; TA.Reserve(B.Troops.Num()); for (const FTroop& T : B.Troops) TA.Add(MakeShared<FJsonValueObject>(TroopObject(T)));
     O->SetArrayField(TEXT("troops"), TA);
     WriteChampionCombat(B, O, bSave);
     WriteLabCombat(B, O, bSave);
@@ -2966,43 +3060,101 @@ FString FBYMSimulation::FImpl::ExecuteInternal(const FString& Id, const FString&
     return Reply(false, TEXT("Unknown game command."));
 }
 
+FBYMSimulation::FImpl::FRouteGrid& FBYMSimulation::FImpl::PrepareRouteGrid(
+    const FYard& Yard, bool bChase, bool bJumps, const FString& Ignore)
+{
+    FRouteGrid& Grid = RouteGrids[(bChase ? 2 : 0) + (bJumps ? 1 : 0)];
+    if (Grid.bReady && Grid.Ignore == Ignore && Grid.Live.Num() == Yard.Buildings.Num())
+    {
+        bool bSame = true;
+        for (int32 I = 0; I < Grid.Live.Num(); ++I)
+            if ((Yard.Buildings[I].HP > 0) != (Grid.Live[I] != 0)) { bSame = false; break; }
+        if (bSame) return Grid;
+    }
+    const int32 Width = YardWidth(Yard), Height = YardHeight(Yard), MinX = YardMinX(Yard), MinY = YardMinY(Yard);
+    Grid.bReady = true;
+    Grid.Ignore = Ignore;
+    Grid.Live.SetNumUninitialized(Yard.Buildings.Num());
+    Grid.BlockedBy.Init(INDEX_NONE, Width * Height);
+    Grid.Edges.Init(0, Width * Height);
+    Grid.Routes.Reset();
+    Grid.StoredPoints = 0;
+    static const int32 DX[4] = {1, -1, 0, 0}, DY[4] = {0, 0, 1, -1};
+    // Chase paths retain the original bunker exclusion and trap-edge rules.
+    // Structure attacks use the combat footprint, never the construction size.
+    for (int32 I = 0; I < Yard.Buildings.Num(); ++I)
+    {
+        const FBuilding& Building = Yard.Buildings[I];
+        Grid.Live[I] = Building.HP > 0 ? 1 : 0;
+        if (!Grid.Live[I] || (bChase && Building.Id == Ignore)) continue;
+        const FBuildingDef* D = this->Definition(Building);
+        if (!D || D->Type == TEXT("decoration") || (!bChase && D->Type == TEXT("trap")) || (bJumps && D->Type == TEXT("wall"))) continue;
+        for (const FCombatRect& Rect : D->CombatRects)
+        {
+            const FVector2D Low = FVector2D(Building.X, Building.Y) + Rect.Min;
+            const FVector2D High = FVector2D(Building.X, Building.Y) + Rect.Max;
+            for (int32 Y = FMath::Max(MinY, FMath::FloorToInt(Low.Y) - 1); Y < FMath::Min(MinY + Height, FMath::CeilToInt(High.Y) + 1); ++Y)
+                for (int32 X = FMath::Max(MinX, FMath::FloorToInt(Low.X) - 1); X < FMath::Min(MinX + Width, FMath::CeilToInt(High.X) + 1); ++X)
+                {
+                    const FVector2D Point(X + .5, Y + .5);
+                    const int32 Cell = (Y - MinY) * Width + X - MinX;
+                    if (InsideCombat(Building, Point)) Grid.BlockedBy[Cell] = I;
+                    for (int32 Direction = 0; Direction < 4; ++Direction)
+                        if (SegmentHitsRect(Point, Point + FVector2D(DX[Direction], DY[Direction]), Low, High))
+                            Grid.Edges[Cell] |= static_cast<uint8>(1 << Direction);
+                }
+        }
+    }
+    return Grid;
+}
+
 void FBYMSimulation::FImpl::BuildPath(FTroop& T, const FYard& Defender, const FBuilding& Target, double Range)
 {
     T.Path.Reset(); T.PathIndex = 0; T.RepathAt = Now + 1.0;
     const int32 Width = YardWidth(Defender), Height = YardHeight(Defender), MinX = YardMinX(Defender), MinY = YardMinY(Defender), Count = Width * Height;
-    TArray<int32> BlockedBy; BlockedBy.Init(-1, Count);
-    TArray<uint8> BlockedEdges; BlockedEdges.Init(0, Count);
+    FRouteGrid& Grid = PrepareRouteGrid(Defender, false, BYMInfernoMonsterRules::IsJumper(T.Type), FString());
+    const TArray<int32>& BlockedBy = Grid.BlockedBy;
+    const TArray<uint8>& BlockedEdges = Grid.Edges;
     static const int32 DX[4] = {1, -1, 0, 0}, DY[4] = {0, 0, 1, -1};
-    // Occupancy, attack contact and line-of-sight share the original collision
-    // rectangles. The larger construction/UI size must never stop attackers.
-    for (int32 I = 0; I < Defender.Buildings.Num(); ++I)
-    {
-        const FBuilding& B = Defender.Buildings[I]; if (B.HP <= 0) continue;
-        const FBuildingDef* D = this->Definition(B); if (!D || D->Type == TEXT("decoration") || D->Type == TEXT("trap") || (BYMInfernoMonsterRules::IsJumper(T.Type) && D->Type == TEXT("wall"))) continue;
-        for (const FCombatRect& R : D->CombatRects)
-            for (int32 Y = FMath::Max(MinY, FMath::FloorToInt(B.Y + R.Min.Y) - 1); Y < FMath::Min(MinY + Height, FMath::CeilToInt(B.Y + R.Max.Y) + 1); ++Y)
-                for (int32 X = FMath::Max(MinX, FMath::FloorToInt(B.X + R.Min.X) - 1); X < FMath::Min(MinX + Width, FMath::CeilToInt(B.X + R.Max.X) + 1); ++X)
-                {
-                    const FVector2D Point(X + 0.5, Y + 0.5);
-                    if (InsideCombat(B, Point)) BlockedBy[(Y - MinY) * Width + X - MinX] = I;
-                    // Cache local edge obstructions once. A BFS expansion must
-                    // not rescan every yard building for every neighbor.
-                    for (int32 Direction = 0; Direction < 4; ++Direction)
-                        if (SegmentHitsRect(Point, Point + FVector2D(DX[Direction], DY[Direction]), FVector2D(B.X, B.Y) + R.Min, FVector2D(B.X, B.Y) + R.Max))
-                            BlockedEdges[(Y - MinY) * Width + X - MinX] |= static_cast<uint8>(1 << Direction);
-                }
-    }
     const int32 StartX = FMath::Clamp(FMath::FloorToInt(T.Position.X), MinX, MinX + Width - 1);
     const int32 StartY = FMath::Clamp(FMath::FloorToInt(T.Position.Y), MinY, MinY + Height - 1);
     const int32 Start = (StartY - MinY) * Width + StartX - MinX;
-    TArray<int32> Parents; Parents.Init(-1, Count); Parents[Start] = Start;
-    TArray<int32> Queue; Queue.Reserve(Count); Queue.Add(Start);
+    // Only the grid portion is shared. Each off-centre deployment retains its
+    // own first-segment collision test and its own movement budget.
+    auto ApplyRoute = [&](const FCohortRoute& Route)
+    {
+        if (!Route.bFound) return;
+        if (!Route.Substitute.IsEmpty()) T.Target = Route.Substitute;
+        const FVector2D Center(StartX + .5, StartY + .5);
+        if ((Center - T.Position).Size() > .0001 && ClearTroopSegment(Defender, T, T.Position, Center))
+            T.Path.Add(FIntPoint(StartX, StartY));
+        for (int32 I = Route.Reverse.Num() - 1; I >= 0; --I) T.Path.Add(Route.Reverse[I]);
+    };
+    for (const FCohortRoute& Route : Grid.Routes)
+        if (Route.Start == Start && Route.Range == Range && Route.TargetId == Target.Id && Route.Species == T.Type)
+        { ApplyRoute(Route); return; }
+
+    // Reverse projection bounds each ground axis by 1.5 times the screen
+    // distance. Reject distant cells before projecting all four contact edges.
+    const double Margin = FMath::Max(2.5, Range + .0001) * 1.5 + .001;
+    FVector2D Low(Target.X, Target.Y), High = Low;
+    if (const FBuildingDef* D = this->Definition(Target))
+        for (const FCombatRect& Rect : D->CombatRects)
+        {
+            Low.X = FMath::Min(Low.X, Target.X + Rect.Min.X);
+            Low.Y = FMath::Min(Low.Y, Target.Y + Rect.Min.Y);
+            High.X = FMath::Max(High.X, Target.X + Rect.Max.X);
+            High.Y = FMath::Max(High.Y, Target.Y + Rect.Max.Y);
+        }
+    TArray<int32>& Parents = RouteParents; Parents.Init(-1, Count); Parents[Start] = Start;
+    TArray<int32>& Queue = RouteQueue; Queue.Reset(); Queue.Reserve(Count); Queue.Add(Start);
     int32 Found = -1, OuterCell = -1, OuterBuilding = -1;
     for (int32 Index = 0; Index < Queue.Num(); ++Index)
     {
         const int32 Current = Queue[Index], X = Current % Width + MinX, Y = Current / Width + MinY;
         const FVector2D Point(X + 0.5, Y + 0.5);
-        if (BlockedBy[Current] == -1 && (T.Type==TEXT("IC5")?ProjectedLength(FVector2D(Target.X,Target.Y)-Point)*20.<50.:(T.Type==TEXT("IC7")?ProjectedLength(FVector2D(Target.X,Target.Y)-Point)<=Range&&ClearTroopSegment(Defender,T,Point,FVector2D(Target.X,Target.Y),Target.Id):CombatDistance(Target,Point)<=Range+.0001&&ClearTroopSegment(Defender,T,Point,CombatPoint(Target,Point),Target.Id)))) { Found = Current; break; }
+        if (BlockedBy[Current] == -1 && Point.X >= Low.X - Margin && Point.X <= High.X + Margin
+            && Point.Y >= Low.Y - Margin && Point.Y <= High.Y + Margin && (T.Type==TEXT("IC5")?ProjectedLength(FVector2D(Target.X,Target.Y)-Point)*20.<50.:(T.Type==TEXT("IC7")?ProjectedLength(FVector2D(Target.X,Target.Y)-Point)<=Range&&ClearTroopSegment(Defender,T,Point,FVector2D(Target.X,Target.Y),Target.Id):CombatDistance(Target,Point)<=Range+.0001&&ClearTroopSegment(Defender,T,Point,CombatPoint(Target,Point),Target.Id)))) { Found = Current; break; }
         for (int32 Direction = 0; Direction < 4; ++Direction)
         {
             const int32 NX = X + DX[Direction], NY = Y + DY[Direction]; if (NX < MinX || NY < MinY || NX >= MinX + Width || NY >= MinY + Height) continue;
@@ -3020,51 +3172,39 @@ void FBYMSimulation::FImpl::BuildPath(FTroop& T, const FYard& Defender, const FB
             Parents[Next] = Current; Queue.Add(Next);
         }
     }
-    if (Found == -1 && OuterCell != -1) { Found = OuterCell; T.Target = Defender.Buildings[OuterBuilding].Id; }
-    if (Found == -1) return;
-    TArray<FIntPoint> Reverse;
-    for (int32 P = Found; P != Start; P = Parents[P]) Reverse.Add(FIntPoint(P % Width + MinX, P / Width + MinY));
-    // Center the initial deployment cell before following orthogonal steps;
-    // diagonal corner cutting would otherwise pass through narrow obstacles.
-    const FVector2D Center(StartX + 0.5, StartY + 0.5);
-    if ((Center - T.Position).Size() > 0.0001 && ClearTroopSegment(Defender, T, T.Position, Center)) T.Path.Add(FIntPoint(StartX, StartY));
-    for (int32 I = Reverse.Num() - 1; I >= 0; --I) T.Path.Add(Reverse[I]);
+    FCohortRoute Result;
+    Result.Start = Start; Result.Range = Range; Result.Species = T.Type; Result.TargetId = Target.Id;
+    if (Found == -1 && OuterCell != -1) { Found = OuterCell; Result.Substitute = Defender.Buildings[OuterBuilding].Id; }
+    Result.bFound = Found != -1;
+    if (Result.bFound)
+        for (int32 P = Found; P != Start; P = Parents[P]) Result.Reverse.Add(FIntPoint(P % Width + MinX, P / Width + MinY));
+    ApplyRoute(Result);
+    if (Grid.Routes.Num() < 32 && Grid.StoredPoints + Result.Reverse.Num() <= 8192)
+    { Grid.StoredPoints += Result.Reverse.Num(); Grid.Routes.Add(MoveTemp(Result)); }
 }
 
 void FBYMSimulation::FImpl::BuildUnitPath(FTroop& Unit, const FYard& Yard, const FVector2D& Destination, double Range, const FString& Ignore)
 {
     Unit.Path.Reset(); Unit.PathIndex = 0; Unit.RepathAt = Now + .5;
     const int32 Width = YardWidth(Yard), Height = YardHeight(Yard), MinX = YardMinX(Yard), MinY = YardMinY(Yard), Count = Width * Height;
-    TArray<uint8> Blocked; Blocked.Init(0, Count); TArray<uint8> Edges; Edges.Init(0, Count);
+    const FRouteGrid& Grid = PrepareRouteGrid(Yard, true, BYMInfernoMonsterRules::IsJumper(Unit.Type), Ignore);
+    const TArray<int32>& Blocked = Grid.BlockedBy;
+    const TArray<uint8>& Edges = Grid.Edges;
     static const int32 DX[4] = {1, -1, 0, 0}, DY[4] = {0, 0, 1, -1};
-    for (const FBuilding& Building : Yard.Buildings) if (Building.HP > 0 && Building.Id != Ignore)
-    {
-        const FBuildingDef* BuildingDef = this->Definition(Building); if (!BuildingDef || BuildingDef->Type == TEXT("decoration") || (BYMInfernoMonsterRules::IsJumper(Unit.Type)&&BuildingDef->Type==TEXT("wall"))) continue;
-        for (const FCombatRect& Rect : BuildingDef->CombatRects)
-            for (int32 CellY = FMath::Max(MinY, FMath::FloorToInt(Building.Y + Rect.Min.Y) - 1); CellY < FMath::Min(MinY + Height, FMath::CeilToInt(Building.Y + Rect.Max.Y) + 1); ++CellY)
-                for (int32 CellX = FMath::Max(MinX, FMath::FloorToInt(Building.X + Rect.Min.X) - 1); CellX < FMath::Min(MinX + Width, FMath::CeilToInt(Building.X + Rect.Max.X) + 1); ++CellX)
-                {
-                    const FVector2D Point(CellX + .5, CellY + .5);
-                    if (InsideCombat(Building, Point)) Blocked[(CellY - MinY) * Width + CellX - MinX] = 1;
-                    for (int32 Direction = 0; Direction < 4; ++Direction)
-                        if (SegmentHitsRect(Point, Point + FVector2D(DX[Direction], DY[Direction]), FVector2D(Building.X, Building.Y) + Rect.Min, FVector2D(Building.X, Building.Y) + Rect.Max))
-                            Edges[(CellY - MinY) * Width + CellX - MinX] |= static_cast<uint8>(1 << Direction);
-                }
-    }
     const int32 Start = (FMath::Clamp(FMath::FloorToInt(Unit.Position.Y), MinY, MinY + Height - 1) - MinY) * Width + FMath::Clamp(FMath::FloorToInt(Unit.Position.X), MinX, MinX + Width - 1) - MinX;
-    TArray<int32> Parents; Parents.Init(-1, Count); Parents[Start] = Start;
-    TArray<int32> Queue; Queue.Reserve(Count); Queue.Add(Start); int32 Found = -1;
+    TArray<int32>& Parents = RouteParents; Parents.Init(-1, Count); Parents[Start] = Start;
+    TArray<int32>& Queue = RouteQueue; Queue.Reset(); Queue.Reserve(Count); Queue.Add(Start); int32 Found = -1;
     for (int32 Index = 0; Index < Queue.Num(); ++Index)
     {
         const int32 Current = Queue[Index], CellX = Current % Width + MinX, CellY = Current / Width + MinY;
         const FVector2D Point(CellX + .5, CellY + .5);
-        if (!Blocked[Current] && ProjectedLength(Destination - Point) <= Range && ClearTroopSegment(Yard, Unit, Point, Destination, Ignore)) { Found = Current; break; }
+        if (Blocked[Current] == INDEX_NONE && ProjectedLength(Destination - Point) <= Range && ClearTroopSegment(Yard, Unit, Point, Destination, Ignore)) { Found = Current; break; }
         for (int32 Direction = 0; Direction < 4; ++Direction)
         {
             const int32 NX = CellX + DX[Direction], NY = CellY + DY[Direction];
             if (NX < MinX || NY < MinY || NX >= MinX + Width || NY >= MinY + Height || (Edges[Current] & (1 << Direction))) continue;
             const int32 Next = (NY - MinY) * Width + NX - MinX;
-            if (Blocked[Next] || Parents[Next] != -1) continue;
+            if (Blocked[Next] != INDEX_NONE || Parents[Next] != -1) continue;
             Parents[Next] = Current; Queue.Add(Next);
         }
     }
@@ -3461,6 +3601,8 @@ void FBYMSimulation::FImpl::TickBunkers(FBattle& B, FYard& Yard, double Step)
 void FBYMSimulation::FImpl::TickBattle(FBattle& B, double Step)
 {
     FYard* Defender = FindYard(B.Defender); if (!Defender) return;
+    // Keep capacity, but never reuse another battle's routes or positions.
+    for (FRouteGrid& Grid : RouteGrids) Grid.bReady = false;
     B.SimulatedAt = FMath::Max(B.SimulatedAt + Step, Now - CombatAccumulator + Step);
     if (B.InfernoKind == 2 && B.SimulatedAt < B.StartedAt) return;
     // Accrue to this damage timestamp before changing production eligibility.
@@ -3787,6 +3929,8 @@ void FBYMSimulation::FImpl::EndBattle(const FString& AttackerId, bool bAttackerW
         if (const FYard* Owner = Yards.Find(FinishedBattle.InfernoAttackerOwner)) if (Owner->bBot) InfernoWildYards.Remove(FinishedBattle.Defender);
 }
 
+#include "BYMSimulationRivalTurns.inl"
+
 void FBYMSimulation::FImpl::BotAction(FYard& Y)
 {
     if (IsBeginnerRival(Y)) { BeginnerBotAction(Y); return; }
@@ -3819,14 +3963,7 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
                     Count = FMath::Min(Count, static_cast<int32>(FMath::Max<int64>(0, Capacity - Used - MonsterStats(Y, *Healer).Housing) / S.Housing));
             }
             if (Count < 1) continue;
-            FObject P = Obj(); P->SetStringField(TEXT("type"), Type); P->SetNumberField(TEXT("count"), Count);
-            // Alternating edges provide different approaches without granting bots privileged deployment positions.
-            const bool bNorth = (GetTypeHash(Y.Id) + Y.Decisions) % 2 == 0;
-            P->SetNumberField(TEXT("x"), YardMinX(*TargetYard) + (bNorth ? YardWidth(*TargetYard) / 2 : 1)); P->SetNumberField(TEXT("y"), YardMinY(*TargetYard) + (bNorth ? 1 : YardHeight(*TargetYard) / 2));
-            // Host AI explicitly accepts its current protection loss, including
-            // legacy saved battles that predate the consent receipt.
-            P->SetNumberField(TEXT("acceptedShieldUntil"),Y.ShieldUntil);
-            if (Command(TEXT("deploy"), P)) Used += static_cast<int64>(Count) * S.Housing;
+            if (DeployRivalGroup(Y, *TargetYard, Type, Count)) Used += static_cast<int64>(Count) * S.Housing;
         }
     };
     if (FBattle* B = Battles.Find(Y.Id))
@@ -3842,7 +3979,7 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
     ++Y.Decisions;
     BotStoreBoosts(Y);
     if (Y.Decisions % 7 == 0 && ClaimBotMission(Y)) return;
-    if (BotCarnageAction(Y)) { DeployArmy(); BotChampionDeploy(Y); return; }
+    if (RivalBattleAvailable() && BotCarnageAction(Y)) { DeployArmy(); BotChampionDeploy(Y); return; }
     if (BotInfernoAction(Y)) { DeployArmy(); BotChampionDeploy(Y); return; }
     if (ChaosBotDecision(Y)) return;
     if (BotMapAction(Y)) { DeployArmy(); BotChampionDeploy(Y); return; }
@@ -3852,7 +3989,7 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
     for (const FBuilding& B : Y.Buildings)
     {
         const FLevel* L = Stats(B); if (L && B.HP < L->HP && !B.bRepairing)
-        { FObject P = Obj(); P->SetStringField(TEXT("building"), B.Id); Command(TEXT("repair"), P); return; }
+        { FObject P = Obj(); P->SetStringField(TEXT("building"), B.Id); if (Command(TEXT("repair"), P)) return; }
     }
     if (BotChampionAction(Y)) return;
     if (BotRailgunAction(Y)) return;
@@ -3950,21 +4087,9 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
             }
         }
     }
-    if (ReadyArmyHousing >= 100 && Y.Decisions % 3 == 0 && Battles.Num() < BattleLimit())
+    if (ReadyArmyHousing >= 100 && TryBackyardRaid(Y, false))
     {
-        const int32 Start = YardIds.Num() > 0 ? static_cast<int32>((GetTypeHash(Y.Id) + static_cast<uint32>(Y.Decisions) * 104729U) % static_cast<uint32>(YardIds.Num())) : 0;
-        for (int32 I = 0; I < FMath::Min(24, YardIds.Num()); ++I)
-        {
-            const FString Target = YardIds[(Start + I * 37) % YardIds.Num()]; const FYard* D = Yards.Find(Target);
-            if (!D || D->Id == Y.Id || Busy(D->Id) || D->ShieldUntil > Now) continue;
-            FObject P = Obj(); P->SetStringField(TEXT("target"), D->Id); P->SetNumberField(TEXT("acceptedShieldUntil"),Y.ShieldUntil);
-            if (Command(TEXT("invade"), P))
-            {
-                // Deploy immediately rather than spend the visible battle countdown
-                // waiting for this bot's next round-robin decision.
-                DeployArmy(); BotChampionDeploy(Y); return;
-            }
-        }
+        DeployArmy(); BotChampionDeploy(Y); return;
     }
     if ((Y.Decisions % 3) == 1)
     {
@@ -4021,7 +4146,7 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
     for (int32 I = 0; I < UE_ARRAY_COUNT(Priorities); ++I)
     {
         const int32 Type = Priorities[(Offset + I) % UE_ARRAY_COUNT(Priorities)];
-        for (const FBuilding& B : Y.Buildings) if (B.Type == Type)
+        for (const FBuilding& B : Y.Buildings) if (B.Type == Type && UpgradeReason(Y, B).IsEmpty())
         { FObject P = Obj(); P->SetStringField(TEXT("building"), B.Id); if (Command(TEXT("upgrade"), P)) return; }
     }
     // Map Room is an original prerequisite for Flinger level 2. Rivals must be
@@ -4029,7 +4154,7 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
     for (const int32 Type : {12, 11, 26, 51, 13, 16, 9, 116, 20, 22, 21, 1, 2, 3, 4, 6, 15, 23, 25, 10, 134, 133})
     {
         const FBuildingDef* D = Buildings.Find(Type); int32 X = 0, PosY = 0;
-        if (!D || !FreeSpot(Y, D->Cells, X, PosY, Type)) continue;
+        if (!D || !BuildReason(Y, *D).IsEmpty() || !FreeSpot(Y, D->Cells, X, PosY, Type)) continue;
         FObject P = Obj(); P->SetNumberField(TEXT("type"), Type); P->SetNumberField(TEXT("x"), X); P->SetNumberField(TEXT("y"), PosY);
         if (Command(TEXT("build"), P)) return;
     }
@@ -4088,11 +4213,14 @@ bool FBYMSimulation::Initialize(const TSharedPtr<FJsonObject>& Saved, FString& E
         Impl->BotIds.Add(Id); Impl->YardIds.Add(Id); Impl->Yards.Add(Id, MoveTemp(Y));
     }
     Impl->BotIds.Sort(); Impl->YardIds.Sort();
+    for (int32 Index = 0; Index < Impl->BotIds.Num(); ++Index)
+        Impl->RivalIndex.Add(Impl->BotIds[Index], Index);
     Impl->RefreshBeginnerRivals(true);
     if (!Impl->EnsureMapPopulation(Impl->YardIds.Num(), Error)) return false;
     for (const FString& Owner : Impl->YardIds) if (!Impl->AddMapPlayer(Owner, Error)) return false;
     for (const FString& Bot : Impl->BotIds) if (FYard* Yard = Impl->Yards.Find(Bot)) Impl->MigrateBotLayout(*Yard);
     for (const FString& Owner : Impl->YardIds) if (FYard* Yard = Impl->Yards.Find(Owner)) Impl->RefreshCarnage(*Yard);
+    Impl->RunRivals(0); // Build the initial queue outside gameplay frames.
     Impl->bInitialized = true; Error.Reset(); return true;
 }
 
@@ -4121,11 +4249,26 @@ void FBYMSimulation::RemovePlayer(const FString& Id)
 {
     // Used only to roll back an uncommitted registration; disconnects must never remove game state.
     const FYard* Y = Impl->Yards.Find(Id);
-    if (Y && !Y->bBot && !Impl->Busy(Id)) { Impl->RemoveMapPlayer(Id); Impl->Yards.Remove(Id); Impl->YardIds.Remove(Id); }
+    if (Y && !Y->bBot && !Impl->Busy(Id)) { Impl->RemoveMapPlayer(Id); Impl->OnlineRaidTargets.Remove(Id); Impl->NextRivalDefense.Remove(Id); Impl->Yards.Remove(Id); Impl->YardIds.Remove(Id); }
 }
 
 void FBYMSimulation::SetPlayerOnline(const FString& Id, bool bOnline)
-{ if (bOnline && Impl->Yards.Contains(Id) && !Impl->IsMapSite(Id)) { Impl->OnlinePlayers.Add(Id); Impl->TouchInfernoNeighbourActivity(Impl->Yards.FindChecked(Id)); Impl->RefreshCarnage(Impl->Yards.FindChecked(Id)); } else { if (Impl->OnlinePlayers.Contains(Id)) if (const FYard* Owner = Impl->Yards.Find(Id)) Impl->TouchInfernoNeighbourActivity(*Owner); Impl->OnlinePlayers.Remove(Id); } }
+{
+    FYard* Owner = Impl->Yards.Find(Id);
+    if (bOnline && Owner && !Impl->IsMapSite(Id))
+    {
+        if (!Owner->bBot && !Impl->OnlinePlayers.Contains(Id)) Impl->OnlineRaidTargets.Add(Id);
+        Impl->OnlinePlayers.Add(Id);
+        Impl->TouchInfernoNeighbourActivity(*Owner);
+        Impl->RefreshCarnage(*Owner);
+    }
+    else
+    {
+        if (Owner && Impl->OnlinePlayers.Contains(Id)) Impl->TouchInfernoNeighbourActivity(*Owner);
+        Impl->OnlinePlayers.Remove(Id);
+        Impl->OnlineRaidTargets.Remove(Id);
+    }
+}
 
 bool FBYMSimulation::HasYard(const FString& Id) const { return Impl->Yards.Contains(Id); }
 bool FBYMSimulation::HasActiveBattles() const { return !Impl->Battles.IsEmpty(); }
@@ -4139,7 +4282,7 @@ void FBYMSimulation::DrainServerActivity(TArray<FBYMServerActivity>& Out)
     Impl->ServerActivity.Reset();
 }
 
-void FBYMSimulation::Tick(double NowSeconds, float DeltaSeconds)
+void FBYMSimulation::Tick(double NowSeconds, float DeltaSeconds, bool bDeferRivals)
 {
     if (!Impl->bInitialized || !FMath::IsFinite(NowSeconds) || !FMath::IsFinite(DeltaSeconds) || DeltaSeconds < 0) return;
     // Host-clock rollback cannot rewind construction, shields, or training.
@@ -4192,21 +4335,19 @@ void FBYMSimulation::Tick(double NowSeconds, float DeltaSeconds)
         if (FYard* Y = Impl->Yards.Find(Impl->YardIds[Impl->EconomyCursor++]))
         { Impl->Advance(*Y); Impl->TickInferno(*Y); }
     }
-    Impl->BotAccumulator += DeltaSeconds;
-    const double Step = FMath::Clamp(static_cast<double>(GetDefault<UBYMSettings>()->SimulationStepSeconds), 0.1, 60.0);
-    const int32 ActiveBots = FMath::Min(Impl->BotIds.Num(), FMath::Clamp(GetDefault<UBYMSettings>()->RivalBotCount, 0, 10000));
-    if (Impl->BotAccumulator >= Step && ActiveBots > 0)
+    if (!bDeferRivals && DeltaSeconds > 0.f)
     {
-        Impl->BotAccumulator = FMath::Fmod(Impl->BotAccumulator, Step);
-        const int32 Budget = FMath::Min(FMath::Clamp(GetDefault<UBYMSettings>()->BotActionsPerTick, 1, 100), ActiveBots);
-        for (int32 I = 0; I < Budget; ++I)
-        {
-            if (Impl->BotCursor >= ActiveBots) Impl->BotCursor = 0;
-            FYard* Y = Impl->Yards.Find(Impl->BotIds[Impl->BotCursor++]);
-            if (Y && Impl->Now >= Y->NextDecision)
-            { Y->NextDecision = Impl->Now + FMath::Clamp(static_cast<double>(GetDefault<UBYMSettings>()->BotDecisionSeconds), 1.0, 86400.0); Impl->BotAction(*Y); }
-        }
+        // A standalone simulation step may represent several host frames.
+        // Cap catch-up at one second. A rival never replays missed decisions.
+        const int32 Frames = FMath::Clamp(FMath::RoundToInt(FMath::Min(1.f, DeltaSeconds) * 60.f), 1, 60);
+        Impl->RunRivals(Frames * FMath::Clamp(GetDefault<UBYMSettings>()->BotActionsPerTick, 1, 100));
     }
+}
+
+void FBYMSimulation::PumpRivals()
+{
+    if (Impl->bInitialized)
+        Impl->RunRivals(FMath::Clamp(GetDefault<UBYMSettings>()->BotActionsPerTick, 1, 100));
 }
 
 FString FBYMSimulation::Execute(const FString& Id, const FString& Operation, const FString& Payload)
@@ -4219,7 +4360,19 @@ FString FBYMSimulation::Execute(const FString& Id, const FString& Operation, con
 
 FString FBYMSimulation::Snapshot(const FString& Id, const FString& ViewedYardId) const
 {
-    const FYard* Home = Impl->Yards.Find(Id); if (!Home) return Reply(false, TEXT("No authenticated yard."));
+    return Encode(SnapshotObject(Id, ViewedYardId));
+}
+
+TSharedPtr<FJsonObject> FBYMSimulation::SnapshotObject(const FString& Id, const FString& ViewedYardId) const
+{
+    const auto Failure = [](const FString& Message)
+    {
+        FObject Result = Obj();
+        Result->SetBoolField(TEXT("ok"), false);
+        Result->SetStringField(TEXT("error"), Message);
+        return Result;
+    };
+    const FYard* Home = Impl->Yards.Find(Id); if (!Home) return Failure(TEXT("No authenticated yard."));
     FString View = ViewedYardId.IsEmpty() ? Id : ViewedYardId;
     // During an invasion every click must refer to the same defending yard that
     // deployment will affect; an inspect/home request cannot change that target.
@@ -4228,9 +4381,9 @@ FString FBYMSimulation::Snapshot(const FString& Id, const FString& ViewedYardId)
     const FMapCell* ViewedCell = Impl->MapCellForYard(View);
     if (ViewedCell && ViewedCell->Kind != 101)
     {
-        if (!Impl->Yards.Contains(View) && !Impl->MapGate(*Home).IsEmpty()) return Reply(false, Impl->MapGate(*Home));
+        if (!Impl->Yards.Contains(View) && !Impl->MapGate(*Home).IsEmpty()) return Failure(Impl->MapGate(*Home));
         FString Error; const FString CellId = ViewedCell->Id;
-        if (!Impl->EnsureMapSite(CellId, Error)) return Reply(false, Error);
+        if (!Impl->EnsureMapSite(CellId, Error)) return Failure(Error);
         // Lazy territory yards are not in the regular economy batch. Settle
         // their saved repairs when viewed, except during a raid: TickBattle
         // must own accrual to its damage timestamp rather than wall time.
@@ -4238,7 +4391,7 @@ FString FBYMSimulation::Snapshot(const FString& Id, const FString& ViewedYardId)
             if (FYard* Site = Impl->Yards.Find(View)) Impl->Advance(*Site);
         // A reconstructed lazy site can reallocate the yard map. Never retain a
         // previous home pointer or silently swap the viewed rival for own army.
-        Home = Impl->Yards.Find(Id); if (!Home) return Reply(false, TEXT("No authenticated yard."));
+        Home = Impl->Yards.Find(Id); if (!Home) return Failure(TEXT("No authenticated yard."));
     }
     const FBattle* ArmyBattle = Impl->Battles.Find(Impl->InfernoYardId(Id));
     const bool bMapView = View.StartsWith(TEXT("inferno:")) || View.StartsWith(TEXT("infernowild:"));
@@ -4247,10 +4400,10 @@ FString FBYMSimulation::Snapshot(const FString& Id, const FString& ViewedYardId)
         const FString Reason = Impl->InfernoMapScoutReason(*Home, View);
         if (!Reason.IsEmpty()) View = Id;
         else if (View.StartsWith(TEXT("infernowild:")))
-        { FString Error; if (!Impl->EnsureInfernoWild(*Home, View, Error)) return Reply(false, Error); }
+        { FString Error; if (!Impl->EnsureInfernoWild(*Home, View, Error)) return Failure(Error); }
     }
     if (View.StartsWith(TEXT("infernowild:"))) Impl->TouchInfernoWildPreview(View);
-    FString EventViewError; if (!Impl->ResolveCarnageView(*Home, View, EventViewError)) return Reply(false, EventViewError);
+    FString EventViewError; if (!Impl->ResolveCarnageView(*Home, View, EventViewError)) return Failure(EventViewError);
     const FYard* Yard = Impl->FindYard(View); if (!Yard) Yard = Home;
     if (Yard->bInferno && Yard->OwnerId != Id && !bMapView) Yard = Home;
     const bool bInfernoArmy = ArmyBattle || (Yard->bInferno && (Yard->Id.StartsWith(TEXT("inferno:")) || Yard->Id.StartsWith(TEXT("infernowild:"))));
@@ -4273,10 +4426,7 @@ FString FBYMSimulation::Snapshot(const FString& Id, const FString& ViewedYardId)
     Rules->SetBoolField(TEXT("mapRoomParticipant"), Impl->MapParticipant(Id));
     Rules->SetBoolField(TEXT("mapRoomAvailable"), Impl->MapGate(*Home).IsEmpty());
     O->SetObjectField(TEXT("rules"), Rules);
-    FObject Summary = Impl->YardJSON(*OwnYard, false); Summary->RemoveField(TEXT("buildings"));
-    // Public journey actors belong only to the viewed yard; do not duplicate
-    // them in the private home summary or transmit unseen home routes.
-    Summary->RemoveField(TEXT("juicerJourneys")); Summary->RemoveField(TEXT("juicerEffects")); Summary->RemoveField(TEXT("juicerActivity"));
+    FObject Summary = Impl->YardJSON(*OwnYard, false, true, false, true);
     if (OwnYard->bInferno)
     {
         const FObject Economy = Child(Summary, TEXT("economy")); if (Economy) Economy->SetNumberField(TEXT("shiny"), static_cast<double>(Home->Shiny));
@@ -4286,7 +4436,6 @@ FString FBYMSimulation::Snapshot(const FString& Id, const FString& ViewedYardId)
     Summary->SetObjectField(TEXT("lab"), Impl->LabJSON(*Home));
     Summary->SetObjectField(TEXT("chaos"), Impl->ChaosJSON(*Home));
     O->SetObjectField(TEXT("champions"), Impl->ChampionsJSON(*Home, Yard->Id == Id && !Impl->Busy(Id)));
-    Summary->RemoveField(TEXT("champion"));
     // Derived private access metadata is never persisted or copied to a
     // rival's public yard. Positions continue to use the existing host save.
     FObject Planner = Obj(); const FString PlannerError = Impl->PlannerReason(*OwnYard);
@@ -4312,18 +4461,22 @@ FString FBYMSimulation::Snapshot(const FString& Id, const FString& ViewedYardId)
     O->SetObjectField(TEXT("home"), Summary);
     const FMapCell* TrapVisibilityCell = Impl->MapCellForYard(Yard->Id);
     FObject ViewObject = Impl->YardJSON(*Yard, false, Yard->Id == OwnYard->Id, TrapVisibilityCell && TrapVisibilityCell->Owner == Id);
-    // Management controls live in home; actor presentation lives in yard.
-    ViewObject->RemoveField(TEXT("hcc")); ViewObject->RemoveField(TEXT("juicer"));
-    if (const FMapCell* Cell = Impl->MapCellForYard(Yard->Id))
+    if (const FMapCell* Cell = TrapVisibilityCell)
     {
         ViewObject->SetObjectField(TEXT("mapCell"), Impl->MapCellJSON(*Home, *Cell, true));
         ViewObject->SetStringField(TEXT("mapRelationship"), Cell->Owner == Id ? TEXT("self") : TEXT("enemy"));
         if (Cell->Kind != 101)
         {
             const bool bManage = Cell->Owner == Id && !Impl->Busy(Id) && !Impl->Busy(Yard->Id);
+            // Public projections can omit traps, so their array indices do
+            // not necessarily match the live yard. Index once per snapshot.
+            TMap<FString, const FBuilding*> ById;
+            ById.Reserve(Yard->Buildings.Num());
+            for (const FBuilding& Building : Yard->Buildings) ById.Add(Building.Id, &Building);
             for (const auto& Value : Array(ViewObject, TEXT("buildings")))
             {
-                FObject Building = Value->AsObject(); const FBuilding* B = Impl->FindBuilding(*Yard, Str(Building, TEXT("id"))); if (!B) continue;
+                FObject Building = Value->AsObject();
+                const FBuilding* B = ById.FindRef(Str(Building, TEXT("id"))); if (!B) continue;
                 const FLevel* L = Impl->Stats(*B);
                 const bool bMove = bManage && B->HP > 0 && !B->bRepairing && B->Type != 138 && B->Type != 139 && B->Type != 140;
                 Building->SetBoolField(TEXT("canMove"), bMove); Building->SetStringField(TEXT("moveReason"), bMove ? TEXT("") : TEXT("Move a living non-core building in your own idle territory."));
@@ -4336,7 +4489,7 @@ FString FBYMSimulation::Snapshot(const FString& Id, const FString& ViewedYardId)
     O->SetObjectField(TEXT("yard"), ViewObject);
     O->SetObjectField(TEXT("buildOptions"), Impl->BuildOptions(*OwnYard));
     O->SetObjectField(TEXT("monsterOptions"), Impl->MonsterOptions(*OwnYard));
-    if (!Home->Log.IsEmpty()) O->SetObjectField(TEXT("lastBattle"), Home->Log[0]);
+    if (!Home->Log.IsEmpty()) O->SetObjectField(TEXT("lastBattle"), CopySnapshotRecord(Home->Log[0]));
     for (const TPair<FString, FBattle>& P : Impl->Battles)
     {
         const FMapCell* Cell = Impl->MapCells.Find(P.Value.MapCellId);
@@ -4358,14 +4511,14 @@ FString FBYMSimulation::Snapshot(const FString& Id, const FString& ViewedYardId)
     }
     const FObject* Completed = Impl->CompletedBattles.Find(Yard->Id);
     if (Completed && Number(*Completed, TEXT("finishedAt")) + 3.0 >= Impl->Now)
-        O->SetObjectField(TEXT("completedBattle"), *Completed);
+        O->SetObjectField(TEXT("completedBattle"), CopySnapshotRecord(*Completed));
     FArray Buildable, Trainable; TArray<int32> BuildingKeys; Impl->BuildingDefinitions(*OwnYard).GetKeys(BuildingKeys); BuildingKeys.Sort();
     for (const int32 Key : BuildingKeys) if (IsOperationalBuilding(Key) && Impl->BuildingDefinitions(*OwnYard).FindChecked(Key).bBuildable && Key != 127 && (OwnYard->bInferno ? (Key != 133 && Key != 134) : (Key != 128 && Key != 129 && Key != 130 && Key != 132))) Buildable.Add(MakeShared<FJsonValueNumber>(Key));
     TArray<FString> MonsterKeys; Impl->Monsters.GetKeys(MonsterKeys); MonsterKeys.Sort();
     for (const FString& Key : MonsterKeys) if (Impl->MonsterInYard(*OwnYard, Key) && IsOperationalMonster(Key)) Trainable.Add(MakeShared<FJsonValueString>(Key));
     O->SetArrayField(TEXT("buildableTypes"), Buildable); O->SetArrayField(TEXT("trainableTypes"), Trainable);
     O->SetStringField(TEXT("battleObjective"), Impl->IsCarnageYard(Yard->Id) ? TEXT("Creature Carnage: destroy the Town Hall before this host-calendar run ends. Damage remains for 24 hours; earned loot is retained. No RP is awarded.") : Yard->Id.StartsWith(TEXT("infernowild:")) ? TEXT("Destroy Moloch's Under Hall. Loot and camp damage are retained between attempts; defeated camps rebuild after one hour.") : Yard->bInferno && Yard->Id.StartsWith(TEXT("inferno:")) ? TEXT("Destroy the Under Hall or at least half the defending buildings. Inferno invasions use your Inferno army and resources.") : Yard->Id.StartsWith(TEXT("descent:")) ? TEXT("Destroy Moloch's Under Hall to open the next depth. Camp damage is retained between attempts.") : Impl->MapParticipant(Id) ? TEXT("Deal at least 90% non-wall building damage before the timer ends. Resource outposts, strongholds and fortifications are captured; main backyards remain owned.") : TEXT("Destroy the Town Hall or at least half the defending buildings before the timer ends."));
-    return Encode(O);
+    return O;
 }
 
 FString FBYMSimulation::Ladder(int32 Page, bool bBeginnerOnly) const

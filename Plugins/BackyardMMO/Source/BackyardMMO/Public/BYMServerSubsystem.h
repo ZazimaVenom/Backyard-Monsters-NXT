@@ -54,6 +54,9 @@ public:
         TFunction<void(bool, const FString&, const FString&)> Completion, bool bLocalHost = false);
     void Disconnect(const FString& ConnectionKey, const FString& AccountId);
     FString Execute(const FString& AccountId, const FString& Operation, const FString& Payload);
+    // Fresh sanitized view. Only a network transport boundary needs JSON text.
+    TSharedPtr<FJsonObject> GetSnapshotObject(const FString& AccountId, const FString& ViewedYardId);
+    static FString EncodeSnapshot(const TSharedPtr<FJsonObject>& Snapshot);
     FString GetSnapshot(const FString& AccountId, const FString& ViewedYardId = TEXT(""));
     FString GetLadder(const FString& AccountId, int32 Page = 0, bool bBeginnerOnly = false);
 

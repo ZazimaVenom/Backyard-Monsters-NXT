@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "scope": "C++ simulation or controller methods compiled against explicit adapters. No live RPCs or native Slate rendering.",
+  "snapshot_publication": "128 snapshot publication assertions passed",
+  "construction_discovery": "94 assertions passed. Not an Unreal engine/Slate run.",
+  "railgun_discovery": "RAILGUN_DISCOVERY 285 27 0"
+}

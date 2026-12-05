@@ -193,7 +193,7 @@ FObject FBYMSimulation::FImpl::ChampionAction(const FYard& Y, const FChampion* C
     A->SetNumberField(TEXT("shiny"), Price); P->SetNumberField(TEXT("revision"), Y.ChampionRevision);
     if (C) { P->SetStringField(TEXT("id"), C->Id); P->SetNumberField(TEXT("quoteShiny"), Price); P->SetNumberField(TEXT("feedReadyAt"), C->FeedReadyAt); }
     else P->SetStringField(TEXT("type"), Type);
-    if (Op == TEXT("championFeed")) { P->SetBoolField(TEXT("paid"), Paid); A->SetObjectField(TEXT("feeds"), ChampionDiet(*C)); }
+    if (Op == TEXT("championFeed")) { P->SetBoolField(TEXT("paid"), Paid); A->SetObjectField(TEXT("feeds"), CopySnapshotRecord(ChampionDiet(*C))); }
     if (Op == TEXT("championDeploy") || Op == TEXT("championRetreat")) { const FBattle* B = Battles.Find(Y.Id); P->SetStringField(TEXT("battle"), B ? B->Id : FString()); }
     A->SetObjectField(TEXT("payload"), P); return A;
 }
@@ -230,7 +230,7 @@ FObject FBYMSimulation::FImpl::ChampionsJSON(const FYard& Y, bool bIncludePresen
     FArray Presentation;
     if (bIncludePresentation) for (const FObject& Event : Y.ChampionPresentationEvents)
         if (Number(Event,TEXT("at")) <= Now && Number(Event,TEXT("at")) > Now - 120.)
-            Presentation.Add(MakeShared<FJsonValueObject>(Event));
+            Presentation.Add(MakeShared<FJsonValueObject>(CopySnapshotRecord(Event)));
     O->SetArrayField(TEXT("presentationEvents"),Presentation);
     O->SetArrayField(TEXT("choices"),Choices); O->SetArrayField(TEXT("frozen"),Frozen); return O;
 }

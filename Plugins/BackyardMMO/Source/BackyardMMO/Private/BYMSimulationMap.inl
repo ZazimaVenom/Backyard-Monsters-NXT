@@ -855,7 +855,7 @@ bool FBYMSimulation::FImpl::BotMapAction(FYard& Actor)
             bool NeedsRepair = false; for (const FBuilding& B : Yard->Buildings) { const FLevel* L = Stats(B); if (L && B.HP < L->HP && !B.bRepairing) { NeedsRepair = true; break; } }
             if (NeedsRepair) { FObject P = Obj(); P->SetStringField(TEXT("cell"), Id); FObject R; Decode(ExecuteMap(Actor, TEXT("mapRepair"), P), R); if (Flag(R, TEXT("ok"))) return true; }
         }
-    if (ArmyCount(Actor) < 5 || Actor.Decisions % 4 != 0) return false;
+    if (!RivalBattleAvailable() || ArmyCount(Actor) < 5 || Actor.Decisions % 4 != 0) return false;
     const FMapPlayer* Player = MapPlayers.Find(Actor.Id); const FMapCell* Home = Player ? MapCells.Find(Player->HomeCell) : nullptr; if (!Home) return false;
     const int32 Radius = 16; const int32 Span = Radius * 2 + 1;
     const int32 Start = static_cast<int32>((GetTypeHash(Actor.Id) + static_cast<uint32>(Actor.Decisions)) % static_cast<uint32>(Span * Span));

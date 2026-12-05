@@ -18,7 +18,7 @@ ADAPTER=r'''
 struct FPlatformTime {inline static double Now=1000.;static double Seconds(){return Now;}};
 struct ABYMPlayerController {
  bool bAuthenticated=true,InlineReply=false;
- FString LastSnapshot,PendingOperation,StatusMessage,PendingProtectionOperation,PendingProtectionPayload,PendingProtectionSelf,PendingProtectionYard,PendingProtectionBattle;
+ FString PendingOperation,StatusMessage,PendingProtectionOperation,PendingProtectionPayload,PendingProtectionSelf,PendingProtectionYard,PendingProtectionBattle;
  double PendingProtectionUntil=0,CatapultSnapshotTime=1000,CatapultSnapshotClock=1000,LastLocalCommandAt=0;
  std::function<void(const FString&,const FString&)> CommandDispatchForAutomation;
  int Sends=0;FString SentOperation,SentPayload;bool PendingAtDispatch=false,ConsentClearedAtDispatch=false;
@@ -28,7 +28,9 @@ struct ABYMPlayerController {
  // snapshot-application prefix. No Board actor or Unreal widget is constructed.
  FString PlacementMode,SelectedBuilding,CatapultArmHistoryBattle;TSet<FString> RetiredCatapultArms;
  TSharedPtr<FJsonObject> CatapultSnapshotCache;int32 SnapshotRevision=0;int SelectionClears=0;
- FString EnrichSnapshotLocally(const FString& Json){return Json;}
+ TSharedPtr<FJsonObject> GetSnapshotObject()const{return CatapultSnapshotCache;}
+ void EnrichSnapshotObject(const TSharedPtr<FJsonObject>&){}
+ void ApplySnapshotObject(const TSharedPtr<FJsonObject>&);
  void ClearChampionDeploymentSelection(){++SelectionClears;}
  void ReconcileChampionDeploymentSelection(){}void ReconcileCatapultSelection(){}void ReconcileChaosSelection(){}void RefreshTrapPlacement(){}
  void ApplySnapshotPrefix(const FString&);
@@ -37,7 +39,7 @@ struct ABYMPlayerController {
 '''
 TESTS=r'''
 static TSharedPtr<FJsonObject> Base(){return ReadJson(TEXT(R"({"now":1000,"selfId":"self","home":{"id":"self","shieldUntil":5000},"yard":{"id":"rival"},"battle":{"id":"battle-1","attacker":"self","defender":"rival","shieldConsentUntil":0}})"));}
-static void Snapshot(ABYMPlayerController& P,const TSharedPtr<FJsonObject>& S){P.LastSnapshot=WriteJson(S.ToSharedRef());}
+static void Snapshot(ABYMPlayerController& P,const TSharedPtr<FJsonObject>& S){P.CatapultSnapshotCache=ReadJson(WriteJson(S.ToSharedRef()));}
 int main(){
  const FString Payload=TEXT("{\"target\":\"rival\",\"x\":3,\"y\":7,\"revision\":9,\"opaque\":\"preserved\"}");
  for(const TCHAR* Op:{TEXT("invade"),TEXT("mapInvade"),TEXT("deploy"),TEXT("championDeploy"),TEXT("catapultFire")}){
@@ -57,7 +59,7 @@ int main(){
    if(V==0)ObjectField(S,TEXT("home"))->SetNumberField(TEXT("shieldUntil"),6000);if(V==1)ObjectField(S,TEXT("home"))->SetNumberField(TEXT("shieldUntil"),4000);
    if(V==2)S->SetStringField(TEXT("selfId"),TEXT("other"));if(V==3)ObjectField(S,TEXT("yard"))->SetStringField(TEXT("id"),TEXT("other-yard"));if(V==4)ObjectField(S,TEXT("battle"))->SetStringField(TEXT("id"),TEXT("battle-2"));
    if(V==5)Stale.bAuthenticated=false;if(V==6)Stale.PendingOperation=TEXT("unrelated");if(V==7)S->RemoveField(TEXT("battle"));
-   Snapshot(Stale,S);if(V==8)Stale.LastSnapshot=TEXT("invalid");EXPECT(!Stale.ProtectionConfirmationCurrent());EXPECT(!Stale.ConfirmProtectionAction());EXPECT(Stale.Sends==0);EXPECT(!Stale.PendingProtectionOperation.IsEmpty());
+   Snapshot(Stale,S);if(V==8)Stale.CatapultSnapshotCache=ReadJson(TEXT("invalid"));EXPECT(!Stale.ProtectionConfirmationCurrent());EXPECT(!Stale.ConfirmProtectionAction());EXPECT(Stale.Sends==0);EXPECT(!Stale.PendingProtectionOperation.IsEmpty());
   }
   // Losing/expiring the shield while reviewing cannot discard anything new.
   for(double Until:{0.,999.,1000.}){ABYMPlayerController Expired;auto S=Base();Snapshot(Expired,S);EXPECT(Expired.SendCommand(Op,Payload));ObjectField(S,TEXT("home"))->SetNumberField(TEXT("shieldUntil"),Until);Snapshot(Expired,S);EXPECT(Expired.ProtectionConfirmationCurrent());EXPECT(Expired.ConfirmProtectionAction());EXPECT(Expired.Sends==1);}
@@ -85,11 +87,11 @@ int main(){
    if(V==5)ObjectField(S,TEXT("home"))->SetNumberField(TEXT("shieldUntil"),0);
    if(V==6)S->SetNumberField(TEXT("now"),1100);
    const FString Incoming=WriteJson(S.ToSharedRef());P.ApplySnapshotPrefix(Incoming);
-   EXPECT(P.LastSnapshot==Incoming);EXPECT(P.SnapshotRevision==1);EXPECT(P.Sends==0);
+   EXPECT(P.GetSnapshotObject()&&WriteJson(P.GetSnapshotObject().ToSharedRef())==Incoming);EXPECT(P.SnapshotRevision==1);EXPECT(P.Sends==0);
    if(V<4){EXPECT(P.PendingProtectionOperation.IsEmpty());EXPECT(P.PendingProtectionPayload.IsEmpty());EXPECT(P.PendingProtectionSelf.IsEmpty()&&P.PendingProtectionYard.IsEmpty()&&P.PendingProtectionBattle.IsEmpty());EXPECT(P.PendingProtectionUntil==0);EXPECT(!P.ProtectionConfirmationCurrent());EXPECT(!P.ConfirmProtectionAction());EXPECT(P.Sends==0);}
    else{EXPECT(P.PendingProtectionOperation==Op);EXPECT(P.PendingProtectionPayload==Payload);EXPECT(P.PendingProtectionUntil==5000);EXPECT(P.ProtectionConfirmationCurrent()==(V!=4));}
    if(V==1){EXPECT(P.PlacementMode.IsEmpty());EXPECT(P.SelectedBuilding.IsEmpty());EXPECT(P.SelectionClears==1);}
-   if(V==3){EXPECT(P.PlacementMode.IsEmpty());EXPECT(StringField(ObjectField(ReadJson(P.LastSnapshot),TEXT("completedBattle")),TEXT("id"))==TEXT("battle-1"));}
+   if(V==3){EXPECT(P.PlacementMode.IsEmpty());EXPECT(StringField(ObjectField(P.GetSnapshotObject(),TEXT("completedBattle")),TEXT("id"))==TEXT("battle-1"));}
   }
  }
  // Consent held by this battle applies to deployments, never to new entry.
@@ -115,11 +117,12 @@ def run(cxx):
  before=hashes();s=CONTROLLER.read_text();hud=HUD.read_text()
  helpers=''.join(member(s,x) for x in ('    TSharedPtr<FJsonObject> ReadJson(', '    FString WriteJson(', '    FString StringField(', '    TSharedPtr<FJsonObject> ObjectField(', '    double CatapultNumber(', '    bool CatapultFlag('))
  methods=''.join(member(s,x) for x in ('bool ABYMPlayerController::ProtectionConfirmationCurrent()', 'void ABYMPlayerController::CancelProtectionAction()', 'bool ABYMPlayerController::ConfirmProtectionAction()', 'bool ABYMPlayerController::SendCommand('))
- apply=member(s,'void ABYMPlayerController::ApplySnapshotJson(')
+ decode=member(s,'void ABYMPlayerController::ApplySnapshotJson(')
+ apply=member(s,'void ABYMPlayerController::ApplySnapshotObject(')
  # Preserve all production statements before native Board actor setup. Only
  # the adapter method name differs; parsing/identity/clock control flow is real.
- prefix=apply[:apply.index('#if WITH_DEV_AUTOMATION_TESTS')].replace('ABYMPlayerController::ApplySnapshotJson','ABYMPlayerController::ApplySnapshotPrefix')+'}\n'
- methods+=prefix
+ prefix=apply[:apply.index('#if WITH_DEV_AUTOMATION_TESTS')]+'}\n'
+ methods+=prefix+decode.replace('ABYMPlayerController::ApplySnapshotJson','ABYMPlayerController::ApplySnapshotPrefix')
  rpc=member(s,'void ABYMPlayerController::ServerCommand_Implementation(')
  checks={
   'modal opens when queue starts':'if(!PC->PendingProtectionOperation.IsEmpty()&&Popup!=TEXT("ProtectionConfirm"))ShowPopup(TEXT("ProtectionConfirm"));' in hud,

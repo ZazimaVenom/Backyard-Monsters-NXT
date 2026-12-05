@@ -53,6 +53,7 @@ bool FBYMSimulation::FImpl::BotInfernoAction(FYard& Owner)
 {
     if (!Owner.bBot || IsBeginnerRival(Owner) || Busy(Owner.Id) || Busy(InfernoYardId(Owner.Id))) return false;
     FString Response;
+    if ((Owner.InfernoPortalLevel < 5 || Owner.InfernoDescentCompleted < 13) && !RivalBattleAvailable()) return false;
     if (Owner.InfernoPortalLevel < 5)
     { if (!InfernoEmergeReason(Owner).IsEmpty()) return false; return ExecuteInferno(Owner, TEXT("infernoEmerge"), Obj(), Response); }
     if (Owner.InfernoDescentCompleted < 13)
@@ -117,7 +118,7 @@ bool FBYMSimulation::FImpl::BotInfernoAction(FYard& Owner)
     int64 ReadyHousing = 0;
     for (const auto& Entry : Yard->Army)
         if (const FMonsterDef* Monster = Monsters.Find(Entry.Key)) ReadyHousing += static_cast<int64>(Entry.Value) * MonsterStats(*Yard, *Monster).Housing;
-    if (Phase == 3 && ReadyHousing >= 100 && Battles.Num() < BattleLimit())
+    if (Phase == 3 && ReadyHousing >= 100 && RivalBattleAvailable())
     {
         const FString Target = InfernoBotRaidTarget(Owner);
         if (!Target.IsEmpty())

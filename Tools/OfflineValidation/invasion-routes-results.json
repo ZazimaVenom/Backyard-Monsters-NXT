@@ -1,0 +1,95 @@
+{
+  "result": "PASS",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "fixture": "Two starter yards, no rivals. The test save gives the attacker level 5 Flinger, level 7 Housing and 100 Pokeys. Normal invasion and deploy commands send all 100 to one corner. The defender retains all 11 starter buildings. One run per yard size.",
+  "measurement": "300 successive 100 ms game steps per yard. std::clock measures single-process CPU time on Linux. steady_clock measures wall time including scheduling. Only simulation Tick is timed. World save generation is outside each interval. Percentiles use nearest rank. Timing varies with hardware and load.",
+  "scope": "Portable C++ runtime with test-only Unreal API substitutes. No engine, rendering, HUD, networking or performance guarantee. The 16.67 ms comparison is a frame budget reference, not a frame rate measurement.",
+  "fixture_sha256": "e972eca135040c4ceec0869f7c550019b6a11e337412b9fa0c7a94bc88f02d33",
+  "cases": {
+    "125x100": {
+      "baseline_0_4_0": {
+        "cpu": {
+          "mean_ms": 3.422783,
+          "median_ms": 0.1915,
+          "p95_ms": 28.767,
+          "p99_ms": 40.066,
+          "max_ms": 53.697,
+          "over_60fps_frame_budget": 30
+        },
+        "elapsed": {
+          "mean_ms": 3.42971,
+          "median_ms": 0.194798,
+          "p95_ms": 28.770612,
+          "p99_ms": 40.158828,
+          "max_ms": 53.709328,
+          "over_60fps_frame_budget": 30
+        },
+        "world_save_stream_sha256": "7b4beb2cbc41a8f8451335c8c4ae5bdea5d51348062a8cff61cf05f99bca8337"
+      },
+      "route_changes_only": {
+        "cpu": {
+          "mean_ms": 0.373833,
+          "median_ms": 0.213,
+          "p95_ms": 0.766,
+          "p99_ms": 2.308,
+          "max_ms": 11.887,
+          "over_60fps_frame_budget": 0
+        },
+        "elapsed": {
+          "mean_ms": 0.598412,
+          "median_ms": 0.218232,
+          "p95_ms": 0.850616,
+          "p99_ms": 11.892962,
+          "max_ms": 16.0221,
+          "over_60fps_frame_budget": 0
+        },
+        "world_save_stream_sha256": "7b4beb2cbc41a8f8451335c8c4ae5bdea5d51348062a8cff61cf05f99bca8337"
+      },
+      "identical_world_saves": 300
+    },
+    "50x40": {
+      "baseline_0_4_0": {
+        "cpu": {
+          "mean_ms": 0.574133,
+          "median_ms": 0.1995,
+          "p95_ms": 3.233,
+          "p99_ms": 4.613,
+          "max_ms": 4.735,
+          "over_60fps_frame_budget": 0
+        },
+        "elapsed": {
+          "mean_ms": 0.674846,
+          "median_ms": 0.20304,
+          "p95_ms": 3.440189,
+          "p99_ms": 4.701322,
+          "max_ms": 15.347635,
+          "over_60fps_frame_budget": 0
+        },
+        "world_save_stream_sha256": "b00ca6d9cb14814d14396ad873559a9ef639173bda1bacbd8b0884e0ae5c81d1"
+      },
+      "route_changes_only": {
+        "cpu": {
+          "mean_ms": 0.282927,
+          "median_ms": 0.192,
+          "p95_ms": 0.315,
+          "p99_ms": 1.176,
+          "max_ms": 15.574,
+          "over_60fps_frame_budget": 0
+        },
+        "elapsed": {
+          "mean_ms": 0.613599,
+          "median_ms": 0.194943,
+          "p95_ms": 0.852058,
+          "p99_ms": 11.636582,
+          "max_ms": 35.50148,
+          "over_60fps_frame_budget": 1
+        },
+        "world_save_stream_sha256": "b00ca6d9cb14814d14396ad873559a9ef639173bda1bacbd8b0884e0ae5c81d1"
+      },
+      "identical_world_saves": 300
+    }
+  },
+  "comparison": "Isolated route comparison. Both binaries use the prior 0.4.0 runtime and the same portable compiler, adapters and source data on one machine. Only the combat route changes in BYMSimulation.cpp were applied to the second build. The supplied --baseline command compares the full release with an extracted prior release, including its other optimizations.",
+  "baseline_simulation_sha256": "934ef16ab968a606d659fd23feaeaafff84c40e140027330864bbd0e272c23e0",
+  "route_only_simulation_sha256": "c2764743a1c999d23eb83213ca183a0234d5d45009e840d64156d5dc9e30c0d8"
+}

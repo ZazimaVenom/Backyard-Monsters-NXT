@@ -98,7 +98,7 @@ namespace BYMTrapUI
         FActorSpawnParameters Spawn;Spawn.ObjectFlags=RF_Transient;
         ABYMPlayerController* Controller=World->SpawnActor<ABYMPlayerController>(ABYMPlayerController::StaticClass(),FTransform::Identity,Spawn);
         if(!TestNotNull(TEXT("Spawn real controller"),Controller))return false;Controller->bAuthenticated=true;Controller->ApplySnapshotForAutomation(Fresh.Snapshot(Owner,Owner));
-        const auto Cards=BYMUIAutomation::BuildConstructionFixture(Controller->LastSnapshot,3,0);if(!Geometry(*this,Cards,true))return false;
+        const auto Cards=BYMUIAutomation::BuildConstructionFixture(Controller->SnapshotJsonForAutomation(),3,0);if(!Geometry(*this,Cards,true))return false;
         for(int32 Type:{24,117})
         {
             const auto Locked=BYMUIAutomation::BuildTrapFixture(Controller,Type);if(!Geometry(*this,Locked,false))return false;

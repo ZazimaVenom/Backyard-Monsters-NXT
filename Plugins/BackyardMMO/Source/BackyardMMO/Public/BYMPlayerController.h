@@ -70,9 +70,12 @@ public:
     bool IsCommandPending() const { return !PendingOperation.IsEmpty(); }
     void ReleaseServerSession();
     UFUNCTION(Exec) void BYMNetStats();
+    /** Toggle an opt-in, bounded sample of local controller frame intervals. */
+    UFUNCTION(Exec) void BYMFrameStats();
     FString GetAuthenticatedId() const { return AuthenticatedId; }
 #if WITH_DEV_AUTOMATION_TESTS
     // Exercise the actual catalog loader/enrichment without receiving a network frame.
+    FString SnapshotJsonForAutomation() const;
     FString EnrichSnapshotForAutomation(const FString& Json) { return EnrichSnapshotLocally(Json); }
     void ApplySnapshotForAutomation(const FString& Json) { bSkipBoardForAutomation=true; ApplySnapshotJson(Json); bSkipBoardForAutomation=false; }
     void PermitNextCommandForAutomation() { LastLocalCommandAt=0; }
@@ -83,7 +86,8 @@ public:
     void ApplyLadderForAutomation(const FString& Json) { ApplyLadderJson(Json); }
 #endif
 
-    FString LastSnapshot;
+    // Published once per revision. Consumers only read the shared local presentation tree.
+    TSharedPtr<FJsonObject> GetSnapshotObject() const { return CatapultSnapshotCache; }
     FString LastLadder;
     FString LastWorldMap;
     // Shared with the local Slate HUD, avoiding a second full viewport parse.
@@ -157,6 +161,10 @@ private:
     bool bAuthenticationInFlight = false;
     double ConnectedAt = 0;
     double NextSnapshotAt = 0;
+    bool bMeasuringFrames = false;
+    double FrameSampleClock = 0;
+    double PeakPeriodicRefreshMs = 0;
+    TArray<double> FrameIntervalsMs;
     double RateWindowAt = 0;
     int32 WindowCalls = 0;
     int32 RateViolations = 0;
@@ -172,6 +180,9 @@ private:
     FString ServerMapSelected;
     TWeakObjectPtr<ABYMBoard> Board;
     TSharedPtr<FJsonObject> LocalCatalog;
+    TMap<int32,TSharedPtr<FJsonObject>> LocalSurfaceDefinitions, LocalInfernoDefinitions;
+    TMap<int32,TSharedPtr<FJsonObject>> LocalSurfaceCards, LocalInfernoCards;
+    double LocalCardTimeMultiplier = -1.0;
     TMap<FString, TSharedPtr<FJsonObject>> LocalMissionDefinitions;
     TMap<FString, TSharedPtr<FJsonObject>> LocalMissionArt;
     TSharedPtr<FJsonObject> LocalMissionUI;
@@ -207,6 +218,8 @@ private:
     void QueueNetworkPayload(uint8 StreamId, const FString& Json, bool bMustDeliver);
     void FlushNetworkPayloads();
     void ApplyNetworkPayload(uint8 StreamId, const FString& Json);
+    void ApplySnapshotObject(const TSharedPtr<FJsonObject>& Snapshot);
+    void EnrichSnapshotObject(const TSharedPtr<FJsonObject>& SnapshotObject);
     void ApplySnapshotJson(const FString& Json);
     void ApplyLadderJson(const FString& Json);
     void ApplyWorldMapJson(const FString& Json);

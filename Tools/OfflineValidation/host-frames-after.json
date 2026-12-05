@@ -1,0 +1,195 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-std=c++17 -O1",
+  "rivals": 5000,
+  "simulated_seconds_per_case": 40,
+  "source_and_data_sha256": "46fa4f19a7661172ef8a221f4c89afae6aa1946ea48acd32a9320aa530387f66",
+  "fixture_sha256": "04aa67d806e3e1cec3473f4dd6680a57b53afb00c599d2871b1763f6132cc42e",
+  "runner_sha256": "7d8475e57590c0458f5b75f1331d284f6dbe8aa938518c0266e6d0d7b27a7fd0",
+  "scope": "Portable single-process simulation with test-only Unreal adapters and deterministic clocks. One online account and an offline rival. Starter yard at 1 Hz and 10 deployed Pokeys against a real starter yard at 10 Hz. Snapshot every second tick. CPU and wall milliseconds per call. Serialized mode adds the cost of one JSON parse to reconstruct a usable object. Direct mode validates serialized output outside the timed interval. Startup, host metadata, networking, enrichment, controller, rendering and frame rate are excluded.",
+  "serialized": {
+    "yard": {
+      "tick": {
+        "cpu_ms": {
+          "n": 40,
+          "median": 0.436,
+          "p95": 0.869,
+          "max": 5.007
+        },
+        "wall_ms": {
+          "n": 40,
+          "median": 0.436605,
+          "p95": 0.870786,
+          "max": 5.009107
+        }
+      },
+      "snapshot": {
+        "cpu_ms": {
+          "n": 20,
+          "median": 3.967,
+          "p95": 6.924,
+          "max": 7.159
+        },
+        "wall_ms": {
+          "n": 20,
+          "median": 3.96823,
+          "p95": 6.926116,
+          "max": 7.161144
+        }
+      },
+      "parse": {
+        "cpu_ms": {
+          "n": 20,
+          "median": 1.731,
+          "p95": 2.592,
+          "max": 2.668
+        },
+        "wall_ms": {
+          "n": 20,
+          "median": 1.731982,
+          "p95": 2.592939,
+          "max": 2.669141
+        }
+      },
+      "snapshot_plus_parse": {
+        "cpu_ms": {
+          "n": 20,
+          "median": 5.608,
+          "p95": 9.315,
+          "max": 9.827
+        },
+        "wall_ms": {
+          "n": 20,
+          "median": 5.609853,
+          "p95": 9.317538,
+          "max": 9.830285
+        }
+      }
+    },
+    "invasion": {
+      "tick": {
+        "cpu_ms": {
+          "n": 400,
+          "median": 0.383,
+          "p95": 0.795,
+          "max": 29.752
+        },
+        "wall_ms": {
+          "n": 400,
+          "median": 0.384508,
+          "p95": 0.796346,
+          "max": 29.754697
+        }
+      },
+      "snapshot": {
+        "cpu_ms": {
+          "n": 200,
+          "median": 3.419,
+          "p95": 5.194,
+          "max": 31.066
+        },
+        "wall_ms": {
+          "n": 200,
+          "median": 3.41972,
+          "p95": 5.194771,
+          "max": 31.067184
+        }
+      },
+      "parse": {
+        "cpu_ms": {
+          "n": 200,
+          "median": 1.451,
+          "p95": 2.092,
+          "max": 52.119
+        },
+        "wall_ms": {
+          "n": 200,
+          "median": 1.451849,
+          "p95": 2.093712,
+          "max": 52.345043
+        }
+      },
+      "snapshot_plus_parse": {
+        "cpu_ms": {
+          "n": 200,
+          "median": 4.855,
+          "p95": 7.282,
+          "max": 56.598
+        },
+        "wall_ms": {
+          "n": 200,
+          "median": 4.856151,
+          "p95": 7.285738,
+          "max": 56.943593
+        }
+      }
+    }
+  },
+  "runtime_version": "0.4.1",
+  "canonical_sha256_excluding_runtime_version": "25e440f204d0f72f84118a4d64021c29e98b46937017f3708e8ef70207c185c3",
+  "snapshot_stream_sha256": "e5c2bc03c0483285be82a07c8b974ec2d3804238ea71488e197ff779ba7069d1",
+  "snapshots_per_delivery": 220,
+  "direct": {
+    "yard": {
+      "tick": {
+        "cpu_ms": {
+          "n": 40,
+          "median": 0.418,
+          "p95": 0.678,
+          "max": 0.781
+        },
+        "wall_ms": {
+          "n": 40,
+          "median": 0.419049,
+          "p95": 0.679734,
+          "max": 0.783256
+        }
+      },
+      "object": {
+        "cpu_ms": {
+          "n": 20,
+          "median": 1.539,
+          "p95": 1.812,
+          "max": 2.132
+        },
+        "wall_ms": {
+          "n": 20,
+          "median": 1.540144,
+          "p95": 1.812847,
+          "max": 2.132318
+        }
+      }
+    },
+    "invasion": {
+      "tick": {
+        "cpu_ms": {
+          "n": 400,
+          "median": 0.3525,
+          "p95": 0.615,
+          "max": 0.787
+        },
+        "wall_ms": {
+          "n": 400,
+          "median": 0.353702,
+          "p95": 0.62293,
+          "max": 1.011183
+        }
+      },
+      "object": {
+        "cpu_ms": {
+          "n": 200,
+          "median": 1.179,
+          "p95": 1.401,
+          "max": 1.882
+        },
+        "wall_ms": {
+          "n": 200,
+          "median": 1.180143,
+          "p95": 1.404975,
+          "max": 2.262791
+        }
+      }
+    }
+  },
+  "result": "PASS"
+}

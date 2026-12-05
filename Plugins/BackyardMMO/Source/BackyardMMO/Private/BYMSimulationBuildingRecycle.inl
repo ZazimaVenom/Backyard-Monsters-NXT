@@ -131,7 +131,7 @@ FString FBYMSimulation::FImpl::BuildingRecycleReason(const FYard& Y, const FBuil
     return FString();
 }
 
-FObject FBYMSimulation::FImpl::BuildingRecycleQuote(const FYard& Y, const FBuilding& B) const
+FObject FBYMSimulation::FImpl::BuildingRecycleQuote(const FYard& Y, const FBuilding& B, const FRecycleViewLimits* Limits) const
 {
     const FBuildingDef* D = Definition(B);
     const bool bInferno = Y.bInferno || (D && D->bInfernoCost);
@@ -145,7 +145,8 @@ FObject FBYMSimulation::FImpl::BuildingRecycleQuote(const FYard& Y, const FBuild
         if (D && B.Level > 0) for (int32 Level = 0; Level < B.Level && Level < D->Levels.Num(); ++Level)
             Nominal[Resource] += D->Levels[Level].Cost[Resource];
         Nominal[Resource] /= 2;
-        const int64 Capacity = bInferno ? InfernoCapacity(Y, Resource) : Storage(Y);
+        const int64 Capacity = Limits ? (bInferno ? Limits->Inferno[Resource] : Limits->Storage)
+            : (bInferno ? InfernoCapacity(Y, Resource) : Storage(Y));
         const int64 Balance = bInferno ? InfernoBalance(Y, Resource) : Y.Resource[Resource];
         const int64 Room = FMath::Max<int64>(0, Capacity - Balance);
         // BUILDING8.RecycleB cancels/unlocks BEFORE BFOUNDATION.RecycleB.
@@ -174,14 +175,21 @@ FObject FBYMSimulation::FImpl::BuildingRecycleQuote(const FYard& Y, const FBuild
     // current amount is private display metadata outside the exact quote.
     const FLevel* Level = Stats(B);
     Quote->SetNumberField(TEXT("storedLossLimit"), B.Type >= 1 && B.Type <= 4 && Level ? Level->Capacity : 0.);
-    Quote->SetNumberField(TEXT("housingAfter"), BuildingRecycleHousingAfter(Y, B));
-    Quote->SetNumberField(TEXT("storageAfter"), static_cast<double>(!Y.bInferno && bInferno ? InfernoCapacity(Y, 0) : BuildingRecycleStorageAfter(Y, B)));
+    // Storage and housing only need a post-removal scan for the actual
+    // capacity buildings. Keep the exact production rounding and caps there.
+    const int32 HousingAfter = Limits && B.Type != (Y.bInferno ? 128 : 15)
+        ? Limits->Housing : BuildingRecycleHousingAfter(Y, B);
+    const int64 StorageAfter = !Y.bInferno && bInferno
+        ? (Limits ? Limits->Inferno[0] : InfernoCapacity(Y, 0))
+        : (Limits && B.Type != 6 ? Limits->Storage : BuildingRecycleStorageAfter(Y, B));
+    Quote->SetNumberField(TEXT("housingAfter"), HousingAfter);
+    Quote->SetNumberField(TEXT("storageAfter"), static_cast<double>(StorageAfter));
     return Quote;
 }
 
-FObject FBYMSimulation::FImpl::BuildingRecycleJSON(const FYard& Y, const FBuilding& B) const
+FObject FBYMSimulation::FImpl::BuildingRecycleJSON(const FYard& Y, const FBuilding& B, const FRecycleViewLimits& Limits) const
 {
-    const FString Reason = BuildingRecycleReason(Y, B); FObject O = Obj(), Quote = BuildingRecycleQuote(Y, B);
+    const FString Reason = BuildingRecycleReason(Y, B); FObject O = Obj(), Quote = BuildingRecycleQuote(Y, B, &Limits);
     O->SetBoolField(TEXT("canRecycle"), Reason.IsEmpty()); O->SetStringField(TEXT("reason"), Reason); O->SetObjectField(TEXT("quote"), Quote);
     O->SetNumberField(TEXT("storedLost"), B.Type >= 1 && B.Type <= 4 ? FMath::Max(0., B.Stored) : 0.);
     bool bOverflow = false;

@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "scope": "Compare presentation work using real yard and battle views from the simulation benchmark.\n\nSupply the 0.4.0 release archive and a snapshot JSONL. Uses both releases' actual\ncatalog enrichment bodies and lightweight consumers that reproduce the prior\ncontroller, board and HUD reads. Excludes boot, simulation, draw and widget work.\n",
+  "unit": "portable process CPU milliseconds per warm refresh",
+  "output_parity": "Every enriched view matches 0.4.0 byte-for-byte under the adapter serializer.",
+  "harness_sha256": "4074e798a438ab38e8ca2e256b4d542defb65f2853a35d32304207b4ba205aa6",
+  "input_sha256": "aa4f35e82a1cfe524260e44fc5fb4a3b71e76a85b6cf56607ef675c13b0b12cf",
+  "timings": {
+    "yard_040": {
+      "samples": 20,
+      "median": 42.675,
+      "p95": 58.551,
+      "maximum": 68.514
+    },
+    "yard_local": {
+      "samples": 20,
+      "median": 3.963,
+      "p95": 4.916,
+      "maximum": 6.946
+    },
+    "yard_remote": {
+      "samples": 20,
+      "median": 3.886,
+      "p95": 5.431,
+      "maximum": 7.14
+    },
+    "battle_040": {
+      "samples": 200,
+      "median": 39.388,
+      "p95": 70.127,
+      "maximum": 212.396
+    },
+    "battle_local": {
+      "samples": 200,
+      "median": 3.741,
+      "p95": 6.846,
+      "maximum": 22.682
+    },
+    "battle_remote": {
+      "samples": 200,
+      "median": 3.46,
+      "p95": 5.867,
+      "maximum": 21.228
+    }
+  }
+}

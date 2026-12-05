@@ -97,7 +97,8 @@ public:
 __SELECTION_FIELDS__
 __CHAOS_FIELDS__
  void ClearChaosSelection();
- FString LastSnapshot,StatusMessage,PlacementMode,SelectedBuilding,PendingOperation,LastCommandOperation;
+ TSharedPtr<FJsonObject> GetSnapshotObject()const{return CatapultSnapshotCache;}
+ FString StatusMessage,PlacementMode,SelectedBuilding,PendingOperation,LastCommandOperation;
  FString PendingProtectionOperation,PendingProtectionPayload,PendingProtectionSelf,PendingProtectionYard,PendingProtectionBattle;double PendingProtectionUntil=0;
  bool bAuthenticated=false,bLastCommandSucceeded=false,bHostAdminOpen=false,bChampionNameOpen=false;
  // Separate champion placement is covered by check_champion_controller.py.
@@ -144,7 +145,7 @@ static FObject RoundTrip(const FString& Raw,FString& Baseline,std::ofstream& Fra
  Row->SetNumberField(TEXT("encodedBytes"),Frame.Bytes.Num());Frames<<*WriteJson(Row.ToSharedRef())<<'\n';
  Baseline=Raw;++TransportFrames;return ReadJson(Decoded);
 }
-static void Refresh(FCatapultMenus& UI,const FObject& Raw){UI.PC->ApplySnapshotPrefix(WriteJson(Raw.ToSharedRef()));UI.Snapshot=ReadJson(UI.PC->LastSnapshot);}
+static void Refresh(FCatapultMenus& UI,const FObject& Raw){UI.PC->ApplySnapshotPrefix(WriteJson(Raw.ToSharedRef()));UI.Snapshot=UI.PC->GetSnapshotObject();}
 static void Reply(ABYMPlayerController& C,const FString& Op,const FString& Raw){const auto R=ReadJson(Raw);C.ClientCommandResult_Implementation(Op,BYMUI::Bool(R,TEXT("ok")),BYMUI::String(R,TEXT("message")));}
 static void ContentPath(const FString& Path){
 #if defined(_WIN32)
@@ -283,11 +284,12 @@ def extract_source() -> str:
         'void ABYMPlayerController::ReconcileChaosSelection()',
     ))
     declarations = '\n'.join(signature.replace('ABYMPlayerController::', '') + ';' for signature in CONTROLLER_METHODS)
-    apply = member(controller, 'void ABYMPlayerController::ApplySnapshotJson(const FString& Json)')
+    decode = member(controller, 'void ABYMPlayerController::ApplySnapshotJson(')
+    apply = member(controller, 'void ABYMPlayerController::ApplySnapshotObject(')
     # The exact production prefix owns selection reconciliation. Board actor
     # lookup/spawn/rendering after this marker is expressly outside this test.
-    apply = apply[:apply.index('#if WITH_DEV_AUTOMATION_TESTS')]
-    apply = apply.replace('void ABYMPlayerController::ApplySnapshotJson', 'void ApplySnapshotPrefix') + '}\n'
+    apply = apply[:apply.index('#if WITH_DEV_AUTOMATION_TESTS')].replace('ABYMPlayerController::', '', 1) + '}\n'
+    apply += decode.replace('ABYMPlayerController::ApplySnapshotJson', 'ApplySnapshotPrefix')
     classes = CLASSES.replace('__LOCAL_FIELDS__', controller_fields()).replace('__SELECTION_FIELDS__', selection).replace('__CHAOS_FIELDS__', chaos_fields)
     classes = classes.replace('__DECLARATIONS__', declarations).replace('__SNAPSHOT_PREFIX__', apply)
     classes = classes.replace('__HAS_SELECTION__', member(header, '    bool HasCatapultSelection() const'))

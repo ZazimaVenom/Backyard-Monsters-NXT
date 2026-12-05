@@ -1,0 +1,80 @@
+{
+  "result": "PASS",
+  "completed_at_utc": "2026-12-05T19:11:02.177859+00:00",
+  "cases": [
+    {
+      "case": "actual",
+      "result": "PASS",
+      "output": "692 surface map bounds assertions passed"
+    },
+    {
+      "case": "old_canvas_x_clamp",
+      "result": "REJECTED_BY_ASSERTIONS",
+      "output": "Failed line 89: Map.GetCenterX()==X"
+    },
+    {
+      "case": "old_center_on_clamp",
+      "result": "REJECTED_BY_ASSERTIONS",
+      "output": "Failed line 89: Map.GetCenterX()==X"
+    },
+    {
+      "case": "old_transport_clamp",
+      "result": "REJECTED_BY_ASSERTIONS",
+      "output": "Failed line 82: Failures==0"
+    },
+    {
+      "case": "remove_home_sentinel",
+      "result": "REJECTED_BY_ASSERTIONS",
+      "output": "Failed line 82: Failures==0"
+    },
+    {
+      "case": "accept_out_of_range_jump",
+      "result": "REJECTED_BY_ASSERTIONS",
+      "output": "Failed line 82: Failures==0"
+    },
+    {
+      "case": "truncate_host_dimension",
+      "result": "REJECTED_BY_ASSERTIONS",
+      "output": "Failed line 82: Failures==0"
+    }
+  ],
+  "required_negative_controls": 6,
+  "integration_checks": {
+    "jump uses host width": true,
+    "jump uses host height": true,
+    "both jump coordinates use the checked parser": true,
+    "trimmed native text preserved": true,
+    "jump reports advertised bounds": true,
+    "no fixed three-digit restriction": true,
+    "original tile variation remains unchanged": true,
+    "canvas data remains live": true
+  },
+  "inputs": {
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp": "81f3ffdfb08625dac994cee48dce4819e785f60419cebe2e78f1cd47f62229db",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMPlayerController.cpp": "336d7aa7448852183e752d918373865637c3c90e6c8b176fa6954772d2d3ea77",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp": "5f1a9b4f7f33ac394523e67d2dcbd5dbe29d2a0e64d53aac020b6df8a56fbdc0",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMWorldMapViewRules.h": "877b2f83be9b2a6149e2cc4044862e1c342984a5d08c2990f2d6bf9777ef7370",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMWorldMapViewRulesTests.cpp": "5c8131cc889e234345a2126330fb421716f482349be72d95dd4ac5a05b27c1c7",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMMapRoomRules.h": "a4bce6f61aa5c2aba90e29cde9c681b538753932bcb3a489b515933dd5e83dc1",
+    "Tools/OfflineValidation/check_world_map_bounds.py": "7fbd69326e73ecd40082996ff588d80be26f6e1728fe8ad7a5300d6884b1fc00",
+    "Tools/OfflineValidation/Adapters/CoreMinimal.h": "94a4610ab44ddc6112f7c1085fad49c53c3759324e56b7b2c4abc1e6c5a37b0c",
+    "Tools/OfflineValidation/Adapters/Math/IntRect.h": "b63c9839d435340d2af3b48d6518c5da09d9533518d5bb700bc6f2c8cd04f821",
+    "Tools/OfflineValidation/Adapters/Math/RandomStream.h": "8e771daaef1394cd4855ebbd02d947c55fab83337c610717ed548db1ce827209",
+    "Tools/OfflineValidation/Adapters/Interfaces/IPluginManager.h": "d4e5fa810560000e5963a592f558c7085e4da414909f0847ab2e6e4922282bbf",
+    "Tools/OfflineValidation/Adapters/Dom/JsonObject.h": "e36fe0b996c44198824726721bf6f752a2f51a3e69d0cd3b48a1f960e9acfb8c",
+    "Tools/OfflineValidation/Adapters/Dom/JsonValue.h": "c4efc681ef394ee92b7202dff536792f240fc0ed0d26b903ef25d770e1626e8f",
+    "Tools/OfflineValidation/Adapters/Serialization/JsonReader.h": "33b8b291fdb4c7d3d493529cee9f263605c5b6eb0e53673f310fd8cc09368ad7",
+    "Tools/OfflineValidation/Adapters/Serialization/JsonWriter.h": "33b8b291fdb4c7d3d493529cee9f263605c5b6eb0e53673f310fd8cc09368ad7",
+    "Tools/OfflineValidation/Adapters/Serialization/JsonSerializer.h": "4078368025bef1f7cc644505e7109f87a575a12832f47ff03170d656d85bae37",
+    "Tools/OfflineValidation/Adapters/Policies/CondensedJsonPrintPolicy.h": "33b8b291fdb4c7d3d493529cee9f263605c5b6eb0e53673f310fd8cc09368ad7",
+    "Tools/OfflineValidation/Adapters/Templates/Function.h": "77450d1dac6693a597fa3ed0bdfbb12bcd03c63591cdb8f126e8fa5c2020d62b",
+    "Tools/OfflineValidation/Adapters/Misc/DateTime.h": "7e9682a72322f946c690e5da9340317078ff7967b406c52bd6931217db13b83d",
+    "Tools/OfflineValidation/Adapters/Misc/FileHelper.h": "f4cdb080b1b2c69a6a98d21e7497f5336ba58350d54b1713a21a38a260a001ce",
+    "Tools/OfflineValidation/Adapters/Misc/Paths.h": "23b9542536a3aa95758c3581dcc3b3546b8a8e3e49d9af57d6818ceeec83bc8c",
+    "Tools/OfflineValidation/Adapters/Misc/Guid.h": "b9ec81bf0a6cc75979ac02599830a1bc0be86497a2aefc3e4f39c5af55fb5f90",
+    "Tools/OfflineValidation/Adapters/Misc/AutomationTest.h": "d936208be51d16e91b4fab36827477ce1da687165203951f55ce64207a81c179",
+    "Tools/OfflineValidation/Adapters/Misc/Compression.h": "56fe2b0deba1bb981cb2793308be09b40e61a2cd63838928a71c0a721ed86c04",
+    "Tools/OfflineValidation/Adapters/Containers/StringConv.h": "51f1e4129fea54531a722aa41f273525d92f87937354761334a8bdd2e189189c"
+  },
+  "scope": "Compile actual surface-map bounds, canvas-center and RPC request methods.\n\nUses explicit Unreal/container and Slate notification substitutes. This is not a\nnative engine build, Slate paint, cook, socket test or a server-capacity test."
+}

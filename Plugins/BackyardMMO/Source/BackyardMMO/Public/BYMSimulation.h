@@ -43,8 +43,14 @@ public:
     void DrainServerActivity(TArray<FBYMServerActivity>& Out);
     int32 GetActiveRivalCount() const;
     int32 GetActiveBattleCount() const;
-    void Tick(double NowSeconds, float DeltaSeconds);
+    /** Standalone ticks include rival work. The live host pumps it separately on each frame. */
+    void Tick(double NowSeconds, float DeltaSeconds, bool bDeferRivals = false);
+    /** Run at most BotActionsPerTick due decisions on the authority game thread. */
+    void PumpRivals();
     FString Execute(const FString& Id, const FString& Operation, const FString& Payload);
+    /** Detached, client-safe view for the authenticated authority path. Build
+     * on the game thread. No retained model records are exposed to local UI. */
+    TSharedPtr<FJsonObject> SnapshotObject(const FString& Id, const FString& ViewedYardId) const;
     FString Snapshot(const FString& Id, const FString& ViewedYardId) const;
     FString Ladder(int32 Page, bool bBeginnerOnly = false) const;
     /** Local host-admin transaction only; deliberately absent from Execute/RPCs.

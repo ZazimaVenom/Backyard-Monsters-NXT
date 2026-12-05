@@ -35,7 +35,7 @@ public:
     int32 RivalBotCount = 1000;
     UPROPERTY(Config, EditAnywhere, Category="Rivals", meta=(ClampMin="0", ClampMax="100", ToolTip="Percentage of active rivals kept permanently at starter strength with level-one Pokeys. Rounded up to a whole rival; existing battles finish before conversion."))
     int32 BeginnerRivalPercent = 15;
-    UPROPERTY(Config, EditAnywhere, Category="Rivals", meta=(ClampMin="1", ClampMax="100"))
+    UPROPERTY(Config, EditAnywhere, Category="Rivals", meta=(ClampMin="1", ClampMax="100", ToolTip="Maximum due rival decisions per host frame. Oldest deadlines run first. No missed-turn replay."))
     int32 BotActionsPerTick = 4;
     UPROPERTY(Config, EditAnywhere, Category="Rivals", meta=(ClampMin="5.0", ClampMax="86400.0"))
     float BotDecisionSeconds = 60.0f;

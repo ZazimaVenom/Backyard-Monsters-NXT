@@ -9,5 +9,5 @@ FObject JuicerJSON(const FYard& Y) const;
 FObject ControlCenterFinish(const FYard& Y, TMap<FString, int32>& Entries) const;
 FString ExecuteMonsterManagement(FYard& Y, const FString& Op, const FObject& P);
 void AdvanceJuicer(FYard& Y, double At);
-void WriteMonsterManagement(const FYard& Y, const FObject& O, bool bSave, bool bPrivate) const;
+void WriteMonsterManagement(const FYard& Y, const FObject& O, bool bSave, bool bHomeSummary) const;
 bool ReadMonsterManagement(FYard& Y, const FObject& O, FString& Error);

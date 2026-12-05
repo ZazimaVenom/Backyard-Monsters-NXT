@@ -1,5 +1,36 @@
 # Optional source regression validation
 
+## Rival invasions 0.4.2
+
+Run from the project root with Python 3, a C++17 compiler and zlib. The simulation test uses an existing portable Unreal adapter. The 45-minute scenario uses nominal 60 Hz host frames, the project's host settings, an online Town Hall 3 player with 50 RP and no shield, and 5,000 new rivals. The optional comparison expects OLD to point to an extracted 0.4.1 project root. The simulation uses accelerated wall time without changing training or battle timers.
+
+```sh
+python Tools/OfflineValidation/run.py --filter 'Bots.|BeginnerRivals.|Rivals.'
+python Tools/OfflineValidation/check_host_admin_backend.py
+python Tools/OfflineValidation/benchmark_bot_raids.py --seconds 2700 --verify
+python Tools/OfflineValidation/benchmark_bot_raids.py --seconds 2700 --project-root "$OLD"
+```
+
+The verification gate checks actual player defense and ranked rival activity. Simulation times and costs exclude rendering, network transport, snapshots, save I/O and the rest of the engine. Use BYMFrameStats in a Windows game session for end-to-end frame intervals. The 0.4.1 comparison records below describe that historical baseline.
+
+## Frame pacing 0.4.1
+
+The commands below use the included Linux adapters, a C++17 compiler, zlib and Python 3. The full suite can take time and several GB of memory. Run the host benchmark alone for more stable timings. Set OLD to the extracted 0.4.0 project root and OLDZIP to the full original ZIP. Run these commands from the updated project root.
+
+```sh
+python Tools/OfflineValidation/check_snapshot_publication.py
+python Tools/OfflineValidation/check_hud_refresh.py
+python Tools/OfflineValidation/check_board_frame_work.py
+python Tools/OfflineValidation/check_frame_capture.py
+python Tools/OfflineValidation/benchmark_host_frames.py --project-root "$OLD" --snapshot-output /tmp/yard040.jsonl --output /tmp/host040.json
+python Tools/OfflineValidation/benchmark_host_frames.py --snapshot-output /tmp/yard041.jsonl --output /tmp/host041.json
+python Tools/OfflineValidation/benchmark_presentation.py "$OLDZIP" /tmp/yard040.jsonl
+python Tools/OfflineValidation/check_invasion_routes.py --baseline "$OLD"
+python Tools/OfflineValidation/run.py
+```
+
+The release’s route experiment compares the original against the isolated pathfinding edit. Running the command above compares against the full updated source. Compare canonical gameplay hashes in the host reports, since the compiled version and serialized order differ. Keep the original replay file as the input for both phases of the presentation benchmark. Numbers vary with hardware. For a real game capture use [the Windows procedure](../../Docs/RELEASE_0_4_1.md).
+
 **Planet Map Room 0.4.0**
 
 Run the following optional checks from the project root. The full runtime suite includes projection round trips and compact host response parity. The focused checks compile extracted HUD, canvas and controller methods against explicit substitutes. UE rendering, input routing and automation still require Windows and UE 5.8.

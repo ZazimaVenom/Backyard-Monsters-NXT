@@ -87,6 +87,8 @@ struct ABYMPlayerController{
  double PendingProtectionUntil=0,CatapultSnapshotTime=1000,CatapultSnapshotClock=1000,LastLocalCommandAt=0;
  std::function<void(const FString&,const FString&)> CommandDispatchForAutomation;
  int Sends=0;TSharedPtr<FJsonObject>SelectedChaosQuote,CatapultSnapshotCache;TSharedPtr<ABYMBoard>Board=MakeShared<ABYMBoard>();
+ // Inferno fixtures provide raw strings, Chaos fixtures publish decoded objects.
+ TSharedPtr<FJsonObject> GetSnapshotObject()const{return CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot);}
  bool IsCommandPending()const{return !PendingOperation.IsEmpty();}bool HasCatapultSelection()const{return Catapult;}
  void CancelPlacement(){ClearChaosSelection();PlacementMode.Empty();}
  void ServerCommand(const FString& Op,const FString& P){++Sends;SentOperation=Op;SentPayload=P;}

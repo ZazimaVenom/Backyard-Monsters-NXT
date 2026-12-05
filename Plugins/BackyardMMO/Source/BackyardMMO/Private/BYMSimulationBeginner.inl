@@ -188,12 +188,7 @@ void FBYMSimulation::FImpl::BeginnerBotAction(FYard& Y)
         const int32 Space = static_cast<int32>(FMath::Max<int64>(0, FlingerCapacity(Y) - FlingerUsed(*Battle)) / MonsterStats(*Pokey, 1).Housing);
         const int32 Count = FMath::Min3(Y.Army.FindRef(TEXT("C1")), Space, FMath::Min(100, TroopLimit() - Battle->Deployed));
         if (Count <= 0) return;
-        FObject Params = Obj(); Params->SetStringField(TEXT("type"), TEXT("C1")); Params->SetNumberField(TEXT("count"), Count);
-        const bool bNorth = (GetTypeHash(Y.Id) + Y.Decisions) % 2 == 0;
-        Params->SetNumberField(TEXT("x"), YardMinX(*Target) + (bNorth ? YardWidth(*Target) / 2 : 1));
-        Params->SetNumberField(TEXT("y"), YardMinY(*Target) + (bNorth ? 1 : YardHeight(*Target) / 2));
-        Params->SetNumberField(TEXT("acceptedShieldUntil"),Y.ShieldUntil);
-        Command(TEXT("deploy"), Params);
+        DeployRivalGroup(Y, *Target, TEXT("C1"), Count);
     };
     if (Battles.Contains(Y.Id)) { DeployPokeys(); return; }
     if (UnderAttack(Y.Id)) return;
@@ -207,19 +202,8 @@ void FBYMSimulation::FImpl::BeginnerBotAction(FYard& Y)
         }
     const FMonsterDef* Pokey = Monsters.Find(TEXT("C1")); if (!Pokey) return;
     const int32 PokeyHousing = MonsterStats(*Pokey, 1).Housing;
-    if (Y.Army.FindRef(TEXT("C1")) * PokeyHousing >= 100 && Y.Decisions % 3 == 0 && Battles.Num() < BattleLimit())
-    {
-        const int32 Start = YardIds.IsEmpty() ? 0 : static_cast<int32>((GetTypeHash(Y.Id) + static_cast<uint32>(Y.Decisions) * 104729U) % static_cast<uint32>(YardIds.Num()));
-        for (int32 Index = 0; Index < FMath::Min(24, YardIds.Num()); ++Index)
-        {
-            const FYard* Target = Yards.Find(YardIds[(Start + Index * 37) % YardIds.Num()]);
-            if (!Target || Target->Id == Y.Id || Busy(Target->Id) || Target->ShieldUntil > Now
-                || IsMapSite(Target->Id) || AttainedLevel(*Target, 14) > 2 || MapParticipant(Target->Id)
-                || (Target->bBot && !ActiveBot(Target->Id))) continue;
-            FObject Params = Obj(); Params->SetStringField(TEXT("target"), Target->Id); Params->SetNumberField(TEXT("acceptedShieldUntil"),Y.ShieldUntil);
-            if (Command(TEXT("invade"), Params)) { DeployPokeys(); return; }
-        }
-    }
+    if (Y.Army.FindRef(TEXT("C1")) * PokeyHousing >= 100 && TryBackyardRaid(Y, true))
+    { DeployPokeys(); return; }
     // Paid queue, actual Goo and normal Hatchery timing. Avoid filling waiting
     // groups beyond housing merely because the ordinary player API allows it.
     const int32 Room = FMath::Max(0, Housing(Y) / PokeyHousing - Y.Army.FindRef(TEXT("C1")) - QueuedMonsters(Y));

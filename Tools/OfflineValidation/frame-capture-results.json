@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "scope": "Exercise the frame logger and local tick cadence using a synthetic clock.\nNo Unreal process, rendering or real frame measurements are involved.",
+  "output": "15 synthetic frame sampling checks passed",
+  "code_sha256": "d2a8dd2ee401f413c35e2e21975058c6faf6b310c3746aabba577e31afc0a285"
+}

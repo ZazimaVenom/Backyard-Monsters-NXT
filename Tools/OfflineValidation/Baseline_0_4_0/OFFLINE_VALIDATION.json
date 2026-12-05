@@ -1,0 +1,50 @@
+{
+  "version": "0.4.0",
+  "result": "PASS",
+  "scope": "Portable C++ adapters, source and asset checks, and Python tooling",
+  "native_unreal_windows_build_executed": false,
+  "source_checks": 70344,
+  "source_assets": 6703,
+  "baseline_surface_art_warnings": [
+    112,
+    122,
+    123,
+    124,
+    125,
+    126,
+    128,
+    130
+  ],
+  "python_tests": {
+    "passed": 286,
+    "skipped": 7
+  },
+  "portable_tests": 433,
+  "portable_assertions": 335511,
+  "portable_failures": 0,
+  "focused_map_tests": 44,
+  "focused_map_assertions": 43621,
+  "verified_widget_selections": 693,
+  "planet_hud_assertions": 517,
+  "planet_stream_assertions": 136,
+  "independently_reconstructed_snapshots": 3542,
+  "sha256": {
+    "Tools/OfflineValidation/last-run-manifest.json": "0306d1d4d14aeec0cdb23631a5b32a2b4205002b027087d995adc6902bc7d041",
+    "Tools/OfflineValidation/automation-registration-flags-results.json": "36a7e288042753d5a4a46c7321bdd8876c8d0eeec6891fb880b33ea98885aa36",
+    "Tools/OfflineValidation/module-dependency-results.json": "1b498ef6d3fc1c2a7fa1c46dd0fe26f4d8823479cd93b6b160e8705bd8f3957b",
+    "Tools/OfflineValidation/packaging-contract-results.json": "d39ea51bd70a955d772647ec65c4f20004d20d1ddab2f0539fef615f314b6840",
+    "Tools/OfflineValidation/planet-widget-results.json": "e1420f9201db0ce0ded42c8e455d1f90ba90aaa44859db6841a0029de6e3ebd7",
+    "Tools/OfflineValidation/planet-hud-results.json": "850eff7a7b23e9875ab41596064a4ac4f883c4647f90cb990162994ebcfbb8e7",
+    "Tools/OfflineValidation/planet-stream-results.json": "ee9439d2b688f28555b5e4d8c0e5a2df4bc6906df47648746287354e20aa8643",
+    "Tools/OfflineValidation/network-controller-results.json": "f81e87322110e3ea29a69c236862bf224f9dac3697035cb35c62b7b6bab3af13",
+    "Tools/OfflineValidation/network-transport-results.json": "6ccf6bd940674f7a00ed0c628fe935fc2ee12304db709782cf4460c2cf4b2f57",
+    "Tools/OfflineValidation/store-controller-results.json": "5b80177b8a3d0fd4c993f6bf39cf70730d7795c09ea1b2c0fc24755f185dcd20",
+    "Tools/OfflineValidation/world-map-bounds-results.json": "1b4c6a547c451acd4c5b71dd1db45f1acc1a312fd661fda78e0e50a23c1e8f9a",
+    "Tools/OfflineValidation/inferno-map-ui-results.json": "fbecb9984caa3f6ab03514c03d7d8f0fd1dee9a4fff116fdad3e2f532cd79a37",
+    "Tools/OfflineValidation/last-run.txt": "8dd1e507196842bd2a7ce68e4327ac33ae6bfb8904a6838ffaf909c1bf059afc",
+    "Tools/OfflineValidation/planet-runtime.txt": "deb38fad92509a9d59f7e51252650c0ab872ea2aca276e239e20dfa6a0f60495",
+    "Tools/OfflineValidation/network-transport-run.txt": "f725574f868c8be0646e1cc6e7da75a83bc471e7a5b9d2930abaffcba450f555",
+    "Tools/OfflineValidation/source-validation.txt": "5b9d0389159607c77653efbc5e7797eaee89dc8f72b52bd6e17221e727dca57f",
+    "Tools/OfflineValidation/python-tests.txt": "5a38ca19c9fc21949c9d497a2599d5e656bb22c522e02db344d30814b32fb00d"
+  }
+}

@@ -1,7 +1,7 @@
 bool ABYMPlayerController::ChaosSelectionCurrent() const
 {
     if(!bAuthenticated||!SelectedChaosQuote)return false;
-    const auto Snapshot=CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot),Battle=ObjectField(Snapshot,TEXT("battle"));
+    const auto Snapshot=GetSnapshotObject(),Battle=ObjectField(Snapshot,TEXT("battle"));
     const auto Current=ObjectField(Battle,TEXT("chaosLaunch"));
     if(!Battle||!CatapultFlag(Current,TEXT("available"))
         ||StringField(Current,TEXT("battle"))!=StringField(Battle,TEXT("id"))
@@ -17,7 +17,7 @@ bool ABYMPlayerController::SelectChaosWeapon(const FString& Type)
 {
     if(!bAuthenticated||IsCommandPending()||bHostAdminOpen||bChampionNameOpen||!PendingProtectionOperation.IsEmpty()
         ||(Type!=TEXT("decoy")&&Type!=TEXT("jars")&&Type!=TEXT("vacuum")))return false;
-    const auto Snapshot=ReadJson(LastSnapshot),Battle=ObjectField(Snapshot,TEXT("battle"));
+    const auto Snapshot=GetSnapshotObject(),Battle=ObjectField(Snapshot,TEXT("battle"));
     const auto Quote=ObjectField(Battle,TEXT("chaosLaunch"));
     if(!Quote||Type!=StringField(Quote,TEXT("type"))||!CatapultFlag(Quote,TEXT("available"))
         ||StringField(Battle,TEXT("attacker"))!=StringField(Snapshot,TEXT("selfId")))return false;
@@ -66,7 +66,7 @@ FString ABYMPlayerController::ChaosTargetStatus() const
 bool ABYMPlayerController::CanTargetChaos(const FVector2D& GridPoint) const
 {
     if(!IsChaosDeploymentSelected()||IsCommandPending()||!ChaosSelectionCurrent()||!FMath::IsFinite(GridPoint.X)||!FMath::IsFinite(GridPoint.Y))return false;
-    const auto Snapshot=CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot),Yard=ObjectField(Snapshot,TEXT("yard"));
+    const auto Snapshot=GetSnapshotObject(),Yard=ObjectField(Snapshot,TEXT("yard"));
     const auto Bounds=Yard&&Yard->HasField(TEXT("minX"))?Yard:ObjectField(Yard,TEXT("economy"));
     const double MinX=CatapultNumber(Bounds,TEXT("minX")),MinY=CatapultNumber(Bounds,TEXT("minY"));
     if(GridPoint.X<MinX||GridPoint.Y<MinY||GridPoint.X>=MinX+CatapultNumber(Bounds,TEXT("width"))||GridPoint.Y>=MinY+CatapultNumber(Bounds,TEXT("height")))return false;

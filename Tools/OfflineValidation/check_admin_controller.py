@@ -52,6 +52,7 @@ struct ABYMPlayerController {
  bool Authority=true,Local=true,LocalPlayer=true,Menu=false,bHostAdminOpen=false,bChampionNameOpen=false,bAuthenticated=true,bAuthenticationInFlight=true;
  FString AuthenticatedId=TEXT("local-host"),ConnectionKey=TEXT("current-session"),StatusMessage;
  FString PlacementMode,SelectedBuilding,SelectedMonsterType=TEXT("C1"),LastSnapshot;
+ TSharedPtr<FJsonObject> GetSnapshotObject() const { return ReadJson(LastSnapshot); }
  FString SelectedCatapultBattle,SelectedCatapultItem,SelectedCatapultArm;
  double SelectedCatapultPrice=0;
  int32 SelectedBuildingType=118,SelectedMonsterCount=1;

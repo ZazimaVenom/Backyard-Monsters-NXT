@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "output": "3619 HUD assertions passed. 600 ticks, 100 revisions, 0 dialog scans, 1 tray build, 200 row text evaluations across 2 labels in stable scenario.",
+  "scope": "Exercise the production HUD refresh guards, worker ordering and roster text.\n\nTests compile the actual decision blocks and text attributes. Counters stand\nin for Slate tree construction, number formatting and the dialog fingerprint.\nNo UI is painted. These results describe work avoided, not UE frame times.\n",
+  "hud_sha256": "5f1a9b4f7f33ac394523e67d2dcbd5dbe29d2a0e64d53aac020b6df8a56fbdc0"
+}

@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "context": "Production board methods under test-only interfaces. The prior source is a negative control for the zero redundant work assertions.",
+  "before_counts": "200 unchanged C1 units, 60 board samples, 5 repeated pushes\nsprite removal calls=192120 copied keys=12000 UV writes=13000 scale writes=1000 sort writes=1000",
+  "after": "200 unchanged C1 units, 60 board samples, 5 repeated pushes\nsprite removal calls=0 copied keys=0 UV writes=0 scale writes=0 sort writes=0\nPASS sampled gait, timeout, facing, aura budget and cleanup.",
+  "presentation_suite_assertions": 27020,
+  "presentation_suite_output": [
+    "16195 actual Champion Board assertions passed\n20 source wiring checks, 13 wiring negatives and 12 behavior negatives passed. Not an Unreal engine run.",
+    "5455 actual Inferno monster presentation assertions passed\nEleven source wiring checks and two actual-method negative controls passed. Not an Unreal run.",
+    "2997 actual Catapult Board assertions passed\nSix source wiring checks and three required negative controls passed. Not an Unreal engine run.",
+    "1081 actual Board reconciliation assertions passed\nEight source wiring checks plus required negative control passed. Not an Unreal engine run.\nInherited AActor::Layers: corrected method compiles; historical name is rejected; omitted-member control compiles.",
+    "640 actual Trap Board assertions passed\nEight source wiring checks, seven wiring negative controls and one actual pool-reset negative control passed. Not an Unreal engine run.",
+    "605 actual Railgun Board assertions passed\nEight source wiring checks, seven wiring negatives and one actual material-binding negative passed. Not an Unreal engine run.",
+    "47 actual Chaos and Inferno Board assertions passed\nNo Unreal engine, native audio, render thread or Windows build executed."
+  ]
+}

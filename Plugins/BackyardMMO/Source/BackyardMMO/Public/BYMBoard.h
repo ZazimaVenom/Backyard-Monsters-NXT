@@ -23,6 +23,10 @@ struct FBYMSpriteVisual
     FVector Target = FVector::ZeroVector;
     FVector InterpolationStart = FVector::ZeroVector;
     FVector BasePosition = FVector::ZeroVector;
+    FVector2D LastPlaneSize = FVector2D::ZeroVector;
+    int32 LastSortPriority = -32769;
+    int32 LastAtlasFrame = INDEX_NONE;
+    FString AtlasMode;
     FVector2D LogicalFacing = FVector2D(0,1);
     FString TexturePath;
     FString RequestedState = TEXT("idle");
@@ -60,6 +64,7 @@ struct FBYMSpriteVisual
     float ChampionClockStartedAt = 0.f;
     FVector ShadowOffset = FVector::ZeroVector;
     bool bChampionAura = false;
+    bool bHasAuraSamples = false;
     uint8 StoreCombatMask = 0;
     bool bAmbient = false;
     bool bRanged = false;
@@ -70,6 +75,7 @@ struct FBYMSpriteVisual
     bool bLoop = true;
     float InterpolationElapsed = 0.f;
     float InterpolationDuration = .2f;
+    float WalkPoseUntil = -1.f;
     float AnimationStartedAt = 0.f;
     float EffectStartedAt = 0.f;
     float EffectDuration = 0.f;
@@ -235,6 +241,8 @@ public:
     virtual void BeginPlay() override;
     virtual void Tick(float DeltaSeconds) override;
     void ApplySnapshot(const FString& Json);
+    // The controller already decoded this update. Shared snapshot data is read-only.
+    void ApplySnapshot(const TSharedPtr<FJsonObject>& Root);
     static FString AssetObjectPath(const FString& RelativePath);
     FString GetBuildingAtCell(int32 X, int32 Y) const;
     FString GetBuildingAtWorld(const FVector& WorldPoint) const;
@@ -311,6 +319,7 @@ private:
     TMap<FString,FBYMJuicerActivityVisual> JuicerActivities;
     double JuicerServerTime = 0., JuicerSnapshotClock = 0.;
     TMap<FString,TSharedPtr<FJsonObject>> Mushrooms;
+    bool bHasPickingMushroom = false;
     uint8 YardStoreCombatMask = 0;
     double WorkerToolsExpiresAt = 0.;
     double WorkerServerTime = 0.;

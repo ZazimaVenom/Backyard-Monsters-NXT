@@ -5,7 +5,7 @@ void FBYMSimulation::FImpl::WriteTraps(const FBattle& B, const FObject& Out, boo
     FArray Visuals;
     for (const FObject& Visual : B.TrapBlasts)
     {
-        if (!bSave) { Visuals.Add(MakeShared<FJsonValueObject>(Visual)); continue; }
+        if (!bSave) { Visuals.Add(MakeShared<FJsonValueObject>(CopySnapshotRecord(Visual))); continue; }
         // The simulation clock can lead wall time and host clocks can roll
         // back. Persist effect age, as Catapult does, rather than replaying a
         // fresh one-shot or rejecting an otherwise valid battle on reload.

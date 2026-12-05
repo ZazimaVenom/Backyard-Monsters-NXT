@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "automation_registrations_compiled": 477,
+  "admission_registrations_retained": 4,
+  "positive_compile_checks": 2,
+  "required_original_code_rejections": 4,
+  "checks": [
+    {
+      "name": "All actual runtime/editor registrations evaluate their flags",
+      "expected_compiler_success": true,
+      "exit_code": 0
+    },
+    {
+      "name": "Original invalid flag at admission registration 1 is rejected",
+      "expected_compiler_success": false,
+      "exit_code": 1
+    },
+    {
+      "name": "Original invalid flag at admission registration 2 is rejected",
+      "expected_compiler_success": false,
+      "exit_code": 1
+    },
+    {
+      "name": "Original invalid flag at admission registration 3 is rejected",
+      "expected_compiler_success": false,
+      "exit_code": 1
+    },
+    {
+      "name": "Original invalid flag at admission registration 4 is rejected",
+      "expected_compiler_success": false,
+      "exit_code": 1
+    },
+    {
+      "name": "Complete real admission test translation unit syntax",
+      "expected_compiler_success": true,
+      "exit_code": 0
+    }
+  ],
+  "inputs_changed_during_run": [],
+  "scope": "Actual native automation registration expressions and complete admission-test translation-unit syntax compiled with explicit Unreal API substitutes. No gameplay rerun, Unreal/UHT/UBT, Windows linking, cooking or native runtime execution."
+}

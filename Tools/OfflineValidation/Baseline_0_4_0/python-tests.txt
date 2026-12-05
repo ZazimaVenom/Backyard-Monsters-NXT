@@ -1,0 +1,9 @@
+test_preparation_is_deterministic_and_never_changes_any_asset (test_catapult_source.CatapultSourceTests.test_preparation_is_deterministic_and_never_changes_any_asset) ... skipped 'Complete original source needed for deterministic preparation'
+test_preparation_is_deterministic_and_does_not_generate_new_images (test_mission_art.MissionArtTests.test_preparation_is_deterministic_and_does_not_generate_new_images) ... skipped 'Original source tree needed for complete preparation'
+test_ui_evidence_reconstructs_from_original_binary (test_mission_art.MissionArtTests.test_ui_evidence_reconstructs_from_original_binary) ... skipped 'Original source tree needed for independent SWF reconstruction'
+test_deterministic_preparation_without_asset_mutation (test_monster_lab_source.MonsterLabSourceTests.test_deterministic_preparation_without_asset_mutation) ... skipped 'Full original tree required for complete preparation'
+test_actual_swf_and_actions_reconstruct_evidence (test_prepare_planner.PlannerSourceTests.test_actual_swf_and_actions_reconstruct_evidence) ... skipped 'Original source tree needed for independent reconstruction'
+test_preparation_is_deterministic_without_asset_writes (test_prepare_planner.PlannerSourceTests.test_preparation_is_deterministic_without_asset_writes) ... skipped 'Original source tree needed for complete preparation'
+test_complete_preparation_reproduces_committed_data_without_asset_writes (test_traps_source.TrapSourceTests.test_complete_preparation_reproduces_committed_data_without_asset_writes) ... skipped 'External original source is optional; retained-source tests always run'
+Ran 293 tests in 21.288s
+OK (skipped=7)

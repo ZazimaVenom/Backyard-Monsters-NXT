@@ -18,6 +18,7 @@ struct ABYMPlayerController {
  FString PendingProtectionOperation;
  bool bAuthenticated=true,bHostAdminOpen=false,bChampionNameOpen=false,Pending=false,Catapult=false,CancelStartsPending=false,TrapReady=true;
  FString LastSnapshot,PlacementMode,SelectedBuilding,StatusMessage,SelectedChampionId,SelectedChampionBattle,SelectedMonsterType=TEXT("C1");
+ TSharedPtr<FJsonObject> GetSnapshotObject() const { return ReadJson(LastSnapshot); }
  int32 SelectedBuildingType=118,SelectedMonsterCount=1;int Sends=0,Cancels=0;FString SentOperation,SentPayload;
  TSharedPtr<ABYMBoard>Board=MakeShared<ABYMBoard>();
  bool IsCommandPending()const{return Pending;}bool HasCatapultSelection()const{return Catapult;}
@@ -107,7 +108,7 @@ def run(cxx):
  helpers=''.join(member(s,x) for x in ('    TSharedPtr<FJsonObject> ReadJson(', '    FString WriteJson(', '    FString StringField(', '    TSharedPtr<FJsonObject> ObjectField(', '    bool CatapultFlag('))
  methods=''.join(member(s,x) for x in ('bool ABYMPlayerController::SelectChampionForDeployment(', 'bool ABYMPlayerController::IsChampionDeploymentSelected()', 'void ABYMPlayerController::ClearChampionDeploymentSelection()', 'void ABYMPlayerController::ReconcileChampionDeploymentSelection()', 'void ABYMPlayerController::HandleBoardClick('))
  checks={
-  'snapshot revokes stale selection':'ReconcileChampionDeploymentSelection();' in member(s,'void ABYMPlayerController::ApplySnapshotJson('),
+  'snapshot revokes stale selection':'ReconcileChampionDeploymentSelection();' in member(s,'void ABYMPlayerController::ApplySnapshotObject('),
   'successful deployment clears tool':'if(Operation==TEXT("championDeploy")&&bSuccess)ClearChampionDeploymentSelection();' in member(s,'void ABYMPlayerController::ClientCommandResult_Implementation('),
   'escape clears tool':'ClearChampionDeploymentSelection();' in member(s,'void ABYMPlayerController::CancelPlacement()'),
   'teardown clears tool and name modal':all('ClearChampionDeploymentSelection();' in member(s,x) and 'bChampionNameOpen = false;' in member(s,x) for x in ('void ABYMPlayerController::EndPlay(', 'void ABYMPlayerController::LeaveServer()')),

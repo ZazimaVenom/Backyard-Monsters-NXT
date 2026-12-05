@@ -173,6 +173,7 @@ struct FBYMUIArt
 {
     TStrongObjectPtr<UTexture2D> Texture;
     FSlateBrush Brush;
+    double RetryAfter = 0.;
     FBYMUIArt(UTexture2D* InTexture,const FVector2D& SourceSize):Texture(InTexture)
     {
         Brush=*BYMUI::WhiteBrush();
@@ -239,17 +240,25 @@ public:
                     PC->bPointerOverGameUI=true;
             }
         }
-        if(SeenSnapshot!=PC->SnapshotRevision)
+        const bool bSnapshotChanged=SeenSnapshot!=PC->SnapshotRevision;
+        if(bSnapshotChanged)
         {
             const double PreviousPicked=BYMUI::Number(Shop(),TEXT("mushroomsPicked"),-1);
             const double PreviousShiny=BYMUI::Number(Shop(),TEXT("mushroomShinyEarned"),-1);
-            SeenSnapshot=PC->SnapshotRevision;Snapshot=BYMUI::Parse(PC->LastSnapshot);
+            // The controller has already enriched this revision. All HUD consumers
+            // treat it as immutable, including the objects retained for quotes.
+            SeenSnapshot=PC->SnapshotRevision;Snapshot=PC->GetSnapshotObject();
             SampleTime=BYMUI::Number(Snapshot,TEXT("now"),FDateTime::UtcNow().ToUnixTimestamp());SampleClock=FPlatformTime::Seconds();
             const bool InfernoContext=UsingInfernoResources();
             if(bViewedInfernoContext!=InfernoContext){bViewedInfernoContext=InfernoContext;if(bGame)BuildGame();}
-            const FString MissionKey=MissionStructureKey();
-            if(MissionKey!=SeenMissionStructure)
-            {SeenMissionStructure=MissionKey;RefreshMissionDock();if(Popup==TEXT("Missions")||Popup==TEXT("MissionInfo"))bRefreshPopup=true;}
+            // The dock is collapsed for the whole battle. Evaluate the latest
+            // roster once it becomes visible again, not at combat frequency.
+            if(!Battle())
+            {
+                const FString MissionKey=MissionStructureKey();
+                if(MissionKey!=SeenMissionStructure)
+                {SeenMissionStructure=MissionKey;RefreshMissionDock();if(Popup==TEXT("Missions")||Popup==TEXT("MissionInfo"))bRefreshPopup=true;}
+            }
             if((Popup==TEXT("Missions")||Popup==TEXT("MissionInfo")||Popup==TEXT("MissionClaim"))&&!MissionUIVisible())ClosePopup();
             else if((Popup==TEXT("MissionInfo")||Popup==TEXT("MissionClaim"))&&(!Mission(SelectedMission)||BYMUI::Number(Mission(SelectedMission),TEXT("state"))==2))ClosePopup();
             const double Picked=BYMUI::Number(Shop(),TEXT("mushroomsPicked"),-1),Earned=BYMUI::Number(Shop(),TEXT("mushroomShinyEarned"),-1);
@@ -316,7 +325,8 @@ public:
         if(Popup==TEXT("ServerAdmin"))
         {
             SeenCommand=PC->CommandRevision;SelectedBuilding=PC->SelectedBuilding;
-            SeenStructure=StructuralKey();bWasAttacking=IsAttacking();
+            if(bSnapshotChanged)RefreshDeployment();
+            bWasAttacking=IsAttacking();
             if(bRefreshPopup){bRefreshPopup=false;RefreshPopup();}
             return;
         }
@@ -329,6 +339,7 @@ public:
         if(Popup==TEXT("Catapult")&&(!IsAttacking()||PC->IsCatapultTargeting()))ClosePopup();
         if(Popup.StartsWith(TEXT("Inferno"))&&Battle())ClosePopup();
         const bool Attacking=IsAttacking();
+        if(bSnapshotChanged&&Attacking&&bWasAttacking)RefreshDeployment();
         if(Attacking!=bWasAttacking)
         {
             bWasAttacking=Attacking;
@@ -430,8 +441,16 @@ public:
             if(!NewId.IsEmpty()&&ChampionActionAvailable(TEXT("rename"),NewId))
             {bNameNewChampionWhenReady=false;SelectedChampion=NewId;PrepareChampionAction(TEXT("rename"),NewId);}
         }
-        const FString Structure=StructuralKey();
-        if(Structure!=SeenStructure){SeenStructure=Structure;if(Popup!=TEXT("YardPlanner")&&Popup!=TEXT("ServerAdmin")&&Popup!=TEXT("ChampionConfirm")&&Popup!=TEXT("ChampionRename"))bRefreshPopup=true;RefreshDeployment();}
+        // Open dialogs can depend on building and roster identity. The normal
+        // camera and invasion views have no dialog to update. Edits to the
+        // local Bunker selection can change row membership between snapshots.
+        if(!Popup.IsEmpty()&&Popup!=TEXT("YardPlanner")&&Popup!=TEXT("ChampionConfirm")&&Popup!=TEXT("ChampionRename")
+            && (bSnapshotChanged||bRefreshPopup||Popup==TEXT("Bunker")||StructureSource.Pin()!=Snapshot))
+        {
+            StructureSource=Snapshot;
+            FString Structure=StructuralKey();
+            if(Structure!=SeenStructure){SeenStructure=MoveTemp(Structure);bRefreshPopup=true;}
+        }
         // Numeric values and enabled states use live attributes. Do not recreate
         // buttons on the two-second snapshot timer while a mouse click is in flight.
         if(bRefreshPopup){bRefreshPopup=false;RefreshPopup();}
@@ -488,6 +507,17 @@ private:
     bool bMapCentered=false;
     double NextMapRefresh=0;
     FString Popup,SelectedBuilding,SelectedHatchery,SeenStructure,InspectedMonster=TEXT("C1"),SelectedProduct=TEXT("BEW");
+    FString SeenDeployment;
+    TWeakPtr<FJsonObject> StructureSource;
+    mutable TWeakPtr<FJsonObject> WorkerSource;
+    mutable TArray<TSharedPtr<FJsonObject>> OrderedWorkers;
+    // Keep row text stable across Slate prepasses and paints. Never retain an
+    // old world snapshot or cache a clock, enabled state or player selection.
+    struct FSnapshotLabel
+    {
+        TWeakPtr<FJsonObject> Source;
+        FText Text;
+    };
     FString SpeedupBuilding,SpeedupCode=TEXT("SP1");
     bool bStoreOverdrivePage=false;
     TSharedPtr<FJsonObject> StorePurchaseQuote;
@@ -554,7 +584,10 @@ private:
     TSharedPtr<FJsonObject> Missions()const{return BYMUI::Object(Home(),TEXT("missions"));}
     TSharedPtr<FJsonObject> Mission(const FString& Id)const
     {
-        for(const auto& Value:BYMUI::Array(Missions(),TEXT("entries")))
+        const auto State=Missions();
+        const TArray<TSharedPtr<FJsonValue>>* Entries=nullptr;
+        if(!State||!State->TryGetArrayField(TEXT("entries"),Entries)||!Entries)return nullptr;
+        for(const auto& Value:*Entries)
             if(Value.IsValid()&&Value->Type==EJson::Object&&BYMUI::String(Value->AsObject(),TEXT("id"))==Id)return Value->AsObject();
         return nullptr;
     }
@@ -615,8 +648,12 @@ private:
     FString MissionStructureKey()const
     {
         FString Key=BYMUI::String(Missions(),TEXT("yardId"))+TEXT(":")+BYMUI::String(Missions(),TEXT("resourceDomain"));
-        for(const auto& Entry:MissionEntries())Key+=TEXT("|")+BYMUI::String(Entry,TEXT("id"))+TEXT(":")
-            +BYMUI::Count(BYMUI::Number(Entry,TEXT("state")))+TEXT(":")+BYMUI::Count(BYMUI::Number(Entry,TEXT("priority")));
+        for(const auto& Entry:MissionEntries())
+        {
+            Key+=TEXT("|");Key+=BYMUI::String(Entry,TEXT("id"));
+            Key+=TEXT(":");Key.AppendInt(static_cast<int32>(BYMUI::Number(Entry,TEXT("state"))));
+            Key+=TEXT(":");Key.AppendInt(static_cast<int32>(BYMUI::Number(Entry,TEXT("priority"))));
+        }
         return Key;
     }
     TSharedPtr<FJsonObject> Product(const FString& Code)const
@@ -656,15 +693,21 @@ private:
     }
     TSharedPtr<FJsonObject> WorkerAt(int32 Index)const
     {
-        TArray<TSharedPtr<FJsonObject>> Entries;
-        for(const auto& V:BYMUI::Array(BYMUI::Object(Home(),TEXT("workers")),TEXT("entries")))
-            if(V.IsValid()&&V->Type==EJson::Object)Entries.Add(V->AsObject());
-        Entries.Sort([](const TSharedPtr<FJsonObject>& A,const TSharedPtr<FJsonObject>& B)
+        const auto Workers=BYMUI::Object(Home(),TEXT("workers"));
+        if(!Workers)return nullptr;
+        if(WorkerSource.Pin()!=Workers)
         {
-            const bool ActiveA=BYMUI::String(A,TEXT("state"))!=TEXT("idle"),ActiveB=BYMUI::String(B,TEXT("state"))!=TEXT("idle");
-            return ActiveA!=ActiveB?ActiveA:BYMUI::String(A,TEXT("id"))<BYMUI::String(B,TEXT("id"));
-        });
-        return Entries.IsValidIndex(Index)?Entries[Index]:nullptr;
+            WorkerSource=Workers;
+            OrderedWorkers.Reset();
+            for(const auto& V:BYMUI::Array(Workers,TEXT("entries")))
+                if(V.IsValid()&&V->Type==EJson::Object)OrderedWorkers.Add(V->AsObject());
+            OrderedWorkers.Sort([](const TSharedPtr<FJsonObject>& A,const TSharedPtr<FJsonObject>& B)
+            {
+                const bool ActiveA=BYMUI::String(A,TEXT("state"))!=TEXT("idle"),ActiveB=BYMUI::String(B,TEXT("state"))!=TEXT("idle");
+                return ActiveA!=ActiveB?ActiveA:BYMUI::String(A,TEXT("id"))<BYMUI::String(B,TEXT("id"));
+            });
+        }
+        return OrderedWorkers.IsValidIndex(Index)?OrderedWorkers[Index]:nullptr;
     }
     TSharedPtr<FJsonObject> Hatchery(const FString& Id)const
     {
@@ -795,8 +838,19 @@ private:
     FString StructuralKey()const
     {
         FString Key=BYMUI::String(Yard(),TEXT("id"));
-        for(const auto& V:BYMUI::Array(Yard(),TEXT("buildings")))
-        {const auto B=V->AsObject();Key+=BYMUI::String(B,TEXT("id"))+TEXT(":")+BYMUI::Count(BYMUI::Number(B,TEXT("level")));}
+        const auto CurrentYard=Yard();
+        const TArray<TSharedPtr<FJsonValue>>* Buildings=nullptr;
+        if(CurrentYard&&CurrentYard->TryGetArrayField(TEXT("buildings"),Buildings)&&Buildings)
+        {
+            Key.Reserve(Key.Len()+Buildings->Num()*24);
+            for(const auto& V:*Buildings)
+            {
+                if(!V||V->Type!=EJson::Object)continue;
+                const auto B=V->AsObject();
+                Key+=TEXT("|b:");Key+=BYMUI::String(B,TEXT("id"));Key+=TEXT(":");
+                Key.AppendInt(static_cast<int32>(BYMUI::Number(B,TEXT("level"))));
+            }
+        }
         Key+=FString::FromInt(BYMUI::Array(BYMUI::Object(Snapshot,TEXT("catalog")),TEXT("buildings")).Num());
         // Rebuild only when the roster changes. Levels, prices, ready counts and
         // progression timers are live attributes, including the selected detail.
@@ -903,9 +957,14 @@ private:
     {
         TSharedPtr<FBYMUIArt>& Entry=Art.FindOrAdd(Relative);
         if(!Entry)Entry=MakeShared<FBYMUIArt>(nullptr,SourceImageSize(Relative));
-        if(!Entry->Texture.IsValid())
+        // A missing or still-importing image must not trigger synchronous
+        // package lookups on every paint. Keep a retry path for editor imports.
+        if(!Entry->Texture.IsValid()&&!Relative.IsEmpty()&&FPlatformTime::Seconds()>=Entry->RetryAfter)
+        {
             if(UTexture2D* Texture=LoadObject<UTexture2D>(nullptr,*ABYMBoard::AssetObjectPath(Relative)))
             {Entry->Texture.Reset(Texture);Entry->Brush.SetResourceObject(Texture);}
+            else Entry->RetryAfter=FPlatformTime::Seconds()+10.;
+        }
         // Never replace this allocation: Slate widgets retain its brush address.
         return &Entry->Brush;
     }
@@ -2027,8 +2086,17 @@ private:
                     .ColorAndOpacity(FLinearColor(.2f,.2f,.2f)).AutoWrapText(false)]];
         Row->AddSlot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(42,15.5f,4,0)
             [SNew(SBox).WidthOverride(296).HeightOverride(15).Clipping(EWidgetClipping::ClipToBounds)
-                [SNew(STextBlock).Text_Lambda([this,Id]()
-                    {const FString Value=MissionText(Id,TEXT("description"));return FText::FromString(Value.Len()>50?Value.Left(46)+TEXT("..."):Value);})
+                [SNew(STextBlock).Text_Lambda([this,Id,Label=MakeShared<FSnapshotLabel>()]()
+                    {
+                        if(!Snapshot)return FText::GetEmpty();
+                        if(Label->Source.Pin()!=Snapshot)
+                        {
+                            Label->Source=Snapshot;
+                            const FString Value=MissionText(Id,TEXT("description"));
+                            Label->Text=FText::FromString(Value.Len()>50?Value.Left(46)+TEXT("..."):Value);
+                        }
+                        return Label->Text;
+                    })
                     .Font(MissionRowFont()).ColorAndOpacity(FLinearColor(.2f,.2f,.2f)).AutoWrapText(false)]];
         Row->AddSlot().HAlign(HAlign_Left).VAlign(VAlign_Top)
             [SNew(SBox).WidthOverride(41).HeightOverride(32).Visibility_Lambda([this,Id]()
@@ -2338,7 +2406,7 @@ private:
                 [SAssignNew(PopupHost,SBox).Visibility(EVisibility::Collapsed)]
             +SOverlay::Slot()[SAssignNew(PlanetHost,SBox).Visibility(EVisibility::Collapsed)]];
         RecordLayoutProbe(TEXT("MissionDock"),MissionDockHost.ToSharedRef());
-        SeenStructure.Empty();SeenMissionStructure.Empty();RefreshDeployment();RefreshMissionDock();RefreshPopup();
+        SeenStructure.Empty();SeenMissionStructure.Empty();SeenDeployment.Empty();RefreshDeployment();RefreshMissionDock();RefreshPopup();
     }
     void RefreshPopup()
     {
@@ -4671,8 +4739,24 @@ private:
     void RefreshDeployment()
     {
         if(!DeploymentHost)return;
-        if(!IsAttacking()){DeploymentHost->SetContent(SNullWidget::NullWidget);DeploymentHost->SetVisibility(EVisibility::Collapsed);return;}
-        using namespace BYMUI;TSharedRef<SVerticalBox> Tray=SNew(SVerticalBox);
+        if(!IsAttacking()){SeenDeployment.Empty();DeploymentHost->SetContent(SNullWidget::NullWidget);DeploymentHost->SetVisibility(EVisibility::Collapsed);return;}
+        // Only these identities determine the tray's static controls. Damage
+        // to a building must not interrupt an active click or reset scrolling.
+        using namespace BYMUI;
+        const auto Roster=Array(Object(Snapshot,TEXT("catalog")),TEXT("monsters"));
+        const bool bInfernoArmy=UsingInfernoResources();
+        FString Key=bInfernoArmy?TEXT("inferno"):TEXT("surface");
+        if(!bInfernoArmy)
+        {
+            const auto Active=Object(Champions(),TEXT("active"));
+            Key+=TEXT("|");Key+=String(Active,TEXT("id"));Key+=TEXT("|");Key+=String(Active,TEXT("type"));
+            Key+=TEXT("|");Key+=FString::FromInt(static_cast<int32>(Number(Active,TEXT("level"))));
+        }
+        for(const auto& V:Roster)if(V&&V->Type==EJson::Object)
+        {Key+=TEXT("|");Key+=String(V->AsObject(),TEXT("id"));}
+        if(Key==SeenDeployment)return;
+        SeenDeployment=MoveTemp(Key);
+        TSharedRef<SVerticalBox> Tray=SNew(SVerticalBox);
         if(!UsingInfernoResources())
         {
             Tray->AddSlot().AutoHeight().Padding(0,0,0,8)[CatapultEntry()];
@@ -4683,8 +4767,9 @@ private:
         Tray->AddSlot().AutoHeight().Padding(0,4,0,7)[LiveText([this](){return Count(Number(Battle(),TEXT("flingerUsed")))+TEXT(" / ")+Count(Number(Battle(),TEXT("flingerCapacity")))+TEXT(" capacity");},11,Gold)];
         Tray->AddSlot().AutoHeight().Padding(0,0,0,8)[Text(TEXT("Choose a monster, then click a clear point along the yard edge."),10,White,false,190)];
         TSharedRef<SScrollBox> Scroll=SNew(SScrollBox);
-        for(const auto& V:Array(Object(Snapshot,TEXT("catalog")),TEXT("monsters")))
+        for(const auto& V:Roster)
         {
+            if(!V||V->Type!=EJson::Object)continue;
             const auto M=V->AsObject();const FString Id=String(M,TEXT("id")),Name=String(M,TEXT("name"));
             if(!DeploymentMonsterVisible(Id))continue;
             Scroll->AddSlot().Padding(0,0,0,5)
@@ -4693,7 +4778,16 @@ private:
                     .OnClicked_Lambda([this,Id,Name](){if(PC.IsValid()){PC->CancelPlacement();PC->SelectedMonsterType=Id;PC->SelectedMonsterCount=1;PC->PlacementMode=TEXT("deploy");PC->StatusMessage=(UsingInfernoResources()?TEXT("Deploy "):TEXT("Fling "))+Name+TEXT(": click the deployment band around the yard.");}return FReply::Handled();})
                     [SNew(SHorizontalBox)+SHorizontalBox::Slot().AutoWidth().Padding(0,0,6,0)[Image(String(M,TEXT("menuTexture"),String(M,TEXT("texture"))),42,40)]
                         +SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)
-                            [SNew(STextBlock).Text_Lambda([this,Id,Name](){return FText::FromString(Name+TEXT(" L")+Count(FMath::Max(1.,Number(MonsterStats(Id),TEXT("level"),1)))+TEXT("  x")+Count(Number(Object(Home(),TEXT("army")),*Id)));}).Font(ButtonFont(11)).ColorAndOpacity(White).AutoWrapText(false).WrapTextAt(110)]]];
+                            [SNew(STextBlock).Text_Lambda([this,Id,Name,Label=MakeShared<FSnapshotLabel>()]()
+                            {
+                                if(!Snapshot)return FText::GetEmpty();
+                                if(Label->Source.Pin()!=Snapshot)
+                                {
+                                    Label->Source=Snapshot;
+                                    Label->Text=FText::FromString(Name+TEXT(" L")+Count(FMath::Max(1.,Number(MonsterStats(Id),TEXT("level"),1)))+TEXT("  x")+Count(Number(Object(Home(),TEXT("army")),*Id)));
+                                }
+                                return Label->Text;
+                            }).Font(ButtonFont(11)).ColorAndOpacity(White).AutoWrapText(false).WrapTextAt(110)]]];
         }
         Tray->AddSlot().FillHeight(1)[Scroll];
         DeploymentHost->SetContent(Wood(Tray,FMargin(10)));DeploymentHost->SetVisibility(EVisibility::Visible);
@@ -5821,7 +5915,7 @@ public:
     {
         using namespace BYMUI;
         PC=Controller;bCaptureLayoutProbes=true;LayoutProbes.Reset();BoardInputBlockers.Reset();
-        Snapshot=Parse(Controller?Controller->LastSnapshot:FString());SampleTime=Number(Snapshot,TEXT("now"));SampleClock=FPlatformTime::Seconds();
+        Snapshot=Controller?Controller->GetSnapshotObject():nullptr;SampleTime=Number(Snapshot,TEXT("now"));SampleClock=FPlatformTime::Seconds();
         bGame=true;Popup=TEXT("Rivals");bBeginnerRivals=bBeginnerOnly;ReceiveRivalsPage(LadderJson);
         SeenSnapshot=Controller?Controller->SnapshotRevision:0;SeenLadder=Controller?Controller->LadderRevision:0;
         ChildSlot[SNew(SOverlay)+SOverlay::Slot().Padding(24)[SAssignNew(PopupHost,SBox)]];
@@ -5853,7 +5947,7 @@ public:
     {
         using namespace BYMUI;
         PC=Controller;bCaptureLayoutProbes=true;LayoutProbes.Reset();BoardInputBlockers.Reset();
-        Snapshot=Parse(Controller?Controller->LastSnapshot:FString());SampleTime=Number(Snapshot,TEXT("now"));SampleClock=FPlatformTime::Seconds();
+        Snapshot=Controller?Controller->GetSnapshotObject():nullptr;SampleTime=Number(Snapshot,TEXT("now"));SampleClock=FPlatformTime::Seconds();
         bGame=true;bWasAttacking=IsAttacking();InspectedCatapultItem=Item;Popup=TEXT("Catapult");
         SeenSnapshot=Controller?Controller->SnapshotRevision:0;SeenCommand=Controller?Controller->CommandRevision:0;
         if(Variant==TEXT("Building"))
@@ -5892,7 +5986,7 @@ public:
         {
             if(const auto View=Weak.Pin();View&&View->PC.IsValid())
             {
-                View->PC->ApplySnapshotForAutomation(JsonText);View->Snapshot=Parse(View->PC->LastSnapshot);
+                View->PC->ApplySnapshotForAutomation(JsonText);View->Snapshot=View->PC->GetSnapshotObject();
                 View->SampleTime=Number(View->Snapshot,TEXT("now"));View->SampleClock=FPlatformTime::Seconds();View->SeenSnapshot=View->PC->SnapshotRevision;
             }
         };
@@ -6060,7 +6154,7 @@ public:
     BYMUIAutomation::FFixture MakeProtectionFixture(ABYMPlayerController* Controller)
     {
         using namespace BYMUI;PC=Controller;bCaptureLayoutProbes=true;LayoutProbes.Reset();BoardInputBlockers.Reset();
-        Snapshot=Parse(Controller?Controller->LastSnapshot:FString());SampleTime=Number(Snapshot,TEXT("now"));SampleClock=FPlatformTime::Seconds();
+        Snapshot=Controller?Controller->GetSnapshotObject():nullptr;SampleTime=Number(Snapshot,TEXT("now"));SampleClock=FPlatformTime::Seconds();
         Popup=TEXT("ProtectionConfirm");bGame=true;bWasAttacking=IsAttacking();
         SeenSnapshot=Controller?Controller->SnapshotRevision:0;SeenCommand=Controller?Controller->CommandRevision:0;
         ChildSlot[SNew(SOverlay)+SOverlay::Slot().Padding(24)[SAssignNew(PopupHost,SBox)]];RefreshPopup();
@@ -6075,7 +6169,7 @@ public:
         Result.InvokeCancelAction=[Weak](){if(const auto View=Weak.Pin())View->ClosePopup();};
         Result.UpdateSnapshot=[Weak](const FString& JsonText)
         {if(const auto View=Weak.Pin();View&&View->PC.IsValid())
-            {View->PC->ApplySnapshotForAutomation(JsonText);View->Snapshot=Parse(View->PC->LastSnapshot);View->SampleTime=Number(View->Snapshot,TEXT("now"));View->SampleClock=FPlatformTime::Seconds();}};
+            {View->PC->ApplySnapshotForAutomation(JsonText);View->Snapshot=View->PC->GetSnapshotObject();View->SampleTime=Number(View->Snapshot,TEXT("now"));View->SampleClock=FPlatformTime::Seconds();}};
         bCaptureLayoutProbes=false;return Result;
     }
 
@@ -6195,7 +6289,7 @@ public:
     {
         using namespace BYMUI;
         PC=Controller;bCaptureLayoutProbes=true;LayoutProbes.Reset();BoardInputBlockers.Reset();
-        Snapshot=Parse(Controller?Controller->LastSnapshot:FString());Blueprint=118;BuildGroup=3;
+        Snapshot=Controller?Controller->GetSnapshotObject():nullptr;Blueprint=118;BuildGroup=3;
         SampleTime=Number(Snapshot,TEXT("now"));SampleClock=FPlatformTime::Seconds();
         bGame=true;SeenSnapshot=Controller?Controller->SnapshotRevision:0;SeenCommand=Controller?Controller->CommandRevision:0;
         if(bPlaced)for(const auto& Value:Array(Yard(),TEXT("buildings")))
@@ -6227,7 +6321,7 @@ public:
         {
             if(const auto View=Weak.Pin())if(View->PC.IsValid())
             {
-                View->PC->ApplySnapshotForAutomation(JsonText);View->Snapshot=Parse(View->PC->LastSnapshot);
+                View->PC->ApplySnapshotForAutomation(JsonText);View->Snapshot=View->PC->GetSnapshotObject();
                 View->SampleTime=Number(View->Snapshot,TEXT("now"));View->SampleClock=FPlatformTime::Seconds();View->SeenSnapshot=View->PC->SnapshotRevision;
             }
         };
@@ -6265,7 +6359,7 @@ public:
     {
         using namespace BYMUI;
         PC=Controller;bCaptureLayoutProbes=true;LayoutProbes.Reset();BoardInputBlockers.Reset();
-        Snapshot=Parse(Controller?Controller->LastSnapshot:FString());Blueprint=Type;BuildGroup=3;
+        Snapshot=Controller?Controller->GetSnapshotObject():nullptr;Blueprint=Type;BuildGroup=3;
         SampleTime=Number(Snapshot,TEXT("now"));SampleClock=FPlatformTime::Seconds();
         bGame=true;SeenSnapshot=Controller?Controller->SnapshotRevision:0;SeenCommand=Controller?Controller->CommandRevision:0;
         if(bPlaced)for(const auto& Value:Array(Yard(),TEXT("buildings")))
@@ -6297,7 +6391,7 @@ public:
         {
             if(const auto View=Weak.Pin())if(View->PC.IsValid())
             {
-                View->PC->ApplySnapshotForAutomation(JsonText);View->Snapshot=Parse(View->PC->LastSnapshot);
+                View->PC->ApplySnapshotForAutomation(JsonText);View->Snapshot=View->PC->GetSnapshotObject();
                 View->SampleTime=Number(View->Snapshot,TEXT("now"));View->SampleClock=FPlatformTime::Seconds();View->SeenSnapshot=View->PC->SnapshotRevision;
             }
         };

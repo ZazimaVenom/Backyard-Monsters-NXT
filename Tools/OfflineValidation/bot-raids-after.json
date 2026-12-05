@@ -1,0 +1,191 @@
+{
+  "seconds": 2700,
+  "rivals": 5000,
+  "town_hall": 3,
+  "frames": 162000,
+  "ticks": 25380,
+  "combat_ticks": 25200,
+  "first_raid_s": 180,
+  "first_player_defense_s": 180,
+  "player_defenses": 1,
+  "first_wave_troops": 12,
+  "player_results": 1,
+  "player_final_rp": 75,
+  "peak_active": 3,
+  "final_active": 3,
+  "settled_raids": 94,
+  "settled_or_active_raids": 97,
+  "bots_with_changed_rp": 173,
+  "bots_with_positive_rp": 87,
+  "simulation_frame_cpu_max_ms": 58.093,
+  "simulation_cpu_frames_over_16_67_ms": 17,
+  "simulation_frame_p95_ms": 0.560217,
+  "simulation_frame_max_ms": 64.1677,
+  "simulation_frames_over_16_67_ms": 18,
+  "tick_p95_ms": 0.868703,
+  "tick_max_ms": 64.1677,
+  "peak_cpu_sample": {
+    "frame": 155052,
+    "seconds": 2584.2,
+    "total_ms": 58.093,
+    "tick_ms": 51.741,
+    "pump_ms": 6.352
+  },
+  "cpu_samples_over_10_ms": [
+    {
+      "frame": 14173,
+      "seconds": 236.217,
+      "total_ms": 19.594,
+      "tick_ms": 0,
+      "pump_ms": 19.594
+    },
+    {
+      "frame": 14175,
+      "seconds": 236.25,
+      "total_ms": 19.638,
+      "tick_ms": 0,
+      "pump_ms": 19.638
+    },
+    {
+      "frame": 14178,
+      "seconds": 236.3,
+      "total_ms": 13.104,
+      "tick_ms": 12.763,
+      "pump_ms": 0.341
+    },
+    {
+      "frame": 25626,
+      "seconds": 427.1,
+      "total_ms": 30.779,
+      "tick_ms": 23.493,
+      "pump_ms": 7.286
+    },
+    {
+      "frame": 39288,
+      "seconds": 654.8,
+      "total_ms": 19.677,
+      "tick_ms": 19.343,
+      "pump_ms": 0.334
+    },
+    {
+      "frame": 39294,
+      "seconds": 654.9,
+      "total_ms": 12.811,
+      "tick_ms": 12.81,
+      "pump_ms": 0.001
+    },
+    {
+      "frame": 39360,
+      "seconds": 656,
+      "total_ms": 42.615,
+      "tick_ms": 18.054,
+      "pump_ms": 24.561
+    },
+    {
+      "frame": 71946,
+      "seconds": 1199.1,
+      "total_ms": 29.247,
+      "tick_ms": 22.543,
+      "pump_ms": 6.704
+    },
+    {
+      "frame": 71949,
+      "seconds": 1199.15,
+      "total_ms": 18.851,
+      "tick_ms": 0.001,
+      "pump_ms": 18.85
+    },
+    {
+      "frame": 71952,
+      "seconds": 1199.2,
+      "total_ms": 12.848,
+      "tick_ms": 12.476,
+      "pump_ms": 0.372
+    },
+    {
+      "frame": 89334,
+      "seconds": 1488.9,
+      "total_ms": 31.292,
+      "tick_ms": 31.124,
+      "pump_ms": 0.168
+    },
+    {
+      "frame": 89340,
+      "seconds": 1489,
+      "total_ms": 20.043,
+      "tick_ms": 16.737,
+      "pump_ms": 3.306
+    },
+    {
+      "frame": 107280,
+      "seconds": 1788,
+      "total_ms": 15.559,
+      "tick_ms": 1.201,
+      "pump_ms": 14.358
+    },
+    {
+      "frame": 107286,
+      "seconds": 1788.1,
+      "total_ms": 17.1,
+      "tick_ms": 15.826,
+      "pump_ms": 1.274
+    },
+    {
+      "frame": 118876,
+      "seconds": 1981.27,
+      "total_ms": 18.225,
+      "tick_ms": 0.001,
+      "pump_ms": 18.224
+    },
+    {
+      "frame": 118878,
+      "seconds": 1981.3,
+      "total_ms": 40.553,
+      "tick_ms": 35.568,
+      "pump_ms": 4.985
+    },
+    {
+      "frame": 155046,
+      "seconds": 2584.1,
+      "total_ms": 50.362,
+      "tick_ms": 43.007,
+      "pump_ms": 7.355
+    },
+    {
+      "frame": 155047,
+      "seconds": 2584.12,
+      "total_ms": 19.689,
+      "tick_ms": 0,
+      "pump_ms": 19.689
+    },
+    {
+      "frame": 155052,
+      "seconds": 2584.2,
+      "total_ms": 58.093,
+      "tick_ms": 51.741,
+      "pump_ms": 6.352
+    },
+    {
+      "frame": 155058,
+      "seconds": 2584.3,
+      "total_ms": 11.396,
+      "tick_ms": 8.79,
+      "pump_ms": 2.606
+    },
+    {
+      "frame": 155070,
+      "seconds": 2584.5,
+      "total_ms": 20.104,
+      "tick_ms": 19.944,
+      "pump_ms": 0.16
+    },
+    {
+      "frame": 155076,
+      "seconds": 2584.6,
+      "total_ms": 27.119,
+      "tick_ms": 27.117,
+      "pump_ms": 0.002
+    }
+  ],
+  "foreground_rival_pump": true
+}

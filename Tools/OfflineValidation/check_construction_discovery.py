@@ -14,6 +14,7 @@ import re
 import subprocess
 import tempfile
 from run import PRODUCTION
+from check_admin_controller import member as extract_member
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT / 'Plugins/BackyardMMO/Source/BackyardMMO'
@@ -42,15 +43,19 @@ def controller_fields():
     additional = re.findall(r'    TSharedPtr<FJsonObject> Local(?:ChaosRules, LocalChaosArt|InfernoArt|CarnageArt);', header)
     if len(additional) != 3:
         raise RuntimeError('The production Chaos/Inferno/Carnage metadata-cache declarations changed')
-    return block.group(0) + '\n' + champions.group(0) + '\n' + '\n'.join(additional)
+    enrich = re.search(r'    void EnrichSnapshotObject\([^;]+;', header)
+    if not enrich:
+        raise RuntimeError('Missing native object enrichment declaration')
+    return enrich.group(0) + '\n' + block.group(0) + '\n' + champions.group(0) + '\n' + '\n'.join(additional)
 
 def production_parts():
     controller, hud = CONTROLLER.read_text(), HUD.read_text()
-    # The method is last in this file. Fail if its placement changes rather than
-    # silently extracting a hand-maintained equivalent of the production logic.
-    enrichment = controller[controller.index('FString ABYMPlayerController::EnrichSnapshotLocally('):].strip()
-    if enrichment.count('ABYMPlayerController::') != 1:
-        raise RuntimeError('Update enrichment extraction boundary for the changed controller source')
+    # Use the same object enrichment as the local host and remote receiver.
+    # Discovery fixtures still exercise the string boundary used by automation.
+    enrichment = ''.join(extract_member(controller, signature) for signature in (
+        'FString ABYMPlayerController::EnrichSnapshotLocally(',
+        'void ABYMPlayerController::EnrichSnapshotObject(',
+    ))
     helpers = controller[controller.index('    TSharedPtr<FJsonObject> ReadJson('):controller.index('    void Wipe(')]
     ui_helpers = hud[hud.index('    TSharedPtr<FJsonObject> Parse('):hud.index('    FString Count(')]
     construction = hud[hud.index('    TSharedRef<SWidget> Construction()'):hud.index('    TSharedRef<SWidget> BlueprintDialog()')]

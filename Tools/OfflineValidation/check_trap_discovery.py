@@ -80,6 +80,7 @@ class ABYMPlayerController {
 __LOCAL_FIELDS__
 public:
  FString StatusMessage,LastSnapshot,PlacementMode,SelectedBuilding,SelectedMonsterType=TEXT("C1"),SentOperation,SentPayload;
+ TSharedPtr<FJsonObject> GetSnapshotObject() const { return ReadJson(LastSnapshot); }
  int32 SelectedBuildingType=0,SelectedMonsterCount=1,Sent=0,CommandRevision=0;
  FString PendingProtectionOperation,PendingProtectionPayload,PendingProtectionSelf,PendingProtectionYard,PendingProtectionBattle;
  double PendingProtectionUntil=0,CatapultSnapshotTime=0,CatapultSnapshotClock=0;

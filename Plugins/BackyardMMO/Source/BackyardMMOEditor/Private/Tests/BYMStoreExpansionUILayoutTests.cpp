@@ -259,7 +259,7 @@ namespace BYMStoreExpansionUI
         Controller->SendCommand(TEXT("invade"),TEXT("{\"target\":\"rival\"}"));
         const auto Cancel=BYMUIAutomation::BuildProtectionFixture(Controller);Cancel.InvokeCancelAction();
         TestTrue(TEXT("Closing the warning clears pending action without transport"),Sent.IsEmpty()&&Controller->PendingProtectionOperation.IsEmpty());
-        TestEqual(TEXT("Local cancellation leaves authoritative shield intact"),Num(Child(Decode(Controller->LastSnapshot),TEXT("home")),TEXT("shieldUntil")),3700.);
+        TestEqual(TEXT("Local cancellation leaves authoritative shield intact"),Num(Child(Decode(Controller->SnapshotJsonForAutomation()),TEXT("home")),TEXT("shieldUntil")),3700.);
         return true;
     }
 

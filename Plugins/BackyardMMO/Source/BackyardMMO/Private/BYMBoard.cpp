@@ -261,6 +261,11 @@ void ABYMBoard::PutSprite(const FString& Key,const FString& Texture,const FVecto
         Entry.InterpolationStart=Entry.BasePosition;
         Entry.InterpolationElapsed=0.f;
         Entry.InterpolationDuration=SnapshotInterval;
+        // Keep the gait through the final display frame and a small amount
+        // of packet jitter. Never extrapolate past the received position.
+        if(bSmooth&&Entry.bInitialized&&(Location-Entry.BasePosition).Size2D()>1.)
+            Entry.WalkPoseUntil=AnimationClock+SnapshotInterval+.05f;
+        else Entry.WalkPoseUntil=-1.f;
     }
     Entry.Target=Location;
     Entry.bMoving=bSmooth;
@@ -270,11 +275,20 @@ void ABYMBoard::PutSprite(const FString& Key,const FString& Texture,const FVecto
         Entry.InterpolationStart=Location;
         Mesh->SetRelativeLocation(Location);
     }
+    if(!Entry.bInitialized||Entry.LastPlaneSize.X!=Size.X||Entry.LastPlaneSize.Y!=Size.Y)
+    {
+        Entry.LastPlaneSize=Size;
+        Mesh->SetRelativeScale3D(FVector(Size.X/100.f,Size.Y/100.f,1));
+    }
     Entry.bInitialized=true;
-    Mesh->SetRelativeScale3D(FVector(Size.X/100.f,Size.Y/100.f,1));
-    // All sprites are flat planes. Sort by their source-derived ground depth,
-    // not radial camera distance, so overlapping alpha artwork remains stable.
-    Mesh->SetTranslucentSortPriority(SpriteSortPriority(Location.Z));
+    // Use the displayed depth for travelling sprites. Setting the final
+    // priority here and the interpolated one in Tick churned the render state.
+    const int32 DepthOrder=SpriteSortPriority(Entry.BasePosition.Z);
+    if(Entry.LastSortPriority!=DepthOrder)
+    {
+        Entry.LastSortPriority=DepthOrder;
+        Mesh->SetTranslucentSortPriority(DepthOrder);
+    }
     if(Entry.Material.IsValid()) Entry.Material->SetVectorParameterValue(TEXT("SpriteTint"),Tint);
 }
 
@@ -735,6 +749,8 @@ bool ABYMBoard::TryConfigureAtlas(FBYMSpriteVisual& Visual,TSharedPtr<FJsonObjec
         Visual.Material->SetVectorParameterValue(TEXT("UVOffset"),FLinearColor(0,0,0,0));
     }
     Visual.Atlas=Data;
+    Visual.AtlasMode=String(Data,TEXT("mode"));
+    Visual.LastAtlasFrame=INDEX_NONE;
     if(!bKeepRelationshipClock)Visual.ActivityClock=BYMBuildingAnimation::FClock();
     Visual.FillDisplayTick=-1;
     Visual.DisplayedFillFrame=0;
@@ -804,12 +820,22 @@ void ABYMBoard::UpdateSpriteFrame(FBYMSpriteVisual& Visual,bool bTravelling)
     if(!Visual.Material.IsValid()||Visual.bCatapultFrame||Visual.bExplicitFrame)return;
     if(!Visual.bAtlasReady&&Visual.PendingAtlas.IsValid())TryConfigureAtlas(Visual,Visual.PendingAtlas);
     if(!Visual.bAtlasReady||!Visual.Atlas.IsValid())return;
-    const FString AtlasMode=String(Visual.Atlas,TEXT("mode"));
+    // An atlas often advances at 12 Hz while the board ticks at 60 Hz.
+    // Preserve its source clock and submit a new material value only on a
+    // real frame change. TryConfigureAtlas invalidates this cache on swaps.
+    const auto ShowFrame=[&Visual](int32 FrameColumn,int32 FrameRow)
+    {
+        const int32 FrameId=FrameRow*Visual.Columns+FrameColumn;
+        if(Visual.LastAtlasFrame==FrameId)return;
+        Visual.LastAtlasFrame=FrameId;
+        const FVector2D Offset=BYMSpriteAtlas::FrameOffset(Visual.AtlasLayout,FrameColumn,FrameRow);
+        Visual.Material->SetVectorParameterValue(TEXT("UVOffset"),FLinearColor(Offset.X,Offset.Y,0,0));
+    };
+    const FString& AtlasMode=Visual.AtlasMode;
     if(AtlasMode==TEXT("juicer"))
     {
         const int32 Frame=FMath::Clamp(Visual.JuicerFrame,0,Visual.Frames-1);
-        const FVector2D Offset=BYMSpriteAtlas::FrameOffset(Visual.AtlasLayout,Frame%Visual.Columns,Frame/Visual.Columns);
-        Visual.Material->SetVectorParameterValue(TEXT("UVOffset"),FLinearColor(Offset.X,Offset.Y,0,0));
+        ShowFrame(Frame%Visual.Columns,Frame/Visual.Columns);
         return;
     }
     if(AtlasMode==TEXT("bunker_door"))
@@ -817,8 +843,7 @@ void ABYMBoard::UpdateSpriteFrame(FBYMSpriteVisual& Visual,bool bTravelling)
         const double Phase=BYMBuildingAnimation::BunkerDoorPhase(Visual.BunkerDoorPhase,
             FMath::Max(0.,BunkerClock-Visual.BunkerDoorClock),Visual.bBunkerDoorOpening,Visual.bBunkerDoorMoving);
         const int32 Frame=BYMBuildingAnimation::BunkerDoorFrame(Phase,Visual.Frames);
-        const FVector2D Offset=BYMSpriteAtlas::FrameOffset(Visual.AtlasLayout,Frame%Visual.Columns,Frame/Visual.Columns);
-        Visual.Material->SetVectorParameterValue(TEXT("UVOffset"),FLinearColor(Offset.X,Offset.Y,0,0));
+        ShowFrame(Frame%Visual.Columns,Frame/Visual.Columns);
         return;
     }
     if(AtlasMode==TEXT("activity")||AtlasMode==TEXT("resource_fill"))
@@ -853,8 +878,7 @@ void ABYMBoard::UpdateSpriteFrame(FBYMSpriteVisual& Visual,bool bTravelling)
             Frame=Visual.DisplayedFillFrame;
         }
         Frame=FMath::Clamp(Frame,0,Visual.Frames-1);
-        const FVector2D Offset=BYMSpriteAtlas::FrameOffset(Visual.AtlasLayout,Frame%Visual.Columns,Frame/Visual.Columns);
-        Visual.Material->SetVectorParameterValue(TEXT("UVOffset"),FLinearColor(Offset.X,Offset.Y,0,0));
+        ShowFrame(Frame%Visual.Columns,Frame/Visual.Columns);
         return;
     }
     if(Visual.bMonster)
@@ -877,8 +901,10 @@ void ABYMBoard::UpdateSpriteFrame(FBYMSpriteVisual& Visual,bool bTravelling)
     if(Visual.DeathStartedAt>=0)State=TEXT("death");
     else if(Visual.bMonster&&!Visual.bAmbient)
     {
-        // Finish the bounded interpolation before switching to the attack pose.
-        // Stale 'moving' snapshots must not leave a stopped sprite walking forever.
+        // PutMonsterSprite also samples immediately upon packet receipt,
+        // before Tick computes travel. Do not reset the walk strip to idle on
+        // each such sample. A stopped or stale unit still exits walk promptly.
+        if(Visual.bMoving&&State==TEXT("walk")&&AnimationClock<Visual.WalkPoseUntil)bTravelling=true;
         State=BYMLabPresentation::MonsterPose(State,Visual.bLabCloaked,bTravelling);
     }
     SetAnimation(Visual,State);
@@ -902,13 +928,12 @@ void ABYMBoard::UpdateSpriteFrame(FBYMSpriteVisual& Visual,bool bTravelling)
     }
     else
     {
-        const int32 Frame=String(Visual.Atlas,TEXT("mode"))==TEXT("directional")
+        const int32 Frame=AtlasMode==TEXT("directional")
             ?FMath::Clamp(Visual.Facing,0,Visual.Columns*Visual.Rows-1)
             :(Count>0?Visual.AnimationFrames[Index]:0);
         Column=Frame%Visual.Columns;Row=Frame/Visual.Columns;
     }
-    const FVector2D Offset=BYMSpriteAtlas::FrameOffset(Visual.AtlasLayout,Column,Row);
-    Visual.Material->SetVectorParameterValue(TEXT("UVOffset"),FLinearColor(Offset.X,Offset.Y,0,0));
+    ShowFrame(Column,Row);
 }
 
 void ABYMBoard::PutMonsterSprite(const FString& Key,const FString& Type,const FVector2D& Position,
@@ -1516,7 +1541,18 @@ void ABYMBoard::PresentChampionAuras()
     // Gather first: PutSprite may grow the map and invalidate its iterators.
     TArray<FString> Parents;
     for(const auto& Pair:Sprites)
-        if(Pair.Key.StartsWith(TEXT("m_"))||Pair.Key.StartsWith(TEXT("d_"))||Pair.Key.StartsWith(TEXT("r_"))||Pair.Key.StartsWith(TEXT("champion_resident_")))Parents.Add(Pair.Key);
+    {
+        // Keep recipients requiring cleanup, too. Most units have no glow.
+        // Previously every unbuffed unit built and released eight nonexistent
+        // child keys on every frame, plus a shadow lookup for each child.
+        const auto& V=Pair.Value;
+        if(!V.bMonster)continue;
+        const bool bResident=Pair.Key.StartsWith(TEXT("r_"))||Pair.Key.StartsWith(TEXT("champion_resident_"));
+        if(!bResident&&!Pair.Key.StartsWith(TEXT("m_"))&&!Pair.Key.StartsWith(TEXT("d_")))continue;
+        if(V.bHasAuraSamples||V.bChampionAura||(bResident?(!bHasBattle&&YardStoreCombatMask!=0):V.StoreCombatMask!=0))
+            Parents.Add(Pair.Key);
+    }
+    if(Parents.IsEmpty())return;
     // A 200-unit default invasion must not allocate 1600 extra meshes. Keep
     // at most eight stable recipient identities (64 simple sample quads).
     // This is solely a local renderer budget; every server buff still applies.
@@ -1531,11 +1567,13 @@ void ABYMBoard::PresentChampionAuras()
     int32 VisibleRecipients=0;
     for(const FString& Key:Parents)
     {
-        const auto* Parent=Sprites.Find(Key);
+        auto* Parent=Sprites.Find(Key);
         const bool Resident=Key.StartsWith(TEXT("r_"))||Key.StartsWith(TEXT("champion_resident_"));
         const uint8 StoreMask=Resident?(bHasBattle?0:YardStoreCombatMask):(Parent?Parent->StoreCombatMask:0);
         const bool bVisible=VisibleRecipients<8&&Parent&&(Parent->bChampionAura||StoreMask!=0)&&Parent->bAtlasReady&&Parent->Mesh.IsValid()
             &&Parent->Mesh->IsVisible()&&Parent->DeathStartedAt<0.f;
+        if(!Parent||(!bVisible&&!Parent->bHasAuraSamples))continue;
+        Parent->bHasAuraSamples=bVisible;
         if(bVisible)++VisibleRecipients;
         const FString Texture=Parent?Parent->TexturePath:FString();
         const auto Atlas=Parent?Parent->Atlas:nullptr;
@@ -2035,6 +2073,7 @@ void ABYMBoard::SpawnJuicerGiblets(const FString& BuildingId,int32 Count,int64 S
 void ABYMBoard::UpdateMushrooms(const TSharedPtr<FJsonObject>& Yard,double ServerTime)
 {
     (void)ServerTime;
+    bHasPickingMushroom=false;
     const auto Economy=Object(Yard,TEXT("economy"));const TArray<TSharedPtr<FJsonValue>>* Entries=nullptr;
     TSet<FString> Seen;
     if(Economy.IsValid()&&Economy->TryGetArrayField(TEXT("mushrooms"),Entries))
@@ -2044,6 +2083,7 @@ void ABYMBoard::UpdateMushrooms(const TSharedPtr<FJsonObject>& Yard,double Serve
             if(!Value.IsValid()||Value->Type!=EJson::Object)continue;
             const auto M=Value->AsObject();const FString Id=String(M,TEXT("id"));if(Id.IsEmpty())continue;
             Seen.Add(Id);Mushrooms.Add(Id,M);
+            bHasPickingMushroom|=Boolean(M,TEXT("picking"));
         }
     TArray<FString> Keys;Mushrooms.GetKeys(Keys);
     for(const FString& Id:Keys)if(!Seen.Contains(Id))
@@ -2083,12 +2123,12 @@ void ABYMBoard::PresentMushrooms()
     }
 }
 
-void ABYMBoard::ApplySnapshot(const FString& Json)
+void ABYMBoard::ApplySnapshot(const TSharedPtr<FJsonObject>& Root)
 {
-    TSharedPtr<FJsonObject> Root;
-    if(!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Root)||!Root.IsValid()) return;
+    if(!Root.IsValid())return;
     TSharedPtr<FJsonObject> Yard=Object(Root,TEXT("yard")); if(!Yard.IsValid()) return;
     const bool bNewInferno=Boolean(Yard,TEXT("inferno"));
+    const bool bSameRealm=bInfernoYard==bNewInferno;
     if(bInfernoYard!=bNewInferno){bInfernoYard=bNewInferno;bGroundCreated=false;MakeGround();}
     const auto Rules=Object(Root,TEXT("rules"));
     const int32 BaseCells=FMath::Clamp(static_cast<int32>(Number(Rules,TEXT("baseYardCells"),ProjectionBaseCells)),40,100);
@@ -2099,7 +2139,9 @@ void ABYMBoard::ApplySnapshot(const FString& Json)
     const int32 Height=FMath::Clamp(static_cast<int32>(Number(BoundsData,TEXT("height"),BaseCells)),3,256);
     const FIntRect NewBounds(MinX,MinY,MinX+Width,MinY+Height);
     const float NewUnits=FMath::Clamp(static_cast<float>(Number(Rules,TEXT("cellSize"),CellUnits)),20.f,1000.f);
-    if(NewBounds.Min!=YardBounds.Min||NewBounds.Max!=YardBounds.Max||BaseCells!=ProjectionBaseCells||!FMath::IsNearlyEqual(NewUnits,CellUnits))
+    const bool bProjectionChanged=NewBounds.Min!=YardBounds.Min||NewBounds.Max!=YardBounds.Max
+        ||BaseCells!=ProjectionBaseCells||!FMath::IsNearlyEqual(NewUnits,CellUnits);
+    if(bProjectionChanged)
     {YardBounds=NewBounds;GridCells=FMath::Max(Width,Height);ProjectionBaseCells=BaseCells;CellUnits=NewUnits;bGroundCreated=false;MakeGround();}
     if(TSharedPtr<FJsonObject> Catalog=Object(Root,TEXT("catalog")))
     {
@@ -2121,15 +2163,22 @@ void ABYMBoard::ApplySnapshot(const FString& Json)
         Residents.Empty();Workers.Empty();JuicerJourneys.Empty();JuicerActivities.Empty();JuicerServerTime=0.;Mushrooms.Empty();ResidentLayout.Empty();ClearCombatEffects();CurrentBattle.Empty();LastBattleServerTime=0.;
         CurrentYard=YardId;
     }
-    LastYard=Yard;
-    // Source GLOBAL.mode distinguishes own build from visiting/attacking.
-    Yard->SetBoolField(TEXT("championCageOpen"),String(Root,TEXT("selfId"))!=YardId
+    // The display-only cage state must not leak into the shared controller
+    // snapshot. Copy just the yard's field table and share nested data.
+    LastYard=MakeShared<FJsonObject>();
+    LastYard->Values=Yard->Values;
+    LastYard->SetBoolField(TEXT("championCageOpen"),String(Root,TEXT("selfId"))!=YardId
         ||Object(Root,TEXT("battle")).IsValid());
-    Buildings.Empty();
+    // Keep the last public records just for this reconciliation. The new
+    // dictionary is authoritative even when static artwork is unchanged.
+    auto PreviousBuildings=MoveTemp(Buildings);
+    Buildings.Reset();
     TSet<FString> Seen;
     const TArray<TSharedPtr<FJsonValue>>* Items=nullptr;
     if(Yard->TryGetArrayField(TEXT("buildings"),Items))
     {
+        Buildings.Reserve(Items->Num());
+        Seen.Reserve(Items->Num());
         for(const auto& V:*Items)
         {
             if(!V.IsValid()||V->Type!=EJson::Object) continue;
@@ -2138,6 +2187,30 @@ void ABYMBoard::ApplySnapshot(const FString& Json)
             // including owner-to-visitor transitions in the same displayed yard.
             if(!CanPresentBuilding(B,String(Root,TEXT("selfId")),YardId,Yard))continue;
             const FString Key=TEXT("b_")+Id; Seen.Add(Key); Buildings.Add(Id,B);
+            // Dense bases can have hundreds of static blocks. A new combat
+            // snapshot need not rebuild each plane or reload its art metadata.
+            // Animated and layered buildings still run their full presenters.
+            const int32 Type=static_cast<int32>(Number(B,TEXT("type")));
+            if((Type==17||Type==18)&&bSameRealm&&!bProjectionChanged)
+            {
+                const auto* Existing=Sprites.Find(Key);
+                const auto Previous=PreviousBuildings.FindRef(Id);
+                if(Previous&&Previous!=B&&Existing&&Existing->bAtlasReady&&!Existing->Atlas
+                    &&Existing->Mesh.IsValid()&&Existing->Mesh->IsVisible()
+                    &&Number(Previous,TEXT("type"))==Type
+                    &&Number(Previous,TEXT("x"))==Number(B,TEXT("x"))
+                    &&Number(Previous,TEXT("y"))==Number(B,TEXT("y"))
+                    &&Number(Previous,TEXT("size"),-1)==Number(B,TEXT("size"),-1)
+                    &&Number(Previous,TEXT("level"),1)==Number(B,TEXT("level"),1)
+                    &&Number(Previous,TEXT("hp"),1)==Number(B,TEXT("hp"),1)
+                    &&Number(Previous,TEXT("maxHp"),-1)==Number(B,TEXT("maxHp"),-1)
+                    &&String(Previous,TEXT("texture"))==String(B,TEXT("texture")))
+                {
+                    const UTexture2D* Bound=TextureCache.FindRef(Existing->TexturePath).Get();
+                    if(Bound&&Existing->LastPlaneSize.X==Bound->GetSizeX()*(CellUnits/20.f)
+                        &&Existing->LastPlaneSize.Y==Bound->GetSizeY()*(CellUnits/20.f))continue;
+                }
+            }
             // Original normal/damaged/destroyed composites already define their
             // colors. Avoid an invented blue construction or red damage tint.
             PutBuildingSprite(Key,B,FLinearColor::White);
@@ -2266,6 +2339,12 @@ void ABYMBoard::ApplySnapshot(const FString& Json)
         }
         else ReleaseSprite(Key);
     }
+}
+
+void ABYMBoard::ApplySnapshot(const FString& Json)
+{
+    TSharedPtr<FJsonObject> Root;
+    if(FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),Root))ApplySnapshot(Root);
 }
 
 void ABYMBoard::ApplyBattleMonsters(const TSharedPtr<FJsonObject>& Battle,const TCHAR* Field,
@@ -2981,7 +3060,9 @@ void ABYMBoard::Tick(float DeltaSeconds)
     PresentJuicers();
     PresentChampionLifecycle();
     PresentChampionResident(DeltaSeconds);
-    PresentMushrooms();
+    // Static mushrooms were already positioned on receipt. Only the
+    // final shake of a mushroom being picked needs a per-frame pose.
+    if(bHasPickingMushroom)PresentMushrooms();
     PresentRailgunBeams();
     TArray<FVector2D> GibImpacts;
     for(FBYMCombatEffect& Effect:EffectPool)
@@ -3093,7 +3174,12 @@ void ABYMBoard::Tick(float DeltaSeconds)
                     if(Shadow->Material.IsValid())Shadow->Material->SetVectorParameterValue(TEXT("SpriteTint"),FLinearColor(1,1,1,Alpha));
             }
             V.Mesh->SetRelativeLocation(Presented);
-            V.Mesh->SetTranslucentSortPriority(SpriteSortPriority(V.BasePosition.Z));
+            const int32 DepthOrder=SpriteSortPriority(V.BasePosition.Z);
+            if(V.LastSortPriority!=DepthOrder)
+            {
+                V.LastSortPriority=DepthOrder;
+                V.Mesh->SetTranslucentSortPriority(DepthOrder);
+            }
         }
         else if(V.bMoving&&(Pair.Key.StartsWith(TEXT("lab_projectile_"))||Pair.Key.StartsWith(TEXT("champion_projectile_"))||Pair.Key.StartsWith(TEXT("chaos_projectile_"))||Pair.Key.StartsWith(TEXT("inferno_projectile_"))))V.Mesh->SetRelativeLocation(V.BasePosition);
         UpdateSpriteFrame(V,bWalking);
@@ -3263,6 +3349,9 @@ void ABYMBoard::SetCatapultTargetPreview(const FVector2D& GridPoint,float Source
 
 void ABYMBoard::ClearHover()
 {
+    // The camera requests this each frame during ordinary scrolling. A
+    // normal grid preview always owns the hover plane, a ring sets the flag.
+    if(!bCatapultPreview&&!Sprites.Contains(TEXT("hover"))&&!Sprites.Contains(TEXT("placement_preview")))return;
     bCatapultPreview=false;
     TArray<FString> Keys;Sprites.GetKeys(Keys);
     for(const FString& Key:Keys)if(Key.StartsWith(TEXT("hover")))ReleaseSprite(Key);

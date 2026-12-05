@@ -1,0 +1,5 @@
+PASS: offline source/asset validation only
+70350 checks; 6703 assets; 140 surface building records; 135 Inferno building records; 28 monster records
+WARNING: Surface catalog records without usable building art: 112, 122, 123, 124, 125, 126, 128, 130. This warning applies only to catalog.buildings; separate Inferno definitions are checked independently.
+WARNING: Unreal Engine compilation, editor import, packaged gameplay, network security and 100-client/5,000-bot performance were NOT tested by this script.
+Unreal compilation and runtime tests: NOT RUN

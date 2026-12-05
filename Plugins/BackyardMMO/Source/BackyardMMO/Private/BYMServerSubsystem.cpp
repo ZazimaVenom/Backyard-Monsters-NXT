@@ -523,9 +523,11 @@ bool UBYMServerSubsystem::TickAuthority(float DeltaSeconds)
         // Keep subsecond attack/event times: integer Unix seconds made movement and
         // animation bursts persist even when the client requested faster snapshots.
         const FDateTime UtcNow = FDateTime::UtcNow();
-        Simulation->Tick(static_cast<double>(UtcNow.ToUnixTimestamp()) + UtcNow.GetMillisecond() / 1000.0, Elapsed);
+        Simulation->Tick(static_cast<double>(UtcNow.ToUnixTimestamp()) + UtcNow.GetMillisecond() / 1000.0, Elapsed, true);
         DrainSimulationActivity();
     }
+    // Distribute due AI across frames, independently of idle and combat tick rates.
+    Simulation->PumpRivals();
     const double Interval = FMath::Max(10.0, static_cast<double>(Settings->AutosaveSeconds));
     if (Now - LastAutosaveMonotonic >= Interval)
     {
@@ -750,12 +752,27 @@ FString UBYMServerSubsystem::Execute(const FString& AccountId, const FString& Op
 
 FString UBYMServerSubsystem::GetSnapshot(const FString& AccountId, const FString& ViewedYardId)
 {
-    if (!IsAccountOnline(AccountId)) return Failure(TEXT("Log in before viewing a yard."));
-    // Match the controller's bounded IDs, including an account/run/stage event yard.
-    if (ViewedYardId.Len() > 128) return Failure(TEXT("Invalid yard identifier."));
-    const FString Snapshot = Simulation->Snapshot(AccountId, ViewedYardId);
-    TSharedPtr<FJsonObject> Object;
-    if (!ParseJSON(Snapshot, Object)) return Failure(TEXT("The server could not prepare the yard view."));
+    return EncodeSnapshot(GetSnapshotObject(AccountId, ViewedYardId));
+}
+
+FString UBYMServerSubsystem::EncodeSnapshot(const TSharedPtr<FJsonObject>& Snapshot)
+{
+    return Snapshot ? JSON(Snapshot.ToSharedRef()) : Failure(TEXT("The server could not prepare the yard view."));
+}
+
+TSharedPtr<FJsonObject> UBYMServerSubsystem::GetSnapshotObject(const FString& AccountId, const FString& ViewedYardId)
+{
+    const auto ErrorView = [](const TCHAR* Reason) -> TSharedPtr<FJsonObject>
+    {
+        const auto Result = MakeShared<FJsonObject>();
+        Result->SetBoolField(TEXT("ok"), false);
+        Result->SetStringField(TEXT("error"), Reason);
+        return Result;
+    };
+    if (!IsAccountOnline(AccountId)) return ErrorView(TEXT("Log in before viewing a yard."));
+    if (ViewedYardId.Len() > 128) return ErrorView(TEXT("Invalid yard identifier."));
+    const TSharedPtr<FJsonObject> Object = Simulation->SnapshotObject(AccountId, ViewedYardId);
+    if (!Object) return ErrorView(TEXT("The server could not prepare the yard view."));
     const TSharedRef<FJsonObject> Server = MakeShared<FJsonObject>();
     Server->SetNumberField(TEXT("now"), static_cast<double>(FDateTime::UtcNow().ToUnixTimestamp()));
     Server->SetNumberField(TEXT("lastSave"), LastSaveUnix);
@@ -766,7 +783,7 @@ FString UBYMServerSubsystem::GetSnapshot(const FString& AccountId, const FString
     Server->SetNumberField(TEXT("online"), AccountToConnection.Num());
     Server->SetNumberField(TEXT("capacity"), FMath::Clamp(GetDefault<UBYMSettings>()->MaxPlayers, 1, 1000));
     Object->SetObjectField(TEXT("server"), Server);
-    return JSON(Object.ToSharedRef());
+    return Object;
 }
 
 FString UBYMServerSubsystem::GetLadder(const FString& AccountId, int32 Page, bool bBeginnerOnly)

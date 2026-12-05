@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "completed_at_utc": "2026-12-05T17:49:03.624395+00:00",
+  "completed_at_utc": "2026-12-05T20:24:28.295723+00:00",
   "cases": [
     {
       "case": "actual",
@@ -51,8 +51,8 @@
   },
   "inputs": {
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/SBYMWorldMap.cpp": "81f3ffdfb08625dac994cee48dce4819e785f60419cebe2e78f1cd47f62229db",
-    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMPlayerController.cpp": "914ddf32f3dc2778ae0a3f65d299a63cf29269f24c4b63bd9980e42ed32b5955",
-    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp": "8368c195d572b7ae37942d825886f7023dd409018ffef4c39d4361a74e95679b",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMPlayerController.cpp": "336d7aa7448852183e752d918373865637c3c90e6c8b176fa6954772d2d3ea77",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMHUD.cpp": "5f1a9b4f7f33ac394523e67d2dcbd5dbe29d2a0e64d53aac020b6df8a56fbdc0",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/BYMWorldMapViewRules.h": "877b2f83be9b2a6149e2cc4044862e1c342984a5d08c2990f2d6bf9777ef7370",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMWorldMapViewRulesTests.cpp": "5c8131cc889e234345a2126330fb421716f482349be72d95dd4ac5a05b27c1c7",
     "Plugins/BackyardMMO/Source/BackyardMMO/Public/BYMMapRoomRules.h": "a4bce6f61aa5c2aba90e29cde9c681b538753932bcb3a489b515933dd5e83dc1",

@@ -142,6 +142,9 @@ void ABYMPlayerController::BeginPlay()
     RateWindowAt = ConnectedAt;
     if (HasAuthority()) { ConnectionKey = FGuid::NewGuid().ToString(EGuidFormats::Digits); }
     if (!IsLocalController()) { return; }
+    // Local input and camera updates must run at the render cadence. Remote
+    // controllers keep their 50 ms service interval and network chunk budget.
+    SetActorTickInterval(0.f);
     SetInputMode(FInputModeGameAndUI().SetHideCursorDuringCapture(false).SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock));
     bShowMouseCursor = true;
     UBYMGameInstance* GI = Cast<UBYMGameInstance>(GetGameInstance());
@@ -190,6 +193,14 @@ void ABYMPlayerController::ReleaseServerSession()
 void ABYMPlayerController::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    if (bMeasuringFrames)
+    {
+        const double Current = FPlatformTime::Seconds();
+        if (FrameSampleClock > 0.0 && Current > FrameSampleClock)
+            FrameIntervalsMs.Add((Current - FrameSampleClock) * 1000.0);
+        FrameSampleClock = Current;
+        if (FrameIntervalsMs.Num() >= 3600) BYMFrameStats();
+    }
     if (IsLocalController()) { FlushPendingMapRequest(); FlushCatapultCancellation(); }
     if (IsMenuWorld() || !HasAuthority()) { return; }
     const double Now = FPlatformTime::Seconds();
@@ -204,9 +215,48 @@ void ABYMPlayerController::Tick(float DeltaSeconds)
     if (Now >= NextSnapshotAt)
     {
         RefreshSnapshot();
+        if (bMeasuringFrames)
+            PeakPeriodicRefreshMs = FMath::Max(PeakPeriodicRefreshMs, (FPlatformTime::Seconds() - Now) * 1000.0);
     }
     FlushServerMapRequest();
     FlushNetworkPayloads();
+}
+
+void ABYMPlayerController::BYMFrameStats()
+{
+    if (!IsLocalController()) return;
+    if (!bMeasuringFrames)
+    {
+        FrameIntervalsMs.Reset(3600);
+        FrameSampleClock = 0.0;
+        PeakPeriodicRefreshMs = 0.0;
+        bMeasuringFrames = true;
+        StatusMessage = TEXT("Frame capture started. Run BYMFrameStats again to finish.");
+    }
+    else
+    {
+        bMeasuringFrames = false;
+        const int32 Count = FrameIntervalsMs.Num();
+        if (Count == 0) StatusMessage = TEXT("Frame capture stopped before a full interval.");
+        else
+        {
+            FrameIntervalsMs.Sort();
+            int32 LongFrames = 0;
+            double Total = 0.0;
+            for (double Ms : FrameIntervalsMs)
+            {
+                Total += Ms;
+                if (Ms > 33.333333) ++LongFrames;
+            }
+            StatusMessage = FString::Printf(TEXT("%d game ticks, %.1f FPS avg, p95 %.2f ms, p99 %.2f ms, worst %.2f ms, %d over 33.33 ms"),
+                Count, Count * 1000.0 / Total, FrameIntervalsMs[(Count * 95 - 1) / 100],
+                FrameIntervalsMs[(Count * 99 - 1) / 100], FrameIntervalsMs.Last(), LongFrames);
+            if (HasAuthority())
+                StatusMessage += FString::Printf(TEXT(", peak host refresh %.2f ms"), PeakPeriodicRefreshMs);
+        }
+        FrameIntervalsMs.Reset();
+    }
+    UE_LOG(LogBYMNetwork, Display, TEXT("BYMFrameStats | %s"), *StatusMessage);
 }
 
 void ABYMPlayerController::DisconnectAbusiveClient(const FString& Reason)
@@ -314,7 +364,7 @@ void ABYMPlayerController::ClientAuthentication_Implementation(bool bSuccess, co
 bool ABYMPlayerController::ProtectionConfirmationCurrent() const
 {
     if(!bAuthenticated||PendingProtectionOperation.IsEmpty()||IsCommandPending())return false;
-    const auto Snapshot=ReadJson(LastSnapshot);
+    const auto Snapshot=GetSnapshotObject();
     const double Now=CatapultSnapshotTime+FMath::Max(0.,FPlatformTime::Seconds()-CatapultSnapshotClock);
     const double Until=CatapultNumber(ObjectField(Snapshot,PendingProtectionOperation==TEXT("infernoMapInvade")?TEXT("inferno"):TEXT("home")),TEXT("shieldUntil"));
     return StringField(Snapshot,TEXT("selfId"))==PendingProtectionSelf
@@ -356,7 +406,7 @@ bool ABYMPlayerController::SendCommand(const FString& Op, const FString& Payload
         ||Op==TEXT("championDeploy")||Op==TEXT("catapultFire")||Op==TEXT("chaosDeploy");
     if(Hostile)
     {
-        const auto Snapshot=ReadJson(LastSnapshot),Battle=ObjectField(Snapshot,TEXT("battle"));
+        const auto Snapshot=GetSnapshotObject(),Battle=ObjectField(Snapshot,TEXT("battle"));
         const auto Request=ReadJson(Payload);
         const double Until=CatapultNumber(ObjectField(Snapshot,Op==TEXT("infernoMapInvade")?TEXT("inferno"):TEXT("home")),TEXT("shieldUntil"));
         const double ServerNow=CatapultSnapshotTime+FMath::Max(0.,FPlatformTime::Seconds()-CatapultSnapshotClock);
@@ -387,7 +437,7 @@ bool ABYMPlayerController::SendCommand(const FString& Op, const FString& Payload
         TEXT("hccFinish"),TEXT("shopBuy"),TEXT("shopSpeedup"),TEXT("bunkerTransfer"),TEXT("bunkerDismiss"),TEXT("bunkerJuice"),TEXT("juice"),TEXT("recycleTrap"),TEXT("recycleBuilding")};
     if(YardOperations.Contains(Op))
     {
-        const auto Current=ReadJson(LastSnapshot),Yard=ObjectField(Current,TEXT("yard"));
+        const auto Current=GetSnapshotObject(),Yard=ObjectField(Current,TEXT("yard"));
         if(CatapultFlag(Yard,TEXT("inferno"))&&StringField(Yard,TEXT("ownerId"))==StringField(Current,TEXT("selfId"))
             &&StringField(Yard,TEXT("id"))==StringField(Current,TEXT("ownYardId")))
         {
@@ -397,7 +447,7 @@ bool ABYMPlayerController::SendCommand(const FString& Op, const FString& Payload
     }
     if(Op==TEXT("deploy")||Op==TEXT("retreat"))
     {
-        const auto Current=ReadJson(LastSnapshot),Battle=ObjectField(Current,TEXT("battle"));
+        const auto Current=GetSnapshotObject(),Battle=ObjectField(Current,TEXT("battle"));
         const FString Army=StringField(Current,TEXT("armyYardId"));
         if(!Army.IsEmpty()&&Army==StringField(Current,TEXT("ownYardId"))&&Army==StringField(Battle,TEXT("attackerYardId"))
             &&StringField(Battle,TEXT("attackerOwnerId"))==StringField(Current,TEXT("selfId"))&&CatapultFlag(Battle,TEXT("isAttacker")))
@@ -512,8 +562,7 @@ void ABYMPlayerController::RefreshSnapshot(bool bMustDeliver)
     if (!HasAuthority() || AuthenticatedId.IsEmpty() || bNetworkFailed) { return; }
     if (UBYMServerSubsystem* Server = GetGameInstance()->GetSubsystem<UBYMServerSubsystem>())
     {
-        const FString Payload = Server->GetSnapshot(AuthenticatedId, ViewedYardId);
-        const TSharedPtr<FJsonObject> Snapshot = ReadJson(Payload);
+        const TSharedPtr<FJsonObject> Snapshot = Server->GetSnapshotObject(AuthenticatedId, ViewedYardId);
         const TSharedPtr<FJsonObject> Battle = ObjectField(Snapshot, TEXT("battle"));
         const TSharedPtr<FJsonObject> Yard = ObjectField(Snapshot, TEXT("yard"));
         const bool bViewingBattle = Battle && Yard
@@ -529,16 +578,26 @@ void ABYMPlayerController::RefreshSnapshot(bool bMustDeliver)
         // Ordinary timer updates may coalesce; command results remain reliable.
         const bool bTransition = Identity != LastQueuedSnapshotIdentity;
         LastQueuedSnapshotIdentity = Identity;
-        QueueNetworkPayload(0, Payload, bMustDeliver || bTransition);
+        // The listen host never encodes local presentation assets. Only a
+        // remote client receives the original bounded, condensed wire data.
+        if (IsLocalController()) ApplySnapshotObject(Snapshot);
+        else QueueNetworkPayload(0, UBYMServerSubsystem::EncodeSnapshot(Snapshot), bMustDeliver || bTransition);
     }
 }
 
 void ABYMPlayerController::ApplySnapshotJson(const FString& Json)
 {
     if (Json.Len() > 1000000) { return; }
-    const FString PreviousYard = StringField(ObjectField(ReadJson(LastSnapshot), TEXT("yard")), TEXT("id"));
-    LastSnapshot = EnrichSnapshotLocally(Json);
-    const TSharedPtr<FJsonObject> Snapshot = ReadJson(LastSnapshot);
+    ApplySnapshotObject(ReadJson(Json));
+}
+
+void ABYMPlayerController::ApplySnapshotObject(const TSharedPtr<FJsonObject>& Snapshot)
+{
+    if (!Snapshot) return;
+    const FString PreviousYard = StringField(ObjectField(GetSnapshotObject(), TEXT("yard")), TEXT("id"));
+    EnrichSnapshotObject(Snapshot);
+    // Publish before reconciling selection. Every consumer sees this same revision.
+    CatapultSnapshotCache=Snapshot;
     const FString CurrentYard = StringField(ObjectField(Snapshot, TEXT("yard")), TEXT("id"));
     if (!PreviousYard.IsEmpty() && PreviousYard != CurrentYard)
     {
@@ -560,7 +619,6 @@ void ABYMPlayerController::ApplySnapshotJson(const FString& Json)
     }
     const FString CurrentBattleId=StringField(Battle,TEXT("id"));
     if(CurrentBattleId!=CatapultArmHistoryBattle){CatapultArmHistoryBattle=CurrentBattleId;RetiredCatapultArms.Reset();}
-    CatapultSnapshotCache=Snapshot;
     ReconcileChaosSelection();
     CatapultSnapshotTime=CatapultNumber(Snapshot,TEXT("now"));CatapultSnapshotClock=FPlatformTime::Seconds();
     ReconcileCatapultSelection();
@@ -576,7 +634,7 @@ void ABYMPlayerController::ApplySnapshotJson(const FString& Json)
     }
     if (Board.IsValid())
     {
-        Board->ApplySnapshot(LastSnapshot);
+        Board->ApplySnapshot(Snapshot);
         if (!Board->GetPresentationError().IsEmpty())
             StatusMessage = Board->GetPresentationError().Left(500);
     }
@@ -709,7 +767,7 @@ void ABYMPlayerController::ServerViewYard_Implementation(const FString& YardId)
 {
     if (!AllowServerCall(YardId.Len(), true) || YardId.Len() > 128) { return; }
     UBYMServerSubsystem* Server = GetGameInstance()->GetSubsystem<UBYMServerSubsystem>();
-    const TSharedPtr<FJsonObject> Snapshot = ReadJson(Server->GetSnapshot(AuthenticatedId, ViewedYardId));
+    const TSharedPtr<FJsonObject> Snapshot = Server->GetSnapshotObject(AuthenticatedId, ViewedYardId);
     const TSharedPtr<FJsonObject> Battle = ObjectField(Snapshot, TEXT("battle"));
     if ((StringField(Battle, TEXT("attacker")) == AuthenticatedId
         ||(CatapultFlag(Battle,TEXT("isAttacker"))&&StringField(Battle,TEXT("attackerOwnerId"))==AuthenticatedId))
@@ -743,7 +801,7 @@ void ABYMPlayerController::ReturnHome()
     ClearCatapultSelection();PlacementMode.Empty();
     QueuedCatapultCancelBattle.Empty();QueuedCatapultCancelArm.Empty();
     SelectedBuilding.Empty();
-    const TSharedPtr<FJsonObject> Snapshot = ReadJson(LastSnapshot);
+    const TSharedPtr<FJsonObject> Snapshot = GetSnapshotObject();
     if (const TSharedPtr<FJsonObject> Battle = ObjectField(Snapshot, TEXT("battle")))
     {
         if (StringField(Battle, TEXT("attacker")) == StringField(Snapshot, TEXT("selfId"))
@@ -762,7 +820,7 @@ void ABYMPlayerController::ReturnHome()
 
 bool ABYMPlayerController::ReturnHomeFromBattleResult()
 {
-    const auto Result=ObjectField(ReadJson(LastSnapshot),TEXT("lastBattle"));
+    const auto Result=ObjectField(GetSnapshotObject(),TEXT("lastBattle"));
     if(CatapultFlag(Result,TEXT("inferno")))
     {
         // Resolve the owned secondary yard on the host; do not derive a client
@@ -818,7 +876,7 @@ void ABYMPlayerController::ClientStatus_Implementation(const FString& Message)
 bool ABYMPlayerController::RefreshTrapPlacement()
 {
     if(PlacementMode!=TEXT("build")||(SelectedBuildingType!=24&&SelectedBuildingType!=117))return true;
-    const auto Snapshot=ReadJson(LastSnapshot),Yard=ObjectField(Snapshot,TEXT("yard"));
+    const auto Snapshot=GetSnapshotObject(),Yard=ObjectField(Snapshot,TEXT("yard"));
     const auto Offer=ObjectField(ObjectField(Snapshot,TEXT("buildOptions")),*FString::FromInt(SelectedBuildingType));
     const auto Wallet=ObjectField(ObjectField(Snapshot,TEXT("home")),TEXT("resources")),Costs=ObjectField(Offer,TEXT("costs"));
     bool bCanBuild=false;double Owned=0,Limit=0;
@@ -854,7 +912,7 @@ void ABYMPlayerController::HandleBoardClick(int32 X, int32 Y, const FString& Bui
     {
         ReconcileChampionDeploymentSelection();
         if (!IsChampionDeploymentSelected()) { return; }
-        const auto State = ObjectField(ReadJson(LastSnapshot), TEXT("champions"));
+        const auto State = ObjectField(GetSnapshotObject(), TEXT("champions"));
         const auto Action = ObjectField(ObjectField(ObjectField(State, TEXT("active")), TEXT("actions")), TEXT("deploy"));
         const auto Quote = ObjectField(Action, TEXT("payload"));
         if (!Quote || !CatapultFlag(Action, TEXT("allowed"))) { return; }
@@ -879,7 +937,7 @@ void ABYMPlayerController::HandleBoardClick(int32 X, int32 Y, const FString& Bui
     else if (PlacementMode == TEXT("move") && !SelectedBuilding.IsEmpty())
     {
         Request->SetStringField(TEXT("building"), SelectedBuilding);
-        const auto Cell = ObjectField(ObjectField(ReadJson(LastSnapshot),TEXT("yard")),TEXT("mapCell"));
+        const auto Cell = ObjectField(ObjectField(GetSnapshotObject(),TEXT("yard")),TEXT("mapCell"));
         double Kind=101.;bool bOwned=false;
         if(Cell){Cell->TryGetNumberField(TEXT("kind"),Kind);Cell->TryGetBoolField(TEXT("owned"),bOwned);}
         if(Cell&&bOwned&&Kind!=101.)
@@ -903,7 +961,7 @@ void ABYMPlayerController::HandleBoardClick(int32 X, int32 Y, const FString& Bui
 
 bool ABYMPlayerController::SelectChampionForDeployment(const FString& ChampionId)
 {
-    const auto Snapshot = ReadJson(LastSnapshot), Battle = ObjectField(Snapshot, TEXT("battle"));
+    const auto Snapshot = GetSnapshotObject(), Battle = ObjectField(Snapshot, TEXT("battle"));
     const auto State = ObjectField(Snapshot, TEXT("champions")), Active = ObjectField(State, TEXT("active"));
     const auto Action = ObjectField(ObjectField(Active, TEXT("actions")), TEXT("deploy"));
     if (!bAuthenticated || bHostAdminOpen || bChampionNameOpen || IsCommandPending() || ChampionId.IsEmpty()
@@ -940,7 +998,7 @@ void ABYMPlayerController::ClearChampionDeploymentSelection()
 void ABYMPlayerController::ReconcileChampionDeploymentSelection()
 {
     if (SelectedChampionId.IsEmpty()) return;
-    const auto Snapshot = ReadJson(LastSnapshot), Battle = ObjectField(Snapshot, TEXT("battle"));
+    const auto Snapshot = GetSnapshotObject(), Battle = ObjectField(Snapshot, TEXT("battle"));
     const auto Active = ObjectField(ObjectField(Snapshot, TEXT("champions")), TEXT("active"));
     const auto Action = ObjectField(ObjectField(Active, TEXT("actions")), TEXT("deploy"));
     if (!bAuthenticated || PlacementMode != TEXT("deployChampion") || !Battle
@@ -953,7 +1011,7 @@ void ABYMPlayerController::ReconcileChampionDeploymentSelection()
 
 bool ABYMPlayerController::ArmCatapult(const FString& Item)
 {
-    const auto Snapshot=(CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),Battle=ObjectField(Snapshot,TEXT("battle"));
+    const auto Snapshot=GetSnapshotObject(),Battle=ObjectField(Snapshot,TEXT("battle"));
     const auto State=ObjectField(Battle,TEXT("catapult")),Offer=CatapultOffer(State,Item);
     if(!bAuthenticated||IsCommandPending()||!Battle||StringField(Battle,TEXT("attacker"))!=StringField(Snapshot,TEXT("selfId"))
         ||!CatapultFlag(Offer,TEXT("available"))||!BYMCatapultRules::Find(Item))return false;
@@ -1010,7 +1068,7 @@ void ABYMPlayerController::FlushCatapultCancellation()
         return;
     }
     if(QueuedCatapultCancelArm.IsEmpty()||IsCommandPending())return;
-    const auto Snapshot=(CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),Battle=ObjectField(Snapshot,TEXT("battle"));
+    const auto Snapshot=GetSnapshotObject(),Battle=ObjectField(Snapshot,TEXT("battle"));
     if(!bAuthenticated||StringField(Battle,TEXT("id"))!=QueuedCatapultCancelBattle)
     {QueuedCatapultCancelBattle.Empty();QueuedCatapultCancelArm.Empty();return;}
     if(FPlatformTime::Seconds()-LastLocalCommandAt<.10)return;
@@ -1026,7 +1084,7 @@ void ABYMPlayerController::FlushCatapultCancellation()
 void ABYMPlayerController::ReconcileCatapultSelection()
 {
     if(SelectedCatapultBattle.IsEmpty())return;
-    const auto Snapshot=(CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),Battle=ObjectField(Snapshot,TEXT("battle"));
+    const auto Snapshot=GetSnapshotObject(),Battle=ObjectField(Snapshot,TEXT("battle"));
     if(!bAuthenticated||!Battle||StringField(Battle,TEXT("id"))!=SelectedCatapultBattle
         ||StringField(Battle,TEXT("attacker"))!=StringField(Snapshot,TEXT("selfId"))
         ||StringField(ObjectField(Snapshot,TEXT("yard")),TEXT("id"))!=StringField(Battle,TEXT("defender")))
@@ -1066,7 +1124,7 @@ FString ABYMPlayerController::CatapultTargetStatus() const
     if(!IsCatapultTargeting())return FString();
     if(CatapultSnapshotTime+FPlatformTime::Seconds()-CatapultSnapshotClock<SelectedCatapultReadyAt)
         return TEXT("Arming Catapult… Escape cancels without spending resources.");
-    const auto Offer=CatapultOffer(ObjectField(ObjectField((CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),TEXT("battle")),TEXT("catapult")),SelectedCatapultItem);
+    const auto Offer=CatapultOffer(ObjectField(ObjectField(GetSnapshotObject(),TEXT("battle")),TEXT("catapult")),SelectedCatapultItem);
     if(!CatapultFlag(Offer,TEXT("available")))return StringField(Offer,TEXT("reason"));
     return (SelectedCatapultItem.StartsWith(TEXT("pu"))?TEXT("Target your deployed monsters with the bright ellipse. "):TEXT("Target enemy buildings with the bright ellipse. "))
         +FString(TEXT("Click to fire; Escape cancels. Resources are spent only when fired."));
@@ -1076,7 +1134,7 @@ bool ABYMPlayerController::CanTargetCatapult(const FVector2D& GridPoint) const
 {
     if(!IsCatapultTargeting()||IsCommandPending()||!FMath::IsFinite(GridPoint.X)||!FMath::IsFinite(GridPoint.Y)
         ||CatapultSnapshotTime+FPlatformTime::Seconds()-CatapultSnapshotClock<SelectedCatapultReadyAt)return false;
-    const auto Snapshot=(CatapultSnapshotCache?CatapultSnapshotCache:ReadJson(LastSnapshot)),Battle=ObjectField(Snapshot,TEXT("battle")),Yard=ObjectField(Snapshot,TEXT("yard"));
+    const auto Snapshot=GetSnapshotObject(),Battle=ObjectField(Snapshot,TEXT("battle")),Yard=ObjectField(Snapshot,TEXT("yard"));
     const auto Offer=CatapultOffer(ObjectField(Battle,TEXT("catapult")),SelectedCatapultItem);
     if(StringField(Battle,TEXT("id"))!=SelectedCatapultBattle||StringField(Battle,TEXT("attacker"))!=StringField(Snapshot,TEXT("selfId"))
         ||!CatapultFlag(Offer,TEXT("available")))return false;
@@ -1306,7 +1364,22 @@ void ABYMPlayerController::BYMNetStats()
     }
 }
 
+#if WITH_DEV_AUTOMATION_TESTS
+FString ABYMPlayerController::SnapshotJsonForAutomation() const
+{
+    const auto Current = GetSnapshotObject();
+    return Current ? WriteJson(Current.ToSharedRef()) : FString();
+}
+#endif
+
 FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
+{
+    const auto Parsed = ReadJson(Json);
+    EnrichSnapshotObject(Parsed);
+    return Parsed && LocalCatalog ? WriteJson(Parsed.ToSharedRef()) : Json;
+}
+
+void ABYMPlayerController::EnrichSnapshotObject(const TSharedPtr<FJsonObject>& SnapshotObject)
 {
     if (!bCatalogLoadAttempted)
     {
@@ -1427,11 +1500,10 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
             }
         }
     }
-    TSharedPtr<FJsonObject> SnapshotObject = ReadJson(Json);
     if (!SnapshotObject || !LocalCatalog)
     {
         if (!LocalCatalog) { StatusMessage = TEXT("The packaged game catalog is missing. Run Setup All and package again."); }
-        return Json;
+        return;
     }
     auto Array = [](const TSharedPtr<FJsonObject>& Object, const TCHAR* Key) -> TArray<TSharedPtr<FJsonValue>>
     {
@@ -1452,15 +1524,30 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
     const bool bInfernoView=CatapultFlag(ViewedYard,TEXT("inferno"));
     const bool bOwnInfernoContext=bInfernoView&&StringField(ViewedYard,TEXT("ownerId"))==StringField(SnapshotObject,TEXT("selfId"))
         &&StringField(ViewedYard,TEXT("id"))==StringField(SnapshotObject,TEXT("ownYardId"));
-    TMap<int32,TSharedPtr<FJsonObject>> Definitions,InfernoDefinitions,SurfaceDefinitions;
-    for (const TSharedPtr<FJsonValue>& Value : Array(LocalCatalog,TEXT("buildings")))
+    // Index the packaged definitions once. Construction cards contain only
+    // immutable local art, level-one data and the host's time multiplier.
+    // The visible roster, ownership, upgrades and prices remain live per view.
+    if (LocalSurfaceDefinitions.IsEmpty())
     {
-        const TSharedPtr<FJsonObject> Definition = Value->AsObject();
-        if (Definition) { SurfaceDefinitions.Add(static_cast<int32>(Number(Definition,TEXT("id"))),Definition); }
+        for (const auto& Value : Array(LocalCatalog,TEXT("buildings"))) if (Value && Value->Type==EJson::Object)
+        {
+            const auto Definition = Value->AsObject();
+            LocalSurfaceDefinitions.Add(static_cast<int32>(Number(Definition,TEXT("id"))),Definition);
+        }
+        for (const auto& Value : Array(LocalCatalog,TEXT("infernoBuildings"))) if (Value && Value->Type==EJson::Object)
+        {
+            const auto Definition = Value->AsObject();
+            LocalInfernoDefinitions.Add(static_cast<int32>(Number(Definition,TEXT("id"))),Definition);
+        }
     }
-    for(const auto& Value:Array(LocalCatalog,TEXT("infernoBuildings")))if(Value&&Value->Type==EJson::Object)
-    {const auto Definition=Value->AsObject();InfernoDefinitions.Add(static_cast<int32>(Number(Definition,TEXT("id"))),Definition);}
-    Definitions=bOwnInfernoContext?InfernoDefinitions:SurfaceDefinitions;
+    if (LocalCardTimeMultiplier != ConstructionTimeMultiplier)
+    {
+        LocalSurfaceCards.Reset();
+        LocalInfernoCards.Reset();
+        LocalCardTimeMultiplier = ConstructionTimeMultiplier;
+    }
+    const auto& Definitions = bOwnInfernoContext ? LocalInfernoDefinitions : LocalSurfaceDefinitions;
+    auto& BuildingCards = bOwnInfernoContext ? LocalInfernoCards : LocalSurfaceCards;
     auto MakeCost = [&Number](const TSharedPtr<FJsonObject>& Level) -> TSharedRef<FJsonObject>
     {
         TSharedRef<FJsonObject> Cost = MakeShared<FJsonObject>();
@@ -1486,6 +1573,11 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
     for (const TSharedPtr<FJsonValue>& Value : VisibleTypes)
     {
         const int32 Id = static_cast<int32>(Value->AsNumber());
+        if (const auto* Card = BuildingCards.Find(Id))
+        {
+            PublicBuildings.Add(MakeShared<FJsonValueObject>(*Card));
+            continue;
+        }
         const TSharedPtr<FJsonObject>* DefinitionPtr = Definitions.Find(Id);
         if (!DefinitionPtr) { continue; }
         const TSharedPtr<FJsonObject> Definition = *DefinitionPtr;
@@ -1523,6 +1615,7 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
                 RequiredId==999?TEXT("UnderHall"):RequiredDef ? *StringField(*RequiredDef,TEXT("name")) : *FString::FromInt(RequiredId),static_cast<int32>(Requirement[2]->AsNumber())));
         }
         Public->SetStringField(TEXT("requirementsText"),FString::Join(Required,TEXT(", ")));
+        BuildingCards.Add(Id,Public);
         PublicBuildings.Add(MakeShared<FJsonValueObject>(Public));
     }
     PublicCatalog->SetArrayField(TEXT("buildings"),PublicBuildings);
@@ -1761,7 +1854,7 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
             const TSharedPtr<FJsonObject> Building = BuildingValue->AsObject();
             if (!Building) { continue; }
             const bool bInfernoYard=FString(YardKey)==TEXT("yard")?bInfernoView:bOwnInfernoContext;
-            const TSharedPtr<FJsonObject>* Definition = (bInfernoYard?InfernoDefinitions:SurfaceDefinitions).Find(static_cast<int32>(Number(Building,TEXT("type"))));
+            const TSharedPtr<FJsonObject>* Definition = (bInfernoYard?LocalInfernoDefinitions:LocalSurfaceDefinitions).Find(static_cast<int32>(Number(Building,TEXT("type"))));
             if (!Definition) { continue; }
             const TArray<TSharedPtr<FJsonValue>> Levels = Array(*Definition,TEXT("levels"));
             const int32 CurrentLevel = FMath::Max(1,static_cast<int32>(Number(Building,TEXT("level"),1)));
@@ -1786,5 +1879,4 @@ FString ABYMPlayerController::EnrichSnapshotLocally(const FString& Json)
             }
         }
     }
-    return WriteJson(SnapshotObject.ToSharedRef());
 }

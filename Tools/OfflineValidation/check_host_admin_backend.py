@@ -3,7 +3,8 @@
 
 This is not an Unreal build, native SaveGame execution, a real connection kick,
 Slate rendering, or live network test. The fixture executes the real parser,
-permission checks, command dispatch, auth revalidation and moderation transaction.
+permission checks, command dispatch, auth revalidation and moderation transaction. The host frame
+fixture counts dispatches into a substitute simulation with a controlled clock.
 """
 from __future__ import annotations
 import argparse
@@ -71,6 +72,7 @@ def enhanced_core() -> str:
 
 METHODS=[
  'bool UBYMServerSubsystem::IsHostWorld() const',
+ 'bool UBYMServerSubsystem::TickAuthority(',
  'bool UBYMServerSubsystem::IsAuthorityRunning() const',
  'bool UBYMServerSubsystem::SaveNow(',
  'bool UBYMServerSubsystem::ConsumeAttempt(',
@@ -95,6 +97,15 @@ SIMULATION=r'''
 struct FBYMServerActivity { double Time=0;FString Category,Actor,Message; };
 class FBYMSimulation {
 public:TSet<FString> Yards;TMap<FString,bool> Online;TArray<FBYMServerActivity> Activity;
+ int32 TickCalls=0,PumpCalls=0,InlineRivalTicks=0;
+ bool InBattle=false;
+ double LastTickTime=0;float LastElapsed=0;
+ bool HasActiveBattles()const{return InBattle;}
+ void Tick(double Now,float Elapsed,bool DeferRivals=false){
+  ++TickCalls;LastTickTime=Now;LastElapsed=Elapsed;
+  if(!DeferRivals)++InlineRivalTicks;
+ }
+ void PumpRivals(){++PumpCalls;}
  int32 GrantCalls=0;int64 GrantUnits=0,LastGrantAmount=0;bool GrantAllowed=true;FString LastGrantId,LastGrantKind,LastGrantItem;
  bool GrantAdmin(const FString& Id,const FString& Kind,const FString& Item,int64 Amount,TFunctionRef<bool(FString&)> Commit,FString& Result,FString& Error){
   ++GrantCalls;LastGrantId=Id;LastGrantKind=Kind;LastGrantItem=Item;LastGrantAmount=Amount;Result.Reset();Error.Reset();
@@ -118,6 +129,7 @@ static TMap<FString,FBYMStoredAccount> FixtureCommittedAccounts;
 UBYMServerSubsystem::UBYMServerSubsystem()=default;
 UBYMServerSubsystem::~UBYMServerSubsystem()=default;
 void UBYMServerSubsystem::Deinitialize(){}
+void UBYMServerSubsystem::CleanupAuthState(){}
 bool UBYMServerSubsystem::SaveAccounts(FString& Error){++FixtureSaveAccountsCalls;Error.Reset();if(!FixtureSaveAccountsSuccess){Error=TEXT("fixture disk failure");return false;}FixtureCommittedAccounts=Accounts;FixtureLifecycleCalls.Add(TEXT("account commit"));return true;}
 bool UBYMServerSubsystem::SaveInternal(FString& Error){++FixtureWorldSaveCalls;Error.Reset();if(!FixtureWorldSaveSuccess){Error=TEXT("fixture world save failure");return false;}LastSaveUnix=FixtureUnix;return true;}
 '''
@@ -142,8 +154,8 @@ def create_fixture(build: Path, source: str) -> Path:
     code+=MOCKS
     for signature in METHODS:code+=member(source,signature)
     code+='\nint Assertions=0;\n#define CHECK(X) do{++Assertions;if(!(X)){std::cerr<<__LINE__<<": "<<#X<<"\\n";std::exit(1);}}while(false)\n'
-    for name in ['policy_tests.inl','command_tests.inl','auth_tests.inl','grant_tests.inl']:code+=(FIXTURES/name).read_text()+'\n'
-    code+='int main(){TestPolicy();TestAuthorityAndRoster();TestModerationTransactions();TestHostCommandsAndLog();TestAuthenticationRevalidation();TestRegistrationCommitFailure();TestAdminGrantCommands();std::cout<<Assertions<<" actual host-admin assertions passed\\n";}\n'
+    for name in ['policy_tests.inl','command_tests.inl','auth_tests.inl','grant_tests.inl','frame_tests.inl']:code+=(FIXTURES/name).read_text()+'\n'
+    code+='int main(){TestPolicy();TestAuthorityAndRoster();TestModerationTransactions();TestHostCommandsAndLog();TestAuthenticationRevalidation();TestRegistrationCommitFailure();TestAdminGrantCommands();TestAuthorityFrames();std::cout<<Assertions<<" actual host-admin assertions passed\\n";}\n'
     cpp=build/'test.cpp';cpp.write_text(code);return cpp
 
 def execute(cxx: str, build: Path, source: str) -> tuple[int,str]:
@@ -169,7 +181,8 @@ def source_contracts(source: str, account_header: str, controller: str, controll
     game_rpc=member(controller,'void ABYMPlayerController::ServerCommand_Implementation(')
     if 'ExecuteHostAdmin' in game_rpc or 'GetHostAdminSnapshot' in game_rpc or 'GrantAdmin' in game_rpc:errors.append('generic RPC isolation')
     if re.search(r'UFUNCTION\([^)]*(?:Server|Client)[^)]*\)[^;]*HostAdmin',controller_header):errors.append('admin must not expose RPC')
-    snapshot=member(source,'FString UBYMServerSubsystem::GetSnapshot(')
+    snapshot=''.join(member(source,sign) for sign in ('FString UBYMServerSubsystem::GetSnapshot(',
+        'TSharedPtr<FJsonObject> UBYMServerSubsystem::GetSnapshotObject(', 'FString UBYMServerSubsystem::EncodeSnapshot('))
     if any(x in snapshot for x in ['AdminEvents','BanReason','PasswordHash','BanUntilUnix']):errors.append('remote snapshot confidentiality')
     if 'Accounts = NativeAccounts;' not in member(source,'bool UBYMServerSubsystem::LoadWorld('):errors.append('native ban extensions survive legacy identity comparison')
     return errors
@@ -202,6 +215,7 @@ def negatives(source: str) -> list[tuple[str,str]]:
     change('shutdown save failure','FString UBYMServerSubsystem::ExecuteHostAdmin(', 'if (!SaveNow(Error))', 'if (false)')
     change('private credential leak','FString UBYMServerSubsystem::GetHostAdminSnapshot(', 'return JSON(Result);', 'Result->SetStringField(TEXT("passwordHash"), Accounts.FindChecked(Caller->GetAuthenticatedId()).PasswordHash); return JSON(Result);')
     change('bounded activity history','void UBYMServerSubsystem::AddAdminEvent(', 'if (AdminEvents.Num() >= BYMHostAdmin::MaximumEvents) AdminEvents.RemoveAt(0, AdminEvents.Num() - BYMHostAdmin::MaximumEvents + 1);', '')
+    change('rival pump omitted','bool UBYMServerSubsystem::TickAuthority(', 'Simulation->PumpRivals();', '')
     return changes
 
 def run(cxx: str,record: bool=False) -> dict:
@@ -213,6 +227,12 @@ def run(cxx: str,record: bool=False) -> dict:
     errors=source_contracts(source,account_header,controller,controller_header)
     if errors:raise RuntimeError('Host-admin source contracts: '+', '.join(errors))
     if not source_contracts(source,account_header.replace('UPROPERTY(SaveGame) bool bBanned','bool bBanned'),controller,controller_header):raise RuntimeError('Missing native SaveGame property negative escaped')
+    marker='Object->SetObjectField(TEXT("server"), Server);'
+    projected=member(source,'TSharedPtr<FJsonObject> UBYMServerSubsystem::GetSnapshotObject(')
+    if marker not in projected:raise RuntimeError('Missing server projection for snapshot confidentiality control')
+    leak=source.replace(projected,projected.replace(marker,marker+' Object->SetStringField(TEXT("secret"), PasswordHash);'))
+    if 'remote snapshot confidentiality' not in source_contracts(leak,account_header,controller,controller_header):
+        raise RuntimeError('Leaked credential in object snapshot was not detected')
     with tempfile.TemporaryDirectory(prefix='bym-admin-backend-') as temp:
         code,output=execute(cxx,Path(temp),source)
         if code:raise RuntimeError(output)
@@ -225,7 +245,7 @@ def run(cxx: str,record: bool=False) -> dict:
     matched=re.search(r'(\d+) actual host-admin assertions passed',output)
     changed=[name for name,digest in before.items() if hashes().get(name)!=digest]
     if changed:raise RuntimeError('Validation inputs changed: '+', '.join(changed))
-    report={'result':'PASS','assertions':int(matched[1])+utf16_count,'subsystem_and_ascii_policy_assertions':int(matched[1]),'utf16_policy_assertions':utf16_count,'behavioral_negative_controls':negative_results,'native_property_negative_controls':1,'source_contract_checks':26,'production_subsystem_bodies':len(METHODS),'scope':'Actual complete BYMHostAdmin policy/parser (narrow and UTF-16 adapters) and selected actual server subsystem bodies with explicit engine role, roster, time, SaveAccounts/world I/O, and controller close services. No Unreal build, native .sav I/O, actual socket close, native UI or live networking executed.','output':output+utf16_output,'inputs_changed_during_run':changed,'sha256':before}
+    report={'result':'PASS','assertions':int(matched[1])+utf16_count,'subsystem_and_ascii_policy_assertions':int(matched[1]),'utf16_policy_assertions':utf16_count,'behavioral_negative_controls':negative_results,'native_property_negative_controls':1,'snapshot_confidentiality_negative_controls':1,'source_contract_checks':26,'production_subsystem_bodies':len(METHODS),'scope':'Actual complete BYMHostAdmin policy/parser (narrow and UTF-16 adapters) and selected actual server subsystem bodies with explicit engine role, roster, time, simulation dispatch counters, SaveAccounts/world I/O, and controller close services. No Unreal build, native .sav I/O, actual socket close, native UI or live networking executed.','output':output+utf16_output,'inputs_changed_during_run':changed,'sha256':before}
     if record:Path(__file__).with_name('host-admin-backend-results.json').write_text(json.dumps(report,indent=2)+'\n')
     return report
 

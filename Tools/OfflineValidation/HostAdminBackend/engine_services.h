@@ -20,7 +20,7 @@ static bool FixtureGameThread=true;
 static TArray<FString> FixtureLifecycleCalls;
 inline bool IsInGameThread(){return FixtureGameThread;}
 struct FPlatformTime{static double Seconds(){return FixtureMonotonic;}};
-struct FDateTime{static FDateTime UtcNow(){return {};}int64 ToUnixTimestamp()const{return FixtureUnix;}};
+struct FDateTime{static FDateTime UtcNow(){return {};}int64 ToUnixTimestamp()const{return FixtureUnix;}int32 GetMillisecond()const{return 125;}};
 struct FTSTicker{struct FDelegateHandle{bool IsValid()const{return false;}void Reset(){}};};
 class UGameInstance{public:ABYMPlayerController* FirstLocal=nullptr;ABYMPlayerController* GetFirstLocalPlayerController()const{return FirstLocal;}UBYMServerSubsystem* Server=nullptr;template<class T>T* GetSubsystem()const{return static_cast<T*>(Server);}};
 struct FPCReference{ABYMPlayerController* Value=nullptr;ABYMPlayerController* Get()const{return Value;}};

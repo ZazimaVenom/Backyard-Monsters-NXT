@@ -106,7 +106,7 @@ namespace BYMRailgunUI
         FActorSpawnParameters Spawn;Spawn.ObjectFlags=RF_Transient;
         ABYMPlayerController* Controller=World->SpawnActor<ABYMPlayerController>(ABYMPlayerController::StaticClass(),FTransform::Identity,Spawn);
         if(!TestNotNull(TEXT("Spawn real controller"),Controller))return false;Controller->bAuthenticated=true;Controller->ApplySnapshotForAutomation(Fresh.Snapshot(Owner,Owner));
-        const auto Cards=BYMUIAutomation::BuildConstructionFixture(Controller->LastSnapshot,3,0);if(!Geometry(*this,Cards,true))return false;
+        const auto Cards=BYMUIAutomation::BuildConstructionFixture(Controller->SnapshotJsonForAutomation(),3,0);if(!Geometry(*this,Cards,true))return false;
         const auto Locked=BYMUIAutomation::BuildRailgunFixture(Controller);if(!Geometry(*this,Locked,false))return false;
         TestFalse(TEXT("Fresh account cannot build a Railgun"),Locked.Probes.FindChecked(TEXT("BlueprintBuild"))->IsEnabled());
         TestTrue(TEXT("Locked card describes ground-only targeting"),Text(Read(Locked.ReadState()),TEXT("rules")).Contains(TEXT("cannot hit flying")));
@@ -133,7 +133,7 @@ namespace BYMRailgunUI
         if(!Geometry(*this,Placed,false,true))return false;
         TestTrue(TEXT("Native details enable paid upgrade"),Placed.Probes.FindChecked(TEXT("RailgunUpgrade"))->IsEnabled());
         TestTrue(TEXT("Native details show next source damage"),Text(Read(Placed.ReadState()),TEXT("next")).Contains(TEXT("600")));
-        const auto Current=Building(Child(Read(Controller->LastSnapshot),TEXT("yard")),118);const double UpgradePrice=Number(Child(Current,TEXT("upgradeCosts")),TEXT("twigs"));
+        const auto Current=Building(Child(Read(Controller->SnapshotJsonForAutomation()),TEXT("yard")),118);const double UpgradePrice=Number(Child(Current,TEXT("upgradeCosts")),TEXT("twigs"));
         const double BeforeUpgrade=Wallet(Sim,Owner);Controller->PermitNextCommandForAutomation();Placed.InvokePrimaryAction();
         TestEqual(TEXT("Native Upgrade dispatches ordinary host operation"),LastOperation,FString(TEXT("upgrade")));TestTrue(TEXT("Host accepts native paid upgrade"),Flag(Read(LastReply),TEXT("ok")));
         TestEqual(TEXT("Upgrade pays host-shown price exactly"),Wallet(Sim,Owner),BeforeUpgrade-UpgradePrice);

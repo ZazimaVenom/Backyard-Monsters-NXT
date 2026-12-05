@@ -1,4 +1,8 @@
-# Implementation status — 0.4.0
+# Implementation status — 0.4.2
+
+**Rival invasions** — The authority processes due rivals in deadline order across frames. Real training, deployment, contested settlements and ranked results were exercised against an idle player and other bots. See [installation and limits](RELEASE_0_4_2.md) and [test results](VALIDATION.md).
+
+**Frame pacing** — The host and local client share a detached view. Movement searches reuse work within a battle step, HUD controls persist through ordinary updates and unchanged sprite operations are skipped. See the [Windows test procedure and measured results](RELEASE_0_4_1.md). Native frame rate is pending verification.
 
 **Planet Map Room** replaces the surface map popup with a fullscreen hemispherical map, curved grid and live site artwork. Eight zoom levels, animated lighting, projected selection, compact drawing data, matching site details and an optional territory panel build on 0.3.9.2. Existing host saves, expanded-world support and the separate Inferno map are retained. See [release notes](RELEASE_0_4_0.md) and [verification](VALIDATION.md).
 

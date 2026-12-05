@@ -259,8 +259,15 @@ void FBYMSimulation::FImpl::AdvanceJuicer(FYard& Y,double At)
     if(Y.JuicerEffects.Num()>1000)Y.JuicerEffects.RemoveAt(0,Y.JuicerEffects.Num()-1000);
     for(auto& Pair:Y.JuicerActivity)BYMBuildingAnimation::AdvanceJuicer(Pair.Value.Clock,At);
 }
-void FBYMSimulation::FImpl::WriteMonsterManagement(const FYard& Y,const FObject& O,bool bSave,bool bPrivate) const
+void FBYMSimulation::FImpl::WriteMonsterManagement(const FYard& Y,const FObject& O,bool bSave,bool bHomeSummary) const
 {
+    // Only home owns the controls. Public actors belong to the visible yard.
+    if (bHomeSummary)
+    {
+        O->SetObjectField(TEXT("hcc"), ControlCenterJSON(Y));
+        O->SetObjectField(TEXT("juicer"), JuicerJSON(Y));
+        return;
+    }
     FObject Save=Obj();FArray Waiting;
     if(bSave)
     {
@@ -303,7 +310,7 @@ void FBYMSimulation::FImpl::WriteMonsterManagement(const FYard& Y,const FObject&
     }
     FArray Effects;
     for(int32 Index=bSave?0:FMath::Max(0,Y.JuicerEffects.Num()-50);Index<Y.JuicerEffects.Num();++Index)
-        Effects.Add(MakeShared<FJsonValueObject>(Y.JuicerEffects[Index]));
+        Effects.Add(MakeShared<FJsonValueObject>(bSave ? Y.JuicerEffects[Index] : CopySnapshotRecord(Y.JuicerEffects[Index])));
     if(bSave)
     {
         Save->SetArrayField(TEXT("journeys"),Journeys);Save->SetArrayField(TEXT("effects"),Effects);Save->SetArrayField(TEXT("activity"),Activity);
@@ -312,7 +319,6 @@ void FBYMSimulation::FImpl::WriteMonsterManagement(const FYard& Y,const FObject&
     else
     {
         O->SetArrayField(TEXT("juicerJourneys"),Journeys);O->SetArrayField(TEXT("juicerEffects"),Effects);O->SetArrayField(TEXT("juicerActivity"),Activity);
-        if(bPrivate){O->SetObjectField(TEXT("hcc"),ControlCenterJSON(Y));O->SetObjectField(TEXT("juicer"),JuicerJSON(Y));}
     }
 }
 bool FBYMSimulation::FImpl::ReadMonsterManagement(FYard& Y,const FObject& O,FString& Error)
