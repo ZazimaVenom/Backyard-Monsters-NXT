@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "completed_at_utc": "2026-12-05T20:24:18.813996+00:00",
+  "scope": "Static direct-module dependency contract for actual native InputCore references. Literal C# dependency lists only; not configuration evaluation, UBT/UHT, an Unreal link, Windows packaging or gameplay execution.",
+  "modules_checked": 3,
+  "source_files_scanned": 215,
+  "references_checked": 78,
+  "controls": [
+    {
+      "case": "actual_editor_without_inputcore",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "case": "line_comment_does_not_link",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "case": "block_comment_does_not_link",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "case": "quoted_code_does_not_link",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "case": "include_path_is_not_link_dependency",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "case": "dynamic_module_is_not_link_dependency",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "case": "private_direct_add",
+      "result": "PASS"
+    },
+    {
+      "case": "public_literal_array",
+      "result": "PASS"
+    },
+    {
+      "case": "ignore_commented_and_quoted_source_references",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "inputs_changed_during_run": []
+}

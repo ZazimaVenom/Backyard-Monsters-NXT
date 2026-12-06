@@ -82,3 +82,42 @@ bool FBYMSimulation::FImpl::DeployRivalGroup(FYard& Y, const FYard& Target, cons
     }
     return false;
 }
+
+// Check the AI's decision to withdraw at combat cadence, independent of the
+// per-yard economy deadline. This never issues orders for a human attacker.
+bool FBYMSimulation::FImpl::RivalShouldWithdraw(FBattle& B, double Step, bool bContested)
+{
+    const FYard* Attacker = FindYard(B.Attacker);
+    if (!Attacker || !Attacker->bBot || B.InfernoKind == 2 || B.SimulatedAt < B.StartedAt) return false;
+
+    // A shot already in flight can still win. Unspent ammunition, passive
+    // jars, healer effects and unused reserves cannot damage this yard.
+    if (CatapultPending(B)
+        || B.LabProjectiles.ContainsByPredicate([](const FLabProjectile& P) { return !P.bDefending; })
+        || B.ChampionProjectiles.ContainsByPredicate([](const FChampionProjectile& P) { return !P.bDefending; })
+        || (!B.Chaos.Id.IsEmpty() && !B.Chaos.bFinished && B.Chaos.Type != TEXT("jars")))
+    {
+        B.RivalIdleSeconds = 0.;
+        return false;
+    }
+
+    bool bFighter = false, bProgress = false;
+    for (FTroop& T : B.Troops)
+    {
+        if (T.HP <= 0 || T.bRetreating || T.bRetreated || BYMHealingRules::IsHealer(T.Type)) continue;
+        bFighter = true;
+        // Movement labels and target acquisition can repeat on a failed path.
+        // Accumulate displacement so genuinely slow monsters still make progress.
+        if ((T.Position - T.RivalCheckpoint).SizeSquared() >= 0.0625 || T.AttackSequence != T.RivalAttackSequence)
+        {
+            T.RivalCheckpoint = T.Position;
+            T.RivalAttackSequence = T.AttackSequence;
+            bProgress = true;
+        }
+    }
+    B.RivalIdleSeconds = bProgress ? 0. : B.RivalIdleSeconds + Step;
+    // Empty launches are cancelled without contest. A stranded live force
+    // gets time to retry its route, unlike a spent or support-only wave.
+    const double Grace = !bContested ? 5. : (bFighter ? 15. : 2.);
+    return B.RivalIdleSeconds + 1.e-6 >= Grace;
+}

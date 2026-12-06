@@ -1,5 +1,22 @@
 # Optional source regression validation
 
+## Rival growth and withdrawals 0.4.3
+
+Use Python 3.9+, a C++17 compiler and zlib from the project root. The following probes compile the selected project's simulation with the portable adapters. Set OLD to the extracted 0.4.2 project directory for comparison. The older build should fail the new behavioral gates, so only request verification for the updated version.
+
+```sh
+python Tools/OfflineValidation/benchmark_bot_progression.py --hours 24 --verify --output growth.json
+python Tools/OfflineValidation/benchmark_bot_progression.py --rivals 6 --hours 168 --verify --output week.json
+python Tools/OfflineValidation/benchmark_bot_progression.py --withdrawal --verify --output withdrawal.json
+python Tools/OfflineValidation/benchmark_bot_raids.py --seconds 600 --verify --output raids.json
+python Tools/OfflineValidation/benchmark_bot_progression.py --project-root "$OLD" --hours 24
+python Tools/OfflineValidation/benchmark_bot_progression.py --project-root "$OLD" --withdrawal
+```
+
+The 20-yard test advances an autonomous world. It identifies new structures by building ID, ignores traps and tracks unfinished work separately. It checks beginner state at each sample. The withdrawal probe deliberately sends one of two paid Pokeys against a new Sniper Tower. It runs normal combat and rival decisions after launch, comparing the reserve case for a bot and a human. The 5,000-rival probe uses an unshielded online Town Hall 3 observer to exercise real matchmaking. Timing samples measure a portable simulation on the test machine, with no GPU, rendering or Unreal networking.
+
+The six new runtime tests are under `BackyardMMO.Bots`. They cover paid construction and reloading the worker, resource-depleted saves, paid Academy research alongside training, spent waves with reserves, undeployed invasions, and slow versus stalled fighters. See [the validation record](../../Docs/VALIDATION.md) for measured results.
+
 ## Rival invasions 0.4.2
 
 Run from the project root with Python 3, a C++17 compiler and zlib. The simulation test uses an existing portable Unreal adapter. The 45-minute scenario uses nominal 60 Hz host frames, the project's host settings, an online Town Hall 3 player with 50 RP and no shield, and 5,000 new rivals. The optional comparison expects OLD to point to an extracted 0.4.1 project root. The simulation uses accelerated wall time without changing training or battle timers.

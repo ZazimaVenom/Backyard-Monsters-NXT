@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "automation_registrations_compiled": 479,
+  "automation_registrations_compiled": 485,
   "admission_registrations_retained": 4,
   "positive_compile_checks": 2,
   "required_original_code_rejections": 4,
@@ -116,6 +116,8 @@
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMRailgunMapTests.cpp": "3477f5d3a6a8d0706cb9c8b12cd897150ab3dc35b60c323d229e1a3c64ab3469",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMRailgunModifierTests.cpp": "d58e2e1801667e8154bf106efcdd0384ca3ca44a58a7db30535c187176821434",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMRailgunPersistenceTests.cpp": "add9b1ef4b5605844ea97e2e75d6154c85083b0a48c0cd4cd76c8e20a6cbb275",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMRivalProgressionTests.cpp": "6e022f4fd893518557a0169f95bfa9ff6d418606bf46ffb1e7634df83e68aabc",
+    "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMRivalWithdrawalTests.cpp": "f2f49dd304ebc32251678b6bae3f729f7a3b5ff67a7e3a22e92227eee4bb17cb",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMServerActivityTests.cpp": "ed36346a431096614f74942ce4bf720cb74c46a261230b13fd9b3c202ef4a88d",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMShinyEconomyTests.cpp": "91decfff2771afef5566ccfac6ae19e152d6975f0ffc76e0c321abec3d7b19da",
     "Plugins/BackyardMMO/Source/BackyardMMO/Private/Tests/BYMSimulationTests.cpp": "fce1a87eba3cf0109750144f039bdbccfcf339d94d89c3faf4b89d616b87aec7",

@@ -1,0 +1,352 @@
+{
+  "regular_rivals": 17,
+  "beginner_rivals": 3,
+  "beginner_profiles_intact": true,
+  "first_raid_seconds": 183,
+  "scope": "Portable production simulation. Fresh yards, unchanged costs, no manual commands. Counts of new visible buildings exclude all starter IDs, traps and pending work.",
+  "samples": [
+    {
+      "seconds": 0,
+      "min_regular_decisions": 0,
+      "regular_with_collection": 0,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 0,
+      "regular_with_new_visible_building": 0,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 0,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {},
+      "traps_present": 0,
+      "regular_with_nontrap_upgrade": 0,
+      "regular_town_halls": {
+        "1": 17
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 0,
+      "regular_with_stock_or_queue": 0,
+      "beginners_with_stock_or_queue": 0,
+      "regular_with_battle_result": 0,
+      "wins": 0,
+      "losses": 0,
+      "peak_concurrent_battles": 0,
+      "regular_median_balances": {
+        "twigs": 5000,
+        "pebbles": 5000,
+        "putty": 5000,
+        "goo": 5000
+      }
+    },
+    {
+      "seconds": 120,
+      "min_regular_decisions": 2,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 0,
+      "regular_with_new_visible_building": 0,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 0,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {},
+      "traps_present": 0,
+      "regular_with_nontrap_upgrade": 0,
+      "regular_town_halls": {
+        "1": 17
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 0,
+      "regular_with_stock_or_queue": 17,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 0,
+      "wins": 0,
+      "losses": 0,
+      "peak_concurrent_battles": 0,
+      "regular_median_balances": {
+        "twigs": 5016,
+        "pebbles": 5016,
+        "putty": 5016,
+        "goo": 2516
+      }
+    },
+    {
+      "seconds": 600,
+      "min_regular_decisions": 5,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 0,
+      "regular_with_new_visible_building": 0,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 0,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {},
+      "traps_present": 0,
+      "regular_with_nontrap_upgrade": 7,
+      "regular_town_halls": {
+        "1": 17
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 12,
+      "regular_with_stock_or_queue": 16,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 11,
+      "wins": 8,
+      "losses": 8,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 6552,
+        "pebbles": 5898,
+        "putty": 6611,
+        "goo": 187
+      }
+    },
+    {
+      "seconds": 1800,
+      "min_regular_decisions": 19,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 5,
+      "regular_with_new_visible_building": 0,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 0,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {},
+      "traps_present": 1,
+      "regular_with_nontrap_upgrade": 16,
+      "regular_town_halls": {
+        "1": 16,
+        "2": 1
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 15,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 17,
+      "wins": 26,
+      "losses": 26,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 8589,
+        "pebbles": 7619,
+        "putty": 7001,
+        "goo": 167
+      }
+    },
+    {
+      "seconds": 3600,
+      "min_regular_decisions": 41,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 8,
+      "regular_with_new_visible_building": 0,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 0,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {},
+      "traps_present": 5,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "1": 6,
+        "2": 11
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 14,
+      "beginners_with_stock_or_queue": 2,
+      "regular_with_battle_result": 17,
+      "wins": 46,
+      "losses": 46,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 9126,
+        "pebbles": 6440,
+        "putty": 1576,
+        "goo": 197
+      }
+    },
+    {
+      "seconds": 7200,
+      "min_regular_decisions": 92,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 9,
+      "regular_with_new_visible_building": 0,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 0,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {},
+      "traps_present": 8,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "1": 1,
+        "2": 16
+      },
+      "regular_with_extra_species": 12,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 9,
+      "beginners_with_stock_or_queue": 2,
+      "regular_with_battle_result": 17,
+      "wins": 76,
+      "losses": 76,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 10126,
+        "pebbles": 5973,
+        "putty": 7277,
+        "goo": 213
+      }
+    },
+    {
+      "seconds": 21600,
+      "min_regular_decisions": 287,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 12,
+      "regular_with_new_visible_building": 0,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 0,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {},
+      "traps_present": 44,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "2": 17
+      },
+      "regular_with_extra_species": 17,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 16,
+      "beginners_with_stock_or_queue": 2,
+      "regular_with_battle_result": 17,
+      "wins": 192,
+      "losses": 192,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 25351,
+        "pebbles": 8500,
+        "putty": 10943,
+        "goo": 127
+      }
+    },
+    {
+      "seconds": 43200,
+      "min_regular_decisions": 585,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 13,
+      "regular_with_new_visible_building": 0,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 0,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {},
+      "traps_present": 52,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "2": 17
+      },
+      "regular_with_extra_species": 17,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 14,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 17,
+      "wins": 351,
+      "losses": 351,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 22206,
+        "pebbles": 14000,
+        "putty": 9359,
+        "goo": 155
+      }
+    },
+    {
+      "seconds": 64800,
+      "min_regular_decisions": 881,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 3,
+      "regular_with_mushrooms_picked": 15,
+      "regular_with_new_visible_building": 4,
+      "regular_with_new_collector": 1,
+      "new_visible_completed": 16,
+      "new_visible_under_construction": 3,
+      "completed_by_building": {
+        "Cannon Tower": 2,
+        "General Store": 4,
+        "Hatchery": 2,
+        "Map Room": 3,
+        "Monster Juicer": 1,
+        "Sniper Tower": 3,
+        "Twig Snapper": 1
+      },
+      "traps_present": 54,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "2": 17
+      },
+      "regular_with_extra_species": 17,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 15,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 17,
+      "wins": 552,
+      "losses": 552,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 16000,
+        "pebbles": 16000,
+        "putty": 11746,
+        "goo": 134
+      }
+    },
+    {
+      "seconds": 86400,
+      "min_regular_decisions": 1197,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 11,
+      "regular_with_mushrooms_picked": 17,
+      "regular_with_new_visible_building": 11,
+      "regular_with_new_collector": 11,
+      "new_visible_completed": 133,
+      "new_visible_under_construction": 3,
+      "completed_by_building": {
+        "Cannon Tower": 20,
+        "General Store": 11,
+        "Goo Factory": 9,
+        "Hatchery": 10,
+        "Map Room": 11,
+        "Monster Juicer": 10,
+        "Pebble Shiner": 10,
+        "Putty Squisher": 9,
+        "Sniper Tower": 25,
+        "Storage Silo": 7,
+        "Twig Snapper": 11
+      },
+      "traps_present": 65,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "2": 17
+      },
+      "regular_with_extra_species": 17,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 15,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 17,
+      "wins": 706,
+      "losses": 706,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 7204,
+        "pebbles": 6872,
+        "putty": 20315,
+        "goo": 142
+      }
+    }
+  ]
+}

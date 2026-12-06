@@ -1,4 +1,6 @@
-# Implementation status — 0.4.2
+# Implementation status — 0.4.3
+
+**Rival development and withdrawals** — Regular rivals now schedule paid construction independently of backyard attacks and recruitment. Empty and stalled bot attacks can end before the deadline. The host preserves human decisions, beginner progression limits and existing saves. See the [installation guide](RELEASE_0_4_3.md) and [validation results](VALIDATION.md).
 
 **Rival invasions** — The authority processes due rivals in deadline order across frames. Real training, deployment, contested settlements and ranked results were exercised against an idle player and other bots. See [installation and limits](RELEASE_0_4_2.md) and [test results](VALIDATION.md).
 

@@ -1,0 +1,100 @@
+{
+  "seconds": 600,
+  "rivals": 5000,
+  "town_hall": 3,
+  "frames": 36000,
+  "ticks": 4380,
+  "combat_ticks": 4200,
+  "first_raid_s": 180,
+  "first_player_defense_s": 180,
+  "player_defenses": 1,
+  "first_wave_troops": 12,
+  "player_results": 1,
+  "player_final_rp": 75,
+  "peak_active": 3,
+  "final_active": 3,
+  "settled_raids": 11,
+  "settled_or_active_raids": 14,
+  "bots_with_changed_rp": 20,
+  "bots_with_positive_rp": 9,
+  "simulation_frame_cpu_max_ms": 22.936,
+  "simulation_cpu_frames_over_16_67_ms": 4,
+  "simulation_frame_p95_ms": 0.536301,
+  "simulation_frame_max_ms": 35.4842,
+  "simulation_frames_over_16_67_ms": 9,
+  "tick_p95_ms": 1.02011,
+  "tick_max_ms": 28.9063,
+  "peak_cpu_sample": {
+    "frame": 16634,
+    "seconds": 277.233,
+    "total_ms": 22.936,
+    "tick_ms": 0.001,
+    "pump_ms": 22.935
+  },
+  "cpu_samples_over_10_ms": [
+    {
+      "frame": 840,
+      "seconds": 14,
+      "total_ms": 16.419,
+      "tick_ms": 14.996,
+      "pump_ms": 1.423
+    },
+    {
+      "frame": 1035,
+      "seconds": 17.25,
+      "total_ms": 14.709,
+      "tick_ms": 0,
+      "pump_ms": 14.709
+    },
+    {
+      "frame": 1080,
+      "seconds": 18,
+      "total_ms": 10.539,
+      "tick_ms": 4.5,
+      "pump_ms": 6.039
+    },
+    {
+      "frame": 1081,
+      "seconds": 18.0167,
+      "total_ms": 15.39,
+      "tick_ms": 0,
+      "pump_ms": 15.39
+    },
+    {
+      "frame": 3661,
+      "seconds": 61.0167,
+      "total_ms": 15.16,
+      "tick_ms": 0,
+      "pump_ms": 15.16
+    },
+    {
+      "frame": 16560,
+      "seconds": 276,
+      "total_ms": 19.407,
+      "tick_ms": 17.367,
+      "pump_ms": 2.04
+    },
+    {
+      "frame": 16633,
+      "seconds": 277.217,
+      "total_ms": 21.944,
+      "tick_ms": 0,
+      "pump_ms": 21.944
+    },
+    {
+      "frame": 16634,
+      "seconds": 277.233,
+      "total_ms": 22.936,
+      "tick_ms": 0.001,
+      "pump_ms": 22.935
+    },
+    {
+      "frame": 17478,
+      "seconds": 291.3,
+      "total_ms": 18.399,
+      "tick_ms": 0.56,
+      "pump_ms": 17.839
+    }
+  ],
+  "foreground_rival_pump": true
+}

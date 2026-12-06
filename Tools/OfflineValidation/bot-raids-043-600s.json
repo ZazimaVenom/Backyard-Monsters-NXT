@@ -1,0 +1,72 @@
+{
+  "seconds": 600,
+  "rivals": 5000,
+  "town_hall": 3,
+  "frames": 36000,
+  "ticks": 4380,
+  "combat_ticks": 4200,
+  "first_raid_s": 180,
+  "first_player_defense_s": 180,
+  "player_defenses": 1,
+  "first_wave_troops": 12,
+  "player_results": 1,
+  "player_final_rp": 75,
+  "peak_active": 3,
+  "final_active": 3,
+  "settled_raids": 16,
+  "settled_or_active_raids": 19,
+  "bots_with_changed_rp": 30,
+  "bots_with_positive_rp": 14,
+  "simulation_frame_cpu_max_ms": 19.11,
+  "simulation_cpu_frames_over_16_67_ms": 2,
+  "simulation_frame_p95_ms": 0.74566,
+  "simulation_frame_max_ms": 28.6862,
+  "simulation_frames_over_16_67_ms": 11,
+  "tick_p95_ms": 0.924916,
+  "tick_max_ms": 28.6862,
+  "peak_cpu_sample": {
+    "frame": 21282,
+    "seconds": 354.7,
+    "total_ms": 19.11,
+    "tick_ms": 19.108,
+    "pump_ms": 0.002
+  },
+  "cpu_samples_over_10_ms": [
+    {
+      "frame": 377,
+      "seconds": 6.28333,
+      "total_ms": 12.511,
+      "tick_ms": 0.001,
+      "pump_ms": 12.51
+    },
+    {
+      "frame": 21246,
+      "seconds": 354.1,
+      "total_ms": 11.935,
+      "tick_ms": 11.256,
+      "pump_ms": 0.679
+    },
+    {
+      "frame": 21282,
+      "seconds": 354.7,
+      "total_ms": 19.11,
+      "tick_ms": 19.108,
+      "pump_ms": 0.002
+    },
+    {
+      "frame": 21288,
+      "seconds": 354.8,
+      "total_ms": 10.033,
+      "tick_ms": 10.031,
+      "pump_ms": 0.002
+    },
+    {
+      "frame": 33306,
+      "seconds": 555.1,
+      "total_ms": 18.49,
+      "tick_ms": 10.092,
+      "pump_ms": 8.398
+    }
+  ],
+  "foreground_rival_pump": true
+}

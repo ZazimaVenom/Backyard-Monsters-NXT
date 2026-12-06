@@ -5,5 +5,5 @@ test_deterministic_preparation_without_asset_mutation (test_monster_lab_source.M
 test_actual_swf_and_actions_reconstruct_evidence (test_prepare_planner.PlannerSourceTests.test_actual_swf_and_actions_reconstruct_evidence) ... skipped 'Original source tree needed for independent reconstruction'
 test_preparation_is_deterministic_without_asset_writes (test_prepare_planner.PlannerSourceTests.test_preparation_is_deterministic_without_asset_writes) ... skipped 'Original source tree needed for complete preparation'
 test_complete_preparation_reproduces_committed_data_without_asset_writes (test_traps_source.TrapSourceTests.test_complete_preparation_reproduces_committed_data_without_asset_writes) ... skipped 'External original source is optional; retained-source tests always run'
-Ran 293 tests in 15.056s
+Ran 293 tests in 11.665s
 OK (skipped=7)

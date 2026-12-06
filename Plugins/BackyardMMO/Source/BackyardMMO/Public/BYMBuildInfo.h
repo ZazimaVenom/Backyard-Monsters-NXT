@@ -6,5 +6,5 @@
 // a compatible older DLL left in an existing project's Binaries directory.
 namespace BYMBuildInfo
 {
-    inline const TCHAR* Version() { return TEXT("0.4.2"); }
+    inline const TCHAR* Version() { return TEXT("0.4.3"); }
 }

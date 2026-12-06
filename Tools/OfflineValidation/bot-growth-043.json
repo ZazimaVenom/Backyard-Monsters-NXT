@@ -1,0 +1,417 @@
+{
+  "regular_rivals": 17,
+  "beginner_rivals": 3,
+  "beginner_profiles_intact": true,
+  "first_raid_seconds": 183,
+  "scope": "Portable production simulation. Fresh yards, unchanged costs, no manual commands. Counts of new visible buildings exclude all starter IDs, traps and pending work.",
+  "samples": [
+    {
+      "seconds": 0,
+      "min_regular_decisions": 0,
+      "regular_with_collection": 0,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 0,
+      "regular_with_new_visible_building": 0,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 0,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {},
+      "traps_present": 0,
+      "regular_with_nontrap_upgrade": 0,
+      "regular_town_halls": {
+        "1": 17
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 0,
+      "regular_with_stock_or_queue": 0,
+      "beginners_with_stock_or_queue": 0,
+      "regular_with_battle_result": 0,
+      "wins": 0,
+      "losses": 0,
+      "peak_concurrent_battles": 0,
+      "regular_median_balances": {
+        "twigs": 5000,
+        "pebbles": 5000,
+        "putty": 5000,
+        "goo": 5000
+      }
+    },
+    {
+      "seconds": 120,
+      "min_regular_decisions": 2,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 0,
+      "regular_with_new_visible_building": 17,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 17,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {
+        "General Store": 17
+      },
+      "traps_present": 0,
+      "regular_with_nontrap_upgrade": 0,
+      "regular_town_halls": {
+        "1": 17
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 0,
+      "regular_with_stock_or_queue": 17,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 0,
+      "wins": 0,
+      "losses": 0,
+      "peak_concurrent_battles": 0,
+      "regular_median_balances": {
+        "twigs": 3936,
+        "pebbles": 2721,
+        "putty": 5016,
+        "goo": 2516
+      }
+    },
+    {
+      "seconds": 600,
+      "min_regular_decisions": 5,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 0,
+      "regular_with_mushrooms_picked": 0,
+      "regular_with_new_visible_building": 17,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 17,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {
+        "General Store": 17
+      },
+      "traps_present": 0,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "1": 17
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 13,
+      "regular_with_stock_or_queue": 13,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 15,
+      "wins": 12,
+      "losses": 12,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 4439,
+        "pebbles": 4842,
+        "putty": 6119,
+        "goo": 119
+      }
+    },
+    {
+      "seconds": 1800,
+      "min_regular_decisions": 24,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 17,
+      "regular_with_mushrooms_picked": 6,
+      "regular_with_new_visible_building": 17,
+      "regular_with_new_collector": 0,
+      "new_visible_completed": 63,
+      "new_visible_under_construction": 6,
+      "completed_by_building": {
+        "General Store": 17,
+        "Map Room": 11,
+        "Monster Juicer": 17,
+        "Sniper Tower": 18
+      },
+      "traps_present": 0,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "1": 17
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 16,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 17,
+      "wins": 25,
+      "losses": 25,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 6105,
+        "pebbles": 6480,
+        "putty": 6317,
+        "goo": 113
+      }
+    },
+    {
+      "seconds": 3600,
+      "min_regular_decisions": 45,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 17,
+      "regular_with_mushrooms_picked": 17,
+      "regular_with_new_visible_building": 17,
+      "regular_with_new_collector": 7,
+      "new_visible_completed": 92,
+      "new_visible_under_construction": 1,
+      "completed_by_building": {
+        "Cannon Tower": 1,
+        "General Store": 17,
+        "Goo Factory": 3,
+        "Map Room": 17,
+        "Monster Juicer": 17,
+        "Pebble Shiner": 5,
+        "Putty Squisher": 2,
+        "Sniper Tower": 23,
+        "Twig Snapper": 7
+      },
+      "traps_present": 7,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "1": 10,
+        "2": 7
+      },
+      "regular_with_extra_species": 0,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 14,
+      "beginners_with_stock_or_queue": 1,
+      "regular_with_battle_result": 17,
+      "wins": 49,
+      "losses": 49,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 3167,
+        "pebbles": 2170,
+        "putty": 6327,
+        "goo": 117
+      }
+    },
+    {
+      "seconds": 7200,
+      "min_regular_decisions": 93,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 17,
+      "regular_with_mushrooms_picked": 17,
+      "regular_with_new_visible_building": 17,
+      "regular_with_new_collector": 16,
+      "new_visible_completed": 171,
+      "new_visible_under_construction": 6,
+      "completed_by_building": {
+        "Cannon Tower": 13,
+        "General Store": 17,
+        "Goo Factory": 16,
+        "Hatchery": 8,
+        "Map Room": 17,
+        "Monster Juicer": 17,
+        "Pebble Shiner": 16,
+        "Putty Squisher": 16,
+        "Sniper Tower": 24,
+        "Storage Silo": 11,
+        "Twig Snapper": 16
+      },
+      "traps_present": 45,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "2": 17
+      },
+      "regular_with_extra_species": 1,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 13,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 17,
+      "wins": 88,
+      "losses": 88,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 15259,
+        "pebbles": 2054,
+        "putty": 9834,
+        "goo": 194
+      }
+    },
+    {
+      "seconds": 21600,
+      "min_regular_decisions": 286,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 17,
+      "regular_with_mushrooms_picked": 17,
+      "regular_with_new_visible_building": 17,
+      "regular_with_new_collector": 17,
+      "new_visible_completed": 214,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {
+        "Block": 13,
+        "Cannon Tower": 20,
+        "General Store": 17,
+        "Goo Factory": 17,
+        "Hatchery": 17,
+        "Map Room": 17,
+        "Monster Juicer": 17,
+        "Pebble Shiner": 17,
+        "Putty Squisher": 17,
+        "Sniper Tower": 28,
+        "Storage Silo": 17,
+        "Twig Snapper": 17
+      },
+      "traps_present": 68,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "2": 17
+      },
+      "regular_with_extra_species": 17,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 10,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 17,
+      "wins": 158,
+      "losses": 158,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 10027,
+        "pebbles": 10737,
+        "putty": 14287,
+        "goo": 191
+      }
+    },
+    {
+      "seconds": 43200,
+      "min_regular_decisions": 606,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 17,
+      "regular_with_mushrooms_picked": 17,
+      "regular_with_new_visible_building": 17,
+      "regular_with_new_collector": 17,
+      "new_visible_completed": 222,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {
+        "Block": 15,
+        "Cannon Tower": 22,
+        "General Store": 17,
+        "Goo Factory": 17,
+        "Hatchery": 17,
+        "Map Room": 17,
+        "Monster Juicer": 17,
+        "Pebble Shiner": 17,
+        "Putty Squisher": 17,
+        "Sniper Tower": 32,
+        "Storage Silo": 17,
+        "Twig Snapper": 17
+      },
+      "traps_present": 67,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "2": 17
+      },
+      "regular_with_extra_species": 17,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 14,
+      "beginners_with_stock_or_queue": 2,
+      "regular_with_battle_result": 17,
+      "wins": 193,
+      "losses": 193,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 22596,
+        "pebbles": 38239,
+        "putty": 15984,
+        "goo": 164
+      }
+    },
+    {
+      "seconds": 64800,
+      "min_regular_decisions": 911,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 17,
+      "regular_with_mushrooms_picked": 17,
+      "regular_with_new_visible_building": 17,
+      "regular_with_new_collector": 17,
+      "new_visible_completed": 271,
+      "new_visible_under_construction": 0,
+      "completed_by_building": {
+        "Block": 35,
+        "Cannon Tower": 28,
+        "General Store": 17,
+        "Goo Factory": 19,
+        "Hatchery": 17,
+        "Housing": 1,
+        "Map Room": 17,
+        "Monster Juicer": 17,
+        "Pebble Shiner": 19,
+        "Putty Squisher": 19,
+        "Sniper Tower": 45,
+        "Storage Silo": 18,
+        "Twig Snapper": 19
+      },
+      "traps_present": 70,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "2": 16,
+        "3": 1
+      },
+      "regular_with_extra_species": 17,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 15,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 17,
+      "wins": 228,
+      "losses": 228,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 9557,
+        "pebbles": 8342,
+        "putty": 44891,
+        "goo": 95
+      }
+    },
+    {
+      "seconds": 86400,
+      "min_regular_decisions": 1229,
+      "regular_with_collection": 17,
+      "regular_with_paid_workers": 17,
+      "regular_with_mushrooms_picked": 17,
+      "regular_with_new_visible_building": 17,
+      "regular_with_new_collector": 17,
+      "new_visible_completed": 433,
+      "new_visible_under_construction": 1,
+      "completed_by_building": {
+        "Block": 53,
+        "Cannon Tower": 31,
+        "General Store": 17,
+        "Goo Factory": 47,
+        "Hatchery": 17,
+        "Housing": 13,
+        "Map Room": 17,
+        "Monster Juicer": 17,
+        "Pebble Shiner": 47,
+        "Putty Squisher": 47,
+        "Sniper Tower": 49,
+        "Storage Silo": 31,
+        "Twig Snapper": 47
+      },
+      "traps_present": 96,
+      "regular_with_nontrap_upgrade": 17,
+      "regular_town_halls": {
+        "2": 2,
+        "3": 15
+      },
+      "regular_with_extra_species": 17,
+      "regular_with_researched_species": 0,
+      "regular_with_mission_claims": 17,
+      "regular_with_stock_or_queue": 14,
+      "beginners_with_stock_or_queue": 3,
+      "regular_with_battle_result": 17,
+      "wins": 370,
+      "losses": 370,
+      "peak_concurrent_battles": 3,
+      "regular_median_balances": {
+        "twigs": 10709,
+        "pebbles": 4987,
+        "putty": 89050,
+        "goo": 112
+      }
+    }
+  ]
+}

@@ -338,6 +338,9 @@ namespace BYMSim
         // C15/C16 allied healing targets never use enemy-building or defender IDs.
         FString HealTarget;
         FVector2D SpawnPosition = FVector2D::ZeroVector;
+        // Transient AI observation only. A loaded battle gets a fresh grace period.
+        FVector2D RivalCheckpoint = FVector2D::ZeroVector;
+        int32 RivalAttackSequence = 0;
         int32 HealFrame = 0, HealGiveUpSearches = 800, HealCooldownTicks = 0;
         bool bHealAtTarget = false, bHealAttacking = false, bRetreating = false, bRetreated = false;
 #include "BYMSimulationLabTroopState.inl"
@@ -405,6 +408,7 @@ namespace BYMSim
         TMap<FString, FDefenseVisual> DefenseVisuals;
         TMap<FString, FDefenseBurst> DefenseBursts;
         double SimulatedAt = 0;
+        double RivalIdleSeconds = 0;
         int32 EventSequence = 0;
         FString EventEpoch = NewId(); // Do not reuse presentation event IDs after a host reload.
         TArray<FObject> Events; // Presentation only; damage and cooldowns remain authoritative.
@@ -846,7 +850,11 @@ struct FBYMSimulation::FImpl
             if (!Plan.bValid) return false;
             bool bFound = false; uint64 Best = TNumericLimits<uint64>::Max();
             for (int32 SY = MinY + 4; SY <= MinY + Height - Size - 4; ++SY) for (int32 SX = MinX + 4; SX <= MinX + Width - Size - 4; ++SX)
-                if (Fits(Y, SX, SY, Size)) { const uint64 Score = BYMBotLayout::RankCandidate(Plan, SX, SY); if (!bFound || Score < Best) { Best = Score; X = SX; PosY = SY; bFound = true; } }
+            {
+                const uint64 Score = BYMBotLayout::RankCandidate(Plan, SX, SY);
+                if ((!bFound || Score < Best) && Fits(Y, SX, SY, Size))
+                { Best = Score; X = SX; PosY = SY; bFound = true; }
+            }
             return bFound;
         }
         const int32 MidX = MinX + Width / 2, MidY = MinY + Height / 2;
@@ -926,8 +934,10 @@ struct FBYMSimulation::FImpl
     bool FightDefender(FBattle& B, FYard& Yard, FTroop& Attacker, double Step);
     void TickHealing(FBattle& B, const FYard& Yard, double Step);
     bool ReadHealing(FBattle& B, const FObject& O, FString& Error) const;
+    bool RivalShouldWithdraw(FBattle& B, double Step, bool bContested);
     void TickBattle(FBattle& B, double Step);
     void EndBattle(const FString& AttackerId, bool bAttackerWon, const FString& Reason, bool bContested = true);
+    void BotGrowth(FYard& Y);
     void BotAction(FYard& Y);
     void BuildPath(FTroop& T, const FYard& Defender, const FBuilding& Target, double Range);
     int32 WorkerCapacity(const FYard& Y) const { return 1 + FMath::Clamp(Y.PurchasedWorkers, 0, 4); }
@@ -3930,6 +3940,7 @@ void FBYMSimulation::FImpl::EndBattle(const FString& AttackerId, bool bAttackerW
 }
 
 #include "BYMSimulationRivalTurns.inl"
+#include "BYMSimulationRivalGrowth.inl"
 
 void FBYMSimulation::FImpl::BotAction(FYard& Y)
 {
@@ -3977,6 +3988,26 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
     if (UnderAttack(Y.Id)) return;
     MigrateBotLayout(Y);
     ++Y.Decisions;
+    // Service the yard before activities that can start a battle. One free
+    // repair-all request also resumes jobs interrupted by the last defense.
+    Command(TEXT("collect"), Obj());
+    for (const FBuilding& B : Y.Buildings)
+    {
+        const FLevel* L = Stats(B);
+        if (L && B.HP < L->HP && !B.bRepairing) { Command(TEXT("repairAll"), Obj()); break; }
+    }
+    // Rivals use the same priced, capacity-checked worker/shop commands. One
+    // bounded action at a time preserves their construction and combat budget.
+    if (Y.Decisions % 12 == 0 && StoreReason(Y).IsEmpty())
+    {
+        const bool Expand = Y.ExpansionLevel < 6 && Y.Decisions % 36 == 0;
+        const bool Pack = Y.PackingLevel < 10 && Y.Decisions % 24 == 0;
+        FObject P = Obj();
+        if (Expand) { P->SetStringField(TEXT("code"), TEXT("ENL")); P->SetNumberField(TEXT("expectedLevel"), Y.ExpansionLevel); }
+        else if (Pack) { P->SetStringField(TEXT("code"), TEXT("BIP")); P->SetNumberField(TEXT("expectedLevel"), Y.PackingLevel); }
+        else if (Y.PurchasedWorkers < 4) { P->SetStringField(TEXT("code"), TEXT("BEW")); P->SetNumberField(TEXT("expectedLevel"), Y.PurchasedWorkers); }
+        if (P->HasField(TEXT("code"))) Command(TEXT("shopBuy"), P);
+    }
     BotStoreBoosts(Y);
     if (Y.Decisions % 7 == 0 && ClaimBotMission(Y)) return;
     if (RivalBattleAvailable() && BotCarnageAction(Y)) { DeployArmy(); BotChampionDeploy(Y); return; }
@@ -3984,13 +4015,6 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
     if (ChaosBotDecision(Y)) return;
     if (BotMapAction(Y)) { DeployArmy(); BotChampionDeploy(Y); return; }
     if (Y.Decisions % 9 == 0 && BotLayoutMove(Y)) return;
-    // Collection uses the same capped server command as players, never an AI income bonus.
-    Command(TEXT("collect"), Obj());
-    for (const FBuilding& B : Y.Buildings)
-    {
-        const FLevel* L = Stats(B); if (L && B.HP < L->HP && !B.bRepairing)
-        { FObject P = Obj(); P->SetStringField(TEXT("building"), B.Id); if (Command(TEXT("repair"), P)) return; }
-    }
     if (BotChampionAction(Y)) return;
     if (BotRailgunAction(Y)) return;
     if (BotTrapAction(Y)) return;
@@ -4007,18 +4031,6 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
             P->SetNumberField(TEXT("maxDamage"), Quote.MissingHealth); P->SetNumberField(TEXT("maxCount"), Quote.DamagedCount);
             if (Command(TEXT("shopBuy"), P)) return;
         }
-    }
-    // Rivals use the same priced, capacity-checked worker/shop commands. One
-    // bounded action at a time preserves their construction and combat budget.
-    if (Y.Decisions % 12 == 0 && StoreReason(Y).IsEmpty())
-    {
-        const bool Expand = Y.ExpansionLevel < 6 && Y.Decisions % 36 == 0;
-        const bool Pack = Y.PackingLevel < 10 && Y.Decisions % 24 == 0;
-        FObject P = Obj();
-        if (Expand) { P->SetStringField(TEXT("code"), TEXT("ENL")); P->SetNumberField(TEXT("expectedLevel"), Y.ExpansionLevel); }
-        else if (Pack) { P->SetStringField(TEXT("code"), TEXT("BIP")); P->SetNumberField(TEXT("expectedLevel"), Y.PackingLevel); }
-        else if (Y.PurchasedWorkers < 4) { P->SetStringField(TEXT("code"), TEXT("BEW")); P->SetNumberField(TEXT("expectedLevel"), Y.PurchasedWorkers); }
-        if (P->HasField(TEXT("code")) && Command(TEXT("shopBuy"), P)) return;
     }
     // NXT rival policy: a rare paid boost for a yard with four productive
     // collectors. Use the same host command and preserve a 250-Shiny reserve.
@@ -4069,6 +4081,9 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
         for (const FYard::FMushroom& M : Y.Mushrooms) if (!M.bPicking)
         { FObject P = Obj(); P->SetStringField(TEXT("id"), M.Id); if (Command(TEXT("clearmushroom"), P)) return; }
     }
+    // A worker order and an army order can coexist. Never let a ready
+    // invasion or a productive Hatchery monopolize an idle worker.
+    BotGrowth(Y);
     int64 ReadyArmyHousing = 0;
     for (const TPair<FString, int32>& P : Y.Army) { const FMonsterDef* M = Monsters.Find(P.Key); if (M) ReadyArmyHousing += static_cast<int64>(P.Value) * MonsterStats(Y, *M).Housing; }
     if (Y.Decisions % 4 == 0)
@@ -4087,10 +4102,6 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
             }
         }
     }
-    if (ReadyArmyHousing >= 100 && TryBackyardRaid(Y, false))
-    {
-        DeployArmy(); BotChampionDeploy(Y); return;
-    }
     if ((Y.Decisions % 3) == 1)
     {
         // Rivals buy discovery and research through the same Putty, level and
@@ -4102,14 +4113,18 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
         {
             const FMonsterDef& M = Monsters.FindChecked(Type);
             if (!ResearchReason(Y, M).IsEmpty()) continue;
-            FObject P = Obj(); P->SetStringField(TEXT("type"), Type); if (Command(TEXT("research"), P)) return;
+            FObject P = Obj(); P->SetStringField(TEXT("type"), Type); if (Command(TEXT("research"), P)) break;
         }
         for (const FString& Type : Types)
         {
             const FMonsterDef& M = Monsters.FindChecked(Type);
             if (!UnlockReason(Y, M).IsEmpty()) continue;
-            FObject P = Obj(); P->SetStringField(TEXT("type"), Type); if (Command(TEXT("unlock"), P)) return;
+            FObject P = Obj(); P->SetStringField(TEXT("type"), Type); if (Command(TEXT("unlock"), P)) break;
         }
+    }
+    if (ReadyArmyHousing >= 100 && TryBackyardRaid(Y, false))
+    {
+        DeployArmy(); BotChampionDeploy(Y); return;
     }
     // Retire a small surplus of starter creatures to make room for variety.
     // The same owned-roster reservation and arrival payout applies to rivals.
@@ -4122,14 +4137,19 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
         P->SetObjectField(TEXT("selection"), Selection); P->SetObjectField(TEXT("expected"), Expected);
         if (Command(TEXT("juice"), P)) return;
     }
-    if (UsedHousing(Y) < Housing(Y) && QueuedMonsters(Y) < (ControlCenter(Y) ? 60 : 12))
+    int64 Vacant = Housing(Y) - ReadyArmyHousing;
+    for (const FTraining& Entry : Y.Queue)
+        if (const FMonsterDef* M = Monsters.Find(Entry.Type))
+            Vacant -= static_cast<int64>(Entry.Count) * MonsterStats(Y, *M).Housing;
+    if (Vacant > 0 && QueuedMonsters(Y) < (ControlCenter(Y) ? 60 : 12))
     {
         TArray<FString> Types; Monsters.GetKeys(Types); Types.Sort();
         const int32 Offset = Types.Num() > 0 ? static_cast<int32>((GetTypeHash(Y.Id) + Y.Decisions) % Types.Num()) : 0;
         for (int32 I = 0; I < Types.Num(); ++I)
         {
             const FMonsterDef& M = Monsters.FindChecked(Types[(Offset + I) % Types.Num()]);
-            int32 Count = FMath::Min(5, MaxTrainCount(Y, M));
+            const int32 Space = FMath::Max(1, MonsterStats(Y, M).Housing);
+            int32 Count = FMath::Min3(5, MaxTrainCount(Y, M), static_cast<int32>(Vacant / Space));
             if (BYMHealingRules::IsHealer(M.Id))
             {
                 int32 Fighters = 0, Healers = Y.Army.FindRef(TEXT("C15")) + Y.Army.FindRef(TEXT("C16"));
@@ -4139,24 +4159,6 @@ void FBYMSimulation::FImpl::BotAction(FYard& Y)
             }
             if (Count > 0) { FObject P = Obj(); P->SetStringField(TEXT("type"), M.Id); P->SetNumberField(TEXT("count"), Count); if (Command(TEXT("train"), P)) return; }
         }
-    }
-    // Upgrade production, storage, capacity and defenses. The same prerequisites and resource checks apply.
-    const int32 Priorities[] = {14, 4, 1, 2, 3, 6, 15, 20, 13, 8, 26, 51, 5, 22, 12, 11, 9, 116, 134, 133};
-    const int32 Offset = Y.Decisions % UE_ARRAY_COUNT(Priorities);
-    for (int32 I = 0; I < UE_ARRAY_COUNT(Priorities); ++I)
-    {
-        const int32 Type = Priorities[(Offset + I) % UE_ARRAY_COUNT(Priorities)];
-        for (const FBuilding& B : Y.Buildings) if (B.Type == Type && UpgradeReason(Y, B).IsEmpty())
-        { FObject P = Obj(); P->SetStringField(TEXT("building"), B.Id); if (Command(TEXT("upgrade"), P)) return; }
-    }
-    // Map Room is an original prerequisite for Flinger level 2. Rivals must be
-    // able to construct it through the same cost/quantity/requirement checks.
-    for (const int32 Type : {12, 11, 26, 51, 13, 16, 9, 116, 20, 22, 21, 1, 2, 3, 4, 6, 15, 23, 25, 10, 134, 133})
-    {
-        const FBuildingDef* D = Buildings.Find(Type); int32 X = 0, PosY = 0;
-        if (!D || !BuildReason(Y, *D).IsEmpty() || !FreeSpot(Y, D->Cells, X, PosY, Type)) continue;
-        FObject P = Obj(); P->SetNumberField(TEXT("type"), Type); P->SetNumberField(TEXT("x"), X); P->SetNumberField(TEXT("y"), PosY);
-        if (Command(TEXT("build"), P)) return;
     }
 }
 
@@ -4318,11 +4320,14 @@ void FBYMSimulation::Tick(double NowSeconds, float DeltaSeconds, bool bDeferRiva
             for (const FTroop& T : B->Troops) if (T.HP > 0 && !T.bRetreated) ++AliveTroops;
             const bool bHalfDestroyed = B->InitialBuildings > 0 && (B->InitialBuildings - AliveBuildings) * 2 >= B->InitialBuildings;
             const bool bMapVictory = !B->MapCellId.IsEmpty() && Impl->MapDamagePercent(*Defender) >= 90.;
-            if ((B->Deployed > 0 || B->CatapultUsed != 0 || !B->Chaos.Id.IsEmpty()) && !Impl->CatapultPending(*B) && (bMapVictory || (B->MapCellId.IsEmpty() && (bTownDestroyed || (!B->CarnageStage && B->InfernoKind != 1 && B->InfernoMapKind != 1 && bHalfDestroyed))))) Impl->EndBattle(K, true, bMapVictory ? TEXT("World Map objective reached: at least 90% building damage") : (bTownDestroyed ? TEXT("Town Hall destroyed") : TEXT("Half the defending buildings destroyed")));
+            const bool bContested = B->Deployed > 0 || B->CatapultUsed != 0 || !B->Chaos.Id.IsEmpty();
+            if (bContested && !Impl->CatapultPending(*B) && (bMapVictory || (B->MapCellId.IsEmpty() && (bTownDestroyed || (!B->CarnageStage && B->InfernoKind != 1 && B->InfernoMapKind != 1 && bHalfDestroyed))))) Impl->EndBattle(K, true, bMapVictory ? TEXT("World Map objective reached: at least 90% building damage") : (bTownDestroyed ? TEXT("Town Hall destroyed") : TEXT("Half the defending buildings destroyed")));
             // ATTACK.Tick also considers healthy reserves before ending an
             // attack. A defeated first wave must not discard a deployable army.
-            else if ((B->Deployed > 0 || B->CatapultUsed != 0 || !B->Chaos.Id.IsEmpty()) && AliveTroops == 0 && B->LabProjectiles.IsEmpty() && B->ChampionProjectiles.IsEmpty() && !Impl->CatapultKeepsBattle(*B) && !Impl->ChaosKeepsBattle(*B) && !Impl->HasDeployableReserves(*B))
+            else if (bContested && AliveTroops == 0 && B->LabProjectiles.IsEmpty() && B->ChampionProjectiles.IsEmpty() && !Impl->CatapultKeepsBattle(*B) && !Impl->ChaosKeepsBattle(*B) && !Impl->HasDeployableReserves(*B))
                 Impl->EndBattle(K, false, TEXT("All invading monsters defeated and no deployable reserves remain"));
+            else if (Impl->RivalShouldWithdraw(*B, CombatStep, bContested))
+                Impl->EndBattle(K, false, bContested ? TEXT("Rival withdrew after its attack stalled") : TEXT("Rival cancelled before deployment"), bContested);
         }
         Impl->CombatAccumulator = FMath::Max(0.0, Impl->CombatAccumulator - CombatStep);
     }

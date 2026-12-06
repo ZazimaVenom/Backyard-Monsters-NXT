@@ -1,0 +1,18 @@
+{
+  "rival_attack": {
+    "first_empty_s": 4.6,
+    "empty_active_s": 295.4,
+    "settled_s": 300,
+    "deadline_s": 300,
+    "unused_reserve": 1,
+    "reason": "Defense held until the time limit"
+  },
+  "human_attack": {
+    "first_empty_s": 4.6,
+    "empty_active_s": 295.4,
+    "settled_s": 300,
+    "deadline_s": 300,
+    "unused_reserve": 1,
+    "reason": "Defense held until the time limit"
+  }
+}

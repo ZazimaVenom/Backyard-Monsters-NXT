@@ -1,5 +1,59 @@
 # Validation record
 
+## 0.4.3 • Rival growth and invasion endings
+
+### What changed in a fresh world
+
+We ran the portable authority simulation for 24 game hours with 17 regular rivals and three beginners. Both runs used the default costs, timers and 60 Hz host schedule with a reduced population. No commands, bonuses or starting armies were supplied. A new completion requires a new building ID and a finished level. Moving, upgrading or repairing a starter building does not count. The totals exclude both trap types.
+
+| Observation | 0.4.2 | 0.4.3 |
+| --- | ---: | ---: |
+| Regular yards with a new visible building after 2 minutes | 0 of 17 | 17 of 17 |
+| Visible additions after 30 minutes | 0 | 63 |
+| Visible additions after 6 hours | 0 | 214 |
+| Visible additions after 12 hours | 0 | 222 |
+| Visible additions after 24 hours | 133 | 433 |
+| Regular rivals at Town Hall 3 after 24 hours | 0 | 15 |
+| Settled battles in 24 hours | 706 | 370 |
+| Unchanged beginner profiles | 3 of 3 | 3 of 3 |
+
+The updated population completed 380 structures and 53 wall blocks. That included 17 General Stores, 17 Map Rooms, 17 extra Hatcheries, 31 Silos, 80 towers and 188 extra collectors. All regular rivals banked resources, upgraded buildings, hired workers, picked mushrooms, claimed missions, unlocked extra species and recorded a battle result. The first raid started at 183 seconds on both builds. In this small population, the number of raids fell as rivals spent time growing. The 24-hour sample did not reach completed Academy research. A separate mature-yard test verified 4,000 Putty paid, level one until the end of the 7,200-second timer, then level two alongside ordinary training.
+
+**One week of autonomous play.** A separate [seven-day run](../Tools/OfflineValidation/bot-growth-043-week.json) used five regular rivals and one beginner. All five regular rivals built Academies and completed monster research on their own. Three reached Town Hall 4. The beginner kept the starter profile. The host used the same prices and timers throughout.
+
+**Save compatibility.** A separate 0.4.2 executable ran 20 fresh rivals for one hour and wrote a whole world. On 0.4.3 all 20 serialized yard records matched immediately after loading, including 1,043 prior decisions. Of the 17 regular rivals, 16 completed a new visible structure within one additional game hour and all 17 did so within two hours. They completed 214 additions in six hours. The three beginner yards retained their original building IDs. This exercise used a generated test save.
+
+### Defending against an idle rival
+
+The controlled test paid for a Sniper Tower and two Pokeys, then placed one Pokey and kept one eligible reserve. The host ran normal AI decisions after the launch. The last deployed monster fell at 4.6 seconds in both versions.
+
+| Measurement | 0.4.2 | 0.4.3 |
+| --- | ---: | ---: |
+| Time the empty bot attack remained open | 295.4 s | 1.3 s |
+| Bot defense settled at | 300 s | 5.9 s |
+| Unused Pokeys retained | 1 | 1 |
+| Idle human attacker kept control until | 300 s | 300 s |
+
+This fixture isolates one failure mode. Separate tests verified a playable second human wave, an uncontested empty launch, a very slow moving fighter, a stalled fighter, single credit for RP and shield, and no repeat settlement after reload. Additional probes covered an isolated healer, unused Catapult ammo and a pending salvo that could still win.
+
+### Population and frame work
+
+The 5,000-rival, 600-second benchmark used an online unshielded Town Hall 3 observer. Both versions sent 12 troops at 180 seconds, settled that defense and ended with 75 player RP. Total settled raids increased from 11 to 16. Peak simultaneous fights remained three. Across 36,000 nominal frames in 0.4.3, 95% of host simulation samples took at most 0.746 ms. The maximum elapsed sample was 28.69 ms, with 11 over 16.67 ms. These shared Linux host timings exclude rendering and networking, so they cannot guarantee a smooth 60 FPS in the Windows game.
+
+### Regression checks
+
+- All 442 eligible portable runtime tests passed 335,676 assertions. The suite ran the four account-admission cases together and isolated each other test. This excludes two native account tests and editor-only automation.
+
+- All 485 automation registrations passed the offline flag check. The host and admin harness passed 2,119 assertions. Module dependencies, packaging contracts and map bounds checks passed.
+- 286 Python tests passed. Seven optional tests requiring external Flash inputs were skipped.
+- 70,378 source and asset checks passed. All 6,703 source assets match the previous archive. Eight pre-existing surface catalog art warnings remain for IDs 112, 122, 123, 124, 125, 126, 128 and 130.
+
+Windows UE 5.8 compilation, editor automation and a packaged multiplayer playtest remain unverified. See the [installation and verification guide](RELEASE_0_4_3.md).
+
+[Reproduce the benchmarks](../Tools/OfflineValidation/README.md) · [Growth before](../Tools/OfflineValidation/bot-growth-042.json) · [Growth after](../Tools/OfflineValidation/bot-growth-043.json) · [Defense before](../Tools/OfflineValidation/bot-withdrawal-042.json) · [Defense after](../Tools/OfflineValidation/bot-withdrawal-043.json) · [5,000 rivals before](../Tools/OfflineValidation/bot-raids-042-600s.json) · [5,000 rivals after](../Tools/OfflineValidation/bot-raids-043-600s.json) · [Summary](OFFLINE_VALIDATION.json)
+
+The records below describe earlier releases.
+
 ## 0.4.2 • Rival invasions
 
 The portable C++ simulation reproduced the delay on 0.4.1. The comparison used one idle online Town Hall 3 player with 50 RP, no shield and 5,000 new rivals. Each simulated host ran for 45 minutes at a nominal 60 Hz. The benchmark advanced game time without changing recruitment costs, combat speed or settlement rules. The only seeded player changes were Town Hall state, protection and RP. No armies or battle results were seeded.

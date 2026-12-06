@@ -1,0 +1,47 @@
+{
+  "version": "0.4.2",
+  "result": "PASS",
+  "scope": "Portable simulation, authority ticker with stubbed services, build contracts and source checks. See Docs/VALIDATION.md for scope and limitations.",
+  "native_unreal_windows_build_executed": false,
+  "source_checks": 70359,
+  "source_assets": 6703,
+  "baseline_surface_art_warnings": [
+    112,
+    122,
+    123,
+    124,
+    125,
+    126,
+    128,
+    130
+  ],
+  "python_tests": {
+    "passed": 286,
+    "skipped": 7
+  },
+  "automation_registrations": 479,
+  "host_admin_assertions": 2119,
+  "old_world_smoke_test": [
+    "300 old rivals, 1 player, decisions=186 queue groups=731",
+    "First raid after reload=120.05s. Player settlement observed=420s, RP=75, shield active. PASS"
+  ],
+  "portable_tests": 436,
+  "portable_assertions": 335602,
+  "portable_failures": 0,
+  "sha256": {
+    "Tools/OfflineValidation/host-admin-backend-results.json": "b43447aedae27a79b4fee6ed5a5074fb0dbaa0a5ca4a8956e9b66261d9c1298b",
+    "Tools/OfflineValidation/module-dependency-results.json": "f3233c609ad107173b4a0074f3d12055b8f017681767ad4d32b90afe59998f9d",
+    "Tools/OfflineValidation/packaging-contract-results.json": "2b6600882b4975341ca0b268e5604a373825560c99500cb267033a07c132e134",
+    "Tools/OfflineValidation/world-map-bounds-results.json": "c86a3523e914b130f18fccd54c70c4ffd14eadeee16a4231d16755046489b73c",
+    "Tools/OfflineValidation/automation-registration-flags-results.json": "f8cea2a08dcd8899581881bb2ff5f84b2007e3ad908ce16946cf5307bd0927ea",
+    "Tools/OfflineValidation/source-validation.txt": "72189ed9c9505669994b2d344fe2bb720743b6df94bfca727e557b934620421b",
+    "Tools/OfflineValidation/python-tests.txt": "2e2f4721d5e70d04760bdfbcd78e406701b6104c7fd8e52665823d1eddb5c017",
+    "Tools/OfflineValidation/bot-raids-before.json": "e3e3b1a8b94d29fa761e33b61778a5eab7a9bd59e9ac39c2b9acbede62b8a768",
+    "Tools/OfflineValidation/bot-raids-after.json": "15cf9a17bc8c3f9cf295eb14145331dfe2cf0fb8895d32d307c2373a51c9b28c",
+    "Tools/OfflineValidation/bot-raids-80min.json": "5ff6ad50b6fc6b6c2d532f87d316729e1de77b5be47e664962822a13559d2b6b",
+    "Tools/OfflineValidation/last-run.txt": "5f150efb5854b9d8014e7f8e5cdbf82f4ae7a365260e40eeb99f3cc0b20de13b",
+    "Tools/OfflineValidation/last-run-manifest.json": "b28c00717060570e96e6517d3ccff243150dc5356478e94bd48f18458c99371a",
+    "Tools/OfflineValidation/BotRaidBenchmark.cpp": "8f9e50fa72bd5daeb3927e3d34a6fdc36626f0838b0b66424bf353e3da1b7260",
+    "Tools/OfflineValidation/benchmark_bot_raids.py": "fb53db32b5391d292a72bcbc99e92b593e247e81f719ca7a984fc6f219a961b0"
+  }
+}
